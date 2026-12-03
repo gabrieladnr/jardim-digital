@@ -116,7 +116,7 @@ Os nomes continuam visíveis: a navegação não depende apenas da cor. */
   --place-bg: #fff2ea;
 }
 #mural {
-  --place-color: #9b733b;
+  --place-color: #86602c; /* escurecida para o contraste de texto passar de 4,5:1 */
   --place-bg: #fff5df;
 }
 #guia {
