@@ -12,7 +12,8 @@ Leia o `ARQUITETURA.md` antes de mexer no código. Em resumo:
 - `js/main.js`: ponto de partida (módulo ES). Carrega as cenas (`js/cenas.js`) e chama, em ordem, a função `iniciar…()` exportada por cada módulo.
 - `js/dados/`: dados puros (espécies). `js/lugares/`, `js/mapa/`, `js/jogo/`, `js/tema/`, `js/layout/`: comportamento.
 - `assets/cenas/*.svg`: desenhos grandes, inseridos inline por `js/cenas.js` no lugar de `<div class="cena" data-cena="…">`.
-- `scripts/verificar_site.py`: verificação automática. Roda também no GitHub Actions (`.github/workflows/verificar-site.yml`).
+- `assets/fontes/`: fontes do próprio site (licença SIL OFL), declaradas em `css/base/fontes-locais.css`. Não volte a usar fontes de serviços externos.
+- `scripts/verificar_site.py` e `scripts/verificar_acessibilidade.py`: verificações automáticas. Rodam também no GitHub Actions (`verificar-site.yml` e `acessibilidade.yml`).
 - `BACKLOG.md`, `backlog/entregas.json` e `scripts/preparar_issues.py`: entregas planejadas e a automação que as transforma em issues.
 - `scripts/sincronizar_backlog.py`: sincroniza o status das tarefas entre as notas do Obsidian e as issues. Não edite à mão as linhas `<!-- chave:… -->` das issues nem as propriedades `issue`, `chave` e `sincronizado` das notas.
 
@@ -55,7 +56,8 @@ Depois abra http://localhost:8000.
 2. A página abre, pelo servidor local, sem erros no console.
 3. O site foi conferido nos três biomas, nos dois modos e em telas de 360 px, 768 px e 1280 px.
 4. Navegação por teclado no mapa, no menu e no jogo.
-5. A verificação do GitHub Actions precisa passar no pull request.
+5. `python scripts/verificar_acessibilidade.py` sem problemas críticos ou sérios (precisa de `npm install --no-save axe-core@4` e do Playwright).
+6. As verificações do GitHub Actions precisam passar no pull request.
 
 ## Branches, commits e pull requests
 - Nunca trabalhe direto no `main`. Use uma branch por tarefa, nomeada por tipo: `conteudo/…`, `visual/…`, `acess/…`, `codigo/…`, `docs/…`, `conserto/…`.

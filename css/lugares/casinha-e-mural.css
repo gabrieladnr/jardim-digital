@@ -25,7 +25,10 @@
 :is(.casa-cena, .mural-cena) :is(.casa-alvo, .mural-alvo):focus-visible {
   outline: none;
 }
-:is(.casa-cena, .mural-cena) :is(.casa-alvo, .mural-alvo):is(:hover, :focus-visible) > g {
+:is(.casa-cena, .mural-cena) :is(.casa-alvo, .mural-alvo):is(:hover, :focus-visible) > g,
+/* No Mural, o desenho fica fora do link (para o nome do link bater com o texto visível);
+   :has() acende o desenho que vem logo antes do link em foco. */
+.mural-cena .mural-grupo:has(+ .mural-alvo:is(:hover, :focus-visible)) {
   filter: drop-shadow(0 0 3px #fff7c2) brightness(1.05);
 }
 .casa-cena .casa-rabo {

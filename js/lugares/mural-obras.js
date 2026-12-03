@@ -1,12 +1,12 @@
 /**
- * Escritório: cronograma
- * ----------------------
- * Lista de tarefas marcáveis. As marcações ficam só neste navegador
- * (localStorage). Este bloco sai quando o Escritório virar só
- * redirecionamento de links (issue JD-02).
+ * Mural: Obras no Sítio
+ * ---------------------
+ * Lista de tarefas marcáveis do bloco "Obras no Sítio" (#progresso), dentro
+ * do Mural. As marcações ficam só neste navegador (localStorage): cada
+ * pessoa vê as suas, e nada vai para servidor nenhum.
  */
 
-export function iniciarEscritorioCronograma() {
+export function iniciarMuralObras() {
   const areas = {
     'Portão · até 21 de dezembro de 2026': [
       ['hosting', 'Escolher a hospedagem'],

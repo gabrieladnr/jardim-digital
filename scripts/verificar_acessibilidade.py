@@ -1,0 +1,123 @@
+"""Teste automático de acessibilidade do Sítio, com o axe-core.
+
+Uso (na pasta do repositório):
+    npm install --no-save axe-core@4      # uma vez: baixa o axe-core para node_modules/
+    pip install playwright && playwright install chromium
+    python scripts/verificar_acessibilidade.py             # relatório
+    python scripts/verificar_acessibilidade.py --rigoroso  # falha se houver problema sério
+
+O que faz
+---------
+1. Sobe um servidor local temporário com o site (como o Live Server).
+2. Abre o site num navegador sem janela (Chromium, pelo Playwright) em várias
+   situações: os três biomas, os dois modos e alguns lugares.
+3. Em cada uma, roda o axe-core, a ferramenta de teste de acessibilidade mais
+   usada na web. Ele confere regras da WCAG 2.2 nível A e AA: contraste,
+   textos alternativos, nomes de botões e links, estrutura de títulos etc.
+4. Junta os problemas por regra e mostra onde aparecem.
+
+O axe pega boa parte dos problemas, mas não todos: navegar por teclado e
+ouvir o site num leitor de tela continuam necessários.
+"""
+import argparse
+import contextlib
+import functools
+import http.server
+import socketserver
+import sys
+import threading
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+AXE = RAIZ / 'node_modules' / 'axe-core' / 'axe.min.js'
+REGRAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
+GRAVES = {'critical', 'serious'}
+
+# (bioma, modo, endereço) de cada situação testada
+SITUACOES = [
+    ('mata', 'day', ''), ('mata', 'night', ''),
+    ('cerrado', 'day', ''), ('cerrado', 'night', ''),
+    ('caatinga', 'day', ''), ('caatinga', 'night', ''),
+    ('mata', 'day', 'casinha'), ('mata', 'night', 'estufa'),
+    ('cerrado', 'day', 'quintal-da-matilde'), ('caatinga', 'night', 'poleiro'),
+    ('mata', 'day', 'guia'), ('mata', 'day', 'mural'),
+]
+
+
+@contextlib.contextmanager
+def servidor():
+    """Serve a pasta do repositório numa porta livre enquanto o teste roda."""
+    class Silencioso(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):  # não mostra cada arquivo pedido
+            pass
+
+    manipulador = functools.partial(Silencioso, directory=str(RAIZ))
+    with socketserver.TCPServer(('127.0.0.1', 0), manipulador) as srv:
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        yield f'http://127.0.0.1:{srv.server_address[1]}/'
+        srv.shutdown()
+
+
+def testar(endereco_base):
+    from playwright.sync_api import sync_playwright
+
+    achados = {}  # regra → {'impacto', 'ajuda', 'link', 'onde': set()}
+    with sync_playwright() as p:
+        navegador = p.chromium.launch()
+        for bioma, modo, lugar in SITUACOES:
+            contexto = navegador.new_context(viewport={'width': 1280, 'height': 900})
+            # Guarda bioma e modo antes de a página abrir, como se a pessoa já tivesse escolhido.
+            contexto.add_init_script(
+                f"localStorage.setItem('sitio-bioma','{bioma}');localStorage.setItem('sitio-modo','{modo}')"
+            )
+            pagina = contexto.new_page()
+            pagina.goto(endereco_base + (f'#{lugar}' if lugar else ''))
+            pagina.wait_for_timeout(800)
+            pagina.add_script_tag(path=str(AXE))
+            resultado = pagina.evaluate(
+                'regras => axe.run(document, {runOnly: {type: "tag", values: regras}})', REGRAS
+            )
+            situacao = f'{bioma}/{modo}/{lugar or "mapa"}'
+            for v in resultado['violations']:
+                item = achados.setdefault(
+                    v['id'], {'impacto': v['impact'], 'ajuda': v['help'], 'link': v['helpUrl'], 'onde': {}}
+                )
+                for no in v['nodes']:
+                    alvo = ' '.join(no['target'])
+                    item['onde'].setdefault(alvo, set()).add(situacao)
+            contexto.close()
+        navegador.close()
+    return achados
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Teste de acessibilidade com o axe-core.')
+    parser.add_argument('--rigoroso', action='store_true', help='Termina com erro se houver problema crítico ou sério.')
+    args = parser.parse_args()
+    if not AXE.exists():
+        raise SystemExit('Falta o axe-core. Rode: npm install --no-save axe-core@4')
+
+    with servidor() as endereco:
+        achados = testar(endereco)
+
+    ordem = {'critical': 0, 'serious': 1, 'moderate': 2, 'minor': 3}
+    graves = 0
+    print(f'Situações testadas: {len(SITUACOES)} · regras com problema: {len(achados)}\n')
+    for regra, item in sorted(achados.items(), key=lambda x: ordem.get(x[1]['impacto'], 9)):
+        if item['impacto'] in GRAVES:
+            graves += 1
+        print(f"[{item['impacto']}] {regra}: {item['ajuda']}")
+        print(f"   como resolver: {item['link']}")
+        for alvo, onde in list(item['onde'].items())[:8]:
+            print(f'   - {alvo}  ({", ".join(sorted(onde))[:90]})')
+        if len(item['onde']) > 8:
+            print(f"   … e mais {len(item['onde']) - 8} elementos")
+        print()
+    print(f'Regras com impacto crítico ou sério: {graves}')
+    if args.rigoroso and graves:
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
