@@ -151,3 +151,43 @@
   font-size: 0.92rem;
   font-style: italic;
 }
+
+/* Caatinga e Cerrado: corujas em pixel art (SVG no index.html, dentro de
+   .poleiro-coruja), mais fiéis às espécies: o caburé é pequeno e ruivo, de
+   peito riscado; a coruja-buraqueira tem pintas, colar branco, peito barrado
+   e pernas longas. A Mata Atlântica continua com o desenho em CSS acima. */
+.coruja-sprite {
+  display: none;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 34px;
+  height: 44px;
+}
+:root[data-biome='caatinga'] .coruja-caatinga,
+:root[data-biome='cerrado'] .coruja-cerrado {
+  display: block;
+}
+:root[data-biome='caatinga'] .poleiro-coruja > i,
+:root[data-biome='cerrado'] .poleiro-coruja > i {
+  display: none;
+}
+:root[data-biome='caatinga'] .coruja-sprite {
+  left: 3px;
+  width: 27px;
+  height: 35px;
+}
+.coruja-sprite .coruja-olhos {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: coruja-piscar 4.5s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .coruja-sprite .coruja-olhos {
+    animation: none;
+  }
+}
+/* O modo noturno escurece os SVGs do mapa; a coruja é a estrela da noite e fica com as cores vivas. */
+:root[data-mode='night'] .map svg.coruja-sprite {
+  filter: none;
+}
