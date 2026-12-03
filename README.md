@@ -92,7 +92,7 @@ flowchart LR
 **Como a página carrega:**
 
 1. Um script pequeno no `<head>` aplica o bioma e o modo salvos antes de a página aparecer, para as cores não piscarem.
-2. O `css/main.css` importa 25 arquivos de estilo, na ordem da cascata.
+2. O `css/main.css` importa 26 arquivos de estilo, na ordem da cascata.
 3. O `js/main.js` busca os desenhos grandes em `assets/cenas/` e os coloca na página.
 4. Em seguida, ele inicia cada parte do site em ordem: navegação, jogo, busca, Poleiro, tema, espécies, e assim por diante. Se uma parte falhar, as outras continuam.
 
@@ -104,6 +104,7 @@ css/                visual: base, layout, componentes, lugares, temas
 js/                 comportamento em módulos; main.js é o ponto de partida
 js/dados/           dados puros (espécies de cada bioma)
 assets/cenas/       mapa, Estufa, Casinha, Toca e Mural em SVG
+assets/fontes/      Fraunces, Nunito e DM Mono (licença SIL OFL)
 scripts/            ferramentas de manutenção em Python
 backlog/            catálogo das entregas e inventário de origem
 .github/            modelos de issue e automações
@@ -197,8 +198,10 @@ Também dá para pedir ao Claude: "sincroniza o backlog". Os detalhes estão no 
   - os desenhos com significado têm texto alternativo;
   - as animações param com "reduzir movimento";
   - o som começa desligado.
-- **Verificação automática** (`scripts/verificar_site.py`, que também roda no GitHub Actions a cada pull request): confere ids repetidos, links internos sem destino, arquivos que faltam e senhas ou tokens colados por engano.
-- **Privacidade:** sem dados pessoais sem aprovação, sem rascunhos privados e sem localização precisa de espécies ameaçadas. As fichas de espécies trazem fonte e status conferido no ICMBio.
+- **Verificações automáticas**, que rodam sozinhas no GitHub Actions a cada pull request:
+  - `scripts/verificar_site.py` confere ids repetidos, links internos sem destino, arquivos que faltam e senhas ou tokens colados por engano;
+  - `scripts/verificar_acessibilidade.py` roda o [axe-core](https://github.com/dequelabs/axe-core) em 12 situações (biomas, modos e lugares) e falha se aparecer um problema crítico ou sério. Para rodar no computador: `npm install --no-save axe-core@4`, `pip install playwright`, `playwright install chromium` e depois o script.
+- **Privacidade:** as fontes ficam no próprio site, então nenhuma visita é contada pelo Google. Sem dados pessoais sem aprovação, sem rascunhos privados e sem localização precisa de espécies ameaçadas. As fichas de espécies trazem fonte e status conferido no ICMBio.
 - **Código educativo:** cada arquivo começa explicando o que faz, as funções importantes têm uma linha de explicação, e os conceitos estão no `ARQUITETURA.md`.
 
 ---
@@ -226,8 +229,8 @@ As issues de cada marco estão em **Issues → Milestones**.
 | [`AGENTS.md`](AGENTS.md) | Regras para as IAs (Codex e Claude): o que não pode quebrar, verificações e convenções |
 | [`BACKLOG.md`](BACKLOG.md) | Como o backlog se divide entre Obsidian e issues, e como sincronizar |
 | [`CHANGELOG.md`](CHANGELOG.md) | O que mudou em cada versão |
-| [`CONFIGURACAO-GITHUB.md`](CONFIGURACAO-GITHUB.md) | Configuração preparada para quando a publicação no Pages for retomada |
 | `backlog/entregas.json` e `backlog/INVENTARIO.md` | Catálogo das 19 entregas e a origem de cada item na planilha antiga |
 | `scripts/verificar_site.py` | Verificação automática do site |
+| `scripts/verificar_acessibilidade.py` | Teste de acessibilidade com o axe-core, nos três biomas e nos dois modos |
 | `scripts/sincronizar_backlog.py` | Sincronização entre o Obsidian e as issues |
 | `scripts/preparar_issues.py` | Cria as issues das entregas a partir do catálogo (usado pela automação "Preparar Issues do Jardim") |

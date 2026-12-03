@@ -40,6 +40,7 @@ js/
   lugares/                 comportamento de cada lugar (Toca, Mural, Poleiro, Agenda...)
   layout/                  cabeçalho e contagem para a abertura
 assets/cenas/              mapa.svg, estufa.svg, casinha.svg, toca.svg, mural.svg
+assets/fontes/             Fraunces, Nunito e DM Mono, com as licenças
 scripts/                   ferramentas de manutenção (verificação do site, criação de issues)
 ```
 
@@ -96,12 +97,17 @@ Quem envia não precisa saber quem está ouvindo. Isso permite trocar ou tirar u
 
 O bioma, o modo e as marcações de tarefas ficam no `localStorage`, uma pequena memória do próprio navegador. Esses dados não vão para nenhum servidor e não passam de um aparelho para outro.
 
+### Fontes do próprio site
+
+As letras (Fraunces nos títulos, Nunito no texto, DM Mono nos detalhes) ficam em `assets/fontes/` e são declaradas com `@font-face` em `css/base/fontes-locais.css`. Antes elas vinham do Google Fonts, o que fazia cada visita passar pelo Google. Com os arquivos no próprio site, nenhuma visita é contada por outra empresa e a página não depende de outro serviço para aparecer. O `unicode-range` de cada `@font-face` faz o navegador baixar só os arquivos com as letras que a página usa.
+
 ### Acessibilidade no código
 
 - Animações conferem `prefers-reduced-motion` e param quando a pessoa pede menos movimento.
 - O som do jogo começa desligado.
 - Tudo o que o jogo faz com mouse também funciona por teclado e pelos botões de Brincadeiras.
-- As cenas SVG têm `<title>` ou `aria-label`, que leitores de tela leem.
+- As cenas SVG têm `<title>` ou `aria-label`, que leitores de tela leem. Quando um link fica sobre um desenho com textos (como no Mural), o desenho fica fora do link e o nome do link começa pelo texto que aparece na tela, para quem usa comando de voz conseguir dizer o que vê.
+- O `scripts/verificar_acessibilidade.py` roda o axe-core, uma ferramenta que confere regras da WCAG, em 12 situações do site. Ele pega boa parte dos problemas, mas não substitui navegar por teclado e ouvir o site num leitor de tela.
 
 ## Tarefas comuns
 
@@ -139,7 +145,6 @@ Esta organização separou o código sem mudar nada do que aparece no site. Algu
 - **CSS repetido:** algumas regras foram reescritas várias vezes ao longo do projeto. Por exemplo, `.map .pin` aparece em dez arquivos. Juntar cada assunto num lugar só deixa o CSS menor, mas precisa de testes visuais, porque mexe na cascata.
 - **Jogo grande:** `js/jogo/banho-de-mangueira.js` tem cerca de 1.500 linhas. Ele pode ser dividido em desenho, controles e descobertas.
 - **Nomes misturados:** parte do código usa nomes em inglês (`show`, `speciesByBiome`) e parte em português. O ideal é escolher um padrão e seguir.
-- **Escritório:** os módulos `lugares/escritorio-*.js` saem quando o Escritório virar só redirecionamento de links (issue JD-02).
 
 ## Formatação
 

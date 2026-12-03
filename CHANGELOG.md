@@ -4,19 +4,26 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
-### Bastidores
-- Backlog organizado em issues: 19 entregas com checklist das tarefas do Obsidian, 9 tarefas soltas, rótulos de prioridade (P0–P4), tema, `fazendo` e `engavetado`, e quatro marcos.
-- `scripts/sincronizar_backlog.py` mantém o status das tarefas igual no Obsidian e no GitHub.
+### Adicionado
+- Teste automático de acessibilidade com o axe-core (`scripts/verificar_acessibilidade.py`), também no GitHub Actions.
+- Estrutura do repositório: README, AGENTS.md, CHANGELOG, modelos de issue, verificação automática do site e automação para criar as issues do backlog.
+- `.editorconfig`, `.gitattributes` e `.prettierrc.json` para manter o estilo do código.
 
 ### Mudado
+- O Escritório virou uma página de links dos bastidores (Mural, Obras no Sítio, Rede de Conexões, Guia e backlog público). Saíram o planejamento com horas, custos e cronograma.
+- As fontes passaram a vir do próprio site (`assets/fontes/`), sem Google Fonts.
+- Mural: cor com mais contraste e links da cena com nomes que batem com o texto visível.
 - O código saiu do arquivo único e foi organizado em pastas: `css/` (25 arquivos por assunto, importados em ordem por `css/main.css`), `js/` (módulos ES com ponto de partida em `js/main.js`), `js/dados/especies.js` e `assets/cenas/` (mapa, Estufa, Casinha, Toca e Mural em SVG). O site continua com a mesma aparência e o mesmo comportamento.
 - O site agora precisa ser aberto por um servidor local (veja o README).
 - Código formatado com o Prettier e comentado para estudo; novo guia `ARQUITETURA.md`.
 - `scripts/verificar_site.py` passou a conferir também as cenas SVG e os arquivos pedidos pelo HTML e pelo CSS.
 
-### Adicionado
-- Estrutura do repositório: README, AGENTS.md, CHANGELOG, modelos de issue, verificação automática do site e automação para criar as issues do backlog.
-- `.editorconfig`, `.gitattributes` e `.prettierrc.json` para manter o estilo do código.
+### Removido
+- Arquivos da publicação no GitHub Pages preparados antes (fluxo `publicar-pages.yml`, `verificar_pages.py`, cópia antiga em `docs/` e `CONFIGURACAO-GITHUB.md`). A publicação está suspensa e a história continua no Git.
+
+### Bastidores
+- Backlog organizado em issues: 19 entregas com checklist das tarefas do Obsidian, 9 tarefas soltas, rótulos de prioridade (P0–P4), tema, `fazendo` e `engavetado`, e quatro marcos.
+- `scripts/sincronizar_backlog.py` mantém o status das tarefas igual no Obsidian e no GitHub.
 
 ## 0.1.0 · 2026-12-03
 
