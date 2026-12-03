@@ -368,6 +368,33 @@ export const conservacao = {
 export const categorias = { VU: 'Vulnerável', EN: 'Em Perigo', CR: 'Criticamente em Perigo' };
 
 /**
+ * Apelidos dos bichos fixos do Sítio: os do Quintal da Matilde e as aves do Poleiro.
+ * Chave: o nome comum, igual ao do jogo (`landscapes`) ou ao título do cartão do Poleiro.
+ * Valor: [apelido, artigo]. O artigo monta frases como "Guaraná, o lobo-guará".
+ * Bicho sem apelido fica fora da lista e aparece só com o nome da espécie.
+ */
+export const apelidos = {
+  // Quintal da Matilde
+  'Arara-azul-de-lear': ['Anil', 'a'],
+  'Tatu-bola': ['Bolotinha', 'o'],
+  'Lobo-guará': ['Guaraná', 'o'],
+  'Mico-leão-dourado': ['Juba', 'o'],
+  // Poleiro, de dia
+  Carcará: ['Bacurau', 'o'],
+  Harpia: ['Rainha', 'a'],
+  // Poleiro, à noite
+  Caburé: ['Miúda', 'o'],
+  'Coruja-buraqueira': ['Soneca', 'a'],
+  'Murucututu-de-barriga-amarela': ['Murucutudobem', 'o'],
+};
+
+/** "Guaraná, o lobo-guará" quando há apelido; senão, só o nome da espécie. */
+export function nomeComApelido(nome) {
+  const apelido = apelidos[nome];
+  return apelido ? `${apelido[0]}, ${apelido[1]} ${nome.toLowerCase()}` : nome;
+}
+
+/**
  * Quem também aparece no Quintal da Matilde (jogo Banho de Mangueira).
  * Os nomes repetem os de `landscapes` em js/jogo/banho-de-mangueira.js.
  */

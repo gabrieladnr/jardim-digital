@@ -4,6 +4,8 @@
  * A pena no mapa leva às aves do bioma; à noite aparecem as corujas.
  */
 
+import { apelidos } from '../dados/especies.js';
+
 export function iniciarPoleiro() {
   const marker = document.getElementById('poleiro-mapa');
   const cards = [...document.querySelectorAll('[data-ave-bioma]')];
@@ -11,6 +13,19 @@ export function iniciarPoleiro() {
   const audio = document.getElementById('harpia-audio');
   const recording = document.getElementById('poleiro-gravacao-extra');
   const feedback = document.getElementById('harpia-status');
+  // Cada ave tem um apelido no Sítio; ele entra no cartão logo abaixo do nome científico.
+  for (const card of cards) {
+    const apelido = apelidos[card.querySelector('h3').textContent];
+    if (!apelido) continue;
+    const linha = document.createElement('p');
+    linha.className = 'ave-apelido';
+    linha.append(
+      'No Sítio, atende por ',
+      Object.assign(document.createElement('strong'), { textContent: apelido[0] }),
+      '.'
+    );
+    card.querySelector('h3 + p').after(linha);
+  }
   const isPoleiro = () => ['#poleiro', '#harpia'].includes(location.hash);
 
   function updatePerch() {

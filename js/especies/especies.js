@@ -14,6 +14,8 @@ import {
   categorias,
   listasOficiais,
   noQuintal,
+  apelidos,
+  nomeComApelido,
 } from '../dados/especies.js';
 
 export function iniciarEspecies() {
@@ -205,6 +207,10 @@ export function iniciarEspecies() {
     document.getElementById('ficha-nome').textContent = name;
     document.getElementById('ficha-cientifico').textContent = scientific;
     document.getElementById('ficha-curiosidade').textContent = fact;
+    // Apelido: só os bichos fixos do Sítio têm um (ver `apelidos` em js/dados/especies.js).
+    const apelido = document.getElementById('ficha-apelido');
+    apelido.hidden = !apelidos[name];
+    apelido.textContent = apelidos[name] ? `No Sítio, atende por ${apelidos[name][0]}.` : '';
     // Situação de ameaça: aparece só para as espécies que estão na Lista Nacional Oficial.
     const ameaca = document.getElementById('ficha-conservacao');
     const situacao = conservacao[scientific];
@@ -341,7 +347,10 @@ export function iniciarEspecies() {
     for (const li of library.querySelectorAll('li[data-nome]')) {
       if (noQuintal[biome].includes(li.dataset.nome)) {
         const nota = document.createElement('small');
-        nota.textContent = ' · também no Quintal da Matilde';
+        const apelido = apelidos[li.dataset.nome];
+        nota.textContent = apelido
+          ? ` · no Quintal da Matilde, atende por ${apelido[0]}`
+          : ' · também no Quintal da Matilde';
         li.append(nota);
       }
     }
@@ -369,7 +378,7 @@ export function iniciarEspecies() {
     };
     const aves = [...document.querySelectorAll(`[data-ave-bioma="${biome}"]`)].map((cartao) =>
       link(
-        cartao.querySelector('h3').textContent,
+        nomeComApelido(cartao.querySelector('h3').textContent),
         '#poleiro',
         cartao.dataset.aveTurno === 'noite' ? ' · à noite' : ' · de dia'
       )
