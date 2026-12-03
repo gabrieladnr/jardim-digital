@@ -339,3 +339,64 @@ export const speciesByBiome = {
     ],
   ],
 };
+
+/**
+ * Situação de ameaça
+ * ------------------
+ * Categoria na Lista Nacional Oficial de espécies ameaçadas de extinção,
+ * conferida em dezembro de 2026. Só entram as espécies do Sítio que aparecem
+ * na lista; as outras não mostram categoria (ou não estão ameaçadas, ou ainda
+ * não foram conferidas). VU = Vulnerável, EN = Em Perigo, CR = Criticamente em Perigo.
+ */
+export const listasOficiais = {
+  fauna: {
+    nome: 'Portaria MMA nº 1.704, de 16/06/2026',
+    link: 'https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf',
+  },
+  flora: { nome: 'Portaria GM/MMA nº 1.783, de 26/10/2026', link: '' },
+};
+export const conservacao = {
+  'Anodorhynchus leari': ['VU', 'fauna'],
+  'Tolypeutes tricinctus': ['EN', 'fauna'],
+  'Chrysocyon brachyurus': ['VU', 'fauna'],
+  'Myrmecophaga tridactyla': ['VU', 'fauna'],
+  'Leontopithecus rosalia': ['EN', 'fauna'],
+  'Brachyteles arachnoides': ['EN', 'fauna'],
+  'Paubrasilia echinata': ['CR', 'flora'],
+  'Cariniana legalis': ['EN', 'flora'],
+};
+export const categorias = { VU: 'Vulnerável', EN: 'Em Perigo', CR: 'Criticamente em Perigo' };
+
+/**
+ * Quem também aparece no Quintal da Matilde (jogo Banho de Mangueira).
+ * Os nomes repetem os de `landscapes` em js/jogo/banho-de-mangueira.js.
+ */
+export const noQuintal = {
+  caatinga: [
+    'Arara-azul-de-lear',
+    'Tatu-bola',
+    'Catleia-roxa',
+    'Mandacaru',
+    'Ipê-roxo ou pau-d’arco',
+    'Umbuzeiro',
+    'Umburana-de-cheiro',
+  ],
+  cerrado: [
+    'Lobo-guará',
+    'Tamanduá-bandeira',
+    'Catleia nobilior',
+    'Cacto-do-campo-rupestre',
+    'Ipê-amarelo-do-cerrado',
+    'Pequizeiro',
+    'Baru',
+  ],
+  mata: [
+    'Mico-leão-dourado',
+    'Muriqui-do-sul',
+    'Catleia intermedia',
+    'Flor-de-maio',
+    'Manacá-da-serra',
+    'Cambucizeiro',
+    'Pau-brasil',
+  ],
+};

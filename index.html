@@ -7,7 +7,7 @@
     - Desenhos: assets/cenas/*.svg, colocados na página por js/cenas.js
   Cada lugar é um <section class="card" id="...">. O id é o endereço do lugar
   (#casinha, #estufa...) e corresponde à propriedade "ancora" da nota no Obsidian.
-  Mapa completo da organização: docs/arquitetura.md
+  Mapa completo da organização: ARQUITETURA.md
 -->
 <html lang="pt-BR">
 <head>
@@ -434,7 +434,7 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <dt><strong>CSS e SVG · aparência e mapa</strong></dt>
 <dd>O CSS organiza cores, tamanhos e disposição. O mapa é um desenho SVG feito de formas vetoriais, com placas que levam aos lugares.</dd>
 <dt><strong>JavaScript · movimento e interação</strong></dt>
-<dd>Mostra o lugar escolhido, faz a busca e controla a água e os personagens do Banho de Mangueira. O jogo desenha a cena em um Canvas no navegador.</dd>
+<dd>Mostra o lugar escolhido, faz a busca e controla a água, as plantas e os bichos do Banho de Mangueira. O jogo desenha a cena em um Canvas no navegador.</dd>
 <dt><strong>GitHub e GitHub Pages · arquivo e publicação</strong></dt>
 <dd>O GitHub guarda os arquivos públicos e o histórico. O Pages pode servir o HTML direto pelo navegador. Mais tarde, a Cloudflare pode publicar a partir do mesmo repositório.</dd>
 <dt><strong>Obsidian, Markdown e Astro · próxima etapa</strong></dt>
@@ -1012,8 +1012,9 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 </div>
 <p class="legenda-mapa"><b>Cantos do Sítio:</b> <span data-area="casa">Casa</span> <span data-area="canteiros">Canteiros</span> <span data-area="colheitas">Colheitas</span> <span data-area="arlivre">Ao ar livre</span> <span data-area="cafezinho">Cafezinho</span> <span class="legenda-em-breve">placa tracejada = em breve</span></p>
 <details id="catalogo-bioma">
-<summary>Plantas e pistas do bioma</summary>
-<p>Toque nas plantas e nas sementes desenhadas no mapa para abrir as fichas. Procure as pegadas para descobrir outros animais e a pena para revelar a ave do <a href="#poleiro">Poleiro</a>. O <a href="#quintal-da-matilde">Quintal da Matilde</a> tem a mesma toca nos três biomas.</p>
+<summary>Moradores do Sítio</summary>
+<span id="moradores"></span>
+<p>Quem vive no Sítio neste bioma: as plantas e os bichos do mapa, as aves do <a href="#poleiro">Poleiro</a>, as abelhas do <a href="#apiario">Apiário</a> e a Matilde. Cada nome abre a ficha, mesmo sem achar a pista no mapa. Toque nas plantas e nas sementes desenhadas no mapa para abrir as fichas. Procure as pegadas para descobrir outros animais e a pena para revelar a ave do <a href="#poleiro">Poleiro</a>. O <a href="#quintal-da-matilde">Quintal da Matilde</a> tem a mesma toca nos três biomas.</p>
 <p id="pistas-do-bioma" role="status"></p>
 <div id="lista-especies-bioma"></div>
 </details>
@@ -1079,6 +1080,7 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <h2 id="ficha-nome"></h2>
 <p><i id="ficha-cientifico"></i></p>
 <p id="ficha-curiosidade"></p>
+<p id="ficha-conservacao" hidden></p>
 <p><a id="ficha-fonte" target="_blank" rel="noopener noreferrer">Consultar fonte</a></p>
 <p id="ficha-fonte-extra" hidden><a target="_blank" rel="noopener noreferrer"></a></p>
 </dialog>
