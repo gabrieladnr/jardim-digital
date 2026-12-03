@@ -1,0 +1,3 @@
+# Caminhos relativos a docs. Revise novos arquivos antes de acrescentá-los.
+index.html
+.nojekyll
