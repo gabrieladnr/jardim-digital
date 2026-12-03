@@ -3,44 +3,12 @@
    ------------------------------------------------------------------------
    Ajustes das placas em telas pequenas, painel de entrada e cartões do Guia.
    ======================================================================== */
-.map .pin {
-  font-size: clamp(8px, 1.35vw, 12px);
-  padding: 4px 5px;
-  max-width: 24%;
-  white-space: normal;
-  text-align: center;
-  line-height: 1.2;
+@media (max-width: 600px) {
+  .map-scroll {
+  }
 }
 @media (max-width: 600px) {
-  .map {
-    min-width: 700px;
-  }
   .map-scroll {
-    overflow-x: auto;
-    padding-bottom: 8px;
-  }
-  .map .pin {
-    font-size: 11px;
-  }
-}
-.map .pin {
-  font-size: clamp(8px, 1.35vw, 12px);
-  padding: 4px 5px;
-  max-width: 24%;
-  white-space: normal;
-  text-align: center;
-  line-height: 1.2;
-}
-@media (max-width: 600px) {
-  .map {
-    min-width: 700px;
-  }
-  .map-scroll {
-    overflow-x: auto;
-    padding-bottom: 8px;
-  }
-  .map .pin {
-    font-size: 11px;
   }
 }
 .home-dashboard {
@@ -70,12 +38,9 @@
   margin-top: 6px;
 }
 .map .pin {
-  font-size: clamp(8px, 1.35vw, 12px);
-  padding: 4px 5px;
   max-width: 24%;
   white-space: normal;
   text-align: center;
-  line-height: 1.2;
 }
 @media (max-width: 600px) {
   .map {
@@ -84,9 +49,6 @@
   .map-scroll {
     overflow-x: auto;
     padding-bottom: 8px;
-  }
-  .map .pin {
-    font-size: 11px;
   }
 }
 .site-guide {

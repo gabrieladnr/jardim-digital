@@ -140,14 +140,10 @@ section.card h2 {
 }
 .site-side a {
   border-left: 4px solid var(--place-color, #8a9970);
-  margin: 6px 0;
-  padding: 9px 8px;
   line-height: 1.4;
 }
 .site-side a[aria-current] {
-  background: #fff4ce;
   font-weight: bold;
-  text-decoration: underline;
 }
 .site-side a:focus-visible {
   outline: 2px solid #4a6648;

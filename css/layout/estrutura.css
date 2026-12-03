@@ -13,7 +13,6 @@
   padding: 12px 20px;
   display: flex;
   align-items: center;
-  gap: 16px;
   flex-wrap: wrap;
 }
 .site-header a {
@@ -36,20 +35,14 @@
 }
 .site-side {
   position: fixed;
-  top: 90px;
-  bottom: 70px;
   left: 12px;
-  width: 170px;
   overflow: auto;
-  padding: 12px;
   background: #fff4d9;
   border: 1px solid #c4ac82;
   border-radius: 8px;
   z-index: 10;
 }
 .site-side a {
-  display: block;
-  padding: 7px 3px;
   text-decoration: none;
   font-size: 0.86rem;
 }
@@ -59,20 +52,12 @@
   left: 0;
   right: 0;
   z-index: 20;
-  display: flex;
   justify-content: center;
-  gap: 24px;
-  padding: 13px 8px;
   background: #fff4d9;
   border-top: 2px solid #b49a70;
 }
 .site-bottom a {
-  font-size: 0.85rem;
   text-decoration: none;
-  font-weight: bold;
-}
-main {
-  padding-bottom: 90px;
 }
 #search-results {
   scroll-margin-top: 110px;
@@ -83,7 +68,6 @@ div[id] {
 }
 @media (min-width: 1200px) {
   main {
-    margin-left: max(200px, calc((100vw - 940px) / 2));
     margin-right: 20px;
   }
 }
@@ -93,9 +77,6 @@ div[id] {
   }
   .site-side.open {
     display: block;
-    top: 105px;
-    box-shadow: 0 8px 24px #0003;
-    width: 220px;
   }
   .site-header {
     padding: 10px;
@@ -142,10 +123,6 @@ div[id] {
 }
 .site-bottom {
   flex-wrap: wrap;
-  gap: 8px;
-}
-.site-bottom a {
-  font-size: clamp(11px, 2.8vw, 15px);
 }
 #garden-actions button {
   font-size: 13px;

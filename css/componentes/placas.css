@@ -122,10 +122,7 @@
   --place-bg: #f1f3fa;
 }
 .map .pin {
-  background: var(--place-bg, #fff1c9);
   border-color: var(--place-color, #624735);
-  box-shadow: 0 3px var(--place-color, #624735);
-  color: #382b22;
 }
 .map .pin:hover,
 .map .pin[aria-current] {

@@ -27,7 +27,6 @@ body {
 h1,
 h2,
 h3 {
-  font-family: Georgia, 'Times New Roman', serif;
   line-height: 1.2;
   text-wrap: balance;
 }
@@ -90,7 +89,6 @@ button:active {
   gap: 12px;
 }
 .site-header > a {
-  font-family: Georgia, serif;
   font-size: 1.15rem;
   color: var(--ink);
   white-space: nowrap;
@@ -110,16 +108,10 @@ button:active {
 #toggle-menu {
   background: #fffdf6;
 }
-.map {
-  box-shadow:
-    0 5px #bda47e,
-    0 14px 30px #5a432833;
-}
 .map .pin {
   transition:
     transform 0.15s,
     box-shadow 0.15s;
-  min-height: 28px;
 }
 .map .pin:hover {
   transform: translate(-50%, -56%);

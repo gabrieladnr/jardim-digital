@@ -69,7 +69,6 @@ body:not(.in-place) .map-tela {
   position: absolute;
   left: 50%;
   bottom: 14px;
-  display: inline-block;
   white-space: nowrap;
   transform: translateX(-50%);
   margin: 0;
