@@ -1,15 +1,29 @@
 # Sítio da Gabriela
 
-Jardim digital e portfólio da Gabriela. A página inicial é um mapa em pixel art que muda conforme o bioma (Caatinga, Cerrado e Mata Atlântica) e o modo (Diurno ou Noturno). Cada lugar do mapa guarda um tipo de conteúdo: textos na Horta de Bits, projetos na Estufa de Protótipos e no Pomar de Pixels, ferramentas no Ateliê de Código e Cactos, recomendações no Banco de Sementes e na Varanda. O Quintal da Matilde é o jogo Banho de Mangueira.
+Jardim digital e portfólio da Gabriela. Em vez de um feed, o site é um **sítio ilustrado em pixel art**: cada lugar do mapa guarda um tipo de conteúdo, e quem visita passeia de um lugar a outro. A ideia é voltar aos primórdios da internet: links em vez de redes, conexões e biblioteca em vez de linha do tempo.
 
-> Repositório privado. A publicação no GitHub Pages está suspensa por enquanto.
+> **Estado atual:** repositório privado, em construção. A publicação no GitHub Pages está suspensa. A abertura está prevista para **21 de dezembro de 2026**, no solstício.
 
-## Abrir o site
+## Sumário
 
-O site usa módulos de JavaScript, e por isso precisa ser aberto por um servidor local. Com dois cliques no `index.html`, o mapa e o jogo não carregam. Escolha um dos jeitos:
+1. [Abrir o site no computador](#abrir-o-site-no-computador)
+2. [Um passeio pela aplicação](#um-passeio-pela-aplicação)
+3. [Arquitetura em resumo](#arquitetura-em-resumo)
+4. [O ecossistema: site, Obsidian e GitHub](#o-ecossistema-site-obsidian-e-github)
+5. [Modo de operação](#modo-de-operação)
+6. [Versionamento](#versionamento)
+7. [Qualidade e acessibilidade](#qualidade-e-acessibilidade)
+8. [Roteiro](#roteiro)
+9. [Documentos do repositório](#documentos-do-repositório)
 
-- **VS Code:** instale a extensão Live Server, clique com o botão direito no `index.html` e escolha **Open with Live Server**.
-- **Terminal**, na pasta do projeto:
+---
+
+## Abrir o site no computador
+
+O site usa módulos de JavaScript, por isso precisa ser aberto por um **servidor local**, um programa que entrega os arquivos ao navegador como se viessem da internet. Com dois cliques no `index.html`, o mapa e o jogo não carregam.
+
+- **VS Code (recomendado):** abra a pasta do repositório, clique com o botão direito no `index.html` e escolha **Open with Live Server**. Ao abrir a pasta, o VS Code sugere as extensões do projeto (`.vscode/extensions.json`).
+- **Terminal**, na pasta do repositório:
 
   ```
   python -m http.server 8000
@@ -17,34 +31,203 @@ O site usa módulos de JavaScript, e por isso precisa ser aberto por um servidor
 
   Depois acesse http://localhost:8000.
 
-Não há instalação de pacotes nem etapa de compilação.
+Não há pacotes para instalar nem etapa de compilação.
 
-## Organização
+---
 
-| Caminho | O que é |
+## Um passeio pela aplicação
+
+### O mapa
+
+A tela inicial é só o mapa. Ele tem três versões, uma por bioma (**Caatinga**, **Cerrado** e **Mata Atlântica**), e três modos de luz (**Sistema**, **Diurno** e **Noturno**). A escolha fica guardada no navegador de quem visita. As placas de madeira levam aos lugares. Espalhadas pelo desenho, há plantas e bichos do bioma, e cada um abre uma ficha com nome científico, curiosidade e fonte.
+
+### Os cinco cantos e seus lugares
+
+Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` escolhe qual delas aparece. Por exemplo, `#estufa` abre a Estufa.
+
+| Canto | Lugar (`#endereço`) | O que guarda |
+|---|---|---|
+| **Casa** | Casinha (`#casinha`) | Quem sou eu, meus perfis, quem cultiva o Sítio e o Escritório (links) |
+| | Mural (`#mural`) | Atividades e calendário |
+| | Biblioteca (`#biblioteca`) | Textos longos e livros · em breve |
+| | Fale comigo (`#fale-comigo`) | Contato |
+| | Guia dos lugares (`#guia`) | Lista de todos os lugares, legenda do mapa e espécies |
+| **Canteiros** | Horta de Bits (`#horta-de-bits`) | Notas em crescimento, com o Canteiro de Cultura Pop e o Canteiro Delas |
+| | Estufa de Protótipos (`#estufa`) | Projetos em andamento, com o Orquidário (imagens) e o Banco de Sementes (referências) |
+| **Colheitas** | Pomar de Pixels (`#pomar-de-pixels`) | Portfólio |
+| | Ateliê de Código e Cactos (`#atelie`) | Ferramentas gratuitas |
+| | Lojinha (`#lojinha`) | Comprar e apoiar · em breve |
+| **Ao ar livre** | Quintal da Matilde (`#quintal-da-matilde`) | O jogo Banho de Mangueira |
+| | A toca da Matilde (`#toca-da-matilde`) | A coelha e seu livro secreto |
+| | Rede de Descanso (`#rede-de-descanso`) | Pausa e playlists |
+| | Apiário (`#apiario`) | Abelhas nativas sem ferrão |
+| | Poleiro (`#poleiro`) | Aves de rapina de dia, corujas à noite |
+| **Cafezinho** | Café Virtual (`#cafe-virtual`) | Podcast e transcrições · em breve |
+| | Cesta da Estação (`#cesta-da-estacao`) | Newsletter, uma carta por estação (nome em definição) |
+| | Varanda (`#varanda`) | Sites que recomendo |
+
+O menu lateral organiza os mesmos lugares por **categoria**: Sobre mim, Textos, Projetos meus, Recomendações, Newsletter, Explorar, Redes, Dinheiro e Bastidores.
+
+### Cenas, jogo e personagem
+
+- **Cenas internas:** a Casinha, a Estufa, o Mural e a toca da Matilde têm um desenho próprio, com portas que levam aos lugares de dentro.
+- **Banho de Mangueira:** no Quintal, tocar na mangueira abre a torneira. A água rega a semente, que brota, faz florir as árvores e chama a Matilde. São 14 descobertas por bioma. Os bichos só se observam: se a água chega perto, eles se afastam. O jogo funciona com mouse, toque e teclado, e o som começa desligado.
+- **Matilde:** uma tapiti, a coelha-do-mato, é a personagem do Sítio.
+
+---
+
+## Arquitetura em resumo
+
+O site é **estático**: HTML, CSS e JavaScript, sem framework e sem servidor de aplicação. Cada linguagem cuida de uma camada.
+
+```mermaid
+flowchart LR
+  HTML["index.html<br/>conteúdo dos lugares"] --> CSS["css/main.css<br/>visual em cascata"]
+  HTML --> JS["js/main.js<br/>comportamento"]
+  JS --> CENAS["js/cenas.js<br/>insere assets/cenas/*.svg"]
+  JS --> MODULOS["módulos: navegação, busca,<br/>tema, espécies, jogo, lugares"]
+  MODULOS --> DADOS["js/dados/especies.js"]
+```
+
+**Como a página carrega:**
+
+1. Um script pequeno no `<head>` aplica o bioma e o modo salvos antes de a página aparecer, para as cores não piscarem.
+2. O `css/main.css` importa 25 arquivos de estilo, na ordem da cascata.
+3. O `js/main.js` busca os desenhos grandes em `assets/cenas/` e os coloca na página.
+4. Em seguida, ele inicia cada parte do site em ordem: navegação, jogo, busca, Poleiro, tema, espécies, e assim por diante. Se uma parte falhar, as outras continuam.
+
+**Pastas:**
+
+```
+index.html          conteúdo (um <section class="card" id="…"> por lugar)
+css/                visual: base, layout, componentes, lugares, temas
+js/                 comportamento em módulos; main.js é o ponto de partida
+js/dados/           dados puros (espécies de cada bioma)
+assets/cenas/       mapa, Estufa, Casinha, Toca e Mural em SVG
+scripts/            ferramentas de manutenção em Python
+backlog/            catálogo das entregas e inventário de origem
+.github/            modelos de issue e automações
+```
+
+**Como as partes conversam:** os módulos trocam avisos por eventos. Por exemplo, `sitio-ambiente` avisa quando o bioma ou o modo muda, e `sitio-ficha` é enviado quando o jogo pede para abrir uma ficha. Assim, uma parte não depende de saber como a outra funciona.
+
+**Para onde vai:** a migração para o **Astro**, que gera páginas a partir de notas em Markdown, está planejada. Cada lugar deve virar um componente, e as notas do Obsidian, páginas com endereço próprio.
+
+A explicação completa, com os conceitos e o passo a passo de tarefas comuns, está no [`ARQUITETURA.md`](ARQUITETURA.md).
+
+---
+
+## O ecossistema: site, Obsidian e GitHub
+
+```mermaid
+flowchart LR
+  OBS["Obsidian (privado)<br/>notas, ideias, backlog"] -- "ancora = id do lugar" --> SITE["Site<br/>index.html"]
+  OBS <-- "sincronizar_backlog.py" --> ISS["GitHub Issues<br/>entregas e tarefas"]
+  ISS --> PR["Branch + pull request"]
+  PR --> SITE
+```
+
+| Peça | Papel |
 |---|---|
-| `index.html` | O conteúdo de todos os lugares |
-| `css/` | O visual. `css/main.css` importa os outros arquivos na ordem certa |
-| `js/` | O comportamento. `js/main.js` é o ponto de partida |
-| `assets/cenas/` | Os desenhos em SVG: mapa, Estufa, Casinha, Toca e Mural |
-| `ARQUITETURA.md` | Guia do código: pastas, conceitos e tarefas comuns |
-| `AGENTS.md` | Regras para as IAs que trabalham no código (Codex e Claude) |
-| `CHANGELOG.md` | O que mudou em cada versão |
-| `BACKLOG.md` e `backlog/` | Entregas planejadas e o inventário da planilha de origem |
-| `scripts/verificar_site.py` | Confere ids, links internos, arquivos que faltam e segredos colados por engano |
-| `scripts/preparar_issues.py` | Cria as issues do backlog (usado pela automação) |
-| `scripts/sincronizar_backlog.py` | Mantém o status das tarefas igual no Obsidian e nas issues |
-| `.github/` | Modelos de issue e automações do GitHub Actions |
+| **Obsidian** (cofre privado, sincronizado com o Google Drive) | Onde os textos são escritos e as ideias guardadas. Cada lugar do site tem uma nota cuja propriedade `ancora` é o `id` da seção no HTML. Nada do cofre vai para o repositório sem aprovação. |
+| **Planilha "Nomes do Sítio da Gabriela"** | Liga cada lugar ao nome, à âncora do site e à nota do Obsidian. |
+| **GitHub Issues** | As tarefas que vão ser feitas: 19 entregas (JD-01 a JD-19), com checklist, e tarefas soltas, organizadas por marco e rótulo. |
+| **Quadro "jardim digital"** (GitHub Projects) | Visão em colunas e roteiro das issues. |
+| **`scripts/sincronizar_backlog.py`** | Mantém o status das tarefas igual nas notas e nas issues. Roda manualmente, quando pedido. |
 
-## Como trabalhar
+---
 
-1. Cada mudança nasce de uma issue.
-2. O trabalho acontece numa branch própria, nunca direto no `main`.
-3. Antes de abrir o pull request, rode `python scripts/verificar_site.py`. A mesma verificação roda sozinha no GitHub.
-4. O pull request diz o que mudou, por quê e como foi testado. Quem junta ao `main` é a Gabriela.
+## Modo de operação
 
-Os detalhes estão no `AGENTS.md`, e a explicação do código, no `ARQUITETURA.md`.
+### Quem faz o quê
 
-## Conteúdo
+| Quem | Papel |
+|---|---|
+| **Gabriela** | Decide direções, nomes e o que publicar. Revisa e junta os pull requests ao `main`. |
+| **Codex** (no GitHub) | Tarefas de código bem delimitadas, abertas a partir de issues. |
+| **Claude** (no projeto do claude.ai) | Planejamento, textos, Obsidian, pixel art, revisão de acessibilidade, documentação e revisão dos pull requests do Codex. |
 
-Os textos são escritos no Obsidian (cofre privado, fora deste repositório) e passados para a seção correspondente do HTML. Cada lugar do site tem um `id` que corresponde à propriedade `ancora` da nota no Obsidian. As fichas de espécies trazem nome científico, bioma e fonte.
+As duas IAs leem as mesmas regras no [`AGENTS.md`](AGENTS.md). Cada tarefa tem a sua branch, e as duas nunca mexem na mesma branch ao mesmo tempo.
+
+### O caminho de uma tarefa
+
+1. **Ideia:** vira uma nota na pasta `Projeto/Backlog` do Obsidian, com `tipo: ideia`.
+2. **Tarefa:** quando decidimos fazer, a nota passa para `tipo: tarefa`. Ela ganha uma issue própria ou entra na checklist de uma entrega. A sincronização com `--criar` faz isso.
+3. **Branch:** o trabalho acontece numa cópia paralela do código, com nome pelo tipo de mudança: `conteudo/…`, `visual/…`, `acess/…`, `codigo/…`, `docs/…` ou `conserto/…`. Nunca direto no `main`.
+4. **Commits:** são pequenos e escritos como `tipo: descrição curta`. Por exemplo: `acess: foco visível nas placas do mapa`.
+5. **Verificação:** rode `python scripts/verificar_site.py` e veja o site nos três biomas, nos dois modos e no celular.
+6. **Pull request:** o pedido para juntar a branch ao `main` diz o que mudou, por quê, como foi testado e o que ficou de fora. Ele traz `Closes #número` para fechar a issue sozinho. O GitHub Actions roda a verificação de novo.
+7. **Merge:** a Gabriela revisa e junta ao `main`.
+8. **Sincronização:** rodar `sincronizar_backlog.py` leva o "Feito" de volta para a nota do Obsidian.
+
+### Backlog e sincronização
+
+| Na nota do Obsidian | No GitHub |
+|---|---|
+| A fazer | issue aberta (ou item desmarcado na checklist da entrega) |
+| Fazendo | issue aberta com o rótulo `fazendo` |
+| Feito | issue fechada (ou item marcado) |
+| Engavetado | issue fechada como "não planejada", com o rótulo `engavetado` |
+
+Para sincronizar, rode o comando abaixo. Sem `--aplicar`, ele só mostra o que mudaria. Com `--aplicar`, grava as mudanças.
+
+```
+python scripts/sincronizar_backlog.py --cofre "C:/Users/Home/Desktop/obsidian cofre"
+```
+
+Também dá para pedir ao Claude: "sincroniza o backlog". Os detalhes estão no [`BACKLOG.md`](BACKLOG.md).
+
+---
+
+## Versionamento
+
+- **Git** guarda o histórico de cada arquivo. A pasta antiga `versoes-anteriores`, fora do repositório, ficou só como arquivo.
+- **`main`** é sempre a versão aprovada.
+- **[`CHANGELOG.md`](CHANGELOG.md)** registra o que muda para quem visita. As mudanças entram em "Não lançado" e, a cada versão, ganham um número.
+- **Versões** seguem o [versionamento semântico](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORREÇÃO`. Hoje o site está na série `0.x`, de construção. A abertura deve virar a `1.0.0`, marcada com uma *tag* (um marcador fixo no histórico) e uma *release* no GitHub.
+- **Estilo do código:** `.editorconfig`, `.gitattributes` (quebras de linha LF) e `.prettierrc.json` mantêm o mesmo padrão em qualquer editor.
+
+---
+
+## Qualidade e acessibilidade
+
+- **Meta WCAG 2.2, nível AA:**
+  - tudo funciona por teclado, com foco visível;
+  - o contraste é legível nos modos Diurno e Noturno;
+  - os desenhos com significado têm texto alternativo;
+  - as animações param com "reduzir movimento";
+  - o som começa desligado.
+- **Verificação automática** (`scripts/verificar_site.py`, que também roda no GitHub Actions a cada pull request): confere ids repetidos, links internos sem destino, arquivos que faltam e senhas ou tokens colados por engano.
+- **Privacidade:** sem dados pessoais sem aprovação, sem rascunhos privados e sem localização precisa de espécies ameaçadas. As fichas de espécies trazem fonte e status conferido no ICMBio.
+- **Código educativo:** cada arquivo começa explicando o que faz, as funções importantes têm uma linha de explicação, e os conceitos estão no `ARQUITETURA.md`.
+
+---
+
+## Roteiro
+
+| Marco | Data | O que entrega |
+|---|---|---|
+| Prévia pública | 18/12/2026 | Contas protegidas, cópias de segurança, revisão do que é privado e teste completo no computador e no celular |
+| Abertura editorial | 21/12/2026 | Primeiros textos, contato, projetos e a primeira carta da newsletter |
+| Acervo conectado | 20/03/2027 | Notas aprovadas do Obsidian viram páginas, com teste do Quartz e planejamento do Astro |
+| Depois da abertura | 21/06/2027 | Melhorias do mapa e do jogo, domínio, hospedagem, redes e loja |
+
+As issues de cada marco estão em **Issues → Milestones**.
+
+**Decisões pendentes:** o nome da newsletter (Cesta da Estação ou Colheita do Sítio) e onde publicar (GitHub Pro, repositório público ou outra hospedagem).
+
+---
+
+## Documentos do repositório
+
+| Arquivo | Para quê |
+|---|---|
+| [`ARQUITETURA.md`](ARQUITETURA.md) | Guia do código: pastas, conceitos, tarefas comuns e ponte para o Astro |
+| [`AGENTS.md`](AGENTS.md) | Regras para as IAs (Codex e Claude): o que não pode quebrar, verificações e convenções |
+| [`BACKLOG.md`](BACKLOG.md) | Como o backlog se divide entre Obsidian e issues, e como sincronizar |
+| [`CHANGELOG.md`](CHANGELOG.md) | O que mudou em cada versão |
+| [`CONFIGURACAO-GITHUB.md`](CONFIGURACAO-GITHUB.md) | Configuração preparada para quando a publicação no Pages for retomada |
+| `backlog/entregas.json` e `backlog/INVENTARIO.md` | Catálogo das 19 entregas e a origem de cada item na planilha antiga |
+| `scripts/verificar_site.py` | Verificação automática do site |
+| `scripts/sincronizar_backlog.py` | Sincronização entre o Obsidian e as issues |
+| `scripts/preparar_issues.py` | Cria as issues das entregas a partir do catálogo (usado pela automação "Preparar Issues do Jardim") |

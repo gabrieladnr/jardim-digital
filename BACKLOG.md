@@ -25,12 +25,12 @@ A planilha "Backlog do Jardim" foi a origem dos itens. O [inventário](backlog/I
 | `fazendo` | Em andamento agora (status "Fazendo" no Obsidian) |
 | `engavetado` | Pausado por decisão. A issue fica fechada como "não planejada" |
 
-| Marco | O que significa |
-|---|---|
-| Prévia pública | Site revisado, protegido e testado. A publicação no Pages está suspensa; o repositório fica privado. |
-| Abertura editorial | Conteúdo inicial, contato e primeira carta. |
-| Acervo conectado | Notas aprovadas do Obsidian viram páginas com endereço estável. |
-| Depois da abertura | Melhorias de mapa e jogo, domínio, hospedagem e loja; tarefas soltas. |
+| Marco | Data | O que significa |
+|---|---|---|
+| Prévia pública | 18/12/2026 | Site revisado, protegido e testado. A publicação no Pages está suspensa; o repositório fica privado. |
+| Abertura editorial | 21/12/2026 | Conteúdo inicial, contato e primeira carta. |
+| Acervo conectado | 20/03/2027 | Notas aprovadas do Obsidian viram páginas com endereço estável. |
+| Depois da abertura | 21/06/2027 | Melhorias de mapa e jogo, domínio, hospedagem e loja; tarefas soltas. |
 
 Para ver o trabalho por etapa, abra **Issues → Milestones**. Para ver por tema, clique num rótulo.
 
