@@ -30,7 +30,6 @@
   --place-bg: var(--area-bg);
 }
 .map .pin.em-breve {
-  border-style: dashed;
   box-shadow: 0 2px #0002;
 }
 .legenda-mapa {

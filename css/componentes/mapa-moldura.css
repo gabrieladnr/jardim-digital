@@ -27,15 +27,6 @@
 .map .pin {
   z-index: 2;
   font-family: var(--font-body);
-  font-weight: 800;
-  font-size: clamp(9px, 1.45vw, 13px);
-  letter-spacing: 0.01em;
-  line-height: 1.2;
-  padding: 4px 9px;
-  border-radius: 7px;
-  box-shadow:
-    0 3px var(--place-color, #624735),
-    0 7px 9px #0003;
 }
 @media (max-width: 600px) {
   .map .pin {

@@ -8,7 +8,15 @@
  * "sitio-ficha" (o jogo pede para abrir uma ficha).
  */
 
-import { speciesByBiome } from '../dados/especies.js';
+import {
+  speciesByBiome,
+  conservacao,
+  categorias,
+  listasOficiais,
+  noQuintal,
+  apelidos,
+  nomeComApelido,
+} from '../dados/especies.js';
 
 export function iniciarEspecies() {
   // Os dados vêm de js/dados/especies.js (import no topo deste arquivo).
@@ -199,6 +207,30 @@ export function iniciarEspecies() {
     document.getElementById('ficha-nome').textContent = name;
     document.getElementById('ficha-cientifico').textContent = scientific;
     document.getElementById('ficha-curiosidade').textContent = fact;
+    // Apelido: só os bichos fixos do Sítio têm um (ver `apelidos` em js/dados/especies.js).
+    const apelido = document.getElementById('ficha-apelido');
+    apelido.hidden = !apelidos[name];
+    apelido.textContent = apelidos[name] ? `No Sítio, atende por ${apelidos[name][0]}.` : '';
+    // Situação de ameaça: aparece só para as espécies que estão na Lista Nacional Oficial.
+    const ameaca = document.getElementById('ficha-conservacao');
+    const situacao = conservacao[scientific];
+    ameaca.hidden = !situacao;
+    if (situacao) {
+      const [sigla, lista] = situacao;
+      const fonte = listasOficiais[lista];
+      ameaca.replaceChildren(
+        `Ameaçada de extinção: ${categorias[sigla]} (${sigla}), segundo a Lista Nacional Oficial — `,
+        fonte.link
+          ? Object.assign(document.createElement('a'), {
+              href: fonte.link,
+              textContent: fonte.nome,
+              target: '_blank',
+              rel: 'noopener noreferrer',
+            })
+          : fonte.nome,
+        '.'
+      );
+    }
     const link = document.getElementById('ficha-fonte');
     link.textContent = 'Fonte: ' + source;
     link.href = url;
@@ -303,14 +335,79 @@ export function iniciarEspecies() {
       }
       const item = document.createElement('li'),
         button = createButton(label);
+      item.dataset.nome = name;
       button.dataset.especie = index;
       button.addEventListener('click', () => discover(record, button, index));
       item.append(button);
       groups.get(kind).querySelector('ul').append(item);
     }
     layer.replaceChildren(...marks);
-    library.replaceChildren(...groups.values());
+    library.replaceChildren(...groups.values(), ...outrosMoradores(biome));
+    // Quem também mora no Quintal da Matilde ganha uma observação ao lado do nome.
+    for (const li of library.querySelectorAll('li[data-nome]')) {
+      if (noQuintal[biome].includes(li.dataset.nome)) {
+        const nota = document.createElement('small');
+        const apelido = apelidos[li.dataset.nome];
+        nota.textContent = apelido
+          ? ` · no Quintal da Matilde, atende por ${apelido[0]}`
+          : ' · também no Quintal da Matilde';
+        li.append(nota);
+      }
+    }
     count();
+  }
+  /**
+   * Os outros moradores do bioma, para a lista do Guia: as aves do Poleiro
+   * (lidas dos cartões do próprio HTML), as abelhas do Apiário e a Matilde.
+   */
+  function outrosMoradores(biome) {
+    const grupo = (titulo, itens) => {
+      const div = document.createElement('div'),
+        h = document.createElement('h3'),
+        ul = document.createElement('ul');
+      h.textContent = titulo;
+      ul.append(...itens);
+      div.append(h, ul);
+      return div;
+    };
+    const link = (texto, href, extra = '') => {
+      const li = document.createElement('li'),
+        a = Object.assign(document.createElement('a'), { href, textContent: texto });
+      li.append(a, extra);
+      return li;
+    };
+    const aves = [...document.querySelectorAll(`[data-ave-bioma="${biome}"]`)].map((cartao) =>
+      link(
+        nomeComApelido(cartao.querySelector('h3').textContent),
+        '#poleiro',
+        cartao.dataset.aveTurno === 'noite' ? ' · à noite' : ' · de dia'
+      )
+    );
+    const abelhas = beesByBiome[biome].map(([name, scientific, fact, source, url, extra]) => {
+      const li = document.createElement('li'),
+        b = createButton(name);
+      b.addEventListener('click', () =>
+        openSpeciesCard({
+          name,
+          scientific,
+          fact,
+          source,
+          url,
+          button: b,
+          category: 'Abelha nativa sem ferrão',
+          extra,
+        })
+      );
+      li.append(b);
+      return li;
+    });
+    return [
+      grupo('Aves do Poleiro', aves),
+      grupo('Abelhas do Apiário', abelhas),
+      grupo('Personagem', [
+        link('Matilde, a tapiti', '#toca-da-matilde', ' · na toca, nos três biomas'),
+      ]),
+    ];
   }
   document.addEventListener('sitio-ambiente', showSpecies);
   showSpecies();

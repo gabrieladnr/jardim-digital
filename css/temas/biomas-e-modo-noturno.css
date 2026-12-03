@@ -155,11 +155,6 @@
 :root[data-mode='night'] .map svg {
   filter: brightness(0.59) saturate(0.82);
 }
-:root[data-mode='night'] .map .pin {
-  background: #30433a;
-  color: #fff5dc;
-  border-color: #77876c;
-}
 :root[data-mode='night'] .map .pin:is(:hover, [aria-current]) {
   background: #485d4c;
 }

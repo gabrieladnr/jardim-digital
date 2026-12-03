@@ -7,6 +7,8 @@
  * pessoa.
  */
 
+import { apelidos, nomeComApelido } from '../dados/especies.js';
+
 export function iniciarBanhoDeMangueira() {
   // ===== ESTADO DO JOGO =====
   // <canvas> é uma área de desenho; ctx (contexto 2D) é o "pincel" usado para pintar nela.
@@ -119,6 +121,8 @@ export function iniciarBanhoDeMangueira() {
     },
   };
   let landscape = landscapes.mata;
+  // Nome curto para as dicas do desenho e os avisos: o apelido, se o bicho tiver um.
+  const apelido = (b) => apelidos[b.nome]?.[0];
   // Lista de descobertas: id → [emoji, nome]. Ela monta o painel "Descobertas".
   const FOUND = {
     flowers: ['🌼', 'Flores'],
@@ -314,11 +318,15 @@ export function iniciarBanhoDeMangueira() {
       note(landscape.semente + ': abra a torneira e regue a semente para ver o broto.');
     if (kind === 'orquidea') note(landscape.orquidea + ' cresce presa ao tronco da árvore.');
     if (kind === 'florifera') note(landscape.florifera + ' em flor no fundo do quintal.');
-    if (kind === 'bicho0' || kind === 'bicho1')
+    if (kind === 'bicho0' || kind === 'bicho1') {
+      const b = landscape.bichos[kind === 'bicho0' ? 0 : 1];
+      // Com apelido, a frase ganha vírgula: "Guaraná, o lobo-guará, passeia…".
       note(
-        landscape.bichos[kind === 'bicho0' ? 0 : 1].nome +
+        nomeComApelido(b.nome) +
+          (apelido(b) ? ',' : '') +
           ' passeia pelo quintal. Observe de longe!'
       );
+    }
     if (kind === 'cafe') {
       steam = 1;
       note('Café passado na mesa do quintal. Sente um pouco!');
@@ -1098,7 +1106,11 @@ export function iniciarBanhoDeMangueira() {
       landscape.bichos.forEach((b, i) => {
         if (Math.hypot(aim.x - (width * b.x + afasta[i] * 40), aim.y - b.y) < 40) {
           afasta[i] = Math.min(1.5, afasta[i] + dt * 1.2);
-          note('Melhor não molhar os bichos: ' + b.nome.toLowerCase() + ' se afasta devagar.');
+          note(
+            'Melhor não molhar os bichos: ' +
+              (apelido(b) || b.nome.toLowerCase()) +
+              ' se afasta devagar.'
+          );
         }
       });
     }
@@ -1200,14 +1212,18 @@ export function iniciarBanhoDeMangueira() {
       semente: landscape.semente,
       orquidea: landscape.orquidea,
       florifera: landscape.florifera,
-      bicho0: landscape.bichos[0].nome,
-      bicho1: landscape.bichos[1].nome,
+      bicho0: nomeComApelido(landscape.bichos[0].nome),
+      bicho1: nomeComApelido(landscape.bichos[1].nome),
     })) {
       HOT[kind] = text;
       FOUND[kind][1] = text;
       document.querySelector('#found-' + kind + ' .found-name').textContent =
         FOUND[kind].join(' ') + ' ';
     }
+    // Nas dicas desenhadas no quintal, o apelido basta (cabe melhor no desenho).
+    landscape.bichos.forEach((b, i) => {
+      if (apelido(b)) HOT['bicho' + i] = apelido(b);
+    });
     document.querySelector('[data-garden="tree"]').textContent =
       'Refrescar ' + landscape.tree.toLowerCase();
     document.querySelector('[data-garden="fruit"]').textContent =
@@ -1220,10 +1236,11 @@ export function iniciarBanhoDeMangueira() {
       'Ver a ' + landscape.orquidea.toLowerCase();
     document.querySelector('[data-garden="florifera"]').textContent =
       'Ver o ' + landscape.florifera.toLowerCase();
+    const observar = (b) => (apelido(b) ? nomeComApelido(b.nome) : b.nome.toLowerCase());
     document.querySelector('[data-garden="bicho0"]').textContent =
-      'Observar: ' + landscape.bichos[0].nome.toLowerCase();
+      'Observar: ' + observar(landscape.bichos[0]);
     document.querySelector('[data-garden="bicho1"]').textContent =
-      'Observar: ' + landscape.bichos[1].nome.toLowerCase();
+      'Observar: ' + observar(landscape.bichos[1]);
     spots.bicho0 = [landscape.bichos[0].x, landscape.bichos[0].y];
     spots.bicho1 = [landscape.bichos[1].x, landscape.bichos[1].y];
     afasta = [0, 0];

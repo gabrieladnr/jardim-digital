@@ -7,14 +7,8 @@
 .map-tela {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  margin: -16px 0 24px;
-}
-body:not(.in-place) .map-tela {
-  min-height: calc(100svh - var(--header-h) - 20px);
 }
 .map-tela .map-scroll {
-  width: min(100%, calc((100svh - var(--header-h) - 96px) * 900 / 650));
   margin: 0 auto;
 }
 .map-tela .legenda-mapa {
@@ -29,9 +23,6 @@ body:not(.in-place) .map-tela {
 }
 .map-dica a {
   text-decoration: none;
-}
-body:not(.in-place) main {
-  max-width: min(1320px, 100%);
 }
 body:not(.in-place) main > :not(.map-tela) {
   max-width: 940px;
@@ -53,9 +44,6 @@ body.in-place .map-dica {
   }
 }
 @media (min-width: 1200px) {
-  body:not(.in-place) main {
-    margin-left: max(256px, calc((100vw - 1320px) / 2));
-  }
 }
 
 /* ===== TELA INICIAL SÓ COM O MAPA ===== */
@@ -108,19 +96,9 @@ body.in-place .map-dica {
     width: 100%;
   }
 }
-.map-tela {
-  margin: -16px 0 16px;
-}
 body:not(.in-place) .map-tela {
-  min-height: calc(100svh - var(--header-h) - 40px);
-}
-.map-tela .map-scroll {
-  width: min(100%, calc((100svh - var(--header-h) - 44px) * 900 / 650));
 }
 body:not(.in-place) main {
-  max-width: none;
-  margin-left: max(12px, calc((100vw - 1500px) / 2));
-  margin-right: max(12px, calc((100vw - 1500px) / 2));
   padding-left: 8px;
   padding-right: 8px;
 }
@@ -142,13 +120,9 @@ body:not(.in-place) main {
 }
 .map-tela {
   justify-content: flex-start;
-  padding-top: 4px;
 }
 body:not(.in-place) footer {
   display: none;
-}
-.map .pin {
-  font-size: clamp(9px, 1.05vw, 15px);
 }
 #guia .legenda-mapa {
   justify-content: flex-start;

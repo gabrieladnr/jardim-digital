@@ -10,7 +10,6 @@
 }
 body {
   margin: 0;
-  background: #f7eed9;
   color: #382b22;
   font: 16px system-ui;
 }
@@ -40,9 +39,6 @@ header {
   position: relative;
   aspect-ratio: 900/650;
   background: #89a85f;
-  border: 5px solid #604735;
-  border-radius: 8px;
-  box-shadow: 0 5px #bda47e;
 }
 svg {
   display: block;
@@ -72,8 +68,6 @@ svg {
   outline-offset: 3px;
 }
 .card {
-  margin-top: 16px;
-  padding: 16px 20px;
   border: 1px solid #cdb58f;
   background: #fff8e7;
   border-radius: 8px;
@@ -89,7 +83,6 @@ button {
   background: #d9eddb;
   border: 1px solid #4a6648;
   border-radius: 4px;
-  padding: 7px 10px;
   cursor: pointer;
 }
 footer {
