@@ -14,6 +14,7 @@ Leia o `ARQUITETURA.md` antes de mexer no código. Em resumo:
 - `assets/cenas/*.svg`: desenhos grandes, inseridos inline por `js/cenas.js` no lugar de `<div class="cena" data-cena="…">`.
 - `scripts/verificar_site.py`: verificação automática. Roda também no GitHub Actions (`.github/workflows/verificar-site.yml`).
 - `BACKLOG.md`, `backlog/entregas.json` e `scripts/preparar_issues.py`: entregas planejadas e a automação que as transforma em issues.
+- `scripts/sincronizar_backlog.py`: sincroniza o status das tarefas entre as notas do Obsidian e as issues. Não edite à mão as linhas `<!-- chave:… -->` das issues nem as propriedades `issue`, `chave` e `sincronizado` das notas.
 
 ## Rodar localmente
 Não há build, mas os módulos exigem um servidor (não funciona com `file://`):

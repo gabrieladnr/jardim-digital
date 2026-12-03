@@ -33,6 +33,7 @@ Não há instalação de pacotes nem etapa de compilação.
 | `BACKLOG.md` e `backlog/` | Entregas planejadas e o inventário da planilha de origem |
 | `scripts/verificar_site.py` | Confere ids, links internos, arquivos que faltam e segredos colados por engano |
 | `scripts/preparar_issues.py` | Cria as issues do backlog (usado pela automação) |
+| `scripts/sincronizar_backlog.py` | Mantém o status das tarefas igual no Obsidian e nas issues |
 | `.github/` | Modelos de issue e automações do GitHub Actions |
 
 ## Como trabalhar
