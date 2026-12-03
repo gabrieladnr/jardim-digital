@@ -97,6 +97,10 @@ Quem envia não precisa saber quem está ouvindo. Isso permite trocar ou tirar u
 
 O bioma, o modo e as marcações de tarefas ficam no `localStorage`, uma pequena memória do próprio navegador. Esses dados não vão para nenhum servidor e não passam de um aparelho para outro.
 
+### Pontos clicáveis do mapa
+
+Placas, espécies, a pena do Poleiro, a toca e a mangueira seguem um padrão só, em `css/componentes/pontos-clicaveis.css`: com o mouse por cima aparece um brilho suave, sem caixa; com o foco do teclado aparece um contorno bem visível. As placas ganham uma área de toque invisível (`::after`) para chegar aos 24 px que a WCAG 2.2 pede.
+
 ### Fontes do próprio site
 
 As letras (Fraunces nos títulos, Nunito no texto, DM Mono nos detalhes) ficam em `assets/fontes/` e são declaradas com `@font-face` em `css/base/fontes-locais.css`. Antes elas vinham do Google Fonts, o que fazia cada visita passar pelo Google. Com os arquivos no próprio site, nenhuma visita é contada por outra empresa e a página não depende de outro serviço para aparecer. O `unicode-range` de cada `@font-face` faz o navegador baixar só os arquivos com as letras que a página usa.
@@ -142,7 +146,7 @@ Como os módulos já usam `import`/`export`, a maior parte do JavaScript pode se
 
 Esta organização separou o código sem mudar nada do que aparece no site. Algumas arrumações ficaram para depois, cada uma numa tarefa própria:
 
-- **CSS repetido:** algumas regras foram reescritas várias vezes ao longo do projeto. Por exemplo, `.map .pin` aparece em dez arquivos. Juntar cada assunto num lugar só deixa o CSS menor, mas precisa de testes visuais, porque mexe na cascata.
+- **CSS repetido:** em dezembro de 2026 saíram 87 declarações "mortas", isto é, propriedades que o mesmo seletor redefinia mais adiante, e por isso nunca valiam. A conferência mostrou que o estilo calculado de cada elemento ficou igual. Ainda há seletores repartidos entre arquivos (como `.map .pin`); juntá-los exige mudar a ordem da cascata e fica para quando o mapa for redesenhado.
 - **Jogo grande:** `js/jogo/banho-de-mangueira.js` tem cerca de 1.500 linhas. Ele pode ser dividido em desenho, controles e descobertas.
 - **Nomes misturados:** parte do código usa nomes em inglês (`show`, `speciesByBiome`) e parte em português. O ideal é escolher um padrão e seguir.
 

@@ -32,7 +32,8 @@ Depois abra http://localhost:8000.
 - **Lugares dentro de lugares:** ficam em `<div class="subplace" id="…">` dentro da seção principal.
 - **Tema:** `data-mode` (day/night), `data-mode-pref` (system/day/night) e `data-biome` ficam no `<html>`. O script inline no `<head>` aplica o tema antes da pintura e não deve sair de lá nem virar módulo.
 - **Módulos:** todo arquivo novo em `js/` exporta uma função `iniciar…()`, chamada pelo `js/main.js`. Nada de variáveis globais (`window.algo`). Partes do site conversam por eventos (`sitio-ambiente`, `sitio-ficha`) ou por `import`.
-- **Mapa:** o SVG tem `viewBox="0 0 900 650"` e usa `shape-rendering="crispEdges"`. As placas são links HTML posicionados em porcentagem.
+- **Mapa:** o SVG tem `viewBox="0 0 900 650"` e usa `shape-rendering="crispEdges"`. As placas são links HTML posicionados em porcentagem. Todo ponto clicável novo do mapa segue o padrão de `css/componentes/pontos-clicaveis.css` (brilho no hover, contorno no foco, área de toque de 24 px ou mais).
+- **SVGs dentro do mapa:** o CSS do mapa pinta o primeiro `<rect>` de cada SVG com a cor do chão e escurece os SVGs à noite. Um desenho novo dentro de `.map` começa com um `<g>`, e não com um `<rect>`.
 - **Jogo:** os bichos só se observam e se afastam quando a água chega perto. Nunca são alvo do jogo.
 - **Escritório:** o `#escritorio`, dentro da Casinha, é um lugar de redirecionamento de links. Não guarde nele planejamento interno, custos nem dados pessoais.
 - **Privacidade:** não adicione dados pessoais, rascunhos, chaves ou localização precisa de espécies ameaçadas.
