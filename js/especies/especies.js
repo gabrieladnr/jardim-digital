@@ -1,0 +1,317 @@
+/**
+ * Espécies do mapa
+ * ----------------
+ * Põe no mapa as plantas e os bichos do bioma escolhido e abre a ficha de
+ * cada um. Os dados ficam em js/dados/especies.js.
+ *
+ * Avisos que este módulo escuta: "sitio-ambiente" (troca de bioma) e
+ * "sitio-ficha" (o jogo pede para abrir uma ficha).
+ */
+
+import { speciesByBiome } from '../dados/especies.js';
+
+export function iniciarEspecies() {
+  // Os dados vêm de js/dados/especies.js (import no topo deste arquivo).
+
+  const names = { caatinga: 'Caatinga', cerrado: 'Cerrado', mata: 'Mata Atlântica' };
+  const beeHeadings = {
+    caatinga: 'Abelhas da Caatinga',
+    cerrado: 'Abelhas do Cerrado',
+    mata: 'Abelhas da Mata Atlântica',
+  };
+  const beesByBiome = {
+    caatinga: [
+      [
+        'Jandaíra',
+        'Melipona subnitida',
+        'Pesquisadores encontraram ninhos da jandaíra em troncos de umburana-de-cambão e catingueira. O oco da árvore serve de abrigo à colônia.',
+        'UFERSA · Ninhos de abelhas no Semiárido',
+        'https://ppgca.ufersa.edu.br/wp-content/uploads/sites/50/2019/04/Tese-Francim%C3%A1ria-Rodrigues.pdf#page=18',
+      ],
+      [
+        'Mandaçaia-da-caatinga',
+        'Melipona mandacaia',
+        'A Embrapa registrou esta abelha visitando flores de aroeira. O nome mandaçaia também é usado para outra espécie, a Melipona quadrifasciata.',
+        'Embrapa Semiárido · Visitantes florais',
+        'https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/865240/1/Kiill.pdf#page=7',
+      ],
+      [
+        'Moça-branca',
+        'Frieseomelitta doederleini',
+        'Também chamada abelha-branca, foi fotografada por pesquisadores da Embrapa em uma flor masculina de baraúna na Caatinga.',
+        'Embrapa Semiárido · Visitantes florais',
+        'https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/865240/1/Kiill.pdf#page=7',
+      ],
+    ],
+    cerrado: [
+      [
+        'Uruçu-amarela-do-cerrado',
+        'Melipona rufiventris',
+        'Compartilha o nome uruçu-amarela com a bugia da Mata Atlântica. Estudos que compararam populações dos dois biomas encontraram diferenças genéticas.',
+        'Genetics and Molecular Biology · Estudo comparativo',
+        'https://www.scielo.br/j/gmb/a/NwxGZyXj8KRBcrYYsrQwZCh/?lang=en',
+      ],
+      [
+        'Uruçu-do-chão',
+        'Melipona quinquefasciata',
+        'Seu ninho fica em cavidades subterrâneas. Um estudo registrou a espécie em áreas de cerrado e cerradão na Chapada do Araripe.',
+        'Brazilian Journal of Biology · Ocorrência e ninhos',
+        'https://www.scielo.br/j/bjb/a/KrKRfQrsTVmMjpdVnyKrmkq/?lang=en',
+      ],
+      [
+        'Marmelada-amarela',
+        'Frieseomelitta varia',
+        'As células onde as larvas se desenvolvem ficam reunidas em cachos, como um pequeno cacho de uvas. A espécie foi registrada em um levantamento de ninhos no Cerrado mineiro.',
+        'USP · Arquitetura do ninho',
+        'https://sites.usp.br/jardimdabotanicausprp/marmelada-ou-mocinha-branca-frieseomelitta-varia/',
+        [
+          'Ocorrência no Cerrado · Levantamento de ninhos em Buritis',
+          'https://educapes.capes.gov.br/bitstream/capes/739624/1/survey-and-distribution-of-native-stingless-be.pdf#page=2',
+        ],
+      ],
+    ],
+    mata: [
+      [
+        'Bugia',
+        'Melipona mondury',
+        'Também chamada uruçu-amarela, é registrada em fragmentos de Mata Atlântica. Em colônias estudadas na Bahia, o mel e o pólen ocupavam potes separados.',
+        'Biota Neotropica · Estudo dos ninhos',
+        'https://www.scielo.br/j/bn/a/RcyBTHCKpmJXW6q6yFvzj7x/?lang=en',
+      ],
+      [
+        'Guaraipo',
+        'Melipona bicolor',
+        'Uma colônia pode ter mais de uma rainha ativa ao mesmo tempo. Pesquisadores acompanharam colônias com uma e com várias rainhas.',
+        'Genetics and Molecular Biology · Estudo das colônias',
+        'https://www.scielo.br/scielo.php?lng=en&pid=S1415-47572011000200028&script=sci_arttext&tlng=en',
+        [
+          'Ocorrência na Mata Atlântica · Instituto de Biociências da USP',
+          'https://www.beesp.ib.usp.br/melipona_bicolor_bicolor.htm',
+        ],
+      ],
+      [
+        'Mandaçaia',
+        'Melipona quadrifasciata',
+        'A entrada do ninho pode ter raios de barro que convergem para uma abertura estreita, por onde passa uma abelha por vez.',
+        'USP · Ficha da mandaçaia',
+        'https://beesp.ib.usp.br/melipona_quadrifasciata_anthidioides.htm',
+        [
+          'Registros na Mata Atlântica de Santa Catarina · Epagri',
+          'https://ciram.epagri.sc.gov.br/ciram_arquivos/apicultura/acervo/abelhas_sem_ferrao/folder-meliponicultura.pdf#page=2',
+        ],
+      ],
+    ],
+  };
+  const kinds = {
+    animal: 'Animais escondidos',
+    orquidea: 'Orquídeas',
+    cacto: 'Cactáceas',
+    florifera: 'Árvores floríferas',
+    frutifera: 'Árvores frutíferas',
+    semente: 'Sementes',
+  };
+  const map = document.querySelector('.map');
+  const layer = document.createElement('div');
+  layer.setAttribute('role', 'group');
+  layer.setAttribute('aria-label', 'Espécies do mapa');
+  map.append(layer);
+  const library = document.getElementById('lista-especies-bioma');
+  const apiaryList = document.getElementById('apiario-fichas');
+  const apiaryHeading = document.getElementById('apiario-bioma-atual');
+  const apiaryButtons = [...document.querySelectorAll('[data-apiario-bioma]')];
+  const biomeSelect = document.getElementById('bioma-sitio');
+  const counter = document.getElementById('pistas-do-bioma');
+  const dialog = document.getElementById('ficha-especie');
+  const found = new Set();
+  let activeBiome;
+  let opener;
+  // Mesmas posições nos três biomas: pistas de animais na mata do Quintal, orquídeas junto ao Orquidário,
+  // cactos junto ao Ateliê, frutíferas junto ao Pomar e sementes junto ao Banco de Sementes.
+  const posicoesComuns = [
+    [90, 57],
+    [77, 92],
+    [38, 34],
+    [45, 34],
+    [43, 8],
+    [43, 17],
+    [35, 60],
+    [45, 60],
+    [75.5, 9],
+    [75.5, 18],
+    [38, 45],
+    [45, 45],
+  ];
+  const positions = { caatinga: posicoesComuns, cerrado: posicoesComuns, mata: posicoesComuns };
+  const forms = {
+    'Melocactus zehntneri': 'redonda',
+    'Discocactus horstii': 'redonda',
+    'Discocactus pseudoinsignis': 'redonda',
+    'Schlumbergera truncata': 'pendente',
+    'Hatiora salicornioides': 'pendente',
+  };
+  /** Cria o botão invisível que fica sobre cada marcador de espécie no mapa. */
+  function createButton(label) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    return button;
+  }
+  /** Marca a espécie como vista e abre a ficha. */
+  function discover(record, button, index) {
+    const [kind, name, scientific, fact, source, url] = record;
+    if (kind === 'animal') {
+      found.add(scientific);
+      const marker = layer.querySelector(`[data-especie="${index}"]`);
+      marker.dataset.descoberta = 'true';
+      marker.setAttribute('aria-label', name);
+      marker.title = name;
+      library.querySelector(`[data-especie="${index}"]`).textContent = name;
+      count();
+    }
+    openSpeciesCard({
+      name,
+      scientific,
+      fact,
+      source,
+      url,
+      button,
+      category: kind === 'animal' ? 'Animal encontrado' : kinds[kind],
+    });
+  }
+  // O jogo do Quintal abre as mesmas fichas do mapa.
+  document.addEventListener('sitio-ficha', (e) => {
+    const { kind, ordem } = e.detail,
+      list = speciesByBiome[activeBiome] || [];
+    let c = 0;
+    for (const [i, r] of list.entries()) {
+      if (r[0] === kind) {
+        if (c === ordem) {
+          discover(r, document.getElementById('water-canvas'), i);
+          break;
+        }
+        c++;
+      }
+    }
+  });
+  /** Preenche e abre a janela da ficha (<dialog>), com nome científico, curiosidade e fonte. */
+  function openSpeciesCard({ name, scientific, fact, source, url, button, category, extra }) {
+    document.getElementById('ficha-categoria').textContent = names[activeBiome] + ' · ' + category;
+    document.getElementById('ficha-nome').textContent = name;
+    document.getElementById('ficha-cientifico').textContent = scientific;
+    document.getElementById('ficha-curiosidade').textContent = fact;
+    const link = document.getElementById('ficha-fonte');
+    link.textContent = 'Fonte: ' + source;
+    link.href = url;
+    const extraParagraph = document.getElementById('ficha-fonte-extra');
+    const extraLink = extraParagraph.querySelector('a');
+    extraParagraph.hidden = !extra;
+    if (extra) {
+      extraLink.textContent = extra[0];
+      extraLink.href = extra[1];
+    } else {
+      extraLink.textContent = '';
+      extraLink.removeAttribute('href');
+    }
+    opener = button;
+    dialog.showModal();
+  }
+  dialog.addEventListener('close', () => {
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+  });
+  /** Atualiza o contador de espécies vistas no bioma. */
+  function count() {
+    const animals = speciesByBiome[activeBiome].filter(([kind]) => kind === 'animal');
+    const total = animals.filter(([, , scientific]) => found.has(scientific)).length;
+    counter.textContent = `${names[activeBiome]} · ${total} de ${animals.length} animais descobertos pelas pegadas`;
+  }
+  for (const button of apiaryButtons) {
+    button.addEventListener('click', () => {
+      biomeSelect.value = button.dataset.apiarioBioma;
+      biomeSelect.dispatchEvent(new Event('change'));
+    });
+  }
+  /** Mostra as abelhas do bioma no Apiário. */
+  function showApiary(biome) {
+    apiaryHeading.textContent = beeHeadings[biome];
+    for (const button of apiaryButtons)
+      button.setAttribute('aria-pressed', String(button.dataset.apiarioBioma === biome));
+    const cards = beesByBiome[biome].map(([name, scientific, fact, source, url, extra]) => {
+      const item = document.createElement('li');
+      const button = createButton('');
+      button.className = 'apiario-ficha';
+      button.setAttribute('aria-haspopup', 'dialog');
+      const label = document.createElement('strong'),
+        latin = document.createElement('i');
+      label.textContent = name;
+      latin.textContent = scientific;
+      button.append(label, latin);
+      button.addEventListener('click', () =>
+        openSpeciesCard({
+          name,
+          scientific,
+          fact,
+          source,
+          url,
+          button,
+          category: 'Abelha nativa sem ferrão',
+          extra,
+        })
+      );
+      item.append(button);
+      return item;
+    });
+    apiaryList.replaceChildren(...cards);
+  }
+  /** Troca os marcadores do mapa pelas espécies do bioma escolhido. */
+  function showSpecies() {
+    const biome = document.documentElement.dataset.biome || 'mata';
+    if (biome === activeBiome) return;
+    activeBiome = biome;
+    showApiary(biome);
+    const groups = new Map();
+    const marks = [];
+    for (const [index, record] of speciesByBiome[biome].entries()) {
+      const [kind, name, scientific, , , , detail] = record;
+      const isHidden = kind === 'animal' && !found.has(scientific);
+      const label = isHidden ? `Pista ${index + 1}. ${detail}` : name;
+      const marker = createButton('');
+      marker.className = 'especie-marca';
+      marker.dataset.especie = index;
+      marker.dataset.tipo = kind;
+      if (forms[scientific]) marker.dataset.forma = forms[scientific];
+      marker.dataset.descoberta = String(kind === 'animal' && !isHidden);
+      const [x, y] = positions[biome][index];
+      marker.style.left = x + '%';
+      marker.style.top = y + '%';
+      if (kind !== 'animal') marker.style.setProperty('--tinta-especie', detail);
+      marker.setAttribute('aria-label', label);
+      marker.title = label;
+      const art = document.createElement('span');
+      art.className = 'especie-figura';
+      art.setAttribute('aria-hidden', 'true');
+      marker.append(art);
+      marker.addEventListener('click', () => discover(record, marker, index));
+      marks.push(marker);
+
+      if (!groups.has(kind)) {
+        const group = document.createElement('div'),
+          heading = document.createElement('h3'),
+          list = document.createElement('ul');
+        heading.textContent = kinds[kind];
+        group.append(heading, list);
+        groups.set(kind, group);
+      }
+      const item = document.createElement('li'),
+        button = createButton(label);
+      button.dataset.especie = index;
+      button.addEventListener('click', () => discover(record, button, index));
+      item.append(button);
+      groups.get(kind).querySelector('ul').append(item);
+    }
+    layer.replaceChildren(...marks);
+    library.replaceChildren(...groups.values());
+    count();
+  }
+  document.addEventListener('sitio-ambiente', showSpecies);
+  showSpecies();
+}

@@ -1,0 +1,136 @@
+/* ========================================================================
+   Estufa por dentro
+   ------------------------------------------------------------------------
+   Cena da Estufa e as portas para o Orquidário e o Banco de Sementes.
+   ======================================================================== */
+/* ===== ESTUFA POR DENTRO ===== */
+.estufa-figura {
+  margin: 12px 0 18px;
+}
+.estufa-cena {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  border: 4px solid #426957;
+  border-radius: 10px;
+  background: #dff3ec;
+}
+.estufa-cena * {
+  transform-box: fill-box;
+}
+.estufa-cena .estufa-alvo:focus-visible {
+  outline: none;
+}
+.estufa-cena .estufa-alvo:is(:hover, :focus-visible) > g {
+  filter: drop-shadow(0 0 3px #fff7c2) brightness(1.06);
+}
+.estufa-cena .estufa-luz {
+  animation: estufa-luz 6s ease-in-out infinite;
+}
+.estufa-cena .orq-flor {
+  transform-origin: center bottom;
+  animation: estufa-balanco 3.2s ease-in-out infinite;
+}
+.estufa-cena .orq-pendurada {
+  transform-origin: center top;
+  animation: estufa-balanco 4s ease-in-out infinite;
+}
+.estufa-cena .gaveta {
+  animation: estufa-gaveta 7s ease-in-out infinite;
+}
+.estufa-cena .gota {
+  opacity: 0;
+  animation: estufa-gota 1.6s linear infinite;
+}
+.estufa-cena .g1 {
+  animation-delay: 0.3s;
+}
+.estufa-cena .g2 {
+  animation-delay: 0.6s;
+}
+.estufa-cena .g3 {
+  animation-delay: 0.9s;
+}
+.estufa-cena .g4 {
+  animation-delay: 1.2s;
+}
+.estufa-cena .estufa-borboleta {
+  animation: estufa-voo 14s ease-in-out infinite;
+}
+.estufa-portas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+@keyframes estufa-luz {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes estufa-balanco {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes estufa-gaveta {
+  0%,
+  60%,
+  100% {
+    transform: translateX(0);
+  }
+  70%,
+  90% {
+    transform: translateX(6px);
+  }
+}
+@keyframes estufa-gota {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+@keyframes estufa-voo {
+  0% {
+    transform: translate(30px, 40px);
+  }
+  25% {
+    transform: translate(140px, 22px);
+  }
+  50% {
+    transform: translate(230px, 48px);
+  }
+  75% {
+    transform: translate(120px, 70px);
+  }
+  100% {
+    transform: translate(30px, 40px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .estufa-cena * {
+    animation: none !important;
+  }
+  .estufa-cena .estufa-borboleta {
+    transform: translate(140px, 22px);
+  }
+}
+:root[data-mode='night'] .estufa-cena {
+  filter: brightness(0.72) saturate(0.85);
+}

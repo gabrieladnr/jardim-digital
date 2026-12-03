@@ -1,0 +1,79 @@
+/* ========================================================================
+   Apiário
+   ------------------------------------------------------------------------
+   Botões de bioma e fichas das abelhas nativas.
+   ======================================================================== */
+.apiario-biomas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.apiario-biomas button {
+  min-height: 42px;
+  padding: 6px 12px;
+  background: #fffdf5;
+  color: #493618;
+  border: 1px solid #967748;
+  border-radius: 8px;
+  font: inherit;
+}
+.apiario-biomas button[aria-pressed='true'] {
+  color: #fff8e8;
+  background: #67481c;
+  border-color: #67481c;
+  font-weight: 700;
+}
+#apiario .apiario-fichas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 8px 0 18px;
+  padding: 0;
+}
+.apiario-fichas li {
+  min-width: 0;
+}
+.apiario-ficha {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  min-height: 82px;
+  padding: 12px 14px;
+  text-align: left;
+  color: #493618;
+  background: #fffbec;
+  border: 1px solid #b89a52;
+  border-left: 5px solid #b78935;
+  border-radius: 8px;
+  font: inherit;
+}
+.apiario-ficha i {
+  font-size: 0.92em;
+}
+.apiario-ficha:hover,
+.apiario-ficha:focus-visible {
+  outline: 2px solid #6f541e;
+  outline-offset: 2px;
+}
+:root[data-mode='night'] :is(.apiario-biomas button, .apiario-ficha) {
+  color: #f2ead7;
+  background: #34483d;
+  border-color: #87966d;
+}
+:root[data-mode='night'] .apiario-biomas button[aria-pressed='true'] {
+  color: #28210d;
+  background: #e7c475;
+  border-color: #e7c475;
+}
+:root[data-mode='night'] .apiario-ficha:focus-visible {
+  outline-color: #e7c475;
+}
+:root[data-mode='night'] #apiario .back-link {
+  color: #f2ead7;
+  background: #34483d;
+  border-color: #87966d;
+}

@@ -1,0 +1,41 @@
+/* ========================================================================
+   Fontes
+   ------------------------------------------------------------------------
+   Troque as variáveis --font-heading e --font-body para mudar as letras do
+   site inteiro.
+   ======================================================================== */
+/* ===== FONTES: troque aqui para mudar o site inteiro ===== */
+:root {
+  --font-head: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+body {
+  font-family: var(--font-body);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  font-weight: 700;
+}
+h1 {
+  font-weight: 800;
+}
+small,
+.side-title {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+.site-header > a {
+  font-family: var(--font-head);
+  font-weight: 700;
+}
+button,
+input {
+  font-family: inherit;
+}
+.site-bottom a,
+.back-link {
+  font-family: var(--font-body);
+}

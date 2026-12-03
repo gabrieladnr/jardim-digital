@@ -1,0 +1,37 @@
+/* ========================================================================
+   Modo Sistema, Diurno e Noturno
+   ------------------------------------------------------------------------
+   Seletor de modo e ajustes finais do tema escuro. Fica por último para valer
+   sobre o resto.
+   ======================================================================== */
+/* ===== TEMA: Sistema, Diurno e Noturno =====
+O modo escolhido fica salvo neste navegador; "Sistema" segue o aparelho. */
+:root {
+  color-scheme: light;
+}
+:root[data-mode='night'] .skip {
+  background: #25362e;
+  color: #f2ead7;
+}
+:root[data-mode='night'] .back-link {
+  background: #34483d;
+  color: #f2ead7;
+  border-color: #87966d;
+}
+:root[data-mode='night'] .back-link:hover {
+  background: #3d5645;
+}
+:root[data-mode='night'] footer {
+  color: #c9d8bf;
+}
+:root[data-mode='night'] .site-side a:hover {
+  background: #34483d;
+}
+:root[data-mode='night'] .site-guide article {
+  background: #25362e;
+  border-color: #657c68;
+}
+:root[data-mode='night'] .space-table thead,
+:root[data-mode='night'] .space-table tbody tr {
+  background: #25362e;
+}

@@ -1,0 +1,40 @@
+/**
+ * Navegação entre lugares
+ * -----------------------
+ * O trecho depois de # no endereço (por exemplo, #casinha) escolhe qual
+ * lugar aparece. Só um <section class="card"> fica visível por vez.
+ */
+
+// Elementos lidos quando a página começa (veja iniciarNavegacao).
+let pins = [],
+  welcome,
+  transcript;
+
+/** Mostra o lugar indicado no endereço e esconde os outros. Usada também pela busca. */
+export function show() {
+  const target = document.getElementById(location.hash.slice(1));
+  const selected = target && target.closest('section.card');
+  const persistent = new Set(['welcome']);
+  document.querySelectorAll('section.card').forEach((section) => {
+    if (!persistent.has(section.id)) section.hidden = section !== selected;
+  });
+  for (const pin of pins) {
+    if (selected && pin.hash === '#' + selected.id) pin.setAttribute('aria-current', 'location');
+    else pin.removeAttribute('aria-current');
+  }
+  welcome.hidden = Boolean(selected && selected !== welcome);
+  if (selected) {
+    const focusTarget = target || selected;
+    focusTarget.setAttribute('tabindex', '-1');
+    focusTarget.focus({ preventScroll: true });
+  }
+}
+
+/** Começa a navegação: guarda as placas e escuta mudanças no endereço. */
+export function iniciarNavegacao() {
+  pins = [...document.querySelectorAll('.pin')];
+  welcome = document.getElementById('welcome') || document.createElement('section');
+  transcript = document.getElementById('transcricoes');
+  addEventListener('hashchange', show);
+  show();
+}

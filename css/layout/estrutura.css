@@ -1,0 +1,174 @@
+/* ========================================================================
+   Estrutura da página
+   ------------------------------------------------------------------------
+   Cabeçalho fixo, busca, menu lateral, barra inferior do celular, tabelas e
+   grades de conteúdo.
+   ======================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fff4d9;
+  border-bottom: 2px solid #b49a70;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.site-header a {
+  font-weight: bold;
+  text-decoration: none;
+}
+.site-search {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  max-width: 480px;
+}
+.site-search input {
+  width: 100%;
+  min-width: 80px;
+  padding: 9px;
+  border: 1px solid #9a896c;
+  border-radius: 5px;
+  font: inherit;
+}
+.site-side {
+  position: fixed;
+  top: 90px;
+  bottom: 70px;
+  left: 12px;
+  width: 170px;
+  overflow: auto;
+  padding: 12px;
+  background: #fff4d9;
+  border: 1px solid #c4ac82;
+  border-radius: 8px;
+  z-index: 10;
+}
+.site-side a {
+  display: block;
+  padding: 7px 3px;
+  text-decoration: none;
+  font-size: 0.86rem;
+}
+.site-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 13px 8px;
+  background: #fff4d9;
+  border-top: 2px solid #b49a70;
+}
+.site-bottom a {
+  font-size: 0.85rem;
+  text-decoration: none;
+  font-weight: bold;
+}
+main {
+  padding-bottom: 90px;
+}
+#search-results {
+  scroll-margin-top: 110px;
+}
+section[id],
+div[id] {
+  scroll-margin-top: 110px;
+}
+@media (min-width: 1200px) {
+  main {
+    margin-left: max(200px, calc((100vw - 940px) / 2));
+    margin-right: 20px;
+  }
+}
+@media (max-width: 1199px) {
+  .site-side {
+    display: none;
+  }
+  .site-side.open {
+    display: block;
+    top: 105px;
+    box-shadow: 0 8px 24px #0003;
+    width: 220px;
+  }
+  .site-header {
+    padding: 10px;
+  }
+  .site-bottom {
+    gap: 18px;
+  }
+}
+@media (min-width: 1200px) {
+  #toggle-menu {
+    display: none;
+  }
+}
+
+.space-table {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+.space-table table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 580px;
+}
+.space-table caption {
+  text-align: left;
+  font-weight: bold;
+  padding: 12px 0;
+}
+.space-table th,
+.space-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px;
+  border-bottom: 1px solid #bba67c;
+}
+.space-table thead {
+  background: #ead9ae;
+}
+.space-table tbody tr:nth-child(even) {
+  background: #faf1dc;
+}
+.space-table th[scope='row'] {
+  width: 24%;
+}
+.site-bottom {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.site-bottom a {
+  font-size: clamp(11px, 2.8vw, 15px);
+}
+#garden-actions button {
+  font-size: 13px;
+}
+#water-canvas {
+  cursor: crosshair;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+.preview-grid .garden-note {
+  margin: 12px 0;
+}
+.manifesto {
+  margin-top: 28px;
+  padding: 24px;
+  border: 2px dashed #7a895c;
+  background: #f3efd9;
+  border-radius: 12px;
+}
+.manifesto li {
+  margin: 10px 0;
+}

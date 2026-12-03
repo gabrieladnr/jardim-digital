@@ -1,0 +1,153 @@
+/* ========================================================================
+   Corujas do Poleiro
+   ------------------------------------------------------------------------
+   À noite, a coruja do bioma aparece no tronco do Poleiro.
+   ======================================================================== */
+/* ===== CORUJAS DA NOITE NO POLEIRO ===== */
+.poleiro-coruja {
+  display: none;
+  position: relative;
+  width: 34px;
+  height: 44px;
+  --cor: #7a5a3a;
+  --cor-barriga: #e8d6b0;
+  --cor-pinta: #f4ead2;
+  --cor-olho: #f4d03a;
+  --cor-sob: #f4ead2;
+  filter: drop-shadow(1px 2px 0 #0006);
+}
+:root[data-mode='night'] #poleiro-mapa.encontrada .poleiro-ave {
+  display: none;
+}
+:root[data-mode='night'] #poleiro-mapa.encontrada .poleiro-coruja {
+  display: block;
+}
+:root[data-mode='night'] #harpia-mapa {
+  display: none;
+}
+:root[data-biome='caatinga'] .poleiro-coruja {
+  --cor: #8a5a3a;
+  --cor-barriga: #e6cfa8;
+  --cor-olho: #f4d03a;
+  transform: scale(0.8);
+  transform-origin: bottom center;
+}
+:root[data-biome='cerrado'] .poleiro-coruja {
+  --cor: #8b6a46;
+  --cor-barriga: #efe2c4;
+  --cor-olho: #f6d84a;
+}
+:root[data-biome='mata'] .poleiro-coruja {
+  --cor: #4a3324;
+  --cor-barriga: #e8c45a;
+  --cor-olho: #e89a3a;
+  --cor-sob: #f2ead8;
+  transform: scale(1.1);
+  transform-origin: bottom center;
+}
+.poleiro-coruja > i {
+  position: absolute;
+  display: block;
+}
+.poleiro-coruja .cor-galho {
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 4px;
+  background: #755338;
+  border-radius: 2px;
+}
+.poleiro-coruja .cor-corpo {
+  left: 6px;
+  top: 14px;
+  width: 22px;
+  height: 24px;
+  background: var(--cor);
+  border-radius: 45% 45% 40% 40%;
+}
+.poleiro-coruja .cor-barriga {
+  left: 11px;
+  top: 20px;
+  width: 12px;
+  height: 16px;
+  background: repeating-linear-gradient(var(--cor-barriga) 0 3px, var(--cor) 3px 4px);
+  border-radius: 40%;
+}
+:root[data-biome='mata'] .poleiro-coruja .cor-barriga {
+  background: var(--cor-barriga);
+}
+.poleiro-coruja .cor-cabeca {
+  left: 5px;
+  top: 2px;
+  width: 24px;
+  height: 17px;
+  background: var(--cor);
+  border-radius: 45%;
+  box-shadow: inset 0 -2px #0002;
+}
+:root[data-biome='cerrado'] .poleiro-coruja .cor-cabeca,
+:root[data-biome='cerrado'] .poleiro-coruja .cor-corpo {
+  background-image: radial-gradient(var(--cor-pinta) 0.8px, transparent 1.2px);
+  background-size: 7px 6px;
+}
+.poleiro-coruja .cor-sobrancelha {
+  left: 8px;
+  top: 6px;
+  width: 18px;
+  height: 3px;
+  background: var(--cor-sob);
+  border-radius: 2px;
+}
+.poleiro-coruja .cor-olho {
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  background: var(--cor-olho);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #1e1712;
+  animation: coruja-piscar 4.5s infinite;
+}
+.poleiro-coruja .cor-e {
+  left: 9px;
+}
+.poleiro-coruja .cor-d {
+  left: 18px;
+}
+.poleiro-coruja .cor-bico {
+  left: 15px;
+  top: 14px;
+  width: 4px;
+  height: 4px;
+  background: #c9a65a;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.poleiro-coruja .cor-pes {
+  left: 11px;
+  top: 37px;
+  width: 3px;
+  height: 4px;
+  background: #c9a65a;
+  box-shadow: 8px 0 #c9a65a;
+}
+:root[data-biome='cerrado'] .poleiro-coruja .cor-pes {
+  height: 6px;
+}
+@keyframes coruja-piscar {
+  0%,
+  88%,
+  100% {
+    transform: scaleY(1);
+  }
+  92% {
+    transform: scaleY(0.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poleiro-coruja .cor-olho {
+    animation: none;
+  }
+}
+.poleiro-turno {
+  font-size: 0.92rem;
+  font-style: italic;
+}

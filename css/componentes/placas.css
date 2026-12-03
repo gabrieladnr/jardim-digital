@@ -1,0 +1,184 @@
+/* ========================================================================
+   Placas do mapa
+   ------------------------------------------------------------------------
+   As placas clicáveis usam a cor do canto. Também ficam aqui a toca no mapa e
+   o salto da Matilde.
+   ======================================================================== */
+/* PLACAS: mesmas cores das páginas e dos indicadores no menu lateral. */
+.map .pin[href='#welcome'] {
+  --place-color: #57724a;
+  --place-bg: #f3f5e9;
+}
+.map .pin[href='#casinha'] {
+  --place-color: #89603d;
+  --place-bg: #faf0df;
+}
+.map .pin[href='#sobre'] {
+  --place-color: #916557;
+  --place-bg: #fcf0eb;
+}
+.map .pin[href='#cesta-da-estacao'] {
+  --place-color: #506c83;
+  --place-bg: #eef4fa;
+}
+.map .pin[href='#horta-de-bits'] {
+  --place-color: #467845;
+  --place-bg: #eff7e8;
+}
+.map .pin[href='#estufa'] {
+  --place-color: #2c8078;
+  --place-bg: #eaf8f3;
+}
+.map .pin[href='#atelie'] {
+  --place-color: #a66935;
+  --place-bg: #fcf2df;
+}
+.map .pin[href='#pomar-de-pixels'] {
+  --place-color: #a84d36;
+  --place-bg: #fff0e6;
+}
+.map .pin[href='#lojinha'] {
+  --place-color: #98516c;
+  --place-bg: #fff0f5;
+}
+.map .pin[href='#biblioteca'] {
+  --place-color: #715391;
+  --place-bg: #f6f0fc;
+}
+.map .pin[href='#banco-de-sementes'] {
+  --place-color: #887024;
+  --place-bg: #faf7df;
+}
+.map .pin[href='#orquidario'] {
+  --place-color: #a04b87;
+  --place-bg: #fceefa;
+}
+.map .pin[href='#flores'] {
+  --place-color: #a4415d;
+  --place-bg: #fff0f1;
+}
+.map .pin[href='#apiario'] {
+  --place-color: #8b6a12;
+  --place-bg: #fff8d9;
+}
+.map .pin[href='#cafe-virtual'] {
+  --place-color: #825235;
+  --place-bg: #f9eedf;
+}
+.map .pin[href='#transcricoes'] {
+  --place-color: #7d6c55;
+  --place-bg: #f8f3e9;
+}
+.map .pin[href='#rede-de-descanso'] {
+  --place-color: #487d79;
+  --place-bg: #eaf6f5;
+}
+.map .pin[href='#banho-de-mangueira'] {
+  --place-color: #337eaa;
+  --place-bg: #eaf7ff;
+}
+.map .pin[href='#toca-da-matilde'] {
+  --place-color: #88544e;
+  --place-bg: #f9eeea;
+}
+.map .pin[href='#poleiro'] {
+  --place-color: #556b61;
+  --place-bg: #eef5f0;
+}
+.map .pin[href='#varanda'] {
+  --place-color: #72834b;
+  --place-bg: #f5f6e7;
+}
+.map .pin[href='#conexoes'] {
+  --place-color: #4a658f;
+  --place-bg: #edf1fb;
+}
+.map .pin[href='#vizinhanca'] {
+  --place-color: #856191;
+  --place-bg: #f8f0fa;
+}
+.map .pin[href='#trabalhadores'] {
+  --place-color: #39765e;
+  --place-bg: #ecf7ef;
+}
+.map .pin[href='#fale-comigo'] {
+  --place-color: #a36142;
+  --place-bg: #fff2ea;
+}
+.map .pin[href='#mural'] {
+  --place-color: #9b733b;
+  --place-bg: #fff5df;
+}
+.map .pin[href='#guia'] {
+  --place-color: #55684d;
+  --place-bg: #f1f5ec;
+}
+.map .pin[href='#apoie'] {
+  --place-color: #965d41;
+  --place-bg: #fff1e5;
+}
+.map .pin[href='#search-results'] {
+  --place-color: #5f6780;
+  --place-bg: #f1f3fa;
+}
+.map .pin {
+  background: var(--place-bg, #fff1c9);
+  border-color: var(--place-color, #624735);
+  box-shadow: 0 3px var(--place-color, #624735);
+  color: #382b22;
+}
+.map .pin:hover,
+.map .pin[aria-current] {
+  background: var(--place-bg, #fff1c9);
+  outline: 3px solid var(--place-color, #624735);
+  outline-offset: 2px;
+}
+.map .pin:focus-visible {
+  outline: 3px solid #263b35;
+  outline-offset: 3px;
+}
+
+/* O salto é decorativo; com movimento reduzido, a mudança é imediata. */
+#matilde-burrow {
+  cursor: pointer;
+}
+#matilde-burrow:focus-visible {
+  outline: 3px solid #fff1cf;
+}
+#matilde-sprite {
+  opacity: 0;
+  transform: translateY(36px) scale(0.6);
+  transform-origin: 20px 48px;
+  transition:
+    transform 0.3s ease-in,
+    opacity 0.18s;
+}
+#matilde-burrow.is-out #matilde-sprite {
+  opacity: 1;
+  transform: translateY(-8px);
+  animation: matilde-hop 0.55s ease-out;
+}
+@keyframes matilde-hop {
+  0% {
+    opacity: 0;
+    transform: translateY(36px) scale(0.6);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-22px);
+  }
+  80% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #matilde-sprite {
+    transition: none;
+  }
+  #matilde-burrow.is-out #matilde-sprite {
+    animation: none;
+  }
+}
