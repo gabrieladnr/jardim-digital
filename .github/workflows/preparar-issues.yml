@@ -1,0 +1,44 @@
+name: Preparar Issues do Jardim
+
+on:
+  workflow_dispatch:
+    inputs:
+      lote:
+        description: Escolher quais tarefas importar
+        type: choice
+        options: [previa, todos]
+        default: previa
+      aplicar:
+        description: Criar rótulos, marcos e Issues no repositório privado
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: importar-issues-do-jardim
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Mostrar as Issues do lote
+        if: '!inputs.aplicar'
+        env:
+          LOTE: ${{ inputs.lote }}
+        run: python3 scripts/preparar_issues.py --lote "$LOTE"
+      - name: Criar somente as Issues que faltam
+        if: inputs.aplicar
+        env:
+          LOTE: ${{ inputs.lote }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/preparar_issues.py --lote "$LOTE" --aplicar

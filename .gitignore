@@ -1,0 +1,26 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+
+# Arquivos de trabalho que não vão para o repositório
+versoes-anteriores/
+*.docx
+*.xlsx
+*.pdf
+*.zip
+.obsidian/
+rascunhos/
+.env
+
+# Arquivos marcados para apagar
+_to_delete/

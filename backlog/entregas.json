@@ -1,0 +1,411 @@
+{
+  "marcos": {
+    "Prévia pública": "Site revisado, protegido e testado. A publicação no Pages está suspensa; o repositório fica privado.",
+    "Abertura editorial": "Conteúdo inicial, contato e primeira carta no ar.",
+    "Acervo conectado": "Publicação de notas aprovadas com endereços estáveis.",
+    "Depois da abertura": "Melhorias de mapa, jogo, distribuição e hospedagem."
+  },
+  "entregas": [
+    {
+      "id": "JD-01",
+      "titulo": "Proteger as contas e testar uma cópia de segurança",
+      "marco": "Prévia pública",
+      "prioridade": "P0",
+      "area": "segurança",
+      "linhas": [
+        78,
+        84,
+        102
+      ],
+      "depende_de": [],
+      "resumo": "Preparar as contas e separar o trabalho privado dos arquivos selecionados para a web.",
+      "aceite": [
+        "Confirmar autenticação em dois fatores e recuperação para as contas em uso.",
+        "Fazer e testar a restauração de uma cópia independente de notas e anexos.",
+        "Separar as notas aprovadas do cofre privado e revisar os anexos e metadados."
+      ]
+    },
+    {
+      "id": "JD-02",
+      "titulo": "Revisar o que fica privado e o que pode ir para a web",
+      "marco": "Prévia pública",
+      "prioridade": "P0",
+      "area": "publicação",
+      "linhas": [
+        83,
+        102
+      ],
+      "depende_de": [
+        "JD-01"
+      ],
+      "resumo": "Manter o repositório privado e separar o que é rascunho do que um dia será publicado.",
+      "aceite": [
+        "Conferir a visibilidade privada e o acesso dos colaboradores.",
+        "Transformar o Escritório num lugar de redirecionamento de links, sem planejamento interno.",
+        "Revisar os links, os créditos e as fontes do site.",
+        "Rodar scripts/verificar_site.py sem problemas."
+      ]
+    },
+    {
+      "id": "JD-03",
+      "titulo": "Publicar no GitHub Pages (suspenso)",
+      "marco": "Depois da abertura",
+      "prioridade": "P1",
+      "area": "publicação",
+      "linhas": [
+        94
+      ],
+      "depende_de": [
+        "JD-02"
+      ],
+      "resumo": "A publicação está suspensa. Retomar quando decidir entre GitHub Pro, repositório público ou outra hospedagem.",
+      "aceite": [
+        "Confirmar que a conta tem suporte a Pages a partir de repositório privado.",
+        "Selecionar GitHub Actions em Settings → Pages e rodar a publicação em main.",
+        "Abrir o endereço do site sem login e conferir que a página do repositório exige acesso.",
+        "Registrar no README o endereço efetivamente publicado."
+      ]
+    },
+    {
+      "id": "JD-04",
+      "titulo": "Validar a prévia no celular e no computador",
+      "marco": "Prévia pública",
+      "prioridade": "P1",
+      "area": "qualidade",
+      "linhas": [
+        94
+      ],
+      "depende_de": [
+        "JD-02"
+      ],
+      "resumo": "Ensaiar a visita no computador e no celular, abrindo o arquivo local.",
+      "aceite": [
+        "Testar os três biomas, os dois modos, as fichas do Poleiro, o Apiário e a agenda pública.",
+        "Testar a Matilde, o Banho de Mangueira, a navegação por teclado e a redução de movimento.",
+        "Conferir busca, atalhos, créditos e gravações, incluindo o teste da Estufa.",
+        "Registrar os resultados e confirmar como voltar a uma versão anterior pelo Git."
+      ]
+    },
+    {
+      "id": "JD-05",
+      "titulo": "Publicar cinco notas da Horta de Bits",
+      "marco": "Abertura editorial",
+      "prioridade": "P3",
+      "area": "conteúdo",
+      "linhas": [
+        99
+      ],
+      "depende_de": [
+        "JD-04"
+      ],
+      "resumo": "Usar cinco textos revisados para testar o caminho do Obsidian ao site. A primeira leva pode ser transferida manualmente.",
+      "aceite": [
+        "Selecionar e revisar cinco notas com título, fontes quando necessárias e links relacionados.",
+        "Abrir cada nota pela Horta e conferir seu conteúdo no celular."
+      ]
+    },
+    {
+      "id": "JD-06",
+      "titulo": "Publicar um projeto da Estufa e uma ferramenta do Ateliê",
+      "marco": "Abertura editorial",
+      "prioridade": "P3",
+      "area": "conteúdo",
+      "linhas": [
+        36,
+        85
+      ],
+      "depende_de": [
+        "JD-04"
+      ],
+      "resumo": "Preencher dois espaços da abertura com trabalhos reais e aproveitar o Pomar para obras já concluídas.",
+      "aceite": [
+        "Apresentar um projeto da Estufa com estágio, descrição e próximo passo.",
+        "Publicar uma ferramenta que possa ser usada no Ateliê.",
+        "Adicionar ao Pomar uma obra concluída se houver material aprovado."
+      ]
+    },
+    {
+      "id": "JD-07",
+      "titulo": "Revisar a apresentação e publicar o e-mail de contato",
+      "marco": "Abertura editorial",
+      "prioridade": "P3",
+      "area": "conteúdo",
+      "linhas": [
+        80,
+        86,
+        87
+      ],
+      "depende_de": [
+        "JD-01",
+        "JD-03"
+      ],
+      "resumo": "Usar um endereço dedicado ao projeto e deixar claro para quem está chegando onde conhecer a Gabriela e seu trabalho.",
+      "aceite": [
+        "Confirmar o nome e configurar o Gmail do projeto.",
+        "Testar envio e recebimento antes de colocar o endereço em Fale comigo.",
+        "Revisar a apresentação da Casinha e seus atalhos."
+      ]
+    },
+    {
+      "id": "JD-08",
+      "titulo": "Conectar o Substack e preparar a primeira carta da newsletter",
+      "marco": "Abertura editorial",
+      "prioridade": "P4",
+      "area": "divulgação",
+      "linhas": [
+        6,
+        7,
+        62,
+        63,
+        64,
+        65,
+        66,
+        81
+      ],
+      "depende_de": [
+        "JD-05",
+        "JD-07"
+      ],
+      "resumo": "Usar a página Colheita do Sítio para a inscrição e preparar a Cesta da Estação como primeira carta, conforme a planilha.",
+      "aceite": [
+        "Vincular a publicação do Substack e testar a inscrição com um endereço de teste.",
+        "Montar a primeira carta com uma seleção de textos e links para o Sítio.",
+        "Planejar a divulgação sem colocar dados de assinantes no pacote do site."
+      ]
+    },
+    {
+      "id": "JD-09",
+      "titulo": "Abrir as primeiras coleções da Biblioteca, do Orquidário e do Café",
+      "marco": "Abertura editorial",
+      "prioridade": "P3",
+      "area": "conteúdo",
+      "linhas": [
+        71,
+        74,
+        75
+      ],
+      "depende_de": [
+        "JD-04"
+      ],
+      "resumo": "Selecionar conteúdo real para cada espaço que aparecer como aberto no mapa.",
+      "aceite": [
+        "Revisar a entrada da Biblioteca e selecionar referências aprovadas para a Matilde.",
+        "Publicar uma primeira curadoria do Orquidário e uma apresentação do Café Virtual.",
+        "Indicar no mapa quais espaços ainda estão em preparação."
+      ]
+    },
+    {
+      "id": "JD-10",
+      "titulo": "Inventariar moradores e revisar as fichas de espécies",
+      "marco": "Abertura editorial",
+      "prioridade": "P3",
+      "area": "conteúdo",
+      "linhas": [
+        82
+      ],
+      "depende_de": [
+        "JD-04"
+      ],
+      "resumo": "Reunir os animais, a Matilde e as espécies de cada bioma em notas navegáveis no acervo aprovado.",
+      "aceite": [
+        "Relacionar as espécies aos biomas, ao Poleiro, ao Apiário e ao Banho de Mangueira onde aparecem.",
+        "Conferir curiosidades, fontes, créditos e categorias de conservação quando informadas.",
+        "Permitir consultar as fichas também sem encontrar a pista no mapa."
+      ]
+    },
+    {
+      "id": "JD-11",
+      "titulo": "Testar Quartz com uma amostra do acervo aprovado",
+      "marco": "Acervo conectado",
+      "prioridade": "P2",
+      "area": "arquitetura",
+      "linhas": [
+        2,
+        83,
+        102,
+        103,
+        104
+      ],
+      "depende_de": [
+        "JD-01",
+        "JD-03"
+      ],
+      "resumo": "Avaliar busca, links, backlinks e anexos de uma amostra do cofre publicável. Genealogias entram no piloto somente após aprovação dos dados.",
+      "aceite": [
+        "Selecionar uma amostra pequena e conferir quais arquivos o Quartz gera.",
+        "Comparar Quartz para a Biblioteca com Astro para páginas editoriais, mapa e jogo.",
+        "Registrar a decisão e a etapa seguinte."
+      ]
+    },
+    {
+      "id": "JD-12",
+      "titulo": "Criar o fluxo Obsidian para o site a partir de uma nota",
+      "marco": "Acervo conectado",
+      "prioridade": "P2",
+      "area": "arquitetura",
+      "linhas": [
+        11,
+        91
+      ],
+      "depende_de": [
+        "JD-11"
+      ],
+      "resumo": "Reusar as propriedades do cofre e transformar uma nota aprovada em uma publicação repetível.",
+      "aceite": [
+        "Validar ancora, canto, categoria, abertura e parte_de em uma nota aprovada.",
+        "Resolver seus links e anexos e conferir o endereço gerado.",
+        "Testar uma atualização dessa nota sem editar o layout."
+      ]
+    },
+    {
+      "id": "JD-13",
+      "titulo": "Planejar a migração editorial para Astro e Markdown",
+      "marco": "Acervo conectado",
+      "prioridade": "P2",
+      "area": "arquitetura",
+      "linhas": [
+        96
+      ],
+      "depende_de": [
+        "JD-11",
+        "JD-12"
+      ],
+      "resumo": "Migrar as páginas editoriais se a avaliação do acervo confirmar essa direção. Manter o mapa e o jogo como entradas do Sítio.",
+      "aceite": [
+        "Definir coleções e endereços estáveis para Horta, Banco de Sementes e Pomar.",
+        "Testar prévia do conteúdo aprovado e o caminho de volta à versão HTML."
+      ]
+    },
+    {
+      "id": "JD-14",
+      "titulo": "Revisar as corujas, a Toca da Matilde e o tema noturno",
+      "marco": "Depois da abertura",
+      "prioridade": "P3",
+      "area": "mapa e jogo",
+      "linhas": [
+        76,
+        77
+      ],
+      "depende_de": [
+        "JD-04"
+      ],
+      "resumo": "Melhorar as ilustrações da corujinha-do-mato e da coruja-buraqueira e revisar a experiência da Toca à noite.",
+      "aceite": [
+        "Conferir as artes nas versões Caatinga e Cerrado.",
+        "Testar contraste, foco visível e controles de dia e à noite."
+      ]
+    },
+    {
+      "id": "JD-15",
+      "titulo": "Padronizar os pontos clicáveis e revisar a leitura do mapa",
+      "marco": "Depois da abertura",
+      "prioridade": "P2",
+      "area": "mapa e jogo",
+      "linhas": [
+        88,
+        90,
+        95,
+        98,
+        100,
+        101
+      ],
+      "depende_de": [
+        "JD-04"
+      ],
+      "resumo": "Rever a composição do mapa e os efeitos de borda, legenda, foco e sobreposição, com atenção ao Cafezinho.",
+      "aceite": [
+        "Escolher um padrão de área clicável e testar pontos pequenos e grandes com mouse, teclado e toque.",
+        "Revisar o destaque dos caminhos e anotar os ajustes que dependem de arte nova."
+      ]
+    },
+    {
+      "id": "JD-16",
+      "titulo": "Escolher domínio e testar a hospedagem da próxima etapa",
+      "marco": "Depois da abertura",
+      "prioridade": "P1",
+      "area": "publicação",
+      "linhas": [
+        79,
+        80,
+        89
+      ],
+      "depende_de": [
+        "JD-03"
+      ],
+      "resumo": "Confirmar o domínio e avaliar Cloudflare para a etapa planejada, mantendo a publicação atual até o teste.",
+      "aceite": [
+        "Revisar a escolha de nome, registro e renovação.",
+        "Testar a mudança de hospedagem ou domínio, caminhos internos e HTTPS.",
+        "Conferir o endereço canônico e pedir indexação da página principal depois que o endereço final ficar estável."
+      ]
+    },
+    {
+      "id": "JD-17",
+      "titulo": "Selecionar redes e referências para divulgar no mapa",
+      "marco": "Depois da abertura",
+      "prioridade": "P4",
+      "area": "divulgação",
+      "linhas": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        70
+      ],
+      "depende_de": [
+        "JD-07"
+      ],
+      "resumo": "Definir o papel de cada link público e escolher os que já têm material útil, como portfólio, curadoria e playlists.",
+      "aceite": [
+        "Testar os links escolhidos e explicar onde cada um aparece no mapa.",
+        "Experimentar o Pinterest no Orquidário e as playlists na Rede de Descanso se houver curadoria pronta."
+      ]
+    },
+    {
+      "id": "JD-18",
+      "titulo": "Avaliar um piloto infantil do Banho de Mangueira",
+      "marco": "Depois da abertura",
+      "prioridade": "P4",
+      "area": "mapa e jogo",
+      "linhas": [
+        4
+      ],
+      "depende_de": [
+        "JD-04"
+      ],
+      "resumo": "Definir público e avaliar um caminho próprio para a brincadeira, com navegação e conteúdo revisados.",
+      "aceite": [
+        "Definir o público e revisar fichas, links e instruções do piloto.",
+        "Testar a brincadeira local sem cadastro, chat, ranking público ou coleta de dados das crianças."
+      ]
+    },
+    {
+      "id": "JD-19",
+      "titulo": "Definir a primeira oferta e o lugar da futura loja",
+      "marco": "Depois da abertura",
+      "prioridade": "P4",
+      "area": "divulgação",
+      "linhas": [
+        5,
+        57,
+        97
+      ],
+      "depende_de": [
+        "JD-03"
+      ],
+      "resumo": "Avaliar apoio, materiais e consultoria depois da prévia. Escolher hospedagem adequada antes de ativar compras.",
+      "aceite": [
+        "Escolher uma proposta pequena para testar e descrever como seria entregue.",
+        "Revisar as regras da hospedagem antes de oferecer compra ou pagamento."
+      ]
+    }
+  ]
+}
