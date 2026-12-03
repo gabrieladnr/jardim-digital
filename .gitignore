@@ -26,3 +26,6 @@ rascunhos/
 
 # Arquivos marcados para apagar
 _to_delete/
+
+# Ferramentas instaladas só para testes (npm install --no-save axe-core@4)
+node_modules/
