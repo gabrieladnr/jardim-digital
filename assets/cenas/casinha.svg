@@ -1,0 +1,191 @@
+<!-- Casinha por dentro: Sala, retrato, postais e o canto do Escritório.
+     Pixel art provisória: cada <rect> é um bloco de cor. x e y são a posição; width e height, o tamanho.
+     Este arquivo é inserido na página por js/cenas.js. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="casa-cena" viewBox="0 0 320 180" aria-labelledby="casa-cena-titulo" shape-rendering="crispEdges"><title id="casa-cena-titulo">Dentro da Casinha: uma sala com janela, sofá e um gato dormindo; na parede, o retrato de Quem sou eu, as fotos de Quem cultiva o Sítio e cartões postais com meus perfis; no canto, o Escritório, com mesa, computador, abajur e uma xícara de café.</title>
+<rect x="0" y="0" width="320" height="140" fill="#f0d9b0"/>
+<rect x="0" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="16" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="32" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="48" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="64" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="80" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="96" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="112" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="128" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="144" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="160" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="176" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="192" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="208" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="224" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="240" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="256" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="272" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="288" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="304" y="0" width="8" height="140" fill="#ecd3a6"/>
+<rect x="0" y="132" width="320" height="8" fill="#c9a06a"/>
+<rect x="0" y="140" width="320" height="40" fill="#b98a5c"/>
+<rect x="0" y="148" width="320" height="1" fill="#a07444"/>
+<rect x="0" y="158" width="320" height="1" fill="#a07444"/>
+<rect x="0" y="168" width="320" height="1" fill="#a07444"/>
+<rect x="10" y="140" width="1" height="40" fill="#a07444"/>
+<rect x="56" y="140" width="1" height="40" fill="#a07444"/>
+<rect x="102" y="140" width="1" height="40" fill="#a07444"/>
+<rect x="148" y="140" width="1" height="40" fill="#a07444"/>
+<rect x="194" y="140" width="1" height="40" fill="#a07444"/>
+<rect x="240" y="140" width="1" height="40" fill="#a07444"/>
+<rect x="286" y="140" width="1" height="40" fill="#a07444"/>
+<rect x="14" y="28" width="64" height="50" fill="#6c5139"/>
+<rect x="18" y="32" width="56" height="42" fill="#bfe0db"/>
+<rect x="18" y="58" width="56" height="16" fill="#8fb36a"/>
+<rect x="30" y="44" width="14" height="16" fill="#4f8a4c"/>
+<rect x="35" y="58" width="4" height="8" fill="#7a5236"/>
+<rect x="46" y="32" width="2" height="42" fill="#6c5139"/>
+<rect x="18" y="52" width="56" height="2" fill="#6c5139"/>
+<rect x="10" y="24" width="14" height="62" fill="#c0453a"/>
+<rect x="70" y="24" width="14" height="62" fill="#c0453a"/>
+<rect x="8" y="22" width="80" height="4" fill="#7a5236"/>
+<rect x="14" y="104" width="92" height="28" fill="#8a4466"/>
+<rect x="14" y="98" width="92" height="12" fill="#9d5577"/>
+<rect x="10" y="104" width="10" height="30" fill="#7a3a5a"/>
+<rect x="100" y="104" width="10" height="30" fill="#7a3a5a"/>
+<rect x="22" y="100" width="22" height="12" fill="#e8c289"/>
+<rect x="76" y="100" width="22" height="12" fill="#e8c289"/>
+<rect x="18" y="132" width="6" height="6" fill="#5a3a2a"/>
+<rect x="96" y="132" width="6" height="6" fill="#5a3a2a"/>
+<g class="casa-gato">
+<rect x="52" y="96" width="22" height="9" fill="#7a6a5c"/>
+<rect x="70" y="90" width="9" height="9" fill="#7a6a5c"/>
+<rect x="70" y="88" width="2" height="3" fill="#7a6a5c"/>
+<rect x="77" y="88" width="2" height="3" fill="#7a6a5c"/>
+<rect x="72" y="94" width="4" height="1" fill="#3a2f28"/>
+<rect x="56" y="99" width="14" height="2" fill="#8f7f70"/>
+</g>
+<g class="casa-rabo">
+<rect x="44" y="98" width="9" height="3" fill="#7a6a5c"/>
+<rect x="42" y="94" width="3" height="6" fill="#7a6a5c"/>
+</g>
+<rect x="30" y="146" width="96" height="10" fill="#4f8fa8"/>
+<rect x="34" y="148" width="4" height="6" fill="#e8c289"/>
+<rect x="44" y="148" width="4" height="6" fill="#e8c289"/>
+<rect x="54" y="148" width="4" height="6" fill="#e8c289"/>
+<rect x="64" y="148" width="4" height="6" fill="#e8c289"/>
+<rect x="74" y="148" width="4" height="6" fill="#e8c289"/>
+<rect x="84" y="148" width="4" height="6" fill="#e8c289"/>
+<rect x="94" y="148" width="4" height="6" fill="#e8c289"/>
+<rect x="104" y="148" width="4" height="6" fill="#e8c289"/>
+<rect x="114" y="148" width="4" height="6" fill="#e8c289"/>
+<rect x="116" y="114" width="14" height="18" fill="#b96f64"/>
+<rect x="118" y="92" width="4" height="22" fill="#4f8a4c"/>
+<rect x="112" y="98" width="10" height="6" fill="#5f9a5a"/>
+<rect x="122" y="92" width="10" height="6" fill="#6fa070"/>
+<rect x="114" y="88" width="8" height="5" fill="#5f9a5a"/>
+<a href="#sobre" class="casa-alvo" aria-label="Quem sou eu">
+<g>
+<rect x="98" y="26" width="32" height="38" fill="#9a6b45"/>
+<rect x="101" y="29" width="26" height="32" fill="#e8d6b0"/>
+<rect x="108" y="34" width="12" height="12" fill="#a87a52"/>
+<rect x="106" y="32" width="16" height="6" fill="#3a2e28"/>
+<rect x="105" y="46" width="18" height="13" fill="#5f9f76"/>
+<rect x="90" y="66" width="48" height="9" fill="#6c5139"/>
+<text x="114" y="73" text-anchor="middle" font-size="6" font-family="sans-serif" font-weight="700" fill="#fff4d6">Quem sou eu</text>
+</g>
+</a>
+<a href="#trabalhadores" class="casa-alvo" aria-label="Quem cultiva o Sítio">
+<g>
+<rect x="140" y="30" width="13" height="13" fill="#fffaf0"/>
+<rect x="142" y="32" width="9" height="9" fill="#e0705f"/>
+<rect x="145" y="34" width="3" height="3" fill="#f0d9b0"/>
+<rect x="156" y="26" width="13" height="13" fill="#fffaf0"/>
+<rect x="158" y="28" width="9" height="9" fill="#86a63b"/>
+<rect x="161" y="30" width="3" height="3" fill="#f0d9b0"/>
+<rect x="172" y="32" width="13" height="13" fill="#fffaf0"/>
+<rect x="174" y="34" width="9" height="9" fill="#4f8fa8"/>
+<rect x="177" y="36" width="3" height="3" fill="#f0d9b0"/>
+<rect x="148" y="46" width="13" height="13" fill="#fffaf0"/>
+<rect x="150" y="48" width="9" height="9" fill="#e8c289"/>
+<rect x="153" y="50" width="3" height="3" fill="#f0d9b0"/>
+<rect x="164" y="44" width="13" height="13" fill="#fffaf0"/>
+<rect x="166" y="46" width="9" height="9" fill="#b664cd"/>
+<rect x="169" y="48" width="3" height="3" fill="#f0d9b0"/>
+<rect x="138" y="62" width="50" height="9" fill="#6c5139"/>
+<text x="163" y="69" text-anchor="middle" font-size="6" font-family="sans-serif" font-weight="700" fill="#fff4d6">Quem cultiva</text>
+</g>
+</a>
+<a href="#conexoes" class="casa-alvo" aria-label="Rede de Conexões: meus perfis">
+<g>
+<rect x="140" y="82" width="52" height="1" fill="#7a5236"/>
+<g class="postal" style="animation-delay:0.0s">
+<rect x="142" y="83" width="10" height="8" fill="#fffaf0"/>
+<rect x="143" y="84" width="8" height="3" fill="#c0453a"/>
+<rect x="146" y="81" width="2" height="3" fill="#c9a06a"/>
+</g>
+<g class="postal" style="animation-delay:0.5s">
+<rect x="154" y="83" width="10" height="8" fill="#fffaf0"/>
+<rect x="155" y="84" width="8" height="3" fill="#4f8fa8"/>
+<rect x="158" y="81" width="2" height="3" fill="#c9a06a"/>
+</g>
+<g class="postal" style="animation-delay:1.0s">
+<rect x="166" y="83" width="10" height="8" fill="#fffaf0"/>
+<rect x="167" y="84" width="8" height="3" fill="#e8c289"/>
+<rect x="170" y="81" width="2" height="3" fill="#c9a06a"/>
+</g>
+<g class="postal" style="animation-delay:1.5s">
+<rect x="178" y="83" width="10" height="8" fill="#fffaf0"/>
+<rect x="179" y="84" width="8" height="3" fill="#6f9e55"/>
+<rect x="182" y="81" width="2" height="3" fill="#c9a06a"/>
+</g>
+<rect x="140" y="94" width="52" height="9" fill="#6c5139"/>
+<text x="166" y="101" text-anchor="middle" font-size="6" font-family="sans-serif" font-weight="700" fill="#fff4d6">Meus perfis</text>
+</g>
+</a>
+<a href="#escritorio" class="casa-alvo" aria-label="Entrar no Escritório">
+<g>
+<rect x="204" y="96" width="104" height="6" fill="#7a5236"/>
+<rect x="204" y="96" width="104" height="2" fill="#9a7652"/>
+<rect x="208" y="102" width="5" height="38" fill="#6c5139"/>
+<rect x="298" y="102" width="5" height="38" fill="#6c5139"/>
+<rect x="260" y="102" width="38" height="26" fill="#8a6a4c"/>
+<rect x="264" y="108" width="30" height="2" fill="#6c5139"/>
+<rect x="264" y="118" width="30" height="2" fill="#6c5139"/>
+<rect x="222" y="62" width="46" height="32" fill="#3a3f4a"/>
+<rect x="225" y="65" width="40" height="26" fill="#8fae66"/>
+<g class="tela">
+<rect x="229" y="69" width="8" height="5" fill="#d6a66a"/>
+<rect x="244" y="72" width="6" height="6" fill="#a85e4d"/>
+<rect x="255" y="68" width="6" height="4" fill="#fff1c9"/>
+<rect x="232" y="80" width="26" height="2" fill="#e1bf81"/>
+<rect x="244" y="66" width="2" height="24" fill="#e1bf81"/>
+</g>
+<rect class="cursor" x="252" y="84" width="2" height="4" fill="#ffffff"/>
+<rect x="240" y="94" width="10" height="3" fill="#3a3f4a"/>
+<rect x="228" y="98" width="30" height="3" fill="#c9c4b4"/>
+<rect x="282" y="74" width="3" height="22" fill="#3a3f4a"/>
+<rect x="276" y="70" width="14" height="6" fill="#e0a03a"/>
+<g class="casa-abajur">
+<polygon points="270,76 296,76 300,100 266,100" fill="#f8da8e" opacity=".35"/>
+</g>
+<rect x="206" y="88" width="12" height="8" fill="#f3ead6"/>
+<rect x="218" y="90" width="3" height="4" fill="#f3ead6"/>
+<rect x="207" y="88" width="10" height="2" fill="#6b3f22"/>
+<rect class="vapor v0" x="209" y="82" width="2" height="3" fill="#ffffff"/>
+<rect class="vapor v1" x="213" y="82" width="2" height="3" fill="#ffffff"/>
+<rect x="286" y="86" width="14" height="10" fill="#fffaf0"/>
+<rect x="288" y="88" width="10" height="1" fill="#c9b48a"/>
+<rect x="288" y="91" width="8" height="1" fill="#c9b48a"/>
+<rect x="230" y="112" width="22" height="22" fill="#4f8fa8"/>
+<rect x="232" y="104" width="18" height="10" fill="#5a9bb5"/>
+<rect x="238" y="134" width="4" height="6" fill="#3a3f4a"/>
+<rect x="230" y="140" width="20" height="3" fill="#3a3f4a"/>
+<rect x="222" y="150" width="64" height="9" fill="#6c5139"/>
+<text x="254" y="157.5" text-anchor="middle" font-size="7" font-family="sans-serif" font-weight="700" fill="#fff4d6">Escritório</text>
+</g>
+</a>
+<rect x="196" y="20" width="22" height="22" fill="#fffaf0"/>
+<rect x="194" y="18" width="26" height="2" fill="#6c5139"/>
+<rect x="194" y="42" width="26" height="2" fill="#6c5139"/>
+<rect x="194" y="18" width="2" height="26" fill="#6c5139"/>
+<rect x="218" y="18" width="2" height="26" fill="#6c5139"/>
+<rect x="206" y="22" width="2" height="10" fill="#3a2f28"/>
+<rect class="ponteiro" x="206" y="30" width="8" height="2" fill="#c0453a"/>
+</svg>

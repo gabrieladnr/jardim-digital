@@ -3,18 +3,20 @@
 Instruções para agentes de código (Codex, Claude Code e outros) que trabalham neste repositório. Escreva commits, pull requests e comentários em português do Brasil, com linguagem simples.
 
 ## O que é
-Jardim digital e portfólio de Gabriela Delamare. É um site estático em HTML, CSS e JavaScript, sem framework. O repositório é privado e a publicação no GitHub Pages está suspensa: não crie nem ative fluxos de publicação sem uma issue aprovada. A tela inicial é um mapa em pixel art (SVG) que muda conforme o bioma (Caatinga, Cerrado, Mata Atlântica) e o modo (Diurno/Noturno). O Quintal da Matilde é um jogo em Canvas (Banho de Mangueira).
+Jardim digital e portfólio de Gabriela Delamare. É um site estático em HTML, CSS e JavaScript, sem framework e sem etapa de build. O repositório é privado e a publicação no GitHub Pages está suspensa: não crie nem ative fluxos de publicação sem uma issue aprovada. A tela inicial é um mapa em pixel art (SVG) que muda conforme o bioma (Caatinga, Cerrado, Mata Atlântica) e o modo (Diurno/Noturno). O Quintal da Matilde é um jogo em Canvas (Banho de Mangueira). A migração para Astro está planejada.
 
 ## Estrutura
-- `index.html`: hoje o site inteiro (HTML, CSS e JS) está neste arquivo.
-- `scripts/verificar_site.py`: verificação de ids, links internos e segredos. Roda também no GitHub Actions (`.github/workflows/verificar-site.yml`).
+Leia o `ARQUITETURA.md` antes de mexer no código. Em resumo:
+- `index.html`: conteúdo. Cada lugar é um `<section class="card">`.
+- `css/main.css`: importa os arquivos de `css/base`, `css/layout`, `css/componentes`, `css/lugares` e `css/temas` **na ordem da cascata**. Não reordene os `@import` sem testar o visual.
+- `js/main.js`: ponto de partida (módulo ES). Carrega as cenas (`js/cenas.js`) e chama, em ordem, a função `iniciar…()` exportada por cada módulo.
+- `js/dados/`: dados puros (espécies). `js/lugares/`, `js/mapa/`, `js/jogo/`, `js/tema/`, `js/layout/`: comportamento.
+- `assets/cenas/*.svg`: desenhos grandes, inseridos inline por `js/cenas.js` no lugar de `<div class="cena" data-cena="…">`.
+- `scripts/verificar_site.py`: verificação automática. Roda também no GitHub Actions (`.github/workflows/verificar-site.yml`).
 - `BACKLOG.md`, `backlog/entregas.json` e `scripts/preparar_issues.py`: entregas planejadas e a automação que as transforma em issues.
-- `.github/ISSUE_TEMPLATE/`: modelos de tarefa e problema.
-- `CHANGELOG.md`: mudanças por versão.
-- A divisão em `css/`, `js/` e `assets/` está planejada, mas só deve ser feita numa tarefa própria, aprovada pela dona do projeto.
 
 ## Rodar localmente
-Não há build. Sirva a pasta e abra no navegador:
+Não há build, mas os módulos exigem um servidor (não funciona com `file://`):
 
 ```
 python -m http.server 8000
@@ -24,13 +26,21 @@ Depois abra http://localhost:8000.
 
 ## Regras que não podem quebrar
 - **Âncoras:** cada lugar é uma `<section class="card" data-area="…" id="…">`. Os ids são âncoras públicas, ligadas às notas do Obsidian (propriedade `ancora`). Não renomeie nem apague um id. Se precisar mudar, deixe `<span class="ancora-antiga" id="id-antigo"></span>` no novo lugar.
+- **Ids únicos na página inteira:** as cenas SVG entram na mesma página que o `index.html`, então um id usado numa cena não pode existir em outro lugar.
 - **Lugares dentro de lugares:** ficam em `<div class="subplace" id="…">` dentro da seção principal.
-- **Tema:** `data-mode` (day/night), `data-mode-pref` (system/day/night) e `data-biome` ficam no `<html>`. O script no `<head>` aplica o tema antes da pintura e não deve ser movido para o fim da página.
+- **Tema:** `data-mode` (day/night), `data-mode-pref` (system/day/night) e `data-biome` ficam no `<html>`. O script inline no `<head>` aplica o tema antes da pintura e não deve sair de lá nem virar módulo.
+- **Módulos:** todo arquivo novo em `js/` exporta uma função `iniciar…()`, chamada pelo `js/main.js`. Nada de variáveis globais (`window.algo`). Partes do site conversam por eventos (`sitio-ambiente`, `sitio-ficha`) ou por `import`.
 - **Mapa:** o SVG tem `viewBox="0 0 900 650"` e usa `shape-rendering="crispEdges"`. As placas são links HTML posicionados em porcentagem.
 - **Jogo:** os bichos só se observam e se afastam quando a água chega perto. Nunca são alvo do jogo.
 - **Escritório:** o `#escritorio`, dentro da Casinha, é um lugar de redirecionamento de links. Não guarde nele planejamento interno, custos nem dados pessoais.
 - **Privacidade:** não adicione dados pessoais, rascunhos, chaves ou localização precisa de espécies ameaçadas.
-- **Sem dependências novas** (bibliotecas, CDNs, fontes externas, rastreadores) sem aprovação.
+- **Sem dependências novas** (bibliotecas, CDNs, fontes externas, rastreadores, etapa de build) sem aprovação.
+
+## Código educativo
+- Todo arquivo começa com um comentário que diz o que ele faz e por quê.
+- Funções importantes têm uma linha de comentário (`/** … */`) acima delas. Explique o porquê, não repita o que o código já diz.
+- Conceitos novos (um padrão, uma API do navegador) ganham uma explicação curta no `ARQUITETURA.md`.
+- Formate com o Prettier (`.prettierrc.json`): `npx prettier --write "js/**/*.js" "css/**/*.css"`.
 
 ## Acessibilidade (meta WCAG 2.2 AA)
 - Tudo o que é clicável funciona por teclado e tem foco visível.
@@ -40,8 +50,8 @@ Depois abra http://localhost:8000.
 - Um único `<h1>`, sem pular níveis de título. Use `lang="pt-BR"`.
 
 ## Verificações antes de abrir um pull request
-1. `python scripts/verificar_site.py` termina sem problemas (ids repetidos, links internos sem destino, segredos).
-2. A página abre sem erros no console.
+1. `python scripts/verificar_site.py` termina sem problemas (ids repetidos, links internos sem destino, arquivos que faltam, segredos).
+2. A página abre, pelo servidor local, sem erros no console.
 3. O site foi conferido nos três biomas, nos dois modos e em telas de 360 px, 768 px e 1280 px.
 4. Navegação por teclado no mapa, no menu e no jogo.
 5. A verificação do GitHub Actions precisa passar no pull request.
@@ -56,5 +66,6 @@ Depois abra http://localhost:8000.
 ## Code Review Rules
 - Aponte qualquer id removido ou renomeado sem âncora antiga.
 - Aponte quedas de acessibilidade: foco, contraste, texto alternativo, movimento sem `prefers-reduced-motion`.
-- Aponte dependências externas novas e dados pessoais.
+- Aponte dependências externas novas, variáveis globais e dados pessoais.
+- Aponte arquivos novos sem comentário de cabeçalho e `@import` fora de ordem no `css/main.css`.
 - Aponte mudanças que fogem do escopo da issue.

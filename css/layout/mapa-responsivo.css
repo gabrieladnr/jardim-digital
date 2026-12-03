@@ -1,0 +1,108 @@
+/* ========================================================================
+   Mapa responsivo
+   ------------------------------------------------------------------------
+   O mapa ocupa o maior tamanho que cabe na tela; no celular em pé, ele se
+   arrasta para os lados.
+   ======================================================================== */
+/* ===== MAPA GRANDE E RESPONSIVO ===== */
+body:not(.in-place) main {
+  padding-top: 6px;
+  padding-bottom: 10px;
+  margin-left: 8px;
+  margin-right: 8px;
+  max-width: none;
+}
+@media (min-width: 1200px) {
+  body:not(.in-place) main {
+    margin-left: 8px;
+  }
+}
+.map-tela {
+  margin: 0 0 12px;
+  padding-top: 0;
+}
+body:not(.in-place) .map-tela {
+  min-height: 0;
+}
+/* Telas médias e grandes: o mapa inteiro cabe na tela, do maior tamanho possível */
+.map-tela .map-scroll {
+  width: min(100%, calc((100svh - var(--header-h) - 18px) * 900 / 650));
+}
+/* Telas largas e baixas (notebook deitado, celular na horizontal): usa a largura e rola na vertical */
+@media (min-width: 601px) and (max-height: 560px) {
+  .map-tela .map-scroll {
+    width: 100%;
+  }
+}
+/* Celular e tablet em pé: o mapa ocupa a altura da tela e se arrasta para os lados */
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1100px) {
+  body:not(.in-place) main {
+    margin: 0;
+    padding: 0 0 76px;
+  }
+  .map-tela .map-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+  }
+  .map-tela .map {
+    min-width: max(640px, calc((100svh - var(--header-h) - 80px) * 900 / 650));
+    border-width: 4px;
+    border-radius: 0;
+  }
+  .map .pin {
+    font-size: clamp(10px, 1.6vw, 13px);
+  }
+  .ambiente-topo {
+    display: none;
+  }
+  .site-side .ambiente-topo {
+    display: flex;
+  }
+}
+.map-tela {
+  position: relative;
+}
+.arraste-dica {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  display: inline-block;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  margin: 0;
+  z-index: 4;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fffaf0d9;
+  color: #4a3a2e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.arraste-dica.some {
+  opacity: 0;
+}
+.arraste-dica {
+  display: none;
+}
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1100px) {
+  .arraste-dica {
+    display: inline-block;
+  }
+}
+.site-side .ambiente-topo {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin: 10px 4px 4px;
+}
+.site-side .ambiente-topo .rotulo {
+  position: static;
+  clip-path: none;
+  width: auto;
+  height: auto;
+}

@@ -4,8 +4,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+### Mudado
+- O código saiu do arquivo único e foi organizado em pastas: `css/` (25 arquivos por assunto, importados em ordem por `css/main.css`), `js/` (módulos ES com ponto de partida em `js/main.js`), `js/dados/especies.js` e `assets/cenas/` (mapa, Estufa, Casinha, Toca e Mural em SVG). O site continua com a mesma aparência e o mesmo comportamento.
+- O site agora precisa ser aberto por um servidor local (veja o README).
+- Código formatado com o Prettier e comentado para estudo; novo guia `ARQUITETURA.md`.
+- `scripts/verificar_site.py` passou a conferir também as cenas SVG e os arquivos pedidos pelo HTML e pelo CSS.
+
 ### Adicionado
 - Estrutura do repositório: README, AGENTS.md, CHANGELOG, modelos de issue, verificação automática do site e automação para criar as issues do backlog.
+- `.editorconfig`, `.gitattributes` e `.prettierrc.json` para manter o estilo do código.
 
 ## 0.1.0 · 2026-12-03
 

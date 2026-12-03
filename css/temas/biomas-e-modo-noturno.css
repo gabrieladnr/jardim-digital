@@ -1,0 +1,165 @@
+/* ========================================================================
+   Biomas e modo noturno
+   ------------------------------------------------------------------------
+   Variáveis de cor de cada bioma (atributo data-biome no <html>) e as cores do
+   modo noturno (data-mode="night").
+   ======================================================================== */
+:root {
+  --garden-ground: #88aa68;
+  --garden-foliage: #547e46;
+  --garden-accent: #6a8756;
+  --garden-panel: #eef3e4;
+  --garden-sky: #d4ece5;
+  --garden-sun: #f8df90;
+}
+:root[data-biome='caatinga'] {
+  --garden-ground: #c2a16a;
+  --garden-foliage: #627947;
+  --garden-accent: #98602f;
+  --garden-panel: #f6e9ce;
+  --garden-sky: #f7e4c2;
+  --garden-sun: #f0c366;
+}
+:root[data-biome='cerrado'] {
+  --garden-ground: #a7a260;
+  --garden-foliage: #6d813e;
+  --garden-accent: #80642d;
+  --garden-panel: #f4edd2;
+  --garden-sky: #e6e9cf;
+  --garden-sun: #f3ce78;
+}
+.ambiente {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--garden-accent);
+  border-left: 5px solid var(--garden-accent);
+  background: var(--garden-panel);
+  border-radius: 10px;
+}
+.ambiente-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 15px;
+}
+.ambiente-controles label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.ambiente-controles select,
+.agenda-controles button {
+  min-height: 42px;
+  padding: 5px 10px;
+  border: 1px solid var(--garden-accent);
+  border-radius: 6px;
+  background: #fffdf6;
+  color: #382b22;
+  font: inherit;
+}
+.ambiente p {
+  margin: 8px 0 0;
+  font-size: 0.92rem;
+}
+.estacao-agora {
+  font-weight: 800;
+}
+.map svg > rect:first-child {
+  fill: var(--garden-ground);
+}
+.map svg [fill='#8fae66'],
+.map svg [fill='#a6bf78'] {
+  fill: var(--garden-ground);
+}
+.map svg [fill='#4f7d47'],
+.map svg [fill='#6f8f4e'],
+.map svg [fill='#6b8e4e'] {
+  fill: var(--garden-foliage);
+}
+:root[data-mode='night'] {
+  color-scheme: dark;
+  --ink: #f2ead7;
+  --green: #b8d5a5;
+  --garden-panel: #25362e;
+  --garden-sky: #202e4a;
+  --garden-sun: #e5e6d0;
+}
+:root[data-mode='night'] body {
+  background: #151e1a;
+  color: #f2ead7;
+}
+:root[data-mode='night']
+  :is(
+    .site-header,
+    .site-side,
+    .site-bottom,
+    .hero-chip,
+    .btn,
+    .card,
+    .garden-note,
+    .manifesto,
+    .home-dashboard,
+    .home-links a,
+    .start-grid a,
+    .found-panel,
+    .how,
+    #found-list li,
+    .found-toast
+  ) {
+  background: #25362e;
+  color: #f2ead7;
+  border-color: #657c68;
+}
+:root[data-mode='night']
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    small,
+    a,
+    .hero .tagline,
+    .place-subtitle,
+    .start-grid b,
+    .start-grid span,
+    .side-title,
+    .how summary
+  ) {
+  color: #d8eacb;
+}
+:root[data-mode='night'] :is(button, input, select, textarea) {
+  background: #34483d;
+  color: #f7f0df;
+  border-color: #71876f;
+}
+:root[data-mode='night'] #toggle-menu {
+  background: #34483d;
+  color: #f7f0df;
+  border-color: #71876f;
+}
+:root[data-mode='night'] input::placeholder {
+  color: #d2ddcb;
+  opacity: 1;
+}
+:root[data-mode='night']
+  :is(.site-side a[aria-current], .site-bottom a[aria-current], button:hover, .btn:hover) {
+  background: #3d5645;
+  color: #f7f0df;
+}
+:root[data-mode='night'] .space-table :is(th, td) {
+  background: #25362e;
+  color: #f2ead7;
+  border-color: #657c68;
+}
+:root[data-mode='night'] .map svg {
+  filter: brightness(0.59) saturate(0.82);
+}
+:root[data-mode='night'] .map .pin {
+  background: #30433a;
+  color: #fff5dc;
+  border-color: #77876c;
+}
+:root[data-mode='night'] .map .pin:is(:hover, [aria-current]) {
+  background: #485d4c;
+}

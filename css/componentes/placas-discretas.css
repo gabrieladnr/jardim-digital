@@ -1,0 +1,46 @@
+/* ========================================================================
+   Placas discretas
+   ------------------------------------------------------------------------
+   Plaquinhas de madeira, menores e integradas ao desenho.
+   ======================================================================== */
+/* ===== PLACAS DISCRETAS, COMO PLAQUINHAS DO SÍTIO ===== */
+.map .pin {
+  min-height: 0;
+  background: #fffaecc7;
+  border: 1px solid #5a3f2d55;
+  border-left: 3px solid var(--place-color, #7b895d);
+  box-shadow: 0 1px 2px #2a1a0a40;
+  color: #4a3a2e;
+  font-weight: 700;
+  border-radius: 3px;
+  padding: 2px 7px;
+  font-size: clamp(9px, 0.85vw, 13.5px);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+.map .pin:hover,
+.map .pin:focus-visible,
+.map .pin[aria-current] {
+  background: #fffaf0;
+  border-color: var(--place-color);
+  outline: none;
+  box-shadow: 0 2px 6px #2a1a0a55;
+}
+.map .pin.em-breve {
+  border-style: dashed;
+  border-left-style: solid;
+  color: #6a5a4a;
+  font-style: italic;
+}
+:root[data-mode='night'] .map .pin {
+  background: #1e2a24c7;
+  color: #efe6d2;
+  border-color: #c8dcbe44;
+  border-left-color: var(--place-color);
+}
+:root[data-mode='night'] .map .pin:is(:hover, :focus-visible, [aria-current]) {
+  background: #2b3b33;
+}
+:root[data-mode='night'] .map .pin.em-breve {
+  color: #d6ccb8;
+}

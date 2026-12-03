@@ -1,0 +1,40 @@
+/* ========================================================================
+   ÍNDICE DO CSS
+   ------------------------------------------------------------------------
+   O CSS aplica as regras em cascata: quando duas regras empatam, vale a
+   que vem depois. Por isso a ordem abaixo importa e repete a ordem em que
+   os estilos foram escritos. As pastas só agrupam por assunto:
+     base/        tags HTML e fontes
+     layout/      estrutura da página, menu, tela inicial
+     componentes/ peças que se repetem (placas, fichas, cores dos cantos)
+     lugares/     o visual de cada lugar do Sítio
+     temas/       biomas e modo noturno
+   Para mudar uma regra, procure o arquivo pelo assunto. Para criar um
+   arquivo novo, acrescente uma linha @import no ponto certo da ordem.
+   ======================================================================== */
+
+@import url('base/elementos.css'); /* Elementos básicos */
+@import url('layout/inicio-e-guia.css'); /* Página inicial e Guia dos lugares */
+@import url('layout/estrutura.css'); /* Estrutura da página */
+@import url('componentes/cores-dos-cantos.css'); /* Cores dos cantos */
+@import url('componentes/placas.css'); /* Placas do mapa */
+@import url('layout/navegacao.css'); /* Navegação e usabilidade */
+@import url('base/fontes.css'); /* Fontes */
+@import url('componentes/mapa-moldura.css'); /* Moldura do mapa */
+@import url('layout/inicio-cartoes.css'); /* Cartões da entrada */
+@import url('lugares/banho-de-mangueira.css'); /* Banho de Mangueira */
+@import url('temas/biomas-e-modo-noturno.css'); /* Biomas e modo noturno */
+@import url('lugares/agenda.css'); /* Agenda do Sítio */
+@import url('componentes/especies-e-fichas.css'); /* Espécies e fichas */
+@import url('lugares/apiario.css'); /* Apiário */
+@import url('lugares/poleiro-no-mapa.css'); /* Poleiro no mapa */
+@import url('layout/cantos-trilha-menu.css'); /* Cantos, trilha e menu */
+@import url('layout/tela-inicial.css'); /* Tela inicial */
+@import url('layout/mapa-responsivo.css'); /* Mapa responsivo */
+@import url('componentes/placas-discretas.css'); /* Placas discretas */
+@import url('lugares/toca-da-matilde.css'); /* A toca da Matilde */
+@import url('lugares/poleiro-corujas.css'); /* Corujas do Poleiro */
+@import url('lugares/estufa.css'); /* Estufa por dentro */
+@import url('lugares/casinha-e-mural.css'); /* Casinha e Mural */
+@import url('lugares/quintal.css'); /* Quintal da Matilde */
+@import url('temas/modo.css'); /* Modo Sistema, Diurno e Noturno */

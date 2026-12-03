@@ -1,0 +1,12 @@
+{
+  // Extensões que o VS Code sugere ao abrir este projeto.
+  // Veja o README e o ARQUITETURA.md para saber para que serve cada uma.
+  "recommendations": [
+    "ritwickdey.liveserver",
+    "esbenp.prettier-vscode",
+    "editorconfig.editorconfig",
+    "github.vscode-pull-request-github",
+    "deque-systems.vscode-axe-linter",
+    "ms-python.python"
+  ]
+}

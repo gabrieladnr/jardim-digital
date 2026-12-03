@@ -1,0 +1,40 @@
+/* ========================================================================
+   Quintal da Matilde
+   ------------------------------------------------------------------------
+   Botão que começa o jogo e destaque da mangueira no mapa.
+   ======================================================================== */
+/* ===== QUINTAL = BANHO DE MANGUEIRA ===== */
+.comecar-jogo {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 3;
+  padding: 6px 12px;
+  min-height: 36px;
+  border-radius: 999px;
+  background: #fffaf0e6;
+  color: #25607f;
+  border: 1.5px solid #337eaa;
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+.comecar-jogo[hidden] {
+  display: none;
+}
+:root[data-mode='night'] .comecar-jogo {
+  background: #1e2a24e6;
+  color: #cfe8f5;
+  border-color: #6fb3d6;
+}
+
+.map svg a.mangueira-link {
+  cursor: pointer;
+}
+.map svg a.mangueira-link:is(:hover, :focus-visible) > g {
+  filter: drop-shadow(0 0 3px #fff7c2) brightness(1.08);
+}
+.map svg a.mangueira-link:focus-visible {
+  outline: none;
+}

@@ -1,0 +1,112 @@
+/* ========================================================================
+   Página inicial e Guia dos lugares
+   ------------------------------------------------------------------------
+   Ajustes das placas em telas pequenas, painel de entrada e cartões do Guia.
+   ======================================================================== */
+.map .pin {
+  font-size: clamp(8px, 1.35vw, 12px);
+  padding: 4px 5px;
+  max-width: 24%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+@media (max-width: 600px) {
+  .map {
+    min-width: 700px;
+  }
+  .map-scroll {
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .map .pin {
+    font-size: 11px;
+  }
+}
+.map .pin {
+  font-size: clamp(8px, 1.35vw, 12px);
+  padding: 4px 5px;
+  max-width: 24%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+@media (max-width: 600px) {
+  .map {
+    min-width: 700px;
+  }
+  .map-scroll {
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .map .pin {
+    font-size: 11px;
+  }
+}
+.home-dashboard {
+  padding: 16px;
+  background: #e4ecd0;
+  border: 2px solid #8a9f69;
+  border-radius: 8px;
+  margin: 18px 0;
+}
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.home-links a {
+  flex: 1;
+  min-width: 180px;
+  background: #fff8e7;
+  padding: 14px;
+  border: 1px solid #a69977;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.home-links span {
+  display: block;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+.map .pin {
+  font-size: clamp(8px, 1.35vw, 12px);
+  padding: 4px 5px;
+  max-width: 24%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+@media (max-width: 600px) {
+  .map {
+    min-width: 700px;
+  }
+  .map-scroll {
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .map .pin {
+    font-size: 11px;
+  }
+}
+.site-guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.site-guide article {
+  padding: 14px;
+  border: 1px solid #ccb98e;
+  border-radius: 6px;
+  background: #f8efd9;
+}
+.site-guide h3 {
+  margin: 0 0 8px;
+}
+.site-guide p {
+  font-size: 0.92rem;
+}
+.place-subtitle {
+  color: #4d6a43;
+  margin-top: 8px;
+}

@@ -1,0 +1,265 @@
+/* ========================================================================
+   Espécies e fichas
+   ------------------------------------------------------------------------
+   Marcadores de espécies no mapa (desenhados só com CSS), catálogo do bioma e
+   janela da ficha.
+   ======================================================================== */
+.map .especie-marca {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 3px;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  filter: drop-shadow(1px 2px 0 #24372785);
+}
+.map .especie-marca:hover,
+.map .especie-marca:focus-visible {
+  background: #fffbdfaa;
+  outline: 2px solid #283d30;
+  outline-offset: 2px;
+}
+.especie-figura {
+  display: block;
+  width: 34px;
+  height: 34px;
+  position: relative;
+  pointer-events: none;
+}
+.especie-figura::before,
+.especie-figura::after {
+  content: '';
+  position: absolute;
+  display: block;
+}
+.especie-marca[data-tipo='orquidea'] .especie-figura::before {
+  inset: 2px 1px 6px;
+  background: var(--tinta-especie);
+  clip-path: polygon(
+    50% 0,
+    65% 21%,
+    94% 14%,
+    100% 39%,
+    77% 54%,
+    86% 78%,
+    63% 77%,
+    50% 100%,
+    37% 78%,
+    13% 77%,
+    23% 54%,
+    0 38%,
+    6% 14%,
+    35% 21%
+  );
+}
+.especie-marca[data-tipo='orquidea'] .especie-figura::after {
+  inset: 11px 12px 14px;
+  background: #fff2bd;
+  border-radius: 50%;
+}
+.especie-marca[data-tipo='cacto'] .especie-figura::before {
+  inset: 5px 2px 1px;
+  background: var(--tinta-especie);
+  clip-path: polygon(
+    40% 0,
+    60% 0,
+    66% 11%,
+    66% 54%,
+    78% 54%,
+    78% 23%,
+    88% 16%,
+    100% 26%,
+    100% 60%,
+    91% 73%,
+    66% 73%,
+    66% 100%,
+    34% 100%,
+    34% 68%,
+    10% 68%,
+    0 56%,
+    0 32%,
+    10% 24%,
+    20% 31%,
+    20% 48%,
+    34% 48%,
+    34% 11%
+  );
+}
+.especie-marca[data-forma='redonda'] .especie-figura::before {
+  inset: 10px 3px 2px;
+  background: repeating-linear-gradient(90deg, var(--tinta-especie) 0 5px, #304f36 5px 7px);
+  border-radius: 50%;
+  clip-path: none;
+}
+.especie-marca[data-forma='redonda'] .especie-figura::after {
+  inset: 7px 10px 22px;
+  background: #e4776b;
+  border-radius: 50%;
+}
+.especie-marca[data-forma='pendente'] .especie-figura::before {
+  inset: 5px 0 3px;
+  background: #447655;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 15%,
+    80% 19%,
+    84% 71%,
+    70% 82%,
+    62% 39%,
+    51% 38%,
+    53% 72%,
+    45% 96%,
+    33% 96%,
+    34% 51%,
+    21% 53%,
+    21% 76%,
+    6% 73%,
+    7% 29%,
+    0 19%
+  );
+}
+.especie-marca[data-forma='pendente'] .especie-figura::after {
+  width: 8px;
+  height: 8px;
+  left: 11px;
+  bottom: 0;
+  background: var(--tinta-especie);
+  border-radius: 3px;
+  box-shadow:
+    -9px -5px var(--tinta-especie),
+    14px -5px var(--tinta-especie);
+}
+.especie-marca:is([data-tipo='florifera'], [data-tipo='frutifera']) .especie-figura {
+  background: linear-gradient(#795035, #795035) center bottom/6px 17px no-repeat;
+}
+.especie-marca:is([data-tipo='florifera'], [data-tipo='frutifera']) .especie-figura::before {
+  inset: 1px 0 9px;
+  background: var(--tinta-especie);
+  clip-path: polygon(
+    33% 0,
+    67% 0,
+    72% 19%,
+    92% 25%,
+    100% 61%,
+    85% 82%,
+    75% 92%,
+    25% 92%,
+    8% 77%,
+    0 57%,
+    10% 27%,
+    27% 21%
+  );
+}
+.especie-marca[data-tipo='frutifera'] .especie-figura::before {
+  background: #4c8051;
+}
+.especie-marca[data-tipo='frutifera'] .especie-figura::after {
+  width: 6px;
+  height: 6px;
+  top: 8px;
+  left: 8px;
+  border-radius: 50%;
+  background: var(--tinta-especie);
+  box-shadow:
+    12px -1px var(--tinta-especie),
+    7px 9px var(--tinta-especie),
+    16px 8px var(--tinta-especie);
+}
+.especie-marca[data-tipo='semente'] .especie-figura::before {
+  inset: 10px 5px 9px;
+  background: var(--tinta-especie);
+  border: 2px solid #e0b981;
+  border-radius: 65% 45% 65% 40%;
+  transform: rotate(-35deg);
+}
+.especie-marca[data-tipo='animal'] .especie-figura::before {
+  width: 6px;
+  height: 9px;
+  left: 9px;
+  top: 8px;
+  border-radius: 50%;
+  background: #543d26;
+  transform: rotate(-32deg);
+  box-shadow:
+    10px 11px #543d26,
+    3px -3px #543d26,
+    13px 8px #543d26;
+}
+.especie-marca[data-tipo='animal'][data-descoberta='true'] .especie-figura::after {
+  width: 10px;
+  height: 10px;
+  right: 1px;
+  top: 1px;
+  border-radius: 50%;
+  background: #f4c658;
+}
+#catalogo-bioma {
+  padding: 8px 14px 12px;
+  border: 1px solid var(--garden-accent);
+  border-radius: 10px;
+  background: var(--garden-panel);
+  margin: 14px 0;
+}
+#catalogo-bioma summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+#lista-especies-bioma {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 12px;
+}
+#lista-especies-bioma h3 {
+  font-size: 1rem;
+  margin: 8px 0;
+}
+#lista-especies-bioma ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#lista-especies-bioma button {
+  font: inherit;
+  text-align: left;
+  min-height: 38px;
+  margin-bottom: 4px;
+}
+#ficha-especie {
+  max-width: min(520px, calc(100vw - 28px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px;
+  background: #fff8e7;
+  color: #382b22;
+  border: 2px solid var(--garden-accent);
+  border-radius: 14px;
+}
+#ficha-especie::backdrop {
+  background: #111b15a6;
+}
+#ficha-especie h2 {
+  margin: 8px 0 4px;
+}
+#ficha-fechar {
+  float: right;
+}
+:root[data-mode='night'] #ficha-especie {
+  background: #25362e;
+  color: #f2ead7;
+}
+:root[data-mode='night'] .especie-marca[data-tipo='animal'] .especie-figura::before {
+  background: #f2ca8e;
+  box-shadow:
+    10px 11px #f2ca8e,
+    3px -3px #f2ca8e,
+    13px 8px #f2ca8e;
+}
+:root:not([data-biome='mata']) #harpia-mapa {
+  display: none;
+}

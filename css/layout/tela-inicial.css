@@ -1,0 +1,155 @@
+/* ========================================================================
+   Tela inicial
+   ------------------------------------------------------------------------
+   A primeira tela mostra só o mapa; o restante fica no Guia dos lugares.
+   ======================================================================== */
+/* ===== TELA INICIAL: o mapa ocupa a primeira tela ===== */
+.map-tela {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: -16px 0 24px;
+}
+body:not(.in-place) .map-tela {
+  min-height: calc(100svh - var(--header-h) - 20px);
+}
+.map-tela .map-scroll {
+  width: min(100%, calc((100svh - var(--header-h) - 96px) * 900 / 650));
+  margin: 0 auto;
+}
+.map-tela .legenda-mapa {
+  justify-content: center;
+  margin: 12px 0 4px;
+}
+.map-dica {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.map-dica a {
+  text-decoration: none;
+}
+body:not(.in-place) main {
+  max-width: min(1320px, 100%);
+}
+body:not(.in-place) main > :not(.map-tela) {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+body.in-place .map-tela .map-scroll {
+  width: min(100%, 940px);
+}
+body.in-place .map-dica {
+  display: none;
+}
+@media (max-width: 600px) {
+  .map-tela .map-scroll {
+    width: 100%;
+  }
+  body:not(.in-place) .map-tela {
+    min-height: auto;
+  }
+}
+@media (min-width: 1200px) {
+  body:not(.in-place) main {
+    margin-left: max(256px, calc((100vw - 1320px) / 2));
+  }
+}
+
+/* ===== TELA INICIAL SÓ COM O MAPA ===== */
+.ambiente-topo {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}
+.ambiente-topo label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.ambiente-topo select {
+  min-height: 38px;
+  padding: 4px 8px;
+  border: 1px solid #9a896c;
+  border-radius: 6px;
+  background: #fffdf6;
+  color: #382b22;
+  font: inherit;
+}
+:root[data-mode='night'] .ambiente-topo select {
+  background: #34483d;
+  color: #f7f0df;
+  border-color: #71876f;
+}
+@media (max-width: 900px) {
+  .ambiente-topo .rotulo {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+@media (max-width: 600px) {
+  .ambiente-topo {
+    order: 4;
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+  .ambiente-topo label {
+    flex: 1;
+  }
+  .ambiente-topo select {
+    width: 100%;
+  }
+}
+.map-tela {
+  margin: -16px 0 16px;
+}
+body:not(.in-place) .map-tela {
+  min-height: calc(100svh - var(--header-h) - 40px);
+}
+.map-tela .map-scroll {
+  width: min(100%, calc((100svh - var(--header-h) - 44px) * 900 / 650));
+}
+body:not(.in-place) main {
+  max-width: none;
+  margin-left: max(12px, calc((100vw - 1500px) / 2));
+  margin-right: max(12px, calc((100vw - 1500px) / 2));
+  padding-left: 8px;
+  padding-right: 8px;
+}
+@media (min-width: 1200px) {
+  body:not(.in-place) .site-side {
+    display: none;
+  }
+  body:not(.in-place) .site-side.open {
+    display: block;
+    top: calc(var(--header-h) + 8px);
+    bottom: 16px;
+    width: min(86vw, 320px);
+    left: 8px;
+    box-shadow: 0 12px 32px #0004;
+  }
+  body:not(.in-place) #toggle-menu {
+    display: inline-flex;
+  }
+}
+.map-tela {
+  justify-content: flex-start;
+  padding-top: 4px;
+}
+body:not(.in-place) footer {
+  display: none;
+}
+.map .pin {
+  font-size: clamp(9px, 1.05vw, 15px);
+}
+#guia .legenda-mapa {
+  justify-content: flex-start;
+}

@@ -1,0 +1,136 @@
+/* ========================================================================
+   Elementos básicos
+   ------------------------------------------------------------------------
+   Estilos das tags HTML (body, títulos, links, tabelas, botões) e das
+   primeiras regras do mapa e das placas. É a base sobre a qual os outros
+   arquivos escrevem por cima.
+   ======================================================================== */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7eed9;
+  color: #382b22;
+  font: 16px system-ui;
+}
+main {
+  max-width: 940px;
+  margin: auto;
+  padding: 28px 16px;
+}
+h1,
+h2 {
+  font-family: Georgia;
+  margin: 0.2em 0;
+}
+h1 {
+  font-size: clamp(2.3rem, 7vw, 4.4rem);
+  line-height: 1;
+}
+small {
+  font: bold 0.78rem monospace;
+  letter-spacing: 0.12em;
+  color: #4a6648;
+}
+header {
+  margin-bottom: 24px;
+}
+.map {
+  position: relative;
+  aspect-ratio: 900/650;
+  background: #89a85f;
+  border: 5px solid #604735;
+  border-radius: 8px;
+  box-shadow: 0 5px #bda47e;
+}
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  shape-rendering: crispEdges;
+}
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-decoration: none;
+  background: #fff1c9;
+  border: 2px solid #624735;
+  box-shadow: 0 3px #624735;
+  color: #382b22;
+  padding: 6px;
+  border-radius: 4px;
+  font: bold clamp(10px, 2vw, 15px) monospace;
+  white-space: nowrap;
+}
+.pin:hover,
+.pin[aria-current] {
+  background: #ffd375;
+}
+.pin:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.card {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border: 1px solid #cdb58f;
+  background: #fff8e7;
+  border-radius: 8px;
+}
+.hint {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+button {
+  font: inherit;
+  background: #d9eddb;
+  border: 1px solid #4a6648;
+  border-radius: 4px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+footer {
+  margin: 16px 0;
+  color: #4a6648;
+  font-size: 0.85rem;
+}
+a {
+  color: #36553b;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px;
+  border-bottom: 1px solid #d7c6a6;
+}
+summary {
+  cursor: pointer;
+  padding: 8px 0;
+}
+progress {
+  accent-color: #527d48;
+  height: 20px;
+}
+.garden-note {
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px dashed #8d9d70;
+  border-radius: 8px;
+  background: #f3f3df;
+}
+.garden-note h3 {
+  margin: 8px 0;
+}
+.garden-note time {
+  font-size: 0.85rem;
+}
