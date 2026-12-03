@@ -1,0 +1,55 @@
+/* ========================================================================
+   Pontos clicáveis do mapa: um padrão só
+   ------------------------------------------------------------------------
+   Placas, marcadores de espécies, a pena do Poleiro, a toca e a mangueira
+   seguem as mesmas duas regras:
+     - Mouse por cima (:hover): um brilho suave em volta do desenho, sem
+       caixa nem borda, para não esconder o mapa.
+     - Foco pelo teclado (:focus-visible): um contorno bem visível, porque
+       quem navega com Tab precisa saber exatamente onde está.
+   As placas têm só 17 a 20 px de altura. A WCAG 2.2 pede alvos de pelo
+   menos 24 px, então cada placa ganha uma área de toque invisível maior
+   (::after), sem mudar o desenho.
+   Este arquivo vem depois dos outros estilos do mapa para valer sobre eles.
+   ======================================================================== */
+
+.map {
+  --brilho-hover: drop-shadow(0 0 3px #fff7c2) drop-shadow(0 0 1px #fff7c2);
+  --contorno-foco: #283d30;
+}
+:root[data-mode='night'] .map {
+  --contorno-foco: #ffe5a3;
+}
+
+/* Mouse por cima: brilho, sem borda */
+.map .pin:hover,
+.map .especie-marca:hover,
+#poleiro-mapa:hover,
+.map svg a.mangueira-link:hover > g,
+#matilde-burrow:hover {
+  outline: none;
+  filter: var(--brilho-hover);
+}
+.map .especie-marca:hover,
+#poleiro-mapa:hover {
+  background: transparent;
+}
+
+/* Foco pelo teclado: contorno claro e igual para todos */
+.map .pin:focus-visible,
+.map .especie-marca:focus-visible,
+#poleiro-mapa:focus-visible,
+.map svg a.mangueira-link:focus-visible,
+#matilde-burrow:focus-visible,
+#matilde-read:focus-visible {
+  outline: 2px solid var(--contorno-foco);
+  outline-offset: 2px;
+  filter: var(--brilho-hover);
+}
+
+/* Área de toque de pelo menos 24 px nas placas (invisível) */
+.map .pin::after {
+  content: '';
+  position: absolute;
+  inset: -4px -2px;
+}
