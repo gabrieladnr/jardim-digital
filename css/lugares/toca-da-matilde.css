@@ -159,3 +159,39 @@
     transition: none !important;
   }
 }
+
+/* ===== A TOCA À NOITE =====
+   De dia, o véu (.toca-noite) e as estrelas ficam invisíveis. No modo
+   noturno, o céu escurece, as nuvens somem, aparecem a lua e as estrelas, e
+   a luz da lamparina fica mais forte: a toca vira o lugar mais iluminado. */
+.toca-cena .toca-noite,
+.toca-cena .toca-estrelas {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+:root[data-mode='night'] .toca-cena .toca-noite {
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+}
+:root[data-mode='night'] .toca-cena .toca-estrelas {
+  opacity: 1;
+}
+:root[data-mode='night'] .toca-cena .toca-nuvens {
+  opacity: 0;
+}
+:root[data-mode='night'] .toca-cena [fill='#cfe8e0'] {
+  fill: #2a3a5e;
+}
+:root[data-mode='night'] .toca-cena [fill='#bfe0db'] {
+  fill: #1f2c4a;
+}
+:root[data-mode='night'] .toca-cena .toca-luz {
+  mix-blend-mode: screen; /* "tela": a luz clareia o que está embaixo, como uma lâmpada */
+  filter: saturate(1.4);
+}
+@media (prefers-reduced-motion: reduce) {
+  .toca-cena .toca-noite,
+  .toca-cena .toca-estrelas {
+    transition: none;
+  }
+}
