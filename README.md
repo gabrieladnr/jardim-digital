@@ -6,23 +6,32 @@ Jardim digital e portfólio da Gabriela. A página inicial é um mapa em pixel a
 
 ## Abrir o site
 
-Abra `index.html` no navegador. Não há instalação nem etapa de compilação. Para testar como num servidor:
+O site usa módulos de JavaScript, e por isso precisa ser aberto por um servidor local. Com dois cliques no `index.html`, o mapa e o jogo não carregam. Escolha um dos jeitos:
 
-```
-python -m http.server 8000
-```
+- **VS Code:** instale a extensão Live Server, clique com o botão direito no `index.html` e escolha **Open with Live Server**.
+- **Terminal**, na pasta do projeto:
 
-Depois acesse http://localhost:8000.
+  ```
+  python -m http.server 8000
+  ```
 
-## Organização do repositório
+  Depois acesse http://localhost:8000.
+
+Não há instalação de pacotes nem etapa de compilação.
+
+## Organização
 
 | Caminho | O que é |
 |---|---|
-| `index.html` | O site inteiro: HTML, CSS e JavaScript |
+| `index.html` | O conteúdo de todos os lugares |
+| `css/` | O visual. `css/main.css` importa os outros arquivos na ordem certa |
+| `js/` | O comportamento. `js/main.js` é o ponto de partida |
+| `assets/cenas/` | Os desenhos em SVG: mapa, Estufa, Casinha, Toca e Mural |
+| `ARQUITETURA.md` | Guia do código: pastas, conceitos e tarefas comuns |
 | `AGENTS.md` | Regras para as IAs que trabalham no código (Codex e Claude) |
 | `CHANGELOG.md` | O que mudou em cada versão |
 | `BACKLOG.md` e `backlog/` | Entregas planejadas e o inventário da planilha de origem |
-| `scripts/verificar_site.py` | Confere ids repetidos, links internos e segredos colados por engano |
+| `scripts/verificar_site.py` | Confere ids, links internos, arquivos que faltam e segredos colados por engano |
 | `scripts/preparar_issues.py` | Cria as issues do backlog (usado pela automação) |
 | `.github/` | Modelos de issue e automações do GitHub Actions |
 
@@ -33,7 +42,7 @@ Depois acesse http://localhost:8000.
 3. Antes de abrir o pull request, rode `python scripts/verificar_site.py`. A mesma verificação roda sozinha no GitHub.
 4. O pull request diz o que mudou, por quê e como foi testado. Quem junta ao `main` é a Gabriela.
 
-Os detalhes estão no `AGENTS.md`.
+Os detalhes estão no `AGENTS.md`, e a explicação do código, no `ARQUITETURA.md`.
 
 ## Conteúdo
 

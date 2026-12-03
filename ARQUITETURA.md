@@ -1,0 +1,150 @@
+# Arquitetura do Sítio
+
+Este guia explica como o código do Sítio está organizado e por quê. Ele foi escrito para quem está aprendendo: cada escolha vem com o conceito por trás dela.
+
+## As três camadas
+
+Um site é feito de três linguagens, e cada uma tem um papel:
+
+| Camada | Linguagem | Onde fica | Pergunta que responde |
+|---|---|---|---|
+| Conteúdo | HTML | `index.html` | O que existe na página? |
+| Visual | CSS | `css/` | Como cada coisa aparece? |
+| Comportamento | JavaScript | `js/` | O que acontece quando alguém clica, digita ou troca o bioma? |
+
+Os desenhos grandes em pixel art ficam em `assets/cenas/`, como arquivos SVG.
+
+Separar as camadas é uma das práticas mais antigas da web. Para mudar a cor de uma placa, você mexe só no CSS. Para mudar um texto, só no HTML. Uma mudança não mistura as outras, e cada arquivo fica pequeno o bastante para ler.
+
+## Pastas
+
+```
+index.html                 conteúdo de todos os lugares (um <section> por lugar)
+css/
+  main.css                 índice: importa os outros arquivos na ordem certa
+  base/                    tags HTML (títulos, links, tabelas) e fontes
+  layout/                  estrutura da página: cabeçalho, menu, tela inicial, mapa responsivo
+  componentes/             peças que se repetem: placas, cores dos cantos, fichas de espécies
+  lugares/                 o visual de cada lugar (Estufa, Toca, Poleiro, Quintal...)
+  temas/                   biomas e modo noturno
+js/
+  main.js                  ponto de partida: carrega as cenas e inicia cada parte
+  cenas.js                 coloca os SVGs de assets/cenas/ na página
+  navegacao.js             mostra o lugar indicado no endereço (#casinha, #estufa...)
+  busca.js                 busca e menu
+  tema/ambiente.js         seletores de bioma e de modo
+  mapa/                    comportamentos do mapa (toca, celular)
+  especies/especies.js     marcadores e fichas de espécies
+  dados/especies.js        a lista de espécies de cada bioma
+  jogo/banho-de-mangueira.js   o jogo do Quintal da Matilde
+  lugares/                 comportamento de cada lugar (Toca, Mural, Poleiro, Agenda...)
+  layout/                  cabeçalho e contagem para a abertura
+assets/cenas/              mapa.svg, estufa.svg, casinha.svg, toca.svg, mural.svg
+scripts/                   ferramentas de manutenção (verificação do site, criação de issues)
+```
+
+As pastas de CSS e de JS seguem os mesmos nomes (`layout`, `lugares`). O visual da Toca está em `css/lugares/toca-da-matilde.css` e o comportamento, em `js/lugares/toca.js`.
+
+## Como a página carrega
+
+1. O navegador lê o `index.html` de cima para baixo.
+2. No `<head>`, um script pequeno aplica o bioma e o modo salvos. Ele fica dentro do HTML de propósito: precisa rodar antes de a página aparecer, senão as cores piscariam.
+3. O `<link>` para `css/main.css` traz o visual. O `main.css` importa os outros arquivos de CSS.
+4. No fim do `<body>`, `<script type="module" src="js/main.js">` começa o JavaScript.
+5. O `main.js` chama `carregarCenas()`, que busca os SVGs e os coloca nos marcadores `<div class="cena" data-cena="...">`.
+6. Com as cenas no lugar, o `main.js` inicia cada parte do site, uma por vez: navegação, jogo, busca, Poleiro e assim por diante.
+
+## Conceitos usados
+
+### Cascata do CSS
+
+Quando duas regras de CSS valem para o mesmo elemento com a mesma força, vence a que vem depois. Por isso a ordem dos `@import` no `css/main.css` importa. Ela repete a ordem em que os estilos foram escritos no arquivo único. Ao criar um arquivo novo, coloque o `@import` dele no ponto certo da lista. Na dúvida, coloque no fim.
+
+### Variáveis de CSS
+
+Valores como `--garden-ground` (cor do chão) ou `--font-body` (letra do texto) são variáveis. Elas são definidas uma vez e usadas em muitos lugares. Trocar o bioma muda o atributo `data-biome` do `<html>`, e as variáveis de `css/temas/biomas-e-modo-noturno.css` mudam junto.
+
+### Módulos de JavaScript
+
+Cada arquivo de `js/` é um módulo. Isso quer dizer duas coisas:
+
+- **Tudo o que ele cria fica dentro dele.** Duas partes do site podem ter uma variável `status` sem uma atrapalhar a outra.
+- **Ele só entrega o que exporta.** `navegacao.js` exporta `show()`, e `busca.js` a importa com `import { show } from './navegacao.js'`.
+
+Cada módulo exporta uma função `iniciar...()`. O `main.js` chama essas funções em ordem. Se uma delas der erro, as outras continuam funcionando.
+
+### Por que é preciso um servidor local
+
+Por segurança, os navegadores não deixam uma página aberta com dois cliques (endereço `file://`) carregar módulos nem buscar arquivos com `fetch`. Por isso o site precisa ser aberto por um servidor, mesmo no seu computador. O README mostra dois jeitos de fazer isso.
+
+### SVG dentro da página
+
+As cenas poderiam entrar como imagem (`<img src="mapa.svg">`). Mas assim o CSS e o JavaScript não alcançariam o que está dentro delas: o modo noturno não escureceria o desenho, os links da mangueira e da toca não funcionariam e o Mural não mostraria o mês. Por isso `js/cenas.js` busca o arquivo e coloca o SVG dentro do HTML, como se ele estivesse escrito lá.
+
+### Eventos personalizados
+
+Algumas partes do site conversam por avisos, sem depender umas das outras:
+
+| Aviso | Quem envia | Quem escuta | Para quê |
+|---|---|---|---|
+| `sitio-ambiente` | `tema/ambiente.js` | jogo, espécies, Poleiro | o bioma ou o modo mudou |
+| `sitio-ficha` | `jogo/banho-de-mangueira.js` | `especies/especies.js` | o jogo pede para abrir a ficha de uma espécie |
+
+Quem envia não precisa saber quem está ouvindo. Isso permite trocar ou tirar uma parte sem quebrar as outras.
+
+### Guardar escolhas no navegador
+
+O bioma, o modo e as marcações de tarefas ficam no `localStorage`, uma pequena memória do próprio navegador. Esses dados não vão para nenhum servidor e não passam de um aparelho para outro.
+
+### Acessibilidade no código
+
+- Animações conferem `prefers-reduced-motion` e param quando a pessoa pede menos movimento.
+- O som do jogo começa desligado.
+- Tudo o que o jogo faz com mouse também funciona por teclado e pelos botões de Brincadeiras.
+- As cenas SVG têm `<title>` ou `aria-label`, que leitores de tela leem.
+
+## Tarefas comuns
+
+**Mudar a cor de um canto:** `css/componentes/cores-dos-cantos.css`.
+
+**Acrescentar uma espécie:** copie uma linha em `js/dados/especies.js` e troque os valores. Confira o nome científico e a fonte antes.
+
+**Criar um lugar novo:**
+1. No `index.html`, crie um `<section class="card" data-area="..." id="...">`. O `id` vira o endereço (`#meu-lugar`) e a `ancora` da nota no Obsidian.
+2. Coloque o visual em `css/lugares/meu-lugar.css` e o `@import` dele no `css/main.css`.
+3. Se o lugar tiver comportamento, crie `js/lugares/meu-lugar.js` com uma função `iniciarMeuLugar()`, e importe e chame essa função no `js/main.js`.
+4. Rode `python scripts/verificar_site.py`.
+
+**Trocar uma cena pela arte do ilustrador:** substitua o arquivo em `assets/cenas/`. Mantenha os ids e as classes que o CSS e o JavaScript usam (procure o nome da cena em `css/lugares/` e `js/lugares/`).
+
+## Ponte para o Astro
+
+O plano é migrar para o [Astro](https://astro.build), que monta as páginas a partir de componentes e de notas em Markdown. A organização atual já aponta para lá:
+
+| Hoje | No Astro |
+|---|---|
+| cada `<section>` do `index.html` | um componente `.astro` ou uma página própria |
+| `css/lugares/*.css` | o `<style>` de cada componente |
+| `js/lugares/*.js` (módulos) | o `<script>` de cada componente |
+| `js/dados/especies.js` | uma coleção de conteúdo (`src/content/`) |
+| `assets/cenas/*.svg` | arquivos importados pelos componentes |
+| notas do Obsidian com `ancora` | páginas em Markdown com endereço próprio |
+
+Como os módulos já usam `import`/`export`, a maior parte do JavaScript pode ser levada quase sem mudanças.
+
+## Pendências conhecidas
+
+Esta organização separou o código sem mudar nada do que aparece no site. Algumas arrumações ficaram para depois, cada uma numa tarefa própria:
+
+- **CSS repetido:** algumas regras foram reescritas várias vezes ao longo do projeto. Por exemplo, `.map .pin` aparece em dez arquivos. Juntar cada assunto num lugar só deixa o CSS menor, mas precisa de testes visuais, porque mexe na cascata.
+- **Jogo grande:** `js/jogo/banho-de-mangueira.js` tem cerca de 1.500 linhas. Ele pode ser dividido em desenho, controles e descobertas.
+- **Nomes misturados:** parte do código usa nomes em inglês (`show`, `speciesByBiome`) e parte em português. O ideal é escolher um padrão e seguir.
+- **Escritório:** os módulos `lugares/escritorio-*.js` saem quando o Escritório virar só redirecionamento de links (issue JD-02).
+
+## Formatação
+
+O código segue o estilo do [Prettier](https://prettier.io), definido em `.prettierrc.json`. O `.editorconfig` mantém espaços e quebras de linha iguais em qualquer editor. Para formatar tudo:
+
+```
+npx prettier --write "js/**/*.js" "css/**/*.css"
+```
