@@ -143,6 +143,18 @@ O plano é migrar para o [Astro](https://astro.build), que monta as páginas a p
 
 Como os módulos já usam `import`/`export`, a maior parte do JavaScript pode ser levada quase sem mudanças.
 
+### Primeira ponte: fichas que vêm do Obsidian
+
+Antes do Astro, uma ponte pequena já leva notas do Obsidian para o site. O primeiro caso é o gato-do-mato-pequeno da Casinha.
+
+1. A nota fica em `Sítio da Gabriela/Espécies/` no Obsidian, com `publico: true`.
+2. `python scripts/obsidian_para_site.py --cofre "<pasta do cofre>"` mostra o que iria para o site. Com `--aplicar`, ele reescreve `js/dados/notas.js`.
+3. O site lê `notas.js` (`import { notas } from '../dados/notas.js'`). Qualquer desenho com `data-ficha-nota="<nome científico>"` abre a ficha daquela nota.
+
+O script é estreito de propósito, porque o Obsidian é privado. Ele leva só o título, o `nome_cientifico`, os itens de `## Curiosidades` e o primeiro link de `## Fontes e registros`. Seções como `## Memes e confusões` ficam no Obsidian. O `notas.js` é gerado: não edite à mão. Ele fica fora do Prettier (`.prettierignore`).
+
+No Astro, este papel passa para as coleções de conteúdo, que leem o Markdown direto.
+
 ## Pendências conhecidas
 
 Esta organização separou o código sem mudar nada do que aparece no site. Algumas arrumações ficaram para depois, cada uma numa tarefa própria:

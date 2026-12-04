@@ -362,6 +362,7 @@ export const conservacao = {
   'Myrmecophaga tridactyla': ['VU', 'fauna'],
   'Leontopithecus rosalia': ['EN', 'fauna'],
   'Brachyteles arachnoides': ['EN', 'fauna'],
+  'Leopardus tigrinus': ['EN', 'fauna'],
   'Paubrasilia echinata': ['CR', 'flora'],
   'Cariniana legalis': ['EN', 'flora'],
 };
@@ -418,6 +419,8 @@ export const wikipedia = {
   'Hymenaea stigonocarpa': 'https://en.wikipedia.org/wiki/Hymenaea_stigonocarpa',
   'Discocactus horstii': 'https://en.wikipedia.org/wiki/Discocactus_horstii',
   'Hatiora salicornioides': 'https://en.wikipedia.org/wiki/Hatiora_salicornioides',
+  // Morador da Casinha (ficha vinda do Obsidian, em js/dados/notas.js).
+  'Leopardus tigrinus': 'https://pt.wikipedia.org/wiki/Gato-do-mato-pequeno',
 };
 
 /**
