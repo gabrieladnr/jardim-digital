@@ -421,6 +421,8 @@ export const wikipedia = {
   'Hatiora salicornioides': 'https://en.wikipedia.org/wiki/Hatiora_salicornioides',
   // Morador da Casinha (ficha vinda do Obsidian, em js/dados/notas.js).
   'Leopardus tigrinus': 'https://pt.wikipedia.org/wiki/Gato-do-mato-pequeno',
+  // Cogumelos da toca (fichas vindas do Obsidian). As orelhas-de-pau ainda não têm verbete.
+  'Pleurotus djamor': 'https://pt.wikipedia.org/wiki/Pleurotus_djamor',
 };
 
 /**

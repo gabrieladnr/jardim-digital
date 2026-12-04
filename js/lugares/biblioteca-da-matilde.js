@@ -2,8 +2,8 @@
  * Biblioteca da Matilde
  * ---------------------
  * Os dez livros da toca são links para as páginas de biblioteca-da-matilde/.
- * Este módulo só cuida da etiqueta: ao passar o mouse ou focar um livro com o
- * teclado, ela mostra o número e o nome (o nome também está no aria-label do link,
+ * Este módulo só cuida da etiqueta: ao passar o mouse ou focar um livro (ou um dos
+ * cogumelos do tronco) com o teclado, ela mostra o número e o nome (o nome também está no aria-label do link,
  * então a etiqueta é só visual e fica com aria-hidden).
  */
 
@@ -25,7 +25,7 @@ export function iniciarBibliotecaDaMatilde() {
   }
   const esconder = () => etiqueta.classList.remove('visivel');
 
-  for (const livro of cena.querySelectorAll('.toca-livro')) {
+  for (const livro of cena.querySelectorAll('.toca-livro, .toca-cogumelo')) {
     livro.addEventListener('pointerenter', () => mostrar(livro));
     livro.addEventListener('focus', () => mostrar(livro));
     livro.addEventListener('pointerleave', esconder);

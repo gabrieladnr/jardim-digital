@@ -199,13 +199,13 @@
 /* Biblioteca da Matilde: os livros da estante (e o que ela segura) são links.
    Ao passar o mouse ou focar com o teclado, o livro brilha como os pontos do mapa
    e uma etiqueta mostra o número e o nome (texto posto por js/lugares/biblioteca-da-matilde.js). */
-.toca-cena .toca-livro:focus-visible {
+.toca-cena :is(.toca-livro, .toca-cogumelo):focus-visible {
   outline: none;
 }
-.toca-cena .toca-livro:is(:hover, :focus-visible) > g {
+.toca-cena :is(.toca-livro, .toca-cogumelo):is(:hover, :focus-visible) > g {
   filter: drop-shadow(0 0 1.5px #fff7c2) drop-shadow(0 0 1px #fff7c2) brightness(1.08);
 }
-.toca-cena .toca-livro:focus-visible > g {
+.toca-cena :is(.toca-livro, .toca-cogumelo):focus-visible > g {
   filter: drop-shadow(0 0 0.6px #283d30) drop-shadow(0 0 1.5px #fff7c2) brightness(1.08);
 }
 .toca-cena .toca-etiqueta {
@@ -225,4 +225,17 @@
   .toca-cena .toca-etiqueta {
     transition: none;
   }
+}
+
+/* Botões dos cogumelos no texto da toca: parecem links, mas abrem a ficha (não levam a outro lugar). */
+.cogumelos-da-toca button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  min-height: 24px;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
 }

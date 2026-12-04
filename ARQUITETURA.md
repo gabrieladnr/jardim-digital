@@ -171,7 +171,7 @@ Antes do Astro, uma ponte pequena já leva notas do Obsidian para o site. O prim
 2. `python scripts/obsidian_para_site.py --cofre "<pasta do cofre>"` mostra o que iria para o site. Com `--aplicar`, ele reescreve `js/dados/notas.js`.
 3. O site lê `notas.js` (`import { notas } from '../dados/notas.js'`). Qualquer desenho com `data-ficha-nota="<nome científico>"` abre a ficha daquela nota.
 
-O script é estreito de propósito, porque o Obsidian é privado. Ele leva só o título, o `nome_cientifico`, os itens de `## Curiosidades` e o primeiro link de `## Fontes e registros`. Seções como `## Memes e confusões` ficam no Obsidian. O `notas.js` é gerado: não edite à mão. Ele fica fora do Prettier (`.prettierignore`).
+O script é estreito de propósito, porque o Obsidian é privado. Ele leva só o título, o `nome_cientifico`, o `grupo`, os `biomas`, os itens de `## Curiosidades` e o primeiro link de `## Fontes e registros`. Notas com `grupo: "fungo"` (os cogumelos da toca) abrem a ficha com o bioma delas no rótulo e um aviso fixo: o site não serve para identificar cogumelos. Seções como `## Memes e confusões` ficam no Obsidian. O `notas.js` é gerado: não edite à mão. Ele fica fora do Prettier (`.prettierignore`).
 
 No Astro, este papel passa para as coleções de conteúdo, que leem o Markdown direto.
 

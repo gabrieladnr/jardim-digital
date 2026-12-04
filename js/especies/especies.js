@@ -204,8 +204,21 @@ export function iniciarEspecies() {
     }
   });
   /** Preenche e abre a janela da ficha (<dialog>), com nome científico, curiosidade e fonte. */
-  function openSpeciesCard({ name, scientific, fact, source, url, button, category, extra }) {
-    document.getElementById('ficha-categoria').textContent = names[activeBiome] + ' · ' + category;
+  function openSpeciesCard({
+    name,
+    scientific,
+    fact,
+    source,
+    url,
+    button,
+    category,
+    extra,
+    rotulo,
+    aviso,
+  }) {
+    // `rotulo` substitui "bioma da tela · categoria" quando a espécie tem bioma próprio (ex.: cogumelos da toca).
+    document.getElementById('ficha-categoria').textContent =
+      rotulo || names[activeBiome] + ' · ' + category;
     document.getElementById('ficha-nome').textContent = name;
     document.getElementById('ficha-cientifico').textContent = scientific;
     document.getElementById('ficha-curiosidade').textContent = fact;
@@ -233,6 +246,10 @@ export function iniciarEspecies() {
         '.'
       );
     }
+    // Aviso de segurança (por exemplo, nos cogumelos: o site não serve para identificar).
+    const avisoP = document.getElementById('ficha-aviso');
+    avisoP.hidden = !aviso;
+    avisoP.textContent = aviso || '';
     const link = document.getElementById('ficha-fonte');
     link.textContent = 'Fonte: ' + source;
     link.href = url;
@@ -437,10 +454,13 @@ export function iniciarEspecies() {
     li.append(b, nota);
     return li;
   }
+  const AVISO_COGUMELOS =
+    'Atenção: este site não serve para identificar cogumelos. Muitos venenosos se parecem com os comestíveis. Não coma nenhum cogumelo colhido sem a confirmação de um especialista.';
   /** Abre a ficha de uma nota do Obsidian: as curiosidades viram o texto, a primeira fonte vira o link. */
   function abrirNota(cientifico, button) {
     const nota = notas[cientifico];
     if (!nota) return;
+    const fungo = nota.grupo === 'fungo';
     openSpeciesCard({
       name: nota.nome,
       scientific: cientifico,
@@ -449,6 +469,8 @@ export function iniciarEspecies() {
       url: nota.link,
       button,
       category: 'Morador da Casinha',
+      rotulo: fungo ? `${nota.biomas.join(', ')} · Cogumelo da toca` : '',
+      aviso: fungo ? AVISO_COGUMELOS : '',
     });
   }
   // Desenhos com data-ficha-nota (como o gato da Casinha) abrem a ficha em vez de seguir o link.
