@@ -112,6 +112,7 @@ As letras (Fraunces nos títulos, Nunito no texto, DM Mono nos detalhes) ficam e
 - Tudo o que o jogo faz com mouse também funciona por teclado e pelos botões de Brincadeiras.
 - As cenas SVG têm `<title>` ou `aria-label`, que leitores de tela leem. Quando um link fica sobre um desenho com textos (como no Mural), o desenho fica fora do link e o nome do link começa pelo texto que aparece na tela, para quem usa comando de voz conseguir dizer o que vê.
 - O `scripts/verificar_acessibilidade.py` roda o axe-core, uma ferramenta que confere regras da WCAG, em 12 situações do site. Ele pega boa parte dos problemas, mas não substitui navegar por teclado e ouvir o site num leitor de tela.
+- O `scripts/tirar_prints.py` reaproveita o servidor temporário do teste de acessibilidade (`from verificar_acessibilidade import servidor`) e liga "reduzir movimento" no navegador de teste, para as animações não deixarem cada print diferente. Ele é usado para revisar pull requests, não para aprovar ou reprovar: quem compara as imagens é uma pessoa.
 
 ## Tarefas comuns
 

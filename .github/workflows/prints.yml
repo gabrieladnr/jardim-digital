@@ -1,0 +1,58 @@
+# Prints do site em cada pull request, para revisar a mudança sem trocar de branch.
+# Roda scripts/tirar_prints.py (mapa nos 3 biomas, de dia e de noite, e no celular,
+# mais a Casinha e o Mural), guarda as imagens como "artefato" (um arquivo .zip
+# anexado à execução) e deixa um comentário no pull request com o link para baixar.
+name: Prints do site
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  prints:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Instalar o navegador de teste
+        run: |
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+      - name: Tirar os prints
+        run: python scripts/tirar_prints.py casinha mural
+      - name: Guardar os prints
+        id: artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: prints-pr-${{ github.event.pull_request.number || 'manual' }}
+          path: prints/
+          retention-days: 14
+      - name: Avisar no pull request
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v8
+        env:
+          LINK: ${{ steps.artefato.outputs.artifact-url }}
+        with:
+          script: |
+            // Um comentário só por pull request: a cada push ele é atualizado.
+            const marca = '<!-- prints-do-site -->';
+            const corpo = `${marca}\n### Prints do site\n\n` +
+              `[Baixar os prints](${process.env.LINK}) (arquivo .zip, guardado por 14 dias).\n\n` +
+              'Dentro dele: `mosaico.png` com o mapa nos três biomas, de dia e de noite, ' +
+              'e um print por situação, inclusive no celular, na Casinha e no Mural.\n\n' +
+              `<sub>Atualizado no commit ${context.payload.pull_request.head.sha.slice(0, 7)}.</sub>`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comentarios = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const antigo = comentarios.find((c) => c.body.includes(marca));
+            if (antigo) await github.rest.issues.updateComment({ owner, repo, comment_id: antigo.id, body: corpo });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body: corpo });

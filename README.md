@@ -186,6 +186,11 @@ Também dá para pedir ao Claude: "sincroniza o backlog". Os detalhes estão no 
 - **`main`** é sempre a versão aprovada.
 - **[`CHANGELOG.md`](CHANGELOG.md)** registra o que muda para quem visita. As mudanças entram em "Não lançado" e, a cada versão, ganham um número.
 - **Versões** seguem o [versionamento semântico](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORREÇÃO`. Hoje o site está na série `0.x`, de construção. A abertura deve virar a `1.0.0`, marcada com uma *tag* (um marcador fixo no histórico) e uma *release* no GitHub.
+- **Marcos e versões:** a Prévia pública vira a `0.1.0` e a Abertura editorial, a `1.0.0`. Como marcar:
+  1. No `CHANGELOG.md`, troque "Não lançado" por `[0.1.0] - AAAA-MM-DD` e abra um "Não lançado" vazio acima.
+  2. Junte essa mudança ao `main` por um pull request.
+  3. No GitHub, em **Releases → Draft a new release**, crie a tag `v0.1.0` no `main` e cole o trecho do `CHANGELOG.md` como descrição.
+- **Proteção do `main`:** num repositório privado do plano gratuito, o GitHub não deixa travar o `main`. A regra combinada vale no lugar dela: nenhuma IA trabalha direto no `main`, e só a Gabriela junta os pull requests. Quando o repositório ficar público, a proteção passa a ser gratuita (issue #35).
 - **Estilo do código:** `.editorconfig`, `.gitattributes` (quebras de linha LF) e `.prettierrc.json` mantêm o mesmo padrão em qualquer editor.
 
 ---
@@ -201,6 +206,10 @@ Também dá para pedir ao Claude: "sincroniza o backlog". Os detalhes estão no 
 - **Verificações automáticas**, que rodam sozinhas no GitHub Actions a cada pull request:
   - `scripts/verificar_site.py` confere ids repetidos, links internos sem destino, arquivos que faltam e senhas ou tokens colados por engano;
   - `scripts/verificar_acessibilidade.py` roda o [axe-core](https://github.com/dequelabs/axe-core) em 12 situações (biomas, modos e lugares) e falha se aparecer um problema crítico ou sério. Para rodar no computador: `npm install --no-save axe-core@4`, `pip install playwright`, `playwright install chromium` e depois o script.
+  - `scripts/tirar_prints.py` fotografa o mapa nos três biomas, de dia e de noite, e no celular, mais a Casinha e o Mural. O resultado é um comentário no pull request com o link para baixar os prints, então dá para ver a mudança antes de juntar sem trocar de branch.
+- **Conferência semanal dos links externos:** toda segunda-feira, o workflow `links.yml` usa o [lychee](https://lychee.cli.rs/) (configurado em `lychee.toml`) para abrir cada link externo do site. Se algum quebrar, ele abre a issue "Links externos quebrados" com a lista.
+- **Modelo de pull request:** `.github/pull_request_template.md` traz as partes que todo pull request preenche (o que mudou, por quê, como foi testado, o que falta) e a lista de verificações.
+- **VS Code:** `.vscode/settings.json` liga o `git.autofetch`. A barra de baixo mostra quantos commits faltam puxar (↓). Depois de um merge, puxe com `git pull` ou com o botão de sincronizar.
 - **Privacidade:** as fontes ficam no próprio site, então nenhuma visita é contada pelo Google. Sem dados pessoais sem aprovação, sem rascunhos privados e sem localização precisa de espécies ameaçadas. As fichas de espécies trazem fonte e status conferido no ICMBio.
 - **Código educativo:** cada arquivo começa explicando o que faz, as funções importantes têm uma linha de explicação, e os conceitos estão no `ARQUITETURA.md`.
 

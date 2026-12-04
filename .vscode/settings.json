@@ -1,0 +1,12 @@
+{
+  // Configurações do VS Code para este projeto.
+  // git.autofetch: consulta o GitHub a cada 3 minutos e mostra, na barra de baixo,
+  // quantos commits faltam puxar (↓) ou enviar (↑). Assim fica claro quando a pasta
+  // do computador ficou para trás depois de um merge.
+  "git.autofetch": true,
+  "git.autofetchPeriod": 180,
+  // Apaga das listas as branches que já foram removidas no GitHub.
+  "git.pruneOnFetch": true,
+  // O Live Server abre o index.html da raiz.
+  "liveServer.settings.root": "/"
+}

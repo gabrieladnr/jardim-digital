@@ -1,0 +1,50 @@
+# Conferência semanal dos links externos do site (fontes das fichas, perfis, referências).
+# Usa o lychee (configurado em lychee.toml). Se algum link quebrar, abre uma issue
+# "Links externos quebrados" com a lista, ou atualiza a que já estiver aberta.
+# Num pull request que mexe neste arquivo, ele só roda e mostra o resultado, sem abrir issue.
+name: Conferir links externos
+
+on:
+  schedule:
+    - cron: '17 12 * * 1' # toda segunda-feira, 9h17 em Brasília
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/links.yml'
+      - 'lychee.toml'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Conferir os links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config lychee.toml --no-progress index.html 'assets/cenas/*.svg' 'js/**/*.js'
+          output: ./links-quebrados.md
+          fail: false
+      - name: Mostrar o resultado
+        run: cat ./links-quebrados.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Abrir ou atualizar a issue
+        if: steps.lychee.outputs.exit_code != 0 && github.event_name != 'pull_request'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const fs = require('fs');
+            const titulo = 'Links externos quebrados';
+            const corpo = 'A conferência semanal achou links externos que não abrem. ' +
+              'Troque cada um pelo endereço novo, ou por uma cópia no Internet Archive (web.archive.org).\n\n' +
+              fs.readFileSync('./links-quebrados.md', 'utf8');
+            const { owner, repo } = context.repo;
+            const abertas = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open' });
+            const existente = abertas.find((i) => i.title === titulo && !i.pull_request);
+            if (existente) await github.rest.issues.update({ owner, repo, issue_number: existente.number, body: corpo });
+            else await github.rest.issues.create({ owner, repo, title: titulo, body: corpo, labels: ['P2', 'tema: manutenção do site'] });
