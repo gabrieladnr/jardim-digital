@@ -439,18 +439,72 @@ def selo_html(props, caminho):
     )
 
 
-def nota_da_matilde(texto, conversor):
+def nota_da_matilde(texto, conversor, props=None):
     """Nota na margem, com a voz da Matilde (vem da seção `## Nota da Matilde`).
 
     Comentários <!-- … --> da nota (como a instrução deixada no Obsidian) não vão para o site.
+    A propriedade `selo_nota_matilde` diz quem escreveu a nota (por exemplo, um rascunho
+    "Feito com IA"), e o selo aparece ao lado de "Nota da Matilde".
     """
     texto = re.sub(r'<!--.*?-->', '', texto, flags=re.S)
     if not texto.strip():
         return ''
+    selo = (props or {}).get('selo_nota_matilde')
+    etiqueta = ''
+    if selo in SELOS:
+        etiqueta = f' <span class="selo-mini" title="{html.escape(SELOS[selo], quote=True)}">{html.escape(selo)}</span>'
+    elif selo:
+        print(f'Aviso: selo_nota_matilde desconhecido "{selo}"; ficou de fora.')
     return (
         '<aside class="nota-matilde" aria-label="Nota da Matilde">'
-        f'{MATILDE}<div><p class="nota-matilde-quem">Nota da Matilde</p>{conversor.converter(texto)}</div></aside>'
+        f'{MATILDE}<div><p class="nota-matilde-quem">Nota da Matilde{etiqueta}</p>'
+        f'{conversor.converter(texto)}</div></aside>'
     )
+
+
+# Leitura da Matilde: propriedades `leitura` ("na fila", "lendo" ou "lido"), `progresso`
+# (0 a 100) e `lido_em` (data) de cada ficha. Quem marca é a Gabriela, no Obsidian
+# (painel "Estante da Matilde"). "Na fila" não aparece no site.
+LEITURAS = ('na fila', 'lendo', 'lido')
+
+
+def estado_de_leitura(props, ficha):
+    """Devolve (leitura, progresso) já conferidos; leitura desconhecida vira "na fila"."""
+    leitura = props.get('leitura') or 'na fila'
+    if leitura not in LEITURAS:
+        print(f'Aviso: leitura desconhecida "{leitura}" em {ficha.name}; tratei como "na fila".')
+        leitura = 'na fila'
+    try:
+        progresso = max(0, min(100, int(props.get('progresso') or 0)))
+    except (TypeError, ValueError):
+        progresso = 0
+    if leitura == 'lido':
+        progresso = 100
+    return leitura, progresso
+
+
+def leitura_html(props, ficha):
+    """Marquinha discreta com o quanto a Matilde já leu do texto."""
+    leitura, progresso = estado_de_leitura(props, ficha)
+    if leitura == 'na fila' and not progresso:
+        return ''
+    if leitura == 'lido':
+        data = props.get('lido_em') or ''
+        texto = (
+            f'A Matilde terminou de ler em {html.escape(formatar_data(data))}.' if data else 'A Matilde já leu.'
+        )
+    else:
+        texto = f'A Matilde está lendo: {progresso}%.'
+    barra = (
+        f'<span class="leitura-barra" aria-hidden="true"><span style="width: {progresso}%"></span></span>'
+    )
+    return f'<p class="leitura-matilde">{barra}<span>{texto}</span></p>'
+
+
+def formatar_data(valor):
+    """2026-12-04 → 04/12/2026 (outros formatos ficam como estão)."""
+    m = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})', str(valor).strip())
+    return f'{m.group(3)}/{m.group(2)}/{m.group(1)}' if m else str(valor)
 
 
 def pagina(numero, titulo, conteudo, nivel, trilha_extra='', descricao=''):
@@ -507,7 +561,7 @@ def livro_0(col):
     conteudo = (
         cabecalho_livro(0, 'Manuscrito da Matilde', 'O livro que a Matilde lê na toca: um manifesto em cultivo.')
         + selo_html(props, caminho)
-        + nota_da_matilde(nota, conv)
+        + nota_da_matilde(nota, conv, props)
         + f'<div class="texto-livro manuscrito">{conv.converter(corpo)}</div>'
         + conv.rodape()
     )
@@ -518,14 +572,14 @@ def livro_1(col):
     sumario, secoes = [], []
     for nome, ident, titulo in SECOES_LIVRO_1:
         caminho = col.cofre / MANIFESTOS / nome
-        _, corpo = ler_nota(caminho)
+        props, corpo = ler_nota(caminho)
         corpo, nota = separar_secao(corpo, 'Nota da Matilde')
         corpo = rebaixar_titulos(sem_linhas_de_navegacao(sem_titulo_principal(corpo)), 3)
         conv = Conversor(col.resolver_para(caminho, 0))
         sumario.append(f'<li><a href="#{ident}">{titulo}</a></li>')
         secoes.append(
             f'<section id="{ident}" aria-labelledby="{ident}-titulo"><h2 id="{ident}-titulo">{titulo}</h2>'
-            + nota_da_matilde(nota, conv)
+            + nota_da_matilde(nota, conv, props)
             + conv.converter(corpo)
             + conv.rodape()
             + '</section>'
@@ -544,7 +598,19 @@ def ficha_html(col, ficha, props, corpo, integral, nivel_titulo, nivel_pagina):
     corpo, nota = separar_secao(corpo, 'Nota da Matilde')
     corpo = rebaixar_titulos(sem_linhas_de_navegacao(sem_titulo_principal(corpo)), nivel_titulo + 1)
     conv = Conversor(col.resolver_para(ficha, nivel_pagina))
-    return nota_da_matilde(nota, conv) + conv.converter(corpo) + conv.rodape()
+    return leitura_html(props, ficha) + nota_da_matilde(nota, conv, props) + conv.converter(corpo) + conv.rodape()
+
+
+def resumo_de_leitura(fichas):
+    """Uma linha no topo do livro: quantas fichas a Matilde já leu (só aparece se leu alguma)."""
+    estados = [estado_de_leitura(props, ficha)[0] for ficha, props, _, _ in fichas]
+    lidos, lendo = estados.count('lido'), estados.count('lendo')
+    if not lidos and not lendo:
+        return ''
+    partes = [f'já leu {lidos} de {len(fichas)} textos']
+    if lendo:
+        partes.append(f'está lendo {lendo}')
+    return f'<p class="leitura-resumo">A Matilde {" e ".join(partes)}.</p>'
 
 
 def titulo_da_ficha(ficha, corpo):
@@ -553,7 +619,7 @@ def titulo_da_ficha(ficha, corpo):
 
 
 def livro_tema(col, numero, pasta, titulo, indice, fichas):
-    _, corpo_indice = ler_nota(indice)
+    props_indice, corpo_indice = ler_nota(indice)
     corpo_indice, nota = separar_secao(corpo_indice, 'Nota da Matilde')
     corpo_indice = rebaixar_titulos(sem_linhas_de_navegacao(sem_titulo_principal(corpo_indice)), 2)
     conv = Conversor(col.resolver_para(indice, 0))
@@ -573,7 +639,8 @@ def livro_tema(col, numero, pasta, titulo, indice, fichas):
         )
     conteudo = (
         cabecalho_livro(numero, titulo)
-        + nota_da_matilde(nota, conv)
+        + resumo_de_leitura(fichas)
+        + nota_da_matilde(nota, conv, props_indice)
         + conv.converter(corpo_indice)
         + conv.rodape()
         + '<h2 id="fichas">Fichas</h2>'

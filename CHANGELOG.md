@@ -5,6 +5,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 ### Adicionado
+- Leitura da Matilde: as fichas dos manifestos mostram, de forma discreta, quanto a Matilde já leu de cada texto (uma barrinha e "A Matilde está lendo: 40%" ou "terminou de ler em…"). No topo de cada livro aparece quantos textos ela já leu. A Gabriela marca a leitura no Obsidian, no painel "Estante da Matilde"; textos "na fila" não aparecem.
+- Primeiros rascunhos das Notas da Matilde nos dez livros, com o selo "Feito com IA" ao lado de "Nota da Matilde" até a Gabriela reescrever.
 - Selo de procedência "Do meu caderno" no Manuscrito da Matilde (livro 0): mostra, logo abaixo do título, que o texto foi escrito pela Gabriela no Obsidian, sem IA. O selo vem da propriedade `selo` da nota. É o primeiro passo da marcação de autoria em todo o site.
 - Cogumelos da toca: um tronco caído no chão da toca com três cogumelos comestíveis nativos, um de cada bioma. São o cogumelo-salmão (*Pleurotus djamor*, Caatinga), a orelha-de-pau do Cerrado (*Auricularia nigricans*) e a orelha-de-pau da Mata Atlântica (*Auricularia cornea*). Cada um abre a ficha, que vem do Obsidian, com o aviso de que o site não serve para identificar cogumelos.
 - Biblioteca da Matilde, dentro da toca. A estante ganhou uma segunda prateleira, e os livros de 1 a 9 têm número na lombada. O livro que a Matilde segura é o 0. Cada um abre uma página com papel de livro antigo: o Manuscrito da Matilde, "Como a coleção foi feita" e oito temas de manifestos, com 114 fichas e 25 textos integrais. Ao passar o mouse, o livro brilha e mostra o nome.
