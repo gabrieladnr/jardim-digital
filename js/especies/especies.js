@@ -16,6 +16,7 @@ import {
   noQuintal,
   apelidos,
   nomeComApelido,
+  wikipedia,
 } from '../dados/especies.js';
 
 export function iniciarEspecies() {
@@ -243,6 +244,20 @@ export function iniciarEspecies() {
     } else {
       extraLink.textContent = '';
       extraLink.removeAttribute('href');
+    }
+    // Wikipédia: fonte complementar, quando a espécie tem verbete (ver `wikipedia` nos dados).
+    const wiki = document.getElementById('ficha-wikipedia');
+    const wikiLink = wiki.querySelector('a');
+    const verbete = wikipedia[scientific];
+    wiki.hidden = !verbete;
+    if (!verbete) wikiLink.removeAttribute('href');
+    if (verbete) {
+      wikiLink.href = verbete;
+      wikiLink.textContent = verbete.startsWith('https://pt.')
+        ? 'Saiba mais na Wikipédia'
+        : 'Saiba mais na Wikipédia (em inglês)';
+      // hreflang diz a língua da página de destino (o texto do link continua em português).
+      wikiLink.hreflang = verbete.startsWith('https://pt.') ? 'pt-BR' : 'en';
     }
     opener = button;
     dialog.showModal();
