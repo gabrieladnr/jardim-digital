@@ -14,8 +14,8 @@ O que vai para o site
 ---------------------
 O Obsidian é privado. Por isso o script é estreito de propósito:
 1. Só lê notas da pasta `Sítio da Gabriela/Espécies` com `publico: true`.
-2. Só leva o título, o `nome_cientifico`, os itens da seção `## Curiosidades`
-   e o primeiro link da seção `## Fontes e registros`.
+2. Só leva o título, o `nome_cientifico`, o `grupo` (animal, fungo…), os `biomas`, os itens da
+   seção `## Curiosidades` e o primeiro link da seção `## Fontes e registros`.
 3. Todo o resto (outras seções, links internos do Obsidian, anotações) fica no
    Obsidian. Uma seção como `## Memes e confusões` nunca sai de lá.
 Na nota, a formatação simples (*itálico*, **negrito**, [[link interno|texto]],
@@ -93,6 +93,8 @@ def montar(cofre):
         fonte, link = primeira_fonte(corpo)
         fichas[cientifico] = {
             'nome': caminho.stem,
+            'grupo': propriedades.get('grupo', ''),
+            'biomas': propriedades.get('biomas', []),
             'curiosidades': curiosidades,
             'fonte': fonte,
             'link': link,

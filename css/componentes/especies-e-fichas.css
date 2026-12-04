@@ -249,6 +249,19 @@
 #ficha-fechar {
   float: right;
 }
+/* Aviso de segurança na ficha (cogumelos): caixa com borda, para não passar despercebido. */
+#ficha-especie .ficha-aviso {
+  padding: 8px 12px;
+  border-left: 4px solid #9a3b24;
+  background: #f6e2d2;
+  color: #4a1d10;
+  font-weight: 700;
+}
+:root[data-mode='night'] #ficha-especie .ficha-aviso {
+  border-left-color: #f2a07a;
+  background: #3a2a22;
+  color: #ffe2d2;
+}
 :root[data-mode='night'] #ficha-especie {
   background: #25362e;
   color: #f2ead7;
