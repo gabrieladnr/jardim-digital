@@ -18,6 +18,7 @@ import {
   nomeComApelido,
   wikipedia,
 } from '../dados/especies.js';
+import { notas } from '../dados/notas.js';
 
 export function iniciarEspecies() {
   // Os dados vêm de js/dados/especies.js (import no topo deste arquivo).
@@ -422,10 +423,48 @@ export function iniciarEspecies() {
       grupo('Abelhas do Apiário', abelhas),
       grupo('Personagens', [
         link('Matilde, a tapiti', '#toca-da-matilde', ' · na toca, nos três biomas'),
-        link('O gato da Casinha', '#casinha', ' · cochilando no sofá, nos três biomas'),
+        botaoNota('Leopardus tigrinus', ' · cochilando no sofá da Casinha, nos três biomas'),
       ]),
     ];
   }
+  /** Item da lista de Moradores que abre uma ficha vinda do Obsidian (js/dados/notas.js). */
+  function botaoNota(cientifico, nota) {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = notas[cientifico].nome;
+    b.addEventListener('click', () => abrirNota(cientifico, b));
+    li.append(b, nota);
+    return li;
+  }
+  /** Abre a ficha de uma nota do Obsidian: as curiosidades viram o texto, a primeira fonte vira o link. */
+  function abrirNota(cientifico, button) {
+    const nota = notas[cientifico];
+    if (!nota) return;
+    openSpeciesCard({
+      name: nota.nome,
+      scientific: cientifico,
+      fact: nota.curiosidades.join(' '),
+      source: nota.fonte,
+      url: nota.link,
+      button,
+      category: 'Morador da Casinha',
+    });
+  }
+  // Desenhos com data-ficha-nota (como o gato da Casinha) abrem a ficha em vez de seguir o link.
+  // São links com role="button": Enter já funciona; a barra de espaço é tratada aqui.
+  document.addEventListener('click', (e) => {
+    const alvo = e.target.closest('[data-ficha-nota]');
+    if (!alvo) return;
+    e.preventDefault();
+    abrirNota(alvo.dataset.fichaNota, alvo);
+  });
+  document.addEventListener('keydown', (e) => {
+    const alvo = e.target.closest && e.target.closest('[data-ficha-nota]');
+    if (!alvo || e.key !== ' ') return;
+    e.preventDefault();
+    abrirNota(alvo.dataset.fichaNota, alvo);
+  });
   document.addEventListener('sitio-ambiente', showSpecies);
   showSpecies();
 }
