@@ -5,6 +5,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 ### Adicionado
+- Link "Saiba mais na Wikipédia" nas fichas de espécies, como fonte complementar à fonte principal: 38 em português e 3 em inglês (avisado no link). Quatro espécies ainda não têm verbete.
 - Links para os Moradores do Sítio na Casinha e no Mural. O gato da Casinha entra na lista, em Personagens. Links para dentro de um bloco recolhível (como `#moradores`) agora abrem o bloco.
 - Correção: nos Moradores, o bicho ainda escondido não mostra mais o apelido nem a observação do Quintal, que entregavam quem ele era.
 - Apelidos dos bichos fixos: Anil, Bolotinha, Guaraná e Juba no Quintal; Bacurau, Rainha, Miúda, Soneca e Murucutudobem no Poleiro. Aparecem no jogo, nos cartões do Poleiro, nas fichas e nos Moradores. Ficam em `apelidos`, em `js/dados/especies.js`.

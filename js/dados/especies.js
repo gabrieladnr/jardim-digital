@@ -368,6 +368,59 @@ export const conservacao = {
 export const categorias = { VU: 'Vulnerável', EN: 'Em Perigo', CR: 'Criticamente em Perigo' };
 
 /**
+ * Verbete da Wikipédia de cada espécie, pelo nome científico: uma fonte
+ * complementar à fonte principal da ficha (ICMBio, Jardim Botânico, Embrapa…).
+ * Preferimos o verbete em português; quando só existe em inglês, a ficha avisa.
+ * Espécies sem verbete ficam de fora (conferido em dezembro de 2026): Cattleya
+ * tenuis, Discocactus pseudoinsignis, Melipona mondury e Frieseomelitta doederleini.
+ */
+export const wikipedia = {
+  'Anodorhynchus leari': 'https://pt.wikipedia.org/wiki/Anodorhynchus_leari',
+  'Tolypeutes tricinctus': 'https://pt.wikipedia.org/wiki/Tolypeutes_tricinctus',
+  'Cattleya labiata': 'https://pt.wikipedia.org/wiki/Cattleya_labiata',
+  'Cereus jamacaru': 'https://pt.wikipedia.org/wiki/Cereus_jamacaru',
+  'Melocactus zehntneri': 'https://pt.wikipedia.org/wiki/Melocactus_zehntneri',
+  'Handroanthus impetiginosus': 'https://pt.wikipedia.org/wiki/Handroanthus_impetiginosus',
+  'Spondias tuberosa': 'https://pt.wikipedia.org/wiki/Spondias_tuberosa',
+  'Ziziphus joazeiro': 'https://pt.wikipedia.org/wiki/Ziziphus_joazeiro',
+  'Amburana cearensis': 'https://pt.wikipedia.org/wiki/Amburana_cearensis',
+  'Aspidosperma pyrifolium': 'https://pt.wikipedia.org/wiki/Aspidosperma_pyrifolium',
+  'Chrysocyon brachyurus': 'https://pt.wikipedia.org/wiki/Chrysocyon_brachyurus',
+  'Myrmecophaga tridactyla': 'https://pt.wikipedia.org/wiki/Myrmecophaga_tridactyla',
+  'Cattleya nobilior': 'https://pt.wikipedia.org/wiki/Cattleya_nobilior',
+  'Cattleya walkeriana': 'https://pt.wikipedia.org/wiki/Cattleya_walkeriana',
+  'Handroanthus ochraceus': 'https://pt.wikipedia.org/wiki/Handroanthus_ochraceus',
+  'Kielmeyera coriacea': 'https://pt.wikipedia.org/wiki/Kielmeyera_coriacea',
+  'Caryocar brasiliense': 'https://pt.wikipedia.org/wiki/Caryocar_brasiliense',
+  'Eugenia dysenterica': 'https://pt.wikipedia.org/wiki/Eugenia_dysenterica',
+  'Dipteryx alata': 'https://pt.wikipedia.org/wiki/Dipteryx_alata',
+  'Leontopithecus rosalia': 'https://pt.wikipedia.org/wiki/Leontopithecus_rosalia',
+  'Brachyteles arachnoides': 'https://pt.wikipedia.org/wiki/Brachyteles_arachnoides',
+  'Cattleya intermedia': 'https://pt.wikipedia.org/wiki/Cattleya_intermedia',
+  'Miltonia clowesii': 'https://pt.wikipedia.org/wiki/Miltonia_clowesii',
+  'Schlumbergera truncata': 'https://pt.wikipedia.org/wiki/Schlumbergera_truncata',
+  'Pleroma mutabile': 'https://pt.wikipedia.org/wiki/Pleroma_mutabile',
+  'Pleroma granulosum': 'https://pt.wikipedia.org/wiki/Pleroma_granulosum',
+  'Campomanesia phaea': 'https://pt.wikipedia.org/wiki/Campomanesia_phaea',
+  'Paubrasilia echinata': 'https://pt.wikipedia.org/wiki/Paubrasilia_echinata',
+  'Cariniana legalis': 'https://pt.wikipedia.org/wiki/Cariniana_legalis',
+  'Melipona subnitida': 'https://pt.wikipedia.org/wiki/Melipona_subnitida',
+  'Melipona mandacaia': 'https://pt.wikipedia.org/wiki/Melipona_mandacaia',
+  'Melipona rufiventris': 'https://pt.wikipedia.org/wiki/Melipona_rufiventris',
+  'Melipona quinquefasciata': 'https://pt.wikipedia.org/wiki/Melipona_quinquefasciata',
+  'Frieseomelitta varia': 'https://pt.wikipedia.org/wiki/Frieseomelitta_varia',
+  'Melipona bicolor': 'https://pt.wikipedia.org/wiki/Melipona_bicolor',
+  'Melipona quadrifasciata': 'https://pt.wikipedia.org/wiki/Melipona_quadrifasciata',
+  // Verbete em português com outro nome (sinônimo ou nome popular).
+  'Eugenia pyriformis': 'https://pt.wikipedia.org/wiki/Uvaia',
+  'Cenostigma pyramidale': 'https://pt.wikipedia.org/wiki/Caesalpinia_pyramidalis',
+  // Só há verbete em inglês.
+  'Hymenaea stigonocarpa': 'https://en.wikipedia.org/wiki/Hymenaea_stigonocarpa',
+  'Discocactus horstii': 'https://en.wikipedia.org/wiki/Discocactus_horstii',
+  'Hatiora salicornioides': 'https://en.wikipedia.org/wiki/Hatiora_salicornioides',
+};
+
+/**
  * Apelidos dos bichos fixos do Sítio: os do Quintal da Matilde e as aves do Poleiro.
  * Chave: o nome comum, igual ao do jogo (`landscapes`) ou ao título do cartão do Poleiro.
  * Valor: [apelido, artigo]. O artigo monta frases como "Guaraná, o lobo-guará".
