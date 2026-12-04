@@ -514,3 +514,26 @@ th {
     transition: none;
   }
 }
+
+/* Versões do Manuscrito (scripts/versoes_do_manuscrito.py): a linha com a versão
+   atual, a lista das antigas e o aviso no topo de cada versão antiga. */
+.versao-atual,
+.versao-mudancas {
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+.aviso-versao {
+  margin: 1em 0 1.4em;
+  padding: 10px 14px;
+  border: 2px dashed var(--cor-livro, #894f59);
+  border-radius: 4px;
+  background: var(--nota-fundo);
+}
+/* Na versão antiga, a faixa do topo fica tracejada, como uma página de rascunho. */
+.livro-papel.versao-antiga::before {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--cor-livro, #894f59) 0 18px,
+    transparent 18px 26px
+  );
+}

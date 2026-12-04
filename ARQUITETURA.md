@@ -182,7 +182,15 @@ Para acessibilidade:
 - com "reduzir movimento", a teia aparece já parada;
 - logo abaixo, a mesma teia existe em lista.
 
-Esta página não usa o `js/main.js`: o módulo `js/paginas/teia.js` se inicia sozinho ao carregar. Os nomes são provisórios e seguem a aba "Legenda dos selos" do inventário de autoria.
+Esta página não usa o `js/main.js`: o módulo `js/paginas/teia.js` se inicia sozinho ao carregar.
+
+**Versões do Manuscrito (impressão digital).** O `scripts/versoes_do_manuscrito.py` guarda cópias do Manuscrito na pasta `Biblioteca da Matilde/Versões do Manuscrito/` do Obsidian. Para saber se o texto mudou, ele calcula uma *impressão digital* (hash SHA-256): uma sequência curta que é sempre a mesma para o mesmo texto e muda com qualquer alteração, até de uma vírgula. A comparação deixa de fora as propriedades, os comentários e a Nota da Matilde, porque mudar um selo ou a nota da margem não muda o manifesto. Quando a impressão é diferente da última versão guardada, o script cria uma nota nova com:
+- o texto;
+- o número da versão, lido da linha "MANIFESTO EM CULTIVO v0.0.1";
+- a data;
+- quantas palavras entraram e saíram (calculado com `difflib`, da biblioteca padrão do Python).
+
+As cópias nunca são alteradas. O `gerar_biblioteca.py` reaproveita essas funções. As versões com impressão diferente da atual viram páginas em `biblioteca-da-matilde/manuscrito/`, e a página do livro 0 mostra a versão atual e a lista das anteriores. Se o Manuscrito mudou e a versão nova não foi guardada, o gerador avisa. Com `--vigiar 10`, o script fica aberto conferindo a cada 10 minutos. Os nomes são provisórios e seguem a aba "Legenda dos selos" do inventário de autoria.
 
 As páginas carregam só `css/paginas/livro.css` (papel creme, faixa com a cor da lombada, modo noturno) e repetem o pequeno script de tema do `<head>`, para respeitar o modo salvo no navegador. Elas são geradas: para mudar um texto, edite o Obsidian e rode o script de novo. O `verificar_site.py` confere os links e as âncoras dessas páginas.
 
