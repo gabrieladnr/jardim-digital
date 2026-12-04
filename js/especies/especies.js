@@ -335,7 +335,8 @@ export function iniciarEspecies() {
       }
       const item = document.createElement('li'),
         button = createButton(label);
-      item.dataset.nome = name;
+      // Bicho ainda escondido não ganha a observação do Quintal: ela entregaria quem é.
+      if (!isHidden) item.dataset.nome = name;
       button.dataset.especie = index;
       button.addEventListener('click', () => discover(record, button, index));
       item.append(button);
@@ -358,7 +359,7 @@ export function iniciarEspecies() {
   }
   /**
    * Os outros moradores do bioma, para a lista do Guia: as aves do Poleiro
-   * (lidas dos cartões do próprio HTML), as abelhas do Apiário e a Matilde.
+   * (lidas dos cartões do próprio HTML), as abelhas do Apiário, a Matilde e o gato da Casinha.
    */
   function outrosMoradores(biome) {
     const grupo = (titulo, itens) => {
@@ -404,8 +405,9 @@ export function iniciarEspecies() {
     return [
       grupo('Aves do Poleiro', aves),
       grupo('Abelhas do Apiário', abelhas),
-      grupo('Personagem', [
+      grupo('Personagens', [
         link('Matilde, a tapiti', '#toca-da-matilde', ' · na toca, nos três biomas'),
+        link('O gato da Casinha', '#casinha', ' · cochilando no sofá, nos três biomas'),
       ]),
     ];
   }

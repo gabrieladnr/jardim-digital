@@ -23,6 +23,17 @@ export function show() {
     else pin.removeAttribute('aria-current');
   }
   welcome.hidden = Boolean(selected && selected !== welcome);
+  // Se o alvo está dentro de um <details> fechado (por exemplo, #moradores),
+  // abre o details para o link levar direto ao conteúdo.
+  let abriu = null;
+  for (let d = target && target.closest('details'); d; d = d.parentElement.closest('details')) {
+    if (!d.open) {
+      d.open = true;
+      abriu = d;
+    }
+  }
+  // Rola até o details aberto, para o título dele aparecer abaixo do topo fixo.
+  if (abriu) abriu.scrollIntoView({ block: 'start' });
   if (selected) {
     const focusTarget = target || selected;
     focusTarget.setAttribute('tabindex', '-1');
