@@ -27,6 +27,8 @@
 .map .pin {
   z-index: 2;
   font-family: var(--font-body);
+  /* Placas numa linha só, mesmo perto da borda do mapa (antes "Toca da Matilde" quebrava). */
+  white-space: nowrap;
 }
 @media (max-width: 600px) {
   .map .pin {

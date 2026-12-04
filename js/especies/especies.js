@@ -19,6 +19,7 @@ import {
   wikipedia,
 } from '../dados/especies.js';
 import { notas } from '../dados/notas.js';
+import { desenhosDePlantas } from '../dados/plantas-pixel.js';
 
 export function iniciarEspecies() {
   // Os dados vêm de js/dados/especies.js (import no topo deste arquivo).
@@ -159,6 +160,38 @@ export function iniciarEspecies() {
     'Schlumbergera truncata': 'pendente',
     'Hatiora salicornioides': 'pendente',
   };
+  /**
+   * Desenha uma planta em pixel art (16 × 16) como SVG: cada sequência de letras iguais
+   * numa linha vira um retângulo. Os dados ficam em js/dados/plantas-pixel.js.
+   */
+  function desenharPlanta({ cores, linhas }) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    // Os blocos ficam dentro de um <g>: o CSS do mapa pinta o primeiro <rect> solto de cada SVG com a cor do chão.
+    const grupo = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    svg.append(grupo);
+    linhas.forEach((linha, y) => {
+      for (let x = 0; x < linha.length;) {
+        const letra = linha[x];
+        let fim = x + 1;
+        while (linha[fim] === letra) fim++;
+        if (letra !== '.') {
+          const bloco = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          bloco.setAttribute('x', x);
+          bloco.setAttribute('y', y);
+          bloco.setAttribute('width', fim - x);
+          bloco.setAttribute('height', 1);
+          bloco.setAttribute('fill', cores[letra]);
+          grupo.append(bloco);
+        }
+        x = fim;
+      }
+    });
+    return svg;
+  }
   /** Cria o botão invisível que fica sobre cada marcador de espécie no mapa. */
   function createButton(label) {
     const button = document.createElement('button');
@@ -354,6 +387,12 @@ export function iniciarEspecies() {
       const art = document.createElement('span');
       art.className = 'especie-figura';
       art.setAttribute('aria-hidden', 'true');
+      // Plantas com desenho próprio em pixel art; as outras (e as pegadas) seguem com o CSS.
+      const desenho = kind !== 'animal' && desenhosDePlantas[scientific];
+      if (desenho) {
+        marker.dataset.desenho = 'pixel';
+        art.append(desenharPlanta(desenho));
+      }
       marker.append(art);
       marker.addEventListener('click', () => discover(record, marker, index));
       marks.push(marker);

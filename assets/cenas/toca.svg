@@ -513,7 +513,7 @@
 <rect x="189" y="118" width="6" height="1" fill="#efe6d6"/>
 <rect x="160" y="121" width="6" height="1" fill="#efe6d6"/>
 <rect x="189" y="121" width="6" height="1" fill="#efe6d6"/>
-<a href="biblioteca-da-matilde/livro-0-manuscrito-da-matilde.html" class="toca-livro toca-livro-0" aria-label="Livro 0: Manuscrito da Matilde" data-rotulo="0 · Manuscrito da Matilde">
+<a href="biblioteca-da-matilde/livro-0-manuscrito-da-matilde.html" class="toca-livro toca-livro-0" data-etiqueta="abaixo" aria-label="Livro 0: Manuscrito da Matilde" data-rotulo="0 · Manuscrito da Matilde">
 <g class="livro">
 <rect x="174" y="126" width="30" height="20" fill="#894f59"/>
 <rect x="175" y="127" width="13" height="18" fill="#eed6a5"/>
