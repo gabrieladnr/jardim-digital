@@ -8,6 +8,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - As cenas (toca, Casinha, Mural…) não ficam mais presas numa versão antiga no cache do navegador depois de uma atualização.
 
 ### Adicionado
+- Selo de procedência "Do meu caderno" no Manuscrito da Matilde (livro 0): mostra, logo abaixo do título, que o texto foi escrito pela Gabriela no Obsidian, sem IA. O selo vem da propriedade `selo` da nota. É o primeiro passo da marcação de autoria em todo o site.
 - Cogumelos da toca: um tronco caído no chão da toca com três cogumelos comestíveis nativos, um de cada bioma. São o cogumelo-salmão (*Pleurotus djamor*, Caatinga), a orelha-de-pau do Cerrado (*Auricularia nigricans*) e a orelha-de-pau da Mata Atlântica (*Auricularia cornea*). Cada um abre a ficha, que vem do Obsidian, com o aviso de que o site não serve para identificar cogumelos.
 - Biblioteca da Matilde, dentro da toca. A estante ganhou uma segunda prateleira, e os livros de 1 a 9 têm número na lombada. O livro que a Matilde segura é o 0. Cada um abre uma página com papel de livro antigo: o Manuscrito da Matilde, "Como a coleção foi feita" e oito temas de manifestos, com 114 fichas e 25 textos integrais. Ao passar o mouse, o livro brilha e mostra o nome.
 - O gato da Casinha virou um gato-do-mato-pequeno (*Leopardus tigrinus*), cinza-amarronzado com pintas escuras, orelhas com mancha clara e rabo anelado. Ao clicar nele (ou em "Moradores do Sítio"), abre a ficha, que agora vem de uma nota do Obsidian.
