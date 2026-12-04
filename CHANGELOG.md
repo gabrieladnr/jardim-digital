@@ -5,6 +5,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 ### Adicionado
+- Links para os Moradores do Sítio na Casinha e no Mural. O gato da Casinha entra na lista, em Personagens. Links para dentro de um bloco recolhível (como `#moradores`) agora abrem o bloco.
+- Correção: nos Moradores, o bicho ainda escondido não mostra mais o apelido nem a observação do Quintal, que entregavam quem ele era.
 - Apelidos dos bichos fixos: Anil, Bolotinha, Guaraná e Juba no Quintal; Bacurau, Rainha, Miúda, Soneca e Murucutudobem no Poleiro. Aparecem no jogo, nos cartões do Poleiro, nas fichas e nos Moradores. Ficam em `apelidos`, em `js/dados/especies.js`.
 - Moradores do Sítio, no Guia: plantas e bichos do mapa, aves do Poleiro, abelhas do Apiário e a Matilde, com as fichas abertas mesmo sem achar a pista. Quem também aparece no Quintal ganha uma observação.
 - Situação de ameaça nas fichas das espécies que estão na Lista Nacional Oficial (fauna: Portaria MMA nº 1.704/2026; flora: Portaria GM/MMA nº 1.783/2026).
