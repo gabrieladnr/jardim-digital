@@ -15,11 +15,14 @@ Os dez livros da toca
   (a apresentação da coleção, o guia de leitura, a metodologia e a disponibilidade).
 - Livros 2 a 9: um por pasta temática de `Manifestos`, com o índice do tema e as fichas.
 - Cada ficha com `texto_integral: true` ganha também uma página própria em `obras/`.
+- As notas do Vocabulário digital com `publico: true` ganham páginas em `vocabulario/`.
+- As versões antigas do Manuscrito, guardadas por `scripts/versoes_do_manuscrito.py`,
+  ganham páginas em `manuscrito/`, com o aviso de que não são a versão atual.
 
 O que fica de fora
 ------------------
 O Obsidian é privado, então o script só lê esses caminhos. Ele também tira:
-- os links para notas que não estão no site (como o Vocabulário digital), que viram texto;
+- os links para notas que não estão no site (as que não têm página), que viram texto;
 - as linhas de navegação do Obsidian (só links para outras notas);
 - a seção `## Vocabulário relacionado` do Manuscrito.
 Uma seção `## Nota da Matilde`, em qualquer uma dessas notas, vira uma nota na margem
@@ -37,6 +40,8 @@ import shutil
 import sys
 from pathlib import Path
 from urllib.parse import unquote
+
+import versoes_do_manuscrito as versoes
 
 RAIZ = Path(__file__).resolve().parent.parent
 SAIDA = RAIZ / 'biblioteca-da-matilde'
@@ -352,6 +357,24 @@ class Colecao:
             arquivo = 'vocabulario/index.html' if nota.stem == 'Índice' else f'vocabulario/{criar_id(nota.stem)}.html'
             self.destinos[str(nota.relative_to(cofre))] = arquivo
             self.vocabulario.append((nota, props, corpo, arquivo))
+        # Versões guardadas do Manuscrito (scripts/versoes_do_manuscrito.py). As que têm
+        # texto diferente do atual são "versões antigas" e ganham página em manuscrito/.
+        _, _, impressao_atual = versoes.estado_atual(cofre)
+        guardadas = versoes.versoes_guardadas(cofre)
+        self.versao_atual = next((v for v in reversed(guardadas) if v['impressao'] == impressao_atual), None)
+        self.versoes_antigas = []
+        for n, v in enumerate(guardadas):
+            v['primeira'] = n == 0
+            if v['impressao'] == impressao_atual:
+                continue
+            v['pagina'] = f'manuscrito/versao-{criar_id(v["versao"])}-{criar_id(v["data"])}.html'
+            self.destinos[str(v['arquivo'].relative_to(cofre))] = v['pagina']
+            self.versoes_antigas.append(v)
+        if self.versao_atual is None:
+            print(
+                'Aviso: o Manuscrito mudou e a versão nova ainda não foi guardada. '
+                'Rode scripts/versoes_do_manuscrito.py --aplicar antes de gerar.'
+            )
         for nota in cofre.rglob('*.md'):
             self.por_nome.setdefault(nota.stem, nota.relative_to(cofre))
 
@@ -518,7 +541,7 @@ def formatar_data(valor):
     return f'{m.group(3)}/{m.group(2)}/{m.group(1)}' if m else str(valor)
 
 
-def pagina(numero, titulo, conteudo, nivel, trilha_extra='', descricao='', cor=None):
+def pagina(numero, titulo, conteudo, nivel, trilha_extra='', descricao='', cor=None, classe=''):
     """Monta o HTML completo de uma página de livro (ou de obra, se nivel=1)."""
     base = '../' * (nivel + 1)
     livro = '../' * nivel
@@ -544,7 +567,7 @@ def pagina(numero, titulo, conteudo, nivel, trilha_extra='', descricao='', cor=N
 <header class="livro-topo">
 <nav aria-label="Trilha" class="livro-trilha">{trilha}</nav>
 </header>
-<main id="conteudo" class="livro-papel" tabindex="-1">
+<main id="conteudo" class="livro-papel{' ' + classe if classe else ''}" tabindex="-1">
 {conteudo}
 </main>
 <footer class="livro-rodape">
@@ -697,6 +720,83 @@ def teia_html(col):
 </section>"""
 
 
+# ---------------------------------------------------------------------------
+# Versões do Manuscrito
+# ---------------------------------------------------------------------------
+
+def data_legivel(data):
+    """'2026-12-04 14:58' → '04/12/2026, às 14h58'."""
+    m = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}))?', data.strip())
+    if not m:
+        return data
+    dia = f'{m.group(3)}/{m.group(2)}/{m.group(1)}'
+    return f'{dia}, às {m.group(4)}h{m.group(5)}' if m.group(4) else dia
+
+
+def versao_html(col):
+    """Linha abaixo do título: qual é a versão atual e quantas antigas existem."""
+    atual = col.versao_atual
+    antigas = len(col.versoes_antigas)
+    if atual:
+        texto = f'Versão atual: v{html.escape(atual["versao"])}, guardada em {data_legivel(atual["data"])}.'
+    else:
+        texto = 'Versão atual: ainda não guardada.'
+    if antigas:
+        plural = 'versão anterior' if antigas == 1 else 'versões anteriores'
+        texto += f' <a href="#versoes">Ver {antigas} {plural}</a>'
+    return f'<p class="versao-atual">{texto}</p>'
+
+
+def versoes_antigas_html(col):
+    """Lista das versões antigas, da mais nova para a mais velha, no fim do livro 0."""
+    if not col.versoes_antigas:
+        return ''
+    itens = ''.join(
+        f'<li><a href="{html.escape(v["pagina"])}">v{html.escape(v["versao"])}</a>, de {data_legivel(v["data"])}'
+        + (
+            ' <span class="versao-mudancas">(primeira versão guardada)</span>'
+            if v['primeira']
+            else f' <span class="versao-mudancas">(+{v["entraram"]} e −{v["sairam"]} palavras em relação à anterior)</span>'
+        )
+        + '</li>'
+        for v in reversed(col.versoes_antigas)
+    )
+    return (
+        '<section class="versoes" id="versoes" aria-labelledby="versoes-titulo">'
+        '<h2 id="versoes-titulo">Versões anteriores</h2>'
+        '<p>O Manuscrito está em cultivo e muda com o tempo. Cada versão antiga fica guardada, do jeito que estava.</p>'
+        f'<ul>{itens}</ul></section>'
+    )
+
+
+def versao_antiga(col, v):
+    """Página de uma versão antiga do Manuscrito, com o aviso de que não é a atual."""
+    cabecalho, corpo = versoes.separar(v['arquivo'].read_text(encoding='utf-8'))
+    props = {
+        chave: versoes.ler_propriedade(cabecalho, chave) for chave in ('selo', 'autoria') if versoes.ler_propriedade(cabecalho, chave)
+    }
+    corpo = versoes.texto_do_manuscrito(corpo)
+    corpo, _ = separar_secao(corpo, 'Vocabulário relacionado')
+    corpo = rebaixar_titulos(corpo, 2)
+    conv = Conversor(col.resolver_para(v['arquivo'], 1))
+    quando = data_legivel(v['data'])
+    conteudo = (
+        f'<p class="livro-numero">Livro 0 · versão antiga</p>\n<h1>Manuscrito da Matilde</h1>\n'
+        f'<p class="livro-subtitulo">v{html.escape(v["versao"])}, de {quando}</p>'
+        f'<p class="aviso-versao" role="note"><strong>Esta é uma versão antiga.</strong> '
+        f'O Manuscrito mudou depois dela. <a href="../{LIVRO_0}">Ler a versão atual →</a></p>'
+        + selo_html(props, v['arquivo'])
+        + f'<div class="texto-livro manuscrito">{conv.converter(corpo)}</div>'
+        + conv.rodape()
+        + f'<p><a href="../{LIVRO_0}#versoes">Ver todas as versões</a></p>'
+    )
+    trilha = f' › <a href="../{LIVRO_0}">Manuscrito da Matilde</a>'
+    return pagina(
+        0, f'Manuscrito da Matilde, v{v["versao"]} (versão antiga)', conteudo, 1, trilha_extra=trilha,
+        descricao=f'Versão antiga (v{v["versao"]}, de {quando}) do Manuscrito da Matilde.', classe='versao-antiga',
+    )
+
+
 def livro_0(col):
     caminho = col.cofre / MANUSCRITO
     props, corpo = ler_nota(caminho)
@@ -707,9 +807,11 @@ def livro_0(col):
     conteudo = (
         cabecalho_livro(0, 'Manuscrito da Matilde', 'O livro que a Matilde lê na toca: um manifesto em cultivo.')
         + selo_html(props, caminho)
+        + versao_html(col)
         + nota_da_matilde(nota, conv, props)
         + f'<div class="texto-livro manuscrito">{conv.converter(corpo)}</div>'
         + conv.rodape()
+        + versoes_antigas_html(col)
         + teia_html(col)
     )
     return pagina(0, 'Manuscrito da Matilde', conteudo, 0, descricao='O manifesto em cultivo do Sítio da Gabriela.')
@@ -872,6 +974,8 @@ def gerar(col):
         for ficha, props, corpo, integral in fichas:
             if integral:
                 paginas[f'obras/{ficha.stem}.html'] = obra(col, numero, titulo, arquivos[numero], ficha, props, corpo)
+    for v in col.versoes_antigas:
+        paginas[v['pagina']] = versao_antiga(col, v)
     citados = citacoes(col)
     for nota, props, corpo, arquivo in col.vocabulario:
         paginas[arquivo] = verbete(col, nota, props, corpo, arquivo, citados)
