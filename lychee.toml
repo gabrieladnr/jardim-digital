@@ -20,6 +20,5 @@ exclude = [
   '^https?://127\.0\.0\.1',
 ]
 
-# Só links externos: as âncoras internas (#lugar) já são conferidas por verificar_site.py.
-include_fragments = false
+# As âncoras internas (#lugar) não entram aqui: quem confere é o verificar_site.py.
 exclude_path = ["node_modules", "prints", "versoes-anteriores"]

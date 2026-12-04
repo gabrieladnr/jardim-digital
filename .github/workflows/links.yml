@@ -33,8 +33,16 @@ jobs:
           fail: false
       - name: Mostrar o resultado
         run: cat ./links-quebrados.md >> "$GITHUB_STEP_SUMMARY"
+      # O lychee termina com 2 quando acha link quebrado. Outro código diferente de 0
+      # é erro da própria ferramenta (por exemplo, no lychee.toml): aí a execução falha,
+      # em vez de abrir uma issue de links.
+      - name: Falhar se o lychee não conseguiu rodar
+        if: steps.lychee.outputs.exit_code != 0 && steps.lychee.outputs.exit_code != 2
+        run: |
+          echo "O lychee terminou com o código ${{ steps.lychee.outputs.exit_code }}: confira o lychee.toml."
+          exit 1
       - name: Abrir ou atualizar a issue
-        if: steps.lychee.outputs.exit_code != 0 && github.event_name != 'pull_request'
+        if: steps.lychee.outputs.exit_code == 2 && github.event_name != 'pull_request'
         uses: actions/github-script@v8
         with:
           script: |
