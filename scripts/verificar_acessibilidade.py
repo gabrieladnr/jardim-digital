@@ -48,6 +48,9 @@ SITUACOES = [
     ('mata', 'night', 'biblioteca-da-matilde/livro-2-internet-e-cultura-digital.html'),
     ('mata', 'day', 'biblioteca-da-matilde/obras/001-manifesto-gnu.html'),
     ('mata', 'night', 'biblioteca-da-matilde/obras/103-manifesto-de-bauru.html'),
+    ('mata', 'night', 'biblioteca-da-matilde/livro-0-manuscrito-da-matilde.html'),
+    ('mata', 'day', 'biblioteca-da-matilde/vocabulario/index.html'),
+    ('mata', 'night', 'biblioteca-da-matilde/vocabulario/web.html'),
 ]
 
 

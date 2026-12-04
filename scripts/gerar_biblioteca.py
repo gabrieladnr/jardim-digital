@@ -42,6 +42,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 SAIDA = RAIZ / 'biblioteca-da-matilde'
 MANIFESTOS = Path('Manifestos')
 LOCAIS = Path('Sítio da Gabriela') / 'Locais do Sítio'
+PASTA_VOCABULARIO = Path('Vocabulário digital')
+COR_VOCABULARIO = '#6f9e55'  # verde de folha: o Vocabulário fica na estante, mas não é um dos dez livros
 MANUSCRITO = LOCAIS / 'Ao ar livre' / 'Quintal da Matilde' / 'Biblioteca da Matilde' / 'Manuscrito da Matilde.md'
 
 # Cor da lombada de cada livro (a mesma de assets/cenas/toca.svg). A página usa
@@ -341,6 +343,15 @@ class Colecao:
             props, _ = ler_nota(nota)
             if props.get('ancora'):
                 self.ancoras[nota.stem] = props['ancora']
+        # Vocabulário digital: cada termo com `publico: true` ganha uma página em vocabulario/.
+        self.vocabulario = []  # (nota, propriedades, corpo, arquivo)
+        for nota in sorted((cofre / PASTA_VOCABULARIO).glob('*.md')):
+            props, corpo = ler_nota(nota)
+            if props.get('publico') is not True:
+                continue
+            arquivo = 'vocabulario/index.html' if nota.stem == 'Índice' else f'vocabulario/{criar_id(nota.stem)}.html'
+            self.destinos[str(nota.relative_to(cofre))] = arquivo
+            self.vocabulario.append((nota, props, corpo, arquivo))
         for nota in cofre.rglob('*.md'):
             self.por_nome.setdefault(nota.stem, nota.relative_to(cofre))
 
@@ -409,7 +420,7 @@ SELOS = {
     'Do meu caderno': 'Escrito pela Gabriela no Obsidian, sem IA.',
     'Da minha horta': 'Escrito pela Gabriela, sem IA.',
     'Enxerto': 'Escrito pela Gabriela junto com uma IA.',
-    'Feito com IA': 'Gerado por IA (ChatGPT, Claude ou Codex), com revisão da Gabriela.',
+    'Feito com IA': 'Gerado por IA (ChatGPT, Claude ou Codex).',
     'De outras hortas': 'Texto de outras pessoas, com crédito e licença.',
 }
 
@@ -507,11 +518,11 @@ def formatar_data(valor):
     return f'{m.group(3)}/{m.group(2)}/{m.group(1)}' if m else str(valor)
 
 
-def pagina(numero, titulo, conteudo, nivel, trilha_extra='', descricao=''):
+def pagina(numero, titulo, conteudo, nivel, trilha_extra='', descricao='', cor=None):
     """Monta o HTML completo de uma página de livro (ou de obra, se nivel=1)."""
     base = '../' * (nivel + 1)
     livro = '../' * nivel
-    cor = CORES[numero]
+    cor = cor or CORES[numero]
     trilha = (
         f'<a href="{base}index.html#toca-da-matilde">A toca da Matilde</a> › '
         f'<a href="{base}index.html#biblioteca-da-matilde">Biblioteca da Matilde</a>{trilha_extra}'
@@ -551,6 +562,141 @@ def cabecalho_livro(numero, titulo, subtitulo=''):
     return f'<p class="livro-numero">Livro {numero}</p>\n<h1>{html.escape(titulo)}</h1>\n{sub}'
 
 
+# ---------------------------------------------------------------------------
+# Teia do Manuscrito: o grafo de links, como o do Obsidian
+# ---------------------------------------------------------------------------
+# A teia parte do Manuscrito e anda até dois passos pelos links entre notas.
+# Entram só notas que podem aparecer no site:
+#   - páginas da biblioteca (abrem a página);
+#   - lugares do Sítio com âncora (abrem o lugar no mapa);
+#   - termos do Vocabulário digital, que é privado: só o nome, sem abrir a nota.
+# Outras notas privadas (Projeto, Backlog…) ficam de fora, e a teia não passa por elas.
+VOCABULARIO = str(PASTA_VOCABULARIO)
+
+
+def links_da_nota(col, rel):
+    """Caminhos (relativos ao cofre) das notas que a nota `rel` cita.
+
+    Lê a nota inteira, propriedades incluídas (como `parte_de`), porque o grafo do
+    Obsidian também conta os links das propriedades.
+    """
+    try:
+        corpo = (col.cofre / rel).read_text(encoding='utf-8')
+    except FileNotFoundError:
+        return []
+    corpo = re.sub(r'<!--.*?-->', '', corpo, flags=re.S)
+    achados = []
+    for alvo in re.findall(r'\[\[([^\]|#]+)', corpo):
+        alvo = alvo.strip()
+        caminho = Path(alvo + '.md') if '/' in alvo else col.por_nome.get(Path(alvo).stem)
+        if caminho is not None and (col.cofre / caminho).exists():
+            achados.append(Path(caminho))
+    for alvo in re.findall(r'\]\(([^)#]+\.md)(?:#[^)]*)?\)', corpo):
+        if re.match(r'^[a-z]+:', alvo):
+            continue
+        caminho = (col.cofre / rel).parent / unquote(alvo)
+        try:
+            achados.append(caminho.resolve().relative_to(col.cofre.resolve()))
+        except ValueError:
+            pass
+    return achados
+
+
+def no_da_teia(col, rel):
+    """Grupo e endereço (a partir de biblioteca-da-matilde/) de uma nota, ou None se ela não pode aparecer."""
+    if str(rel) == str(MANUSCRITO):
+        return 'manuscrito', LIVRO_0
+    if rel.parts and rel.parts[0] == VOCABULARIO:
+        return 'vocabulario', col.destinos.get(str(rel))  # sem página se a nota não for pública
+    destino = col.destinos.get(str(rel))
+    if destino:
+        return 'biblioteca', destino
+    if rel.stem in col.ancoras:
+        return 'sitio', f'../index.html#{col.ancoras[rel.stem]}'
+    return None
+
+
+def nome_da_nota(col, rel):
+    props, _ = ler_nota(col.cofre / rel)
+    apelidos = props.get('aliases')
+    if isinstance(apelidos, list) and apelidos and rel.parts[0] == str(MANIFESTOS) and rel.stem[:1].isdigit():
+        return apelidos[0]
+    return rel.stem.removeprefix('Índice - ')
+
+
+def teia_do_manuscrito(col, passos=2):
+    """Devolve {"nos": [...], "ligacoes": [...]} para o grafo da página do livro 0."""
+    inicio = MANUSCRITO
+    distancia = {str(inicio): 0}
+    fila = [inicio]
+    vizinhos = {}
+    while fila:
+        rel = fila.pop(0)
+        alvos = []
+        for alvo in links_da_nota(col, rel):
+            if no_da_teia(col, alvo) is None or str(alvo) == str(rel):
+                continue
+            alvos.append(alvo)
+            if str(alvo) not in distancia and distancia[str(rel)] < passos:
+                distancia[str(alvo)] = distancia[str(rel)] + 1
+                fila.append(alvo)
+        vizinhos[str(rel)] = alvos
+    nos, indice = [], {}
+    for chave, passo in sorted(distancia.items(), key=lambda par: (par[1], par[0])):
+        rel = Path(chave)
+        grupo, url = no_da_teia(col, rel)
+        indice[chave] = len(nos)
+        nos.append({'nome': nome_da_nota(col, rel), 'grupo': grupo, 'url': url, 'passo': passo})
+    ligacoes = set()
+    for origem, alvos in vizinhos.items():
+        for alvo in alvos:
+            if str(alvo) in indice and origem in indice:
+                a, b = sorted((indice[origem], indice[str(alvo)]))
+                ligacoes.add((a, b))
+    return {'nos': nos, 'ligacoes': sorted(ligacoes)}
+
+
+def teia_html(col):
+    """Seção com o grafo navegável (desenhado por js/paginas/teia.js) e a mesma teia em lista."""
+    dados = teia_do_manuscrito(col)
+    nos, ligacoes = dados['nos'], dados['ligacoes']
+    vizinhos = {i: set() for i in range(len(nos))}
+    for a, b in ligacoes:
+        vizinhos[a].add(b)
+        vizinhos[b].add(a)
+    grupos = {'manuscrito': 'este livro', 'biblioteca': 'livro da biblioteca', 'sitio': 'lugar do Sítio',
+              'vocabulario': 'termo do Vocabulário digital'}
+
+    def item(i):
+        no = nos[i]
+        nome = html.escape(no['nome'])
+        rotulo = f'<a href="{html.escape(no["url"])}">{nome}</a>' if no['url'] and no['grupo'] != 'manuscrito' else nome
+        ligados = ', '.join(html.escape(nos[j]['nome']) for j in sorted(vizinhos[i], key=lambda j: nos[j]['nome']))
+        return f'<li>{rotulo} <span class="teia-lista-grupo">({grupos[no["grupo"]]})</span>: {ligados}</li>'
+
+    ordem = sorted(range(len(nos)), key=lambda i: (nos[i]['passo'], nos[i]['nome'].lower()))
+    json_dados = json.dumps(dados, ensure_ascii=False).replace('</', '<\\/')
+    um_passo = sum(1 for n in nos if n['passo'] == 1)
+    return f"""<section class="teia" id="teia" aria-labelledby="teia-titulo">
+<h2 id="teia-titulo">Teia do Manuscrito</h2>
+<p>As palavras e os lugares que o Manuscrito cita, ligados como no grafo do Obsidian. Arraste as bolinhas, aproxime com a roda do mouse ou com os botões e clique numa bolinha para abrir a página dela.</p>
+<div class="teia-controles">
+<label><input type="checkbox" id="teia-passo2"> Mostrar também o que essas notas citam</label>
+<span class="teia-botoes"><button type="button" data-teia="mais" aria-label="Aproximar">+</button><button type="button" data-teia="menos" aria-label="Afastar">−</button><button type="button" data-teia="centro">Centralizar</button></span>
+</div>
+<div class="teia-quadro" id="teia-quadro" hidden></div>
+<ul class="teia-legenda" aria-label="Legenda">
+<li><span class="teia-cor no-manuscrito"></span> Este livro</li><li><span class="teia-cor no-vocabulario"></span> Vocabulário digital</li><li><span class="teia-cor no-sitio"></span> Lugares do Sítio</li><li><span class="teia-cor no-biblioteca"></span> Biblioteca</li>
+</ul>
+<details class="teia-lista">
+<summary>Ver a teia em lista ({len(nos)} notas, {um_passo} citadas direto)</summary>
+<ul>{''.join(item(i) for i in ordem)}</ul>
+</details>
+<script type="application/json" id="teia-dados">{json_dados}</script>
+<script type="module" src="../js/paginas/teia.js"></script>
+</section>"""
+
+
 def livro_0(col):
     caminho = col.cofre / MANUSCRITO
     props, corpo = ler_nota(caminho)
@@ -564,6 +710,7 @@ def livro_0(col):
         + nota_da_matilde(nota, conv, props)
         + f'<div class="texto-livro manuscrito">{conv.converter(corpo)}</div>'
         + conv.rodape()
+        + teia_html(col)
     )
     return pagina(0, 'Manuscrito da Matilde', conteudo, 0, descricao='O manifesto em cultivo do Sítio da Gabriela.')
 
@@ -668,6 +815,54 @@ def obra(col, numero, titulo_tema, arquivo_tema, ficha, props, corpo):
     return pagina(numero, nome, conteudo, 1, trilha_extra=trilha, descricao=f'{nome}: texto integral e ficha.')
 
 
+def citacoes(col):
+    """Quem cita cada página do Vocabulário (como os "backlinks" do Obsidian).
+
+    Olha o Manuscrito e os próprios termos. Devolve {arquivo citado: [(nome, endereço), …]}.
+    """
+    fontes = [(MANUSCRITO, 'Manuscrito da Matilde')] + [
+        (nota.relative_to(col.cofre), nota.stem) for nota, _, _, arquivo in col.vocabulario if not arquivo.endswith('index.html')
+    ]
+    citados = {}
+    for rel, nome in fontes:
+        origem = col.destinos.get(str(rel))
+        for alvo in {str(a) for a in links_da_nota(col, rel)}:
+            destino = col.destinos.get(alvo)
+            if destino and destino.startswith('vocabulario/') and destino != origem and origem:
+                citados.setdefault(destino, []).append((nome, origem))
+    return citados
+
+
+def verbete(col, nota, props, corpo, arquivo, citados):
+    """Página de um termo do Vocabulário digital (ou do índice dele)."""
+    indice = arquivo.endswith('index.html')
+    m = re.search(r'^# (.+)$', corpo, re.M)
+    titulo_nota = m.group(1).strip() if m else nota.stem
+    corpo = rebaixar_titulos(sem_titulo_principal(corpo), 2)
+    conv = Conversor(col.resolver_para(nota, 1))
+    citacao = ''
+    if citados.get(arquivo):
+        itens = ''.join(
+            f'<li><a href="../{html.escape(destino)}">{html.escape(nome)}</a></li>'
+            for nome, destino in sorted(citados[arquivo], key=lambda par: par[0].lower())
+        )
+        citacao = f'<section class="citado-em" aria-labelledby="citado-em"><h2 id="citado-em">Citado em</h2><ul>{itens}</ul></section>'
+    if indice:
+        cabecalho = (
+            '<p class="livro-numero">Biblioteca da Matilde</p>\n<h1>Vocabulário digital</h1>\n'
+            f'<p class="livro-subtitulo">{html.escape(titulo_nota)}</p>'
+        )
+        trilha, nome = '', 'Vocabulário digital'
+    else:
+        cabecalho = f'<p class="livro-numero">Vocabulário digital</p>\n<h1>{html.escape(titulo_nota)}</h1>'
+        trilha, nome = ' › <a href="index.html">Vocabulário digital</a>', titulo_nota
+    conteudo = cabecalho + selo_html(props, nota) + conv.converter(corpo) + conv.rodape() + citacao
+    return pagina(
+        0, nome, conteudo, 1, trilha_extra=trilha, cor=COR_VOCABULARIO,
+        descricao=f'{nome}: termo do Vocabulário digital do Sítio da Gabriela.',
+    )
+
+
 def gerar(col):
     """Devolve {caminho relativo: html} de todas as páginas."""
     paginas = {LIVRO_0: livro_0(col), LIVRO_1: livro_1(col)}
@@ -677,6 +872,9 @@ def gerar(col):
         for ficha, props, corpo, integral in fichas:
             if integral:
                 paginas[f'obras/{ficha.stem}.html'] = obra(col, numero, titulo, arquivos[numero], ficha, props, corpo)
+    citados = citacoes(col)
+    for nota, props, corpo, arquivo in col.vocabulario:
+        paginas[arquivo] = verbete(col, nota, props, corpo, arquivo, citados)
     return paginas
 
 
@@ -695,7 +893,8 @@ def main():
         print(f'Livro {numero}: {titulo} → {arquivo}')
     obras = sum(1 for p in paginas if p.startswith('obras/'))
     fichas = sum(len(t[4]) for t in col.temas)
-    print(f'{len(paginas)} páginas: 10 livros e {obras} textos integrais ({fichas} fichas).')
+    termos = sum(1 for p in paginas if p.startswith('vocabulario/'))
+    print(f'{len(paginas)} páginas: 10 livros, {obras} textos integrais ({fichas} fichas) e {termos} do Vocabulário digital.')
     if not args.aplicar:
         print('Simulação: nada foi escrito. Use --aplicar para gravar.')
         return 0
