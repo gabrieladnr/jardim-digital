@@ -986,7 +986,7 @@
 <rect x="-10" y="60" width="70" height="20" rx="3" fill="#fff1cf" stroke="#88544e"/>
 <text x="25" y="73" text-anchor="middle" font-size="9" fill="#49352c">Seu livro →</text>
 </a></g></g>
-<g id="harpia-mapa" aria-hidden="true" transform="translate(759 209)">
+<g id="harpia-mapa" aria-hidden="true" transform="translate(751 199) scale(0.5)">
 <rect x="-20" y="54" width="64" height="7" fill="#886447"/><rect x="7" y="59" width="9" height="22" fill="#97734b"/>
 <path d="M-8 16h37v29H-8z" fill="#343d43"/><path d="M0 25h21v24H0z" fill="#e6e3d8"/>
 <path d="M-8 21l-9 29 13-5V21m33 0 11 29-14-5V21" fill="#535e65"/>

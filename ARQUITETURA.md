@@ -223,3 +223,7 @@ O código segue o estilo do [Prettier](https://prettier.io), definido em `.prett
 ```
 npx prettier --write "js/**/*.js" "css/**/*.css"
 ```
+
+## Plantas do mapa em pixel art
+
+Cada planta clicável do mapa tem um desenho de 16 × 16 pixels em `js/dados/plantas-pixel.js`, guardado como texto. Cada desenho tem 16 linhas de 16 letras. Cada letra é uma cor (definida em `cores`), e o ponto é transparente. O `js/especies/especies.js` transforma cada sequência de letras iguais numa linha em um retângulo (`<rect>`) de um SVG. Assim, um desenho inteiro cabe em poucas linhas e pode ser corrigido trocando letras, sem programa de desenho. Os retângulos ficam dentro de um `<g>`, porque o CSS do mapa pinta o primeiro `<rect>` solto de cada SVG com a cor do chão. No modo Noturno, os botões do site ganham fundo escuro. Os marcadores do mapa são uma exceção: ficam sem fundo, e o desenho escurece um pouco, como o resto do mapa.

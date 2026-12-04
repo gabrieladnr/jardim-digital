@@ -29,6 +29,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - `.editorconfig`, `.gitattributes` e `.prettierrc.json` para manter o estilo do código.
 
 ### Mudado
+- A harpia do poleiro (Mata Atlântica) ficou do tamanho certo: cerca de uma vez e meia as outras aves, e não mais três vezes.
+- Legendas: as plantas do mapa não ficam mais dentro de um quadrado escuro no modo Noturno. As placas do mapa ficam sempre numa linha só ("Toca da Matilde" quebrava). A placa do Pomar saiu de cima do comedouro, e a da Toca da Matilde desceu um pouco, para não ficar colada no buraco da toca (área de toque mínima de 24 px). Na toca, a etiqueta dos livros e dos cogumelos aparece junto do objeto apontado, por cima do balão "Psiu! Segredo.", e a do livro nas mãos da Matilde aparece embaixo, para não cobrir o rosto dela.
 - Corujas da Caatinga (caburé) e do Cerrado (coruja-buraqueira) redesenhadas em pixel art, mais fiéis às espécies.
 - Pontos clicáveis do mapa com um padrão só: brilho no hover, contorno no foco e área de toque de pelo menos 24 px nas placas.
 - CSS sem 87 declarações que nunca valiam (o visual não muda).

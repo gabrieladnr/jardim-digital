@@ -266,6 +266,30 @@
   background: #25362e;
   color: #f2ead7;
 }
+/* Plantas desenhadas em pixel art (js/dados/plantas-pixel.js): sem as formas de CSS. */
+.especie-marca[data-desenho='pixel'] .especie-figura {
+  background: none;
+}
+.especie-marca[data-desenho='pixel'] .especie-figura::before,
+.especie-marca[data-desenho='pixel'] .especie-figura::after {
+  content: none;
+}
+.especie-figura svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin: 1px;
+  image-rendering: pixelated;
+}
+/* À noite, os botões do site ganham fundo escuro; no mapa, o marcador continua sem fundo
+   e o desenho escurece um pouco, como o resto do mapa. */
+:root[data-mode='night'] .map .especie-marca {
+  background: transparent;
+  color: inherit;
+}
+:root[data-mode='night'] .map .especie-figura svg {
+  filter: brightness(0.78) saturate(0.88);
+}
 :root[data-mode='night'] .especie-marca[data-tipo='animal'] .especie-figura::before {
   background: #f2ca8e;
   box-shadow:
