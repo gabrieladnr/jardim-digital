@@ -25,6 +25,7 @@
 @import url('layout/inicio-cartoes.css'); /* Cartões da entrada */
 @import url('lugares/banho-de-mangueira.css'); /* Banho de Mangueira */
 @import url('temas/biomas-e-modo-noturno.css'); /* Biomas e modo noturno */
+@import url('temas/paisagem-por-bioma.css'); /* Mata, árvores e lago por bioma */
 @import url('lugares/agenda.css'); /* Agenda do Sítio */
 @import url('componentes/especies-e-fichas.css'); /* Espécies e fichas */
 @import url('lugares/apiario.css'); /* Apiário */

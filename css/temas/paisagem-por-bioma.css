@@ -1,0 +1,102 @@
+/* ========================================================================
+   Paisagem por bioma
+   ------------------------------------------------------------------------
+   A mata do Quintal, o chão da mata e o lago do mapa mudam com o bioma
+   (atributo data-biome no <html>):
+   - Mata Atlântica: o desenho original, com floresta densa e lago com plantas
+     aquáticas;
+   - Caatinga: copas cinza-esverdeadas e ralas, troncos claros, chão seco,
+     açude de água barrenta com lama rachada, mandacarus, xique-xiques e
+     macambiras (grupo #paisagem-caatinga do mapa);
+   - Cerrado: copas cor de oliva, troncos escuros, vereda com buritis em volta
+     do lago, cupinzeiros e capim (grupo #paisagem-cerrado do mapa).
+   As cores do desenho original são trocadas pelo atributo fill de cada bloco,
+   do mesmo jeito que o chão do mapa em biomas-e-modo-noturno.css.
+   ======================================================================== */
+
+/* Os grupos extras só aparecem no bioma deles. */
+.map .paisagem-bioma {
+  display: none;
+}
+:root[data-biome='caatinga'] .map #paisagem-caatinga,
+:root[data-biome='cerrado'] .map #paisagem-cerrado {
+  display: inline;
+}
+
+/* ----- Caatinga ----- */
+:root[data-biome='caatinga'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#5f9a5a'] {
+  fill: #b3ad86;
+}
+:root[data-biome='caatinga'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#4f8a4c'] {
+  fill: #9c9872;
+}
+:root[data-biome='caatinga'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#3f7a46'] {
+  fill: #868460;
+}
+:root[data-biome='caatinga'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#2f5e36'] {
+  fill: #6c6a4e;
+}
+:root[data-biome='caatinga'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#6b4a31'] {
+  fill: #8f8070;
+}
+:root[data-biome='caatinga'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#87603f'] {
+  fill: #b2a493;
+}
+:root[data-biome='caatinga'] .map #chao-mata [fill='#3c6a3e'] {
+  fill: #8a6438;
+}
+/* Açude: água barrenta, margem de lama seca e sem plantas aquáticas. */
+:root[data-biome='caatinga'] .map #lago-mapa [fill='#4a9cbc'] {
+  fill: #7f9a86;
+}
+:root[data-biome='caatinga'] .map #lago-mapa [fill='#3a86a8'] {
+  fill: #6c8874;
+}
+:root[data-biome='caatinga'] .map #lago-mapa [fill='#2f789a'] {
+  fill: #5d7864;
+}
+:root[data-biome='caatinga'] .map #lago-mapa [fill='#a8e0ec'] {
+  fill: #b8c8b4;
+}
+:root[data-biome='caatinga'] .map #lago-mapa [fill='#d8c08a'] {
+  fill: #b48e5e;
+}
+:root[data-biome='caatinga']
+  .map
+  #lago-mapa
+  :is([fill='#4f8a4c'], [fill='#6f9e55'], [fill='#5d8a45'], [fill='#f2a6c8'], [fill='#fff0f6']) {
+  fill: #6c8874;
+}
+
+/* ----- Cerrado ----- */
+:root[data-biome='cerrado'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#5f9a5a'] {
+  fill: #93a24e;
+}
+:root[data-biome='cerrado'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#4f8a4c'] {
+  fill: #7d8e40;
+}
+:root[data-biome='cerrado'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#3f7a46'] {
+  fill: #687a36;
+}
+:root[data-biome='cerrado'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#2f5e36'] {
+  fill: #4f5e2c;
+}
+:root[data-biome='cerrado'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#6b4a31'] {
+  fill: #4a3426;
+}
+:root[data-biome='cerrado'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#87603f'] {
+  fill: #6a4c36;
+}
+:root[data-biome='cerrado'] .map #chao-mata [fill='#3c6a3e'] {
+  fill: #6a6a2e;
+}
+/* Vereda: água escura e margem de capim verde, em volta dos buritis. */
+:root[data-biome='cerrado'] .map #lago-mapa [fill='#4a9cbc'] {
+  fill: #3f8aa0;
+}
+:root[data-biome='cerrado'] .map #lago-mapa [fill='#3a86a8'] {
+  fill: #33768e;
+}
+:root[data-biome='cerrado'] .map #lago-mapa [fill='#d8c08a'] {
+  fill: #7e9a48;
+}
