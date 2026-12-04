@@ -7,7 +7,9 @@ O que confere:
      (as cenas entram na mesma página, então os ids não podem se repetir);
   2. links internos (href="#...") sem destino;
   3. arquivos que o HTML pede (css, js, cenas) e que não existem;
-  4. caminhos do computador (file://, C:\\Users) e chaves ou tokens colados por engano.
+  4. caminhos do computador (file://, C:\\Users) e chaves ou tokens colados por engano;
+  5. páginas da Biblioteca da Matilde (biblioteca-da-matilde/): links para arquivos que
+     não existem e âncoras sem destino, inclusive as que voltam para o index.html.
 """
 from collections import Counter
 from html.parser import HTMLParser
@@ -31,6 +33,7 @@ class Leitor(HTMLParser):
         self.ancoras = []
         self.arquivos = []
         self.cenas = []
+        self.paginas = []  # links <a> para outros arquivos do site (ex.: biblioteca-da-matilde/…)
 
     def handle_starttag(self, tag, atributos):
         props = dict(atributos)
@@ -39,6 +42,8 @@ class Leitor(HTMLParser):
         href = props.get('href') or ''
         if href.startswith('#') and len(href) > 1:
             self.ancoras.append(href[1:])
+        elif href and tag == 'a' and not re.match(r'^(https?:|mailto:)', href):
+            self.paginas.append(href)
         for valor in (props.get('src'), href if tag == 'link' else None):
             if valor and not re.match(r'^(https?:|data:|mailto:|#)', valor):
                 self.arquivos.append(valor)
@@ -55,6 +60,30 @@ def ler(caminho, leitor, problemas):
     if CAMINHOS_LOCAIS.search(texto):
         problemas.append(f'{caminho.name}: há caminho do computador (file:// ou C:\\Users).')
     leitor.feed(texto)
+
+
+def verificar_biblioteca(ids_do_index):
+    """Confere os links das páginas geradas em biblioteca-da-matilde/."""
+    problemas = []
+    pasta = RAIZ / 'biblioteca-da-matilde'
+    paginas = {p.resolve(): p for p in pasta.rglob('*.html')} if pasta.exists() else {}
+    ids = {c: set(re.findall(r'\sid="([^"]+)"', p.read_text(encoding='utf-8'))) for c, p in paginas.items()}
+    ids[(RAIZ / 'index.html').resolve()] = ids_do_index
+    for caminho, pagina in paginas.items():
+        texto = pagina.read_text(encoding='utf-8')
+        nome = pagina.relative_to(RAIZ)
+        if SEGREDOS.search(texto):
+            problemas.append(f'{nome}: parece haver uma chave ou token.')
+        for href in re.findall(r'(?:href|src)="([^"]+)"', texto):
+            if re.match(r'^(https?:|mailto:|data:)', href):
+                continue
+            arquivo, _, ancora = href.replace('&amp;', '&').partition('#')
+            alvo = (pagina.parent / arquivo).resolve() if arquivo else caminho
+            if not alvo.exists():
+                problemas.append(f'{nome}: link para arquivo que não existe: {href}')
+            elif ancora and alvo in ids and ancora not in ids[alvo]:
+                problemas.append(f'{nome}: âncora sem destino: {href}')
+    return problemas
 
 
 def verificar():
@@ -80,6 +109,10 @@ def verificar():
     sem_destino = sorted({a for a in leitor.ancoras if a not in leitor.ids})
     if sem_destino:
         problemas.append(f'Links internos sem destino: {sem_destino}')
+    for pagina in leitor.paginas:
+        if not (RAIZ / pagina.split('#')[0]).exists():
+            problemas.append(f'Link para página que não existe: {pagina}')
+    problemas += verificar_biblioteca(set(leitor.ids))
     if problemas:
         print(f'{len(problemas)} problema(s):')
         for p in problemas:

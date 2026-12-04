@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Página gerada por scripts/gerar_biblioteca.py a partir do Obsidian: não edite à mão. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+(function(){
+ var r=document.documentElement,pref='system',bioma='mata';
+ try{pref=localStorage.getItem('sitio-modo')||'system';bioma=localStorage.getItem('sitio-bioma')||'mata'}catch(e){}
+ if(pref!=='day'&&pref!=='night')pref='system';
+ if(['caatinga','cerrado','mata'].indexOf(bioma)<0)bioma='mata';
+ var escuro=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+ r.dataset.modePref=pref;
+ r.dataset.mode=pref==='system'?(escuro?'night':'day'):pref;
+ r.dataset.biome=bioma;
+})();
+</script>
+<title>The Open Source Definition · Biblioteca da Matilde · Sítio da Gabriela</title>
+<meta name="description" content="The Open Source Definition: texto integral e ficha.">
+<link rel="stylesheet" href="../../css/paginas/livro.css">
+</head>
+<body style="--cor-livro: #4f8fa8">
+<a class="pular" href="#conteudo">Pular para o texto</a>
+<header class="livro-topo">
+<nav aria-label="Trilha" class="livro-trilha"><a href="../../index.html#toca-da-matilde">A toca da Matilde</a> › <a href="../../index.html#biblioteca-da-matilde">Biblioteca da Matilde</a> › <a href="../livro-2-internet-e-cultura-digital.html">Livro 2 · Internet e cultura digital</a></nav>
+</header>
+<main id="conteudo" class="livro-papel" tabindex="-1">
+<p class="livro-numero">Livro 2 · Internet e cultura digital</p>
+<h1>The Open Source Definition</h1><section class="ficha-da-obra" aria-label="Ficha"><ul><li><strong>Autoria</strong> — Open Source Initiative; derivada das diretrizes Debian elaboradas por Bruce Perens</li><li><strong>Ano</strong> — 1998</li><li><strong>Tema</strong> — Software livre e cultura hacker</li><li><strong>Disponibilidade</strong> — Texto integral incluído</li></ul>
+<p><a href="https://opensource.org/osd">Definição na fonte catalogada</a></p>
+<ul><li><strong>Idioma do texto</strong> — Inglês</li><li><strong>Reprodução</strong> — CC BY 4.0 — Open Source Initiative. <a href="https://creativecommons.org/licenses/by/4.0/">Consultar condições</a></li></ul>
+<p><a href="https://opensource.org/osd">Fonte da edição transcrita</a></p></section><h2 id="texto-integral">Texto integral</h2><div class="texto-livro" lang="en"><h3 id="introduction">Introduction</h3>
+<p>Open source doesn’t just mean access to the source code. The distribution terms of open source software must comply with the following criteria:</p>
+<h4 id="1-free-redistribution">1. Free Redistribution</h4>
+<p>The license shall not restrict any party from selling or giving away the software as a component of an aggregate software distribution containing programs from several different sources. The license shall not require a royalty or other fee for such sale.</p>
+<h4 id="2-source-code">2. Source Code</h4>
+<p>The program must include source code, and must allow distribution in source code as well as compiled form. Where some form of a product is not distributed with source code, there must be a well-publicized means of obtaining the source code for no more than a reasonable reproduction cost, preferably downloading via the Internet without charge. The source code must be the preferred form in which a programmer would modify the program. Deliberately obfuscated source code is not allowed. Intermediate forms such as the output of a preprocessor or translator are not allowed.</p>
+<h4 id="3-derived-works">3. Derived Works</h4>
+<p>The license must allow modifications and derived works, and must allow them to be distributed under the same terms as the license of the original software.</p>
+<h4 id="4-integrity-of-the-authors-source-code">4. Integrity of The Author’s Source Code</h4>
+<p>The license may restrict source-code from being distributed in modified form <em>only</em> if the license allows the distribution of “patch files” with the source code for the purpose of modifying the program at build time. The license must explicitly permit distribution of software built from modified source code. The license may require derived works to carry a different name or version number from the original software.</p>
+<h4 id="5-no-discrimination-against-persons-or-groups">5. No Discrimination Against Persons or Groups</h4>
+<p>The license must not discriminate against any person or group of persons.</p>
+<h4 id="6-no-discrimination-against-fields-of-endeavor">6. No Discrimination Against Fields of Endeavor</h4>
+<p>The license must not restrict anyone from making use of the program in a specific field of endeavor. For example, it may not restrict the program from being used in a business, or from being used for genetic research.</p>
+<h4 id="7-distribution-of-license">7. Distribution of License</h4>
+<p>The rights attached to the program must apply to all to whom the program is redistributed without the need for execution of an additional license by those parties.</p>
+<h4 id="8-license-must-not-be-specific-to-a-product">8. License Must Not Be Specific to a Product</h4>
+<p>The rights attached to the program must not depend on the program’s being part of a particular software distribution. If the program is extracted from that distribution and used or distributed within the terms of the program’s license, all parties to whom the program is redistributed should have the same rights as those that are granted in conjunction with the original software distribution.</p>
+<h4 id="9-license-must-not-restrict-other-software">9. License Must Not Restrict Other Software</h4>
+<p>The license must not place restrictions on other software that is distributed along with the licensed software. For example, the license must not insist that all other programs distributed on the same medium must be open source software.</p>
+<h4 id="10-license-must-be-technology-neutral">10. License Must Be Technology-Neutral</h4>
+<p>No provision of the license may be predicated on any individual technology or style of interface.</p>
+<p>The Open Source Definition was originally derived from the <a href="https://www.debian.org/social_contract#guidelines">Debian Free Software Guidelines</a> (DFSG).</p>
+<p><em>Version 1.9, last modified, 2007-03-22</em></p>
+<p><em>Here’s the historical “<a href="https://opensource.org/definition-annotated/">Annotated OSD</a>” from the early 2000’s.</em></p>
+<p><a href="../livro-2-internet-e-cultura-digital.html">Índice do grupo</a> · <a href="../livro-1-como-a-colecao-foi-feita.html#colecao">Índice geral</a> · <a href="../livro-1-como-a-colecao-foi-feita.html#disponibilidade">Relatório</a></p></div>
+</main>
+<footer class="livro-rodape">
+<svg class="matilde-mini" viewBox="0 0 20 22" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="6" y="0" width="2" height="6" fill="#ad906b"/><rect x="11" y="0" width="2" height="6" fill="#ad906b"/><rect x="6" y="1" width="1" height="4" fill="#c98f78"/><rect x="11" y="1" width="1" height="4" fill="#c98f78"/><rect x="4" y="5" width="11" height="8" fill="#ad906b"/><rect x="6" y="8" width="1" height="1" fill="#2f2823"/><rect x="12" y="8" width="1" height="1" fill="#2f2823"/><rect x="9" y="10" width="1" height="1" fill="#c48d8a"/><rect x="3" y="13" width="13" height="8" fill="#987653"/><rect x="7" y="14" width="10" height="6" fill="#894f59"/><rect x="8" y="15" width="4" height="4" fill="#eed6a5"/><rect x="12" y="15" width="4" height="4" fill="#f3e2b8"/></svg>
+<p><a href="../../index.html#biblioteca-da-matilde">Voltar para a estante</a> · <a href="../livro-1-como-a-colecao-foi-feita.html">Como a coleção foi feita</a></p>
+<p class="livro-credito">Sítio da Gabriela · Biblioteca da Matilde · desenhos provisórios em pixel art</p>
+</footer>
+</body>
+</html>

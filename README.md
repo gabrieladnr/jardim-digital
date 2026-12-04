@@ -59,6 +59,7 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | | Lojinha (`#lojinha`) | Comprar e apoiar · em breve |
 | **Ao ar livre** | Quintal da Matilde (`#quintal-da-matilde`) | O jogo Banho de Mangueira |
 | | A toca da Matilde (`#toca-da-matilde`) | A coelha e seu livro secreto |
+| | Biblioteca da Matilde (`#biblioteca-da-matilde`, dentro da toca) | Dez livros: o Manuscrito, a coleção e oito temas de manifestos, em páginas próprias |
 | | Rede de Descanso (`#rede-de-descanso`) | Pausa e playlists |
 | | Apiário (`#apiario`) | Abelhas nativas sem ferrão |
 | | Poleiro (`#poleiro`) | Aves de rapina de dia, corujas à noite |
@@ -73,6 +74,7 @@ O menu lateral organiza os mesmos lugares por **categoria**: Sobre mim, Textos, 
 - **Cenas internas:** a Casinha, a Estufa, o Mural e a toca da Matilde têm um desenho próprio, com portas que levam aos lugares de dentro.
 - **Banho de Mangueira:** no Quintal, tocar na mangueira abre a torneira. A água rega a semente, que brota, faz florir as árvores e chama a Matilde. São 14 descobertas por bioma. Os bichos só se observam: se a água chega perto, eles se afastam. O jogo funciona com mouse, toque e teclado, e o som começa desligado.
 - **Matilde:** uma tapiti, a coelha-do-mato, é a personagem do Sítio.
+- **Biblioteca da Matilde:** na toca, a estante tem nove livros numerados, e a Matilde segura o livro 0. Cada livro abre uma página em `biblioteca-da-matilde/`, gerada do Obsidian por `scripts/gerar_biblioteca.py`.
 
 ---
 
@@ -134,6 +136,7 @@ flowchart LR
 | **Planilha "Nomes do Sítio da Gabriela"** | Liga cada lugar ao nome, à âncora do site e à nota do Obsidian. |
 | **GitHub Issues** | As tarefas que vão ser feitas: 19 entregas (JD-01 a JD-19), com checklist, e tarefas soltas, organizadas por marco e rótulo. |
 | **Quadro "jardim digital"** (GitHub Projects) | Visão em colunas e roteiro das issues. |
+| **`scripts/gerar_biblioteca.py`** e **`scripts/obsidian_para_site.py`** | Levam conteúdo aprovado do Obsidian para o site: as páginas da Biblioteca da Matilde e as fichas de espécies marcadas com `publico: true`. Rodam em simulação e depois com `--aplicar`. |
 | **`scripts/sincronizar_backlog.py`** | Mantém o status das tarefas igual nas notas e nas issues. Roda manualmente, quando pedido. |
 
 ---

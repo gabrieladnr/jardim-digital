@@ -5,6 +5,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 ### Adicionado
+- Biblioteca da Matilde, dentro da toca. A estante ganhou uma segunda prateleira, e os livros de 1 a 9 têm número na lombada. O livro que a Matilde segura é o 0. Cada um abre uma página com papel de livro antigo: o Manuscrito da Matilde, "Como a coleção foi feita" e oito temas de manifestos, com 114 fichas e 25 textos integrais. Ao passar o mouse, o livro brilha e mostra o nome.
 - O gato da Casinha virou um gato-do-mato-pequeno (*Leopardus tigrinus*), cinza-amarronzado com pintas escuras, orelhas com mancha clara e rabo anelado. Ao clicar nele (ou em "Moradores do Sítio"), abre a ficha, que agora vem de uma nota do Obsidian.
 - Link "Saiba mais na Wikipédia" nas fichas de espécies, como fonte complementar à fonte principal: 38 em português e 3 em inglês (avisado no link). Quatro espécies ainda não têm verbete.
 - Links para os Moradores do Sítio na Casinha e no Mural. O gato da Casinha entra na lista, em Personagens. Links para dentro de um bloco recolhível (como `#moradores`) agora abrem o bloco.

@@ -26,6 +26,7 @@ import { iniciarAmbiente } from './tema/ambiente.js';
 import { iniciarEspecies } from './especies/especies.js';
 import { iniciarMapaCelular } from './mapa/mapa-celular.js';
 import { iniciarToca } from './lugares/toca.js';
+import { iniciarBibliotecaDaMatilde } from './lugares/biblioteca-da-matilde.js';
 import { iniciarMural } from './lugares/mural.js';
 
 /** Roda uma parte do site; se der erro, mostra no console e segue. */
@@ -53,4 +54,5 @@ iniciar('tema/ambiente.js', iniciarAmbiente);
 iniciar('especies/especies.js', iniciarEspecies);
 iniciar('mapa/mapa-celular.js', iniciarMapaCelular);
 iniciar('lugares/toca.js', iniciarToca);
+iniciar('lugares/biblioteca-da-matilde.js', iniciarBibliotecaDaMatilde);
 iniciar('lugares/mural.js', iniciarMural);

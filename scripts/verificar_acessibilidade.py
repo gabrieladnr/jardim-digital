@@ -41,6 +41,13 @@ SITUACOES = [
     ('mata', 'day', 'casinha'), ('mata', 'night', 'estufa'),
     ('cerrado', 'day', 'quintal-da-matilde'), ('caatinga', 'night', 'poleiro'),
     ('mata', 'day', 'guia'), ('mata', 'day', 'mural'),
+    # Toca e páginas da Biblioteca da Matilde (um endereço com ".html" é uma página própria).
+    ('mata', 'night', 'toca-da-matilde'),
+    ('mata', 'day', 'biblioteca-da-matilde/livro-0-manuscrito-da-matilde.html'),
+    ('mata', 'day', 'biblioteca-da-matilde/livro-1-como-a-colecao-foi-feita.html'),
+    ('mata', 'night', 'biblioteca-da-matilde/livro-2-internet-e-cultura-digital.html'),
+    ('mata', 'day', 'biblioteca-da-matilde/obras/001-manifesto-gnu.html'),
+    ('mata', 'night', 'biblioteca-da-matilde/obras/103-manifesto-de-bauru.html'),
 ]
 
 
@@ -71,7 +78,10 @@ def testar(endereco_base):
                 f"localStorage.setItem('sitio-bioma','{bioma}');localStorage.setItem('sitio-modo','{modo}')"
             )
             pagina = contexto.new_page()
-            pagina.goto(endereco_base + (f'#{lugar}' if lugar else ''))
+            if lugar.endswith('.html'):
+                pagina.goto(endereco_base + lugar)
+            else:
+                pagina.goto(endereco_base + (f'#{lugar}' if lugar else ''))
             pagina.wait_for_timeout(800)
             pagina.add_script_tag(path=str(AXE))
             resultado = pagina.evaluate(
