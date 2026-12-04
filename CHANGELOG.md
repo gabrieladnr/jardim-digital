@@ -8,6 +8,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - As cenas (toca, Casinha, Mural…) não ficam mais presas numa versão antiga no cache do navegador depois de uma atualização.
 
 ### Adicionado
+- Versões do Manuscrito: a página do livro 0 mostra a versão atual e a lista das versões anteriores. Cada versão antiga tem página própria, com uma faixa tracejada no topo, o aviso "Esta é uma versão antiga" e um link para a atual. As versões são guardadas no Obsidian por `scripts/versoes_do_manuscrito.py`.
 - Teia do Manuscrito: no fim da página do livro 0, um grafo navegável como o do Obsidian, com as palavras e os lugares que o Manuscrito cita. Dá para arrastar as bolinhas, mover e aproximar a vista e clicar para abrir cada página. Ao passar o mouse ou focar com o teclado, as vizinhas se destacam. Uma caixinha mostra também o segundo passo, e a mesma teia existe em lista.
 - Vocabulário digital na Biblioteca da Matilde: 54 termos (de *web* a *sítio*) com página própria, o selo "Feito com IA" e a lista "Citado em", que mostra quem cita cada termo. Os links do Manuscrito para o Vocabulário agora abrem essas páginas.
 - Leitura da Matilde: as fichas dos manifestos mostram, de forma discreta, quanto a Matilde já leu de cada texto (uma barrinha e "A Matilde está lendo: 40%" ou "terminou de ler em…"). No topo de cada livro aparece quantos textos ela já leu. A Gabriela marca a leitura no Obsidian, no painel "Estante da Matilde"; textos "na fila" não aparecem.
