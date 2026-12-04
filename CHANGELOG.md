@@ -5,6 +5,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 ### Adicionado
+- Teia do Manuscrito: no fim da página do livro 0, um grafo navegável como o do Obsidian, com as palavras e os lugares que o Manuscrito cita. Dá para arrastar as bolinhas, mover e aproximar a vista e clicar para abrir cada página. Ao passar o mouse ou focar com o teclado, as vizinhas se destacam. Uma caixinha mostra também o segundo passo, e a mesma teia existe em lista.
+- Vocabulário digital na Biblioteca da Matilde: 54 termos (de *web* a *sítio*) com página própria, o selo "Feito com IA" e a lista "Citado em", que mostra quem cita cada termo. Os links do Manuscrito para o Vocabulário agora abrem essas páginas.
 - Leitura da Matilde: as fichas dos manifestos mostram, de forma discreta, quanto a Matilde já leu de cada texto (uma barrinha e "A Matilde está lendo: 40%" ou "terminou de ler em…"). No topo de cada livro aparece quantos textos ela já leu. A Gabriela marca a leitura no Obsidian, no painel "Estante da Matilde"; textos "na fila" não aparecem.
 - Primeiros rascunhos das Notas da Matilde nos dez livros, com o selo "Feito com IA" ao lado de "Nota da Matilde" até a Gabriela reescrever.
 - Selo de procedência "Do meu caderno" no Manuscrito da Matilde (livro 0): mostra, logo abaixo do título, que o texto foi escrito pela Gabriela no Obsidian, sem IA. O selo vem da propriedade `selo` da nota. É o primeiro passo da marcação de autoria em todo o site.

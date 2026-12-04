@@ -364,3 +364,153 @@ th {
     display: none;
   }
 }
+
+/* Teia do Manuscrito: grafo de links navegável (js/paginas/teia.js).
+   Cores por tipo de nota, linhas finas e destaque das vizinhas, como no Obsidian. */
+.teia {
+  --no-manuscrito: var(--cor-livro, #894f59);
+  --no-vocabulario: #4f7a3a;
+  --no-sitio: #a0643a;
+  --no-biblioteca: #3d7690;
+}
+:root[data-mode='night'] .teia {
+  --no-manuscrito: #d68a96;
+  --no-vocabulario: #8fc46f;
+  --no-sitio: #e0a36e;
+  --no-biblioteca: #79b8d4;
+}
+.teia-controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+.teia-controles input {
+  width: 1.1rem;
+  height: 1.1rem;
+  vertical-align: -0.15em;
+  accent-color: var(--cor-livro, #894f59);
+}
+.teia-botoes {
+  display: flex;
+  gap: 6px;
+}
+.teia-botoes button {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 1px solid var(--texto-suave);
+  border-radius: 4px;
+  background: var(--papel);
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+}
+.teia-botoes button:hover {
+  background: var(--nota-fundo);
+}
+.teia-quadro {
+  margin: 12px 0;
+  border: 1px solid var(--linha);
+  border-radius: 4px;
+  background: var(--nota-fundo);
+  overflow: hidden;
+}
+.teia-svg {
+  display: block;
+  width: 100%;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.teia-svg.movendo {
+  cursor: grabbing;
+}
+.teia-linha {
+  stroke: var(--texto-suave);
+  stroke-width: 1;
+  opacity: 0.45;
+  transition: opacity 0.15s;
+}
+.teia-no {
+  cursor: pointer;
+  outline: none;
+}
+.teia-no circle {
+  stroke: var(--papel);
+  stroke-width: 1.5;
+}
+.teia-no text {
+  fill: var(--texto);
+  font:
+    500 var(--rotulo, 12px) 'DM Mono',
+    monospace;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--nota-fundo);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.no-manuscrito circle,
+.teia-cor.no-manuscrito {
+  fill: var(--no-manuscrito);
+  background: var(--no-manuscrito);
+}
+.no-vocabulario circle,
+.teia-cor.no-vocabulario {
+  fill: var(--no-vocabulario);
+  background: var(--no-vocabulario);
+}
+.no-sitio circle,
+.teia-cor.no-sitio {
+  fill: var(--no-sitio);
+  background: var(--no-sitio);
+}
+.no-biblioteca circle,
+.teia-cor.no-biblioteca {
+  fill: var(--no-biblioteca);
+  background: var(--no-biblioteca);
+}
+/* Ao passar o mouse ou focar uma nota, as outras ficam apagadas. */
+.teia-svg.com-destaque .teia-no:not(.destaque) {
+  opacity: 0.25;
+}
+.teia-svg.com-destaque .teia-linha {
+  opacity: 0.12;
+}
+.teia-svg.com-destaque .teia-linha.destaque {
+  opacity: 1;
+  stroke: var(--texto);
+  stroke-width: 1.6;
+}
+.teia-no:focus-visible circle {
+  stroke: var(--foco);
+  stroke-width: 4;
+}
+.teia-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+.teia-cor {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  vertical-align: -0.05em;
+}
+.teia-lista-grupo {
+  color: var(--texto-suave);
+}
+@media (prefers-reduced-motion: reduce) {
+  .teia-linha {
+    transition: none;
+  }
+}

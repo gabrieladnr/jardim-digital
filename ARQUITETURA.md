@@ -161,7 +161,24 @@ O script converte o Markdown com um conversor próprio e pequeno, sem biblioteca
 
 **Selos de procedência.** Uma nota pode dizer quem escreveu o texto com a propriedade `selo` (e `autoria`, para o nome). O script procura o nome do selo na lista `SELOS`, no começo de `gerar_biblioteca.py`, e põe uma etiqueta com um caderninho em pixel art logo abaixo do título. A explicação aparece por escrito ao lado do nome, sem depender de passar o mouse, para funcionar no celular e no leitor de tela. Um selo que não está na lista gera um aviso e fica de fora, para não aparecer um nome com erro de digitação. Por enquanto, só o livro 0 lê o selo. A Nota da Matilde tem o selo dela, na propriedade `selo_nota_matilde`, porque a nota e o texto podem ter autorias diferentes (o Manuscrito é "Do meu caderno", mas a primeira nota da Matilde nele é um rascunho "Feito com IA").
 
-**Leitura da Matilde.** Cada ficha de manifesto tem três propriedades: `leitura` ("na fila", "lendo" ou "lido"), `progresso` (de 0 a 100) e `lido_em` (a data em que terminou). No Obsidian, o painel `Estante da Matilde.base`, na pasta da Biblioteca da Matilde, junta as 114 fichas em tabelas ("Lendo agora", "Na fila", "Lidos" e "Estante inteira") para marcar a leitura sem abrir nota por nota. O script lê essas propriedades e escreve uma linha na ficha, com uma barrinha decorativa (`aria-hidden`, porque o texto ao lado já diz o número). "Na fila" não aparece, para a página não se encher de avisos vazios. Valores fora da lista geram um aviso e contam como "na fila". Os nomes são provisórios e seguem a aba "Legenda dos selos" do inventário de autoria.
+**Leitura da Matilde.** Cada ficha de manifesto tem três propriedades: `leitura` ("na fila", "lendo" ou "lido"), `progresso` (de 0 a 100) e `lido_em` (a data em que terminou). No Obsidian, o painel `Estante da Matilde.base`, na pasta da Biblioteca da Matilde, junta as 114 fichas em tabelas ("Lendo agora", "Na fila", "Lidos" e "Estante inteira") para marcar a leitura sem abrir nota por nota. O script lê essas propriedades e escreve uma linha na ficha, com uma barrinha decorativa (`aria-hidden`, porque o texto ao lado já diz o número). "Na fila" não aparece, para a página não se encher de avisos vazios. Valores fora da lista geram um aviso e contam como "na fila".
+
+**Vocabulário digital.** As notas da pasta `Vocabulário digital` com `publico: true` viram páginas em `biblioteca-da-matilde/vocabulario/`, e o índice vira `vocabulario/index.html`. O nome do arquivo vem do título sem acentos (`Sítio` → `sitio.html`). Cada página termina com "Citado em": a lista das notas que apontam para ela, como os *backlinks* do Obsidian. O script calcula essa lista olhando os links do Manuscrito e dos próprios termos.
+
+**Teia do Manuscrito (grafo de forças).** A página do livro 0 termina com um grafo dos links, desenhado por `js/paginas/teia.js`, sem biblioteca externa. O script Python escreve os dados (notas e ligações) num `<script type="application/json">` dentro da página. A teia anda até dois passos a partir do Manuscrito e conta também os links das propriedades, como faz o Obsidian. Só entram notas que podem aparecer no site; outras notas privadas ficam de fora, e a teia não passa por elas. O desenho usa uma *simulação de forças*, em que cada quadro aplica três forças pequenas:
+- **repulsão:** as bolinhas se empurram;
+- **molas:** cada link puxa as duas pontas para uma distância fixa;
+- **gravidade:** tudo é atraído de leve para o centro.
+
+O atrito vai acalmando tudo até parar. Antes de aparecer, a teia já roda alguns quadros calculados de uma vez, para não "explodir" na tela, e a vista se ajusta para caber no quadro. O SVG usa 1 unidade = 1 pixel do quadro (o `viewBox` acompanha a largura, medida com `ResizeObserver`), para os nomes terem o mesmo tamanho no computador e no celular.
+
+Para acessibilidade:
+- cada bolinha é um link (ou, se não tiver página, um elemento focável) com um `aria-label` que diz o tipo da nota e a quem ela se liga;
+- o foco pelo teclado destaca as vizinhas, como o mouse;
+- com "reduzir movimento", a teia aparece já parada;
+- logo abaixo, a mesma teia existe em lista.
+
+Esta página não usa o `js/main.js`: o módulo `js/paginas/teia.js` se inicia sozinho ao carregar. Os nomes são provisórios e seguem a aba "Legenda dos selos" do inventário de autoria.
 
 As páginas carregam só `css/paginas/livro.css` (papel creme, faixa com a cor da lombada, modo noturno) e repetem o pequeno script de tema do `<head>`, para respeitar o modo salvo no navegador. Elas são geradas: para mudar um texto, edite o Obsidian e rode o script de novo. O `verificar_site.py` confere os links e as âncoras dessas páginas.
 
