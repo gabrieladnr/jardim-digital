@@ -217,6 +217,35 @@ th {
   font-size: 0.97rem;
 }
 
+/* Selo de procedência (quem escreveu o texto), logo abaixo do título.
+   Vem da propriedade `selo` da nota no Obsidian. */
+.selo {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.8em 0 1.4em;
+  padding: 6px 12px;
+  border: 2px solid var(--cor-livro, #894f59);
+  border-radius: 4px;
+  background: var(--nota-fundo);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.selo-icone {
+  flex: none;
+  color: var(--texto);
+  image-rendering: pixelated;
+}
+.selo-nome {
+  font-family: 'DM Mono', monospace;
+  font-weight: 500;
+}
+.selo-explica {
+  color: var(--texto-suave);
+}
+
 /* Notas da Matilde: na margem, com o desenho dela (vem da seção "Nota da Matilde" da nota). */
 .nota-matilde {
   display: flex;

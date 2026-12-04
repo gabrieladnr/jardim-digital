@@ -403,6 +403,42 @@ MATILDE = (
 )
 
 
+# Selos de procedência: dizem quem escreveu cada texto (propriedade `selo` da nota no
+# Obsidian). Nomes e explicações vêm da aba "Legenda dos selos" do inventário.
+SELOS = {
+    'Do meu caderno': 'Escrito pela Gabriela no Obsidian, sem IA.',
+    'Da minha horta': 'Escrito pela Gabriela, sem IA.',
+    'Enxerto': 'Escrito pela Gabriela junto com uma IA.',
+    'Feito com IA': 'Gerado por IA (ChatGPT, Claude ou Codex), com revisão da Gabriela.',
+    'De outras hortas': 'Texto de outras pessoas, com crédito e licença.',
+}
+
+# Caderninho em pixel art que acompanha o selo (decorativo: o texto já diz tudo).
+CADERNO = (
+    '<svg class="selo-icone" viewBox="0 0 12 14" width="18" height="21" aria-hidden="true" focusable="false">'
+    '<rect x="2" y="0" width="10" height="14" fill="currentColor"/>'
+    '<rect x="4" y="2" width="6" height="1" style="fill: var(--papel)"/><rect x="4" y="5" width="6" height="1" style="fill: var(--papel)"/>'
+    '<rect x="4" y="8" width="4" height="1" style="fill: var(--papel)"/>'
+    '<rect x="0" y="2" width="3" height="1" fill="currentColor"/><rect x="0" y="6" width="3" height="1" fill="currentColor"/>'
+    '<rect x="0" y="10" width="3" height="1" fill="currentColor"/>'
+    '</svg>'
+)
+
+
+def selo_html(props, caminho):
+    """Selo de procedência logo abaixo do título, lido da propriedade `selo` da nota."""
+    selo = props.get('selo')
+    if not selo:
+        return ''
+    if selo not in SELOS:
+        print(f'Aviso: selo desconhecido "{selo}" em {caminho.name}; ficou de fora.')
+        return ''
+    return (
+        f'<p class="selo">{CADERNO}<span><strong class="selo-nome">{html.escape(selo)}</strong> '
+        f'<span class="selo-explica">{html.escape(SELOS[selo])}</span></span></p>'
+    )
+
+
 def nota_da_matilde(texto, conversor):
     """Nota na margem, com a voz da Matilde (vem da seção `## Nota da Matilde`).
 
@@ -463,13 +499,14 @@ def cabecalho_livro(numero, titulo, subtitulo=''):
 
 def livro_0(col):
     caminho = col.cofre / MANUSCRITO
-    _, corpo = ler_nota(caminho)
+    props, corpo = ler_nota(caminho)
     corpo, _ = separar_secao(corpo, 'Vocabulário relacionado')
     corpo, nota = separar_secao(corpo, 'Nota da Matilde')
     corpo = rebaixar_titulos(sem_titulo_principal(corpo), 2)
     conv = Conversor(col.resolver_para(caminho, 0))
     conteudo = (
         cabecalho_livro(0, 'Manuscrito da Matilde', 'O livro que a Matilde lê na toca: um manifesto em cultivo.')
+        + selo_html(props, caminho)
         + nota_da_matilde(nota, conv)
         + f'<div class="texto-livro manuscrito">{conv.converter(corpo)}</div>'
         + conv.rodape()
