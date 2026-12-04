@@ -9,7 +9,6 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - Moradores do Sítio, no Guia: plantas e bichos do mapa, aves do Poleiro, abelhas do Apiário e a Matilde, com as fichas abertas mesmo sem achar a pista. Quem também aparece no Quintal ganha uma observação.
 - Situação de ameaça nas fichas das espécies que estão na Lista Nacional Oficial (fauna: Portaria MMA nº 1.704/2026; flora: Portaria GM/MMA nº 1.783/2026).
 - A toca da Matilde à noite: céu escuro, lua, estrelas e a lamparina iluminando a toca.
-- Café Virtual por fora: quiosque com toldo listrado, balcão, xícara fumegante e mesinhas.
 - Teste automático de acessibilidade com o axe-core (`scripts/verificar_acessibilidade.py`), também no GitHub Actions.
 - Estrutura do repositório: README, AGENTS.md, CHANGELOG, modelos de issue, verificação automática do site e automação para criar as issues do backlog.
 - `.editorconfig`, `.gitattributes` e `.prettierrc.json` para manter o estilo do código.
