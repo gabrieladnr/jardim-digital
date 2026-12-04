@@ -404,7 +404,11 @@ MATILDE = (
 
 
 def nota_da_matilde(texto, conversor):
-    """Nota na margem, com a voz da Matilde (vem da seção `## Nota da Matilde`)."""
+    """Nota na margem, com a voz da Matilde (vem da seção `## Nota da Matilde`).
+
+    Comentários <!-- … --> da nota (como a instrução deixada no Obsidian) não vão para o site.
+    """
+    texto = re.sub(r'<!--.*?-->', '', texto, flags=re.S)
     if not texto.strip():
         return ''
     return (
