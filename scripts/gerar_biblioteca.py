@@ -1,0 +1,609 @@
+"""Gera as páginas da Biblioteca da Matilde a partir do Obsidian.
+
+Uso (na pasta do repositório):
+    python scripts/gerar_biblioteca.py --cofre "C:/Users/Home/Desktop/obsidian cofre"
+    python scripts/gerar_biblioteca.py --cofre "..." --aplicar
+
+Sem --aplicar, só conta o que seria gerado (simulação). Com --aplicar, apaga e
+reescreve a pasta biblioteca-da-matilde/ do repositório.
+
+Os dez livros da toca
+---------------------
+- Livro 0, Manuscrito da Matilde: a nota
+  `Sítio da Gabriela/Locais do Sítio/Ao ar livre/Quintal da Matilde/Biblioteca da Matilde/Manuscrito da Matilde.md`.
+- Livro 1, Como a coleção foi feita: as quatro notas da raiz da pasta `Manifestos`
+  (a apresentação da coleção, o guia de leitura, a metodologia e a disponibilidade).
+- Livros 2 a 9: um por pasta temática de `Manifestos`, com o índice do tema e as fichas.
+- Cada ficha com `texto_integral: true` ganha também uma página própria em `obras/`.
+
+O que fica de fora
+------------------
+O Obsidian é privado, então o script só lê esses caminhos. Ele também tira:
+- os links para notas que não estão no site (como o Vocabulário digital), que viram texto;
+- as linhas de navegação do Obsidian (só links para outras notas);
+- a seção `## Vocabulário relacionado` do Manuscrito.
+Uma seção `## Nota da Matilde`, em qualquer uma dessas notas, vira uma nota na margem
+da página, com a voz da Matilde. Se a seção estiver vazia, nada aparece.
+
+O conversor de Markdown abaixo é pequeno de propósito (sem biblioteca externa). Ele
+entende só o que a coleção usa: títulos, parágrafos, listas, tabelas, linhas, notas
+de rodapé, links, negrito, itálico e código curto.
+"""
+import argparse
+import html
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+from urllib.parse import unquote
+
+RAIZ = Path(__file__).resolve().parent.parent
+SAIDA = RAIZ / 'biblioteca-da-matilde'
+MANIFESTOS = Path('Manifestos')
+LOCAIS = Path('Sítio da Gabriela') / 'Locais do Sítio'
+MANUSCRITO = LOCAIS / 'Ao ar livre' / 'Quintal da Matilde' / 'Biblioteca da Matilde' / 'Manuscrito da Matilde.md'
+
+# Cor da lombada de cada livro (a mesma de assets/cenas/toca.svg). A página usa
+# a cor numa faixa no topo, como uma fita marcadora.
+CORES = {
+    0: '#894f59', 1: '#c0453a', 2: '#4f8fa8', 3: '#e8c289', 4: '#6f9e55',
+    5: '#8a4466', 6: '#d0694f', 7: '#9a8a3c', 8: '#5a7d8a', 9: '#b5835a',
+}
+LIVRO_0 = 'livro-0-manuscrito-da-matilde.html'
+LIVRO_1 = 'livro-1-como-a-colecao-foi-feita.html'
+SECOES_LIVRO_1 = [
+    # (nota na raiz de Manifestos, id da seção na página, título da seção)
+    ('Manifestos e declarações.md', 'colecao', 'A coleção'),
+    ('Guia de leitura dos manifestos.md', 'guia-de-leitura', 'Guia de leitura'),
+    ('Metodologia da coleção.md', 'metodologia', 'Metodologia da coleção'),
+    ('Disponibilidade das edições.md', 'disponibilidade', 'Disponibilidade das edições'),
+]
+
+
+# ---------------------------------------------------------------------------
+# Leitura das notas
+# ---------------------------------------------------------------------------
+
+def ler_nota(caminho):
+    """Separa a nota em propriedades (o bloco entre ---) e corpo."""
+    texto = caminho.read_text(encoding='utf-8').replace('\r\n', '\n')
+    propriedades, corpo = {}, texto
+    if texto.startswith('---\n'):
+        fim = texto.index('\n---', 4)
+        for linha in texto[4:fim].splitlines():
+            if ':' in linha and not linha.startswith(' '):
+                chave, valor = linha.split(':', 1)
+                try:
+                    propriedades[chave.strip()] = json.loads(valor.strip())
+                except json.JSONDecodeError:
+                    propriedades[chave.strip()] = valor.strip()
+        corpo = texto[fim + 4 :]
+    return propriedades, corpo
+
+
+def separar_secao(corpo, titulo):
+    """Tira a seção `## titulo` do corpo e devolve (corpo sem ela, texto da seção)."""
+    m = re.search(rf'^## {re.escape(titulo)}\s*\n(.*?)(?=^## |\Z)', corpo, re.M | re.S)
+    if not m:
+        return corpo, ''
+    return corpo[: m.start()] + corpo[m.end() :], m.group(1).strip()
+
+
+def sem_titulo_principal(corpo):
+    """Tira o `# Título` da nota: a página monta o próprio <h1>."""
+    return re.sub(r'^# .*\n', '', corpo.lstrip('\n'), count=1)
+
+
+def sem_linhas_de_navegacao(corpo):
+    """Tira as linhas feitas só de links para outras notas (a navegação do Obsidian)."""
+    link_nota = r'\[[^\]]*\]\([^)]*\.md\)'
+    padrao = re.compile(rf'^\s*{link_nota}(\s*·\s*{link_nota})*\s*$')
+    return '\n'.join(l for l in corpo.split('\n') if not padrao.match(l))
+
+
+def rebaixar_titulos(corpo, minimo):
+    """Ajusta os níveis dos títulos para que o menor nível vire `minimo` (h2, h3…)."""
+    niveis = [len(m.group(1)) for m in re.finditer(r'^(#{1,6}) ', corpo, re.M)]
+    if not niveis:
+        return corpo
+    delta = minimo - min(niveis)
+    return re.sub(r'^(#{1,6}) ', lambda m: '#' * min(6, len(m.group(1)) + delta) + ' ', corpo, flags=re.M)
+
+
+# ---------------------------------------------------------------------------
+# Conversor de Markdown (o mínimo que a coleção usa)
+# ---------------------------------------------------------------------------
+
+def criar_id(texto):
+    """Transforma um título em id de âncora: 'Política e liberdade' → 'politica-e-liberdade'."""
+    import unicodedata
+
+    t = unicodedata.normalize('NFKD', texto).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-') or 'secao'
+
+
+class Conversor:
+    """Converte o Markdown de uma nota em HTML, resolvendo os links com `resolver`.
+
+    `resolver(alvo, eh_wiki)` recebe o destino de um link e devolve o endereço no site,
+    ou None quando o link deve virar só texto.
+    """
+
+    def __init__(self, resolver):
+        self.resolver = resolver
+        self.notas_rodape = []
+
+    # -- trechos dentro de uma linha --------------------------------------
+    def inline(self, texto):
+        guardados = []
+
+        def guardar(fragmento):
+            guardados.append(fragmento)
+            return f'\x00{len(guardados) - 1}\x00'
+
+        t = html.escape(texto, quote=True)
+        t = re.sub(r'`([^`]+)`', lambda m: guardar(f'<code>{m.group(1)}</code>'), t)
+
+        # [texto](endereço) e [texto](<endereço com espaço>); o texto pode ter [colchetes] dentro.
+        def link_md(m):
+            rotulo, alvo = m.group(1), (m.group(2) or m.group(3)).strip()
+            destino = self.resolver(html.unescape(alvo), False)
+            rotulo_html = self.inline_simples(rotulo)
+            if destino is None:
+                return guardar(rotulo_html)
+            return guardar(f'<a href="{html.escape(destino, quote=True)}">{rotulo_html}</a>')
+
+        t = re.sub(
+            r'\[((?:[^\[\]]|\[[^\[\]]*\])*)\]\((?:&lt;(.+?)&gt;|([^)\s]+))\)', link_md, t
+        )
+
+        # [[nota]] e [[nota|texto]] do Obsidian.
+        def link_wiki(m):
+            alvo, rotulo = m.group(1), m.group(3) or m.group(1).split('/')[-1]
+            destino = self.resolver(html.unescape(alvo), True)
+            if destino is None:
+                return guardar(rotulo)
+            return guardar(f'<a href="{html.escape(destino, quote=True)}">{rotulo}</a>')
+
+        t = re.sub(r'\[\[([^\]|]+)(\|([^\]]+))?\]\]', link_wiki, t)
+
+        # <https://…> (endereço solto entre sinais de menor e maior).
+        t = re.sub(
+            r'&lt;(https?://[^\s&]+(?:&amp;[^\s&]+)*)&gt;',
+            lambda m: guardar(f'<a href="{m.group(1)}">{m.group(1)}</a>'),
+            t,
+        )
+
+        # Chamada de nota de rodapé: [^1].
+        def chamada(m):
+            n = m.group(1)
+            return guardar(f'<sup id="ref-{n}"><a href="#nota-{n}">{n}</a></sup>')
+
+        t = re.sub(r'\[\^([^\]]+)\]', chamada, t)
+        t = self.inline_simples(t, ja_escapado=True)
+        return re.sub(r'\x00(\d+)\x00', lambda m: guardados[int(m.group(1))], t)
+
+    @staticmethod
+    def inline_simples(texto, ja_escapado=False):
+        """Negrito e itálico (sem links)."""
+        t = texto if ja_escapado else html.escape(texto, quote=True)
+        t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+        t = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', t)
+        t = re.sub(r'(?<![\w_])_(?!\s)(.+?)(?<!\s)_(?![\w_])', r'<em>\1</em>', t)
+        return t
+
+    # -- blocos -------------------------------------------------------------
+    def converter(self, markdown):
+        linhas = markdown.replace('\r\n', '\n').split('\n')
+        partes, i = [], 0
+        while i < len(linhas):
+            linha = linhas[i]
+            if not linha.strip():
+                i += 1
+                continue
+            # Nota de rodapé: [^1]: texto
+            m = re.match(r'^\[\^([^\]]+)\]:\s*(.*)', linha)
+            if m:
+                self.notas_rodape.append((m.group(1), self.inline(m.group(2))))
+                i += 1
+                continue
+            m = re.match(r'^(#{1,6})\s+(.*?)\s*#*\s*$', linha)
+            if m:
+                nivel, titulo = len(m.group(1)), m.group(2)
+                partes.append(f'<h{nivel} id="{criar_id(titulo)}">{self.inline(titulo)}</h{nivel}>')
+                i += 1
+                continue
+            if re.match(r'^\s*(-{3,}|\*{3,}|_{3,})\s*$', linha):
+                partes.append('<hr>')
+                i += 1
+                continue
+            if linha.lstrip().startswith('|') and i + 1 < len(linhas) and re.match(r'^\s*\|?\s*:?-{3,}', linhas[i + 1]):
+                i = self.tabela(linhas, i, partes)
+                continue
+            if re.match(r'^\s*([-*+]|\d+[.)])\s', linha) or re.match(r'^\s*[-*+]\s*$', linha):
+                i = self.lista(linhas, i, partes)
+                continue
+            # Parágrafo: linhas seguidas, com quebra de linha mantida (como o Obsidian mostra).
+            bloco = []
+            while i < len(linhas) and linhas[i].strip() and not self.inicia_bloco(linhas, i):
+                bloco.append(self.recuo(linhas[i]))
+                i += 1
+            partes.append('<p>' + '<br>\n'.join(bloco) + '</p>')
+        return '\n'.join(partes)
+
+    def recuo(self, linha):
+        """Mantém o recuo de linhas que começam com tabulação (como nos versos do Manuscrito)."""
+        tabs = len(linha) - len(linha.lstrip('\t'))
+        return '&emsp;' * (tabs * 2) + self.inline(linha.strip())
+
+    @staticmethod
+    def inicia_bloco(linhas, i):
+        linha = linhas[i]
+        return bool(
+            re.match(r'^(#{1,6})\s', linha)
+            or re.match(r'^\s*(-{3,}|\*{3,}|_{3,})\s*$', linha)
+            or re.match(r'^\s*([-*+]|\d+[.)])\s', linha)
+            or re.match(r'^\[\^[^\]]+\]:', linha)
+            or (linha.lstrip().startswith('|') and i + 1 < len(linhas) and re.match(r'^\s*\|?\s*:?-{3,}', linhas[i + 1]))
+        )
+
+    def tabela(self, linhas, i, partes):
+        def celulas(l):
+            return [c.strip() for c in l.strip().strip('|').split('|')]
+
+        cabeca = celulas(linhas[i])
+        i += 2
+        corpo = []
+        while i < len(linhas) and linhas[i].lstrip().startswith('|'):
+            corpo.append(celulas(linhas[i]))
+            i += 1
+        th = ''.join(f'<th scope="col">{self.inline(c)}</th>' for c in cabeca)
+        trs = ''.join('<tr>' + ''.join(f'<td>{self.inline(c)}</td>' for c in linha) + '</tr>' for linha in corpo)
+        partes.append(f'<div class="tabela"><table><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>')
+        return i
+
+    def lista(self, linhas, i, partes):
+        """Listas com subníveis (pelo recuo); linhas recuadas sem marcador continuam o item."""
+        html_lista, pilha = [], []  # pilha de (recuo, tag)
+        while i < len(linhas):
+            linha = linhas[i]
+            m = re.match(r'^(\s*)([-*+]|\d+[.)])(?:\s+(.*)|\s*$)', linha)
+            if not m:
+                if linha.strip() and linha.startswith((' ', '\t')) and html_lista:
+                    html_lista[-1] += '<br>' + self.inline(linha.strip())
+                    i += 1
+                    continue
+                break
+            recuo = len(m.group(1).replace('\t', '    '))
+            tag = 'ol' if m.group(2)[0].isdigit() else 'ul'
+            texto = (m.group(3) or '').strip()
+            while pilha and recuo < pilha[-1][0]:
+                html_lista.append(f'</li></{pilha.pop()[1]}>')
+            if not pilha or recuo > pilha[-1][0]:
+                html_lista.append(f'<{tag}>')
+                pilha.append((recuo, tag))
+            else:
+                html_lista.append('</li>')
+            html_lista.append('<li>' + self.inline(texto) if texto else '<li>')
+            i += 1
+        while pilha:
+            html_lista.append(f'</li></{pilha.pop()[1]}>')
+        partes.append(''.join(html_lista).replace('<li></li>', ''))
+        return i
+
+    def rodape(self):
+        """Lista das notas de rodapé da página (se houver)."""
+        if not self.notas_rodape:
+            return ''
+        itens = ''.join(
+            f'<li id="nota-{n}">{t} <a href="#ref-{n}" aria-label="Voltar ao texto">↩</a></li>'
+            for n, t in self.notas_rodape
+        )
+        self.notas_rodape = []
+        return f'<section class="notas-rodape" aria-label="Notas"><ol>{itens}</ol></section>'
+
+
+# ---------------------------------------------------------------------------
+# Coleção: livros, fichas e destinos dos links
+# ---------------------------------------------------------------------------
+
+class Colecao:
+    def __init__(self, cofre):
+        self.cofre = cofre
+        self.livros = []  # (número, título, arquivo)
+        self.temas = []  # (número, pasta, título, índice, [fichas])
+        self.destinos = {}  # caminho de nota (relativo ao cofre) → endereço relativo a biblioteca-da-matilde/
+        self.ancoras = {}  # nome de nota do Sítio → âncora no index.html
+        self.por_nome = {}  # nome da nota → caminho (para os [[links]])
+
+        self.livros.append((0, 'Manuscrito da Matilde', LIVRO_0))
+        self.livros.append((1, 'Como a coleção foi feita', LIVRO_1))
+        self.destinos[str(MANUSCRITO)] = LIVRO_0
+        for nome, ident, _ in SECOES_LIVRO_1:
+            self.destinos[str(MANIFESTOS / nome)] = f'{LIVRO_1}#{ident}'
+        pastas = sorted(p for p in (cofre / MANIFESTOS).iterdir() if p.is_dir())
+        for n, pasta in enumerate(pastas, start=2):
+            indice = next(pasta.glob('Índice - *.md'))
+            titulo = indice.stem.removeprefix('Índice - ')
+            arquivo = f'livro-{n}-{re.sub(r"^\d+-", "", pasta.name)}.html'
+            fichas = []
+            for ficha in sorted(pasta.glob('[0-9]*.md')):
+                props, corpo = ler_nota(ficha)
+                integral = props.get('texto_integral') is True
+                fichas.append((ficha, props, corpo, integral))
+                rel = str(ficha.relative_to(cofre))
+                self.destinos[rel] = f'obras/{ficha.stem}.html' if integral else f'{arquivo}#{ficha.stem}'
+            self.livros.append((n, titulo, arquivo))
+            self.temas.append((n, pasta, titulo, indice, fichas))
+            self.destinos[str(indice.relative_to(cofre))] = arquivo
+        for nota in (cofre / LOCAIS).rglob('*.md'):
+            props, _ = ler_nota(nota)
+            if props.get('ancora'):
+                self.ancoras[nota.stem] = props['ancora']
+        for nota in cofre.rglob('*.md'):
+            self.por_nome.setdefault(nota.stem, nota.relative_to(cofre))
+
+    def resolver_para(self, nota_atual, nivel):
+        """Cria a função que resolve links de uma nota, para uma página a `nivel` pastas de biblioteca-da-matilde/."""
+        prefixo_livros = '../' * nivel
+        prefixo_site = '../' * (nivel + 1)
+
+        def resolver(alvo, eh_wiki):
+            if not eh_wiki and re.match(r'^(https?:|mailto:)', alvo):
+                return alvo
+            alvo, _, fragmento = alvo.partition('#')
+            if eh_wiki:
+                caminho = self.por_nome.get(Path(alvo).stem) if '/' not in alvo else Path(alvo + '.md')
+            else:
+                caminho = (nota_atual.parent / unquote(alvo)).resolve()
+                try:
+                    caminho = caminho.relative_to(self.cofre.resolve())
+                except ValueError:
+                    return None
+            if caminho is None:
+                return None
+            destino = self.destinos.get(str(caminho))
+            if destino:
+                return prefixo_livros + destino
+            if Path(caminho).stem in self.ancoras:
+                return f'{prefixo_site}index.html#{self.ancoras[Path(caminho).stem]}'
+            return None  # nota privada: o link vira texto
+
+        return resolver
+
+
+# ---------------------------------------------------------------------------
+# Páginas
+# ---------------------------------------------------------------------------
+
+TEMA = """<script>
+(function(){
+ var r=document.documentElement,pref='system',bioma='mata';
+ try{pref=localStorage.getItem('sitio-modo')||'system';bioma=localStorage.getItem('sitio-bioma')||'mata'}catch(e){}
+ if(pref!=='day'&&pref!=='night')pref='system';
+ if(['caatinga','cerrado','mata'].indexOf(bioma)<0)bioma='mata';
+ var escuro=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+ r.dataset.modePref=pref;
+ r.dataset.mode=pref==='system'?(escuro?'night':'day'):pref;
+ r.dataset.biome=bioma;
+})();
+</script>"""
+
+# A Matilde em miniatura (pixel art provisória), para o rodapé e as notas na margem.
+MATILDE = (
+    '<svg class="matilde-mini" viewBox="0 0 20 22" aria-hidden="true" focusable="false" shape-rendering="crispEdges">'
+    '<rect x="6" y="0" width="2" height="6" fill="#ad906b"/><rect x="11" y="0" width="2" height="6" fill="#ad906b"/>'
+    '<rect x="6" y="1" width="1" height="4" fill="#c98f78"/><rect x="11" y="1" width="1" height="4" fill="#c98f78"/>'
+    '<rect x="4" y="5" width="11" height="8" fill="#ad906b"/><rect x="6" y="8" width="1" height="1" fill="#2f2823"/>'
+    '<rect x="12" y="8" width="1" height="1" fill="#2f2823"/><rect x="9" y="10" width="1" height="1" fill="#c48d8a"/>'
+    '<rect x="3" y="13" width="13" height="8" fill="#987653"/><rect x="7" y="14" width="10" height="6" fill="#894f59"/>'
+    '<rect x="8" y="15" width="4" height="4" fill="#eed6a5"/><rect x="12" y="15" width="4" height="4" fill="#f3e2b8"/>'
+    '</svg>'
+)
+
+
+def nota_da_matilde(texto, conversor):
+    """Nota na margem, com a voz da Matilde (vem da seção `## Nota da Matilde`).
+
+    Comentários <!-- … --> da nota (como a instrução deixada no Obsidian) não vão para o site.
+    """
+    texto = re.sub(r'<!--.*?-->', '', texto, flags=re.S)
+    if not texto.strip():
+        return ''
+    return (
+        '<aside class="nota-matilde" aria-label="Nota da Matilde">'
+        f'{MATILDE}<div><p class="nota-matilde-quem">Nota da Matilde</p>{conversor.converter(texto)}</div></aside>'
+    )
+
+
+def pagina(numero, titulo, conteudo, nivel, trilha_extra='', descricao=''):
+    """Monta o HTML completo de uma página de livro (ou de obra, se nivel=1)."""
+    base = '../' * (nivel + 1)
+    livro = '../' * nivel
+    cor = CORES[numero]
+    trilha = (
+        f'<a href="{base}index.html#toca-da-matilde">A toca da Matilde</a> › '
+        f'<a href="{base}index.html#biblioteca-da-matilde">Biblioteca da Matilde</a>{trilha_extra}'
+    )
+    return f"""<!doctype html>
+<!-- Página gerada por scripts/gerar_biblioteca.py a partir do Obsidian: não edite à mão. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+{TEMA}
+<title>{html.escape(titulo)} · Biblioteca da Matilde · Sítio da Gabriela</title>
+<meta name="description" content="{html.escape(descricao or titulo, quote=True)}">
+<link rel="stylesheet" href="{base}css/paginas/livro.css">
+</head>
+<body style="--cor-livro: {cor}">
+<a class="pular" href="#conteudo">Pular para o texto</a>
+<header class="livro-topo">
+<nav aria-label="Trilha" class="livro-trilha">{trilha}</nav>
+</header>
+<main id="conteudo" class="livro-papel" tabindex="-1">
+{conteudo}
+</main>
+<footer class="livro-rodape">
+{MATILDE}
+<p><a href="{base}index.html#biblioteca-da-matilde">Voltar para a estante</a> · <a href="{livro}{LIVRO_1}">Como a coleção foi feita</a></p>
+<p class="livro-credito">Sítio da Gabriela · Biblioteca da Matilde · desenhos provisórios em pixel art</p>
+</footer>
+</body>
+</html>
+"""
+
+
+def cabecalho_livro(numero, titulo, subtitulo=''):
+    sub = f'<p class="livro-subtitulo">{subtitulo}</p>' if subtitulo else ''
+    return f'<p class="livro-numero">Livro {numero}</p>\n<h1>{html.escape(titulo)}</h1>\n{sub}'
+
+
+def livro_0(col):
+    caminho = col.cofre / MANUSCRITO
+    _, corpo = ler_nota(caminho)
+    corpo, _ = separar_secao(corpo, 'Vocabulário relacionado')
+    corpo, nota = separar_secao(corpo, 'Nota da Matilde')
+    corpo = rebaixar_titulos(sem_titulo_principal(corpo), 2)
+    conv = Conversor(col.resolver_para(caminho, 0))
+    conteudo = (
+        cabecalho_livro(0, 'Manuscrito da Matilde', 'O livro que a Matilde lê na toca: um manifesto em cultivo.')
+        + nota_da_matilde(nota, conv)
+        + f'<div class="texto-livro manuscrito">{conv.converter(corpo)}</div>'
+        + conv.rodape()
+    )
+    return pagina(0, 'Manuscrito da Matilde', conteudo, 0, descricao='O manifesto em cultivo do Sítio da Gabriela.')
+
+
+def livro_1(col):
+    sumario, secoes = [], []
+    for nome, ident, titulo in SECOES_LIVRO_1:
+        caminho = col.cofre / MANIFESTOS / nome
+        _, corpo = ler_nota(caminho)
+        corpo, nota = separar_secao(corpo, 'Nota da Matilde')
+        corpo = rebaixar_titulos(sem_linhas_de_navegacao(sem_titulo_principal(corpo)), 3)
+        conv = Conversor(col.resolver_para(caminho, 0))
+        sumario.append(f'<li><a href="#{ident}">{titulo}</a></li>')
+        secoes.append(
+            f'<section id="{ident}" aria-labelledby="{ident}-titulo"><h2 id="{ident}-titulo">{titulo}</h2>'
+            + nota_da_matilde(nota, conv)
+            + conv.converter(corpo)
+            + conv.rodape()
+            + '</section>'
+        )
+    conteudo = (
+        cabecalho_livro(1, 'Como a coleção foi feita', 'Metodologia da busca, disponibilidade das edições e guia de leitura.')
+        + f'<nav class="sumario" aria-label="Neste livro"><ol>{"".join(sumario)}</ol></nav>'
+        + ''.join(secoes)
+    )
+    return pagina(1, 'Como a coleção foi feita', conteudo, 0)
+
+
+def ficha_html(col, ficha, props, corpo, integral, nivel_titulo, nivel_pagina):
+    """O corpo da ficha (autoria, ano, fontes…), sem o texto integral."""
+    corpo, _ = separar_secao(corpo, 'Texto integral')
+    corpo, nota = separar_secao(corpo, 'Nota da Matilde')
+    corpo = rebaixar_titulos(sem_linhas_de_navegacao(sem_titulo_principal(corpo)), nivel_titulo + 1)
+    conv = Conversor(col.resolver_para(ficha, nivel_pagina))
+    return nota_da_matilde(nota, conv) + conv.converter(corpo) + conv.rodape()
+
+
+def titulo_da_ficha(ficha, corpo):
+    m = re.search(r'^# (.+)$', corpo, re.M)
+    return m.group(1).strip() if m else ficha.stem
+
+
+def livro_tema(col, numero, pasta, titulo, indice, fichas):
+    _, corpo_indice = ler_nota(indice)
+    corpo_indice, nota = separar_secao(corpo_indice, 'Nota da Matilde')
+    corpo_indice = rebaixar_titulos(sem_linhas_de_navegacao(sem_titulo_principal(corpo_indice)), 2)
+    conv = Conversor(col.resolver_para(indice, 0))
+    artigos = []
+    for ficha, props, corpo, integral in fichas:
+        nome = titulo_da_ficha(ficha, corpo)
+        selo = (
+            f'<p class="selo-integral"><a href="obras/{ficha.stem}.html">Ler o texto integral →</a></p>'
+            if integral
+            else ''
+        )
+        artigos.append(
+            f'<article class="ficha" id="{ficha.stem}" aria-labelledby="{ficha.stem}-titulo">'
+            f'<h3 id="{ficha.stem}-titulo">{html.escape(nome)}</h3>{selo}'
+            + ficha_html(col, ficha, props, corpo, integral, 3, 0)
+            + '</article>'
+        )
+    conteudo = (
+        cabecalho_livro(numero, titulo)
+        + nota_da_matilde(nota, conv)
+        + conv.converter(corpo_indice)
+        + conv.rodape()
+        + '<h2 id="fichas">Fichas</h2>'
+        + ''.join(artigos)
+    )
+    return pagina(numero, titulo, conteudo, 0, descricao=f'Manifestos e declarações sobre {titulo.lower()}.')
+
+
+def obra(col, numero, titulo_tema, arquivo_tema, ficha, props, corpo):
+    nome = titulo_da_ficha(ficha, corpo)
+    _, texto = separar_secao(corpo, 'Texto integral')
+    texto = rebaixar_titulos(texto, 3)
+    conv = Conversor(col.resolver_para(ficha, 1))
+    lingua = {'Inglês': 'en', 'Espanhol': 'es', 'Francês': 'fr', 'Alemão': 'de', 'Português': 'pt-BR'}.get(
+        props.get('idioma', ''), ''
+    )
+    atributo_lingua = f' lang="{lingua}"' if lingua and lingua != 'pt-BR' else ''
+    conteudo = (
+        f'<p class="livro-numero">Livro {numero} · {html.escape(titulo_tema)}</p>\n<h1>{html.escape(nome)}</h1>'
+        + f'<section class="ficha-da-obra" aria-label="Ficha">{ficha_html(col, ficha, props, corpo, True, 2, 1)}</section>'
+        + f'<h2 id="texto-integral">Texto integral</h2><div class="texto-livro"{atributo_lingua}>{conv.converter(texto)}</div>'
+        + conv.rodape()
+    )
+    trilha = f' › <a href="../{arquivo_tema}">Livro {numero} · {html.escape(titulo_tema)}</a>'
+    return pagina(numero, nome, conteudo, 1, trilha_extra=trilha, descricao=f'{nome}: texto integral e ficha.')
+
+
+def gerar(col):
+    """Devolve {caminho relativo: html} de todas as páginas."""
+    paginas = {LIVRO_0: livro_0(col), LIVRO_1: livro_1(col)}
+    arquivos = {n: a for n, _, a in col.livros}
+    for numero, pasta, titulo, indice, fichas in col.temas:
+        paginas[arquivos[numero]] = livro_tema(col, numero, pasta, titulo, indice, fichas)
+        for ficha, props, corpo, integral in fichas:
+            if integral:
+                paginas[f'obras/{ficha.stem}.html'] = obra(col, numero, titulo, arquivos[numero], ficha, props, corpo)
+    return paginas
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--cofre', required=True, type=Path, help='pasta do cofre do Obsidian')
+    parser.add_argument('--aplicar', action='store_true', help='reescreve biblioteca-da-matilde/')
+    args = parser.parse_args()
+    for caminho in (args.cofre / MANIFESTOS, args.cofre / MANUSCRITO):
+        if not caminho.exists():
+            print(f'Não achei {caminho}.')
+            return 1
+    col = Colecao(args.cofre)
+    paginas = gerar(col)
+    for numero, titulo, arquivo in col.livros:
+        print(f'Livro {numero}: {titulo} → {arquivo}')
+    obras = sum(1 for p in paginas if p.startswith('obras/'))
+    fichas = sum(len(t[4]) for t in col.temas)
+    print(f'{len(paginas)} páginas: 10 livros e {obras} textos integrais ({fichas} fichas).')
+    if not args.aplicar:
+        print('Simulação: nada foi escrito. Use --aplicar para gravar.')
+        return 0
+    if SAIDA.exists():
+        shutil.rmtree(SAIDA)
+    for caminho, conteudo in paginas.items():
+        destino = SAIDA / caminho
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(conteudo, encoding='utf-8')
+    print(f'Escrevi {SAIDA.relative_to(RAIZ)}/.')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

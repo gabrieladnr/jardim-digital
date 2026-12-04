@@ -195,3 +195,34 @@
     transition: none;
   }
 }
+
+/* Biblioteca da Matilde: os livros da estante (e o que ela segura) são links.
+   Ao passar o mouse ou focar com o teclado, o livro brilha como os pontos do mapa
+   e uma etiqueta mostra o número e o nome (texto posto por js/lugares/biblioteca-da-matilde.js). */
+.toca-cena .toca-livro:focus-visible {
+  outline: none;
+}
+.toca-cena .toca-livro:is(:hover, :focus-visible) > g {
+  filter: drop-shadow(0 0 1.5px #fff7c2) drop-shadow(0 0 1px #fff7c2) brightness(1.08);
+}
+.toca-cena .toca-livro:focus-visible > g {
+  filter: drop-shadow(0 0 0.6px #283d30) drop-shadow(0 0 1.5px #fff7c2) brightness(1.08);
+}
+.toca-cena .toca-etiqueta {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.toca-cena .toca-etiqueta.visivel {
+  opacity: 1;
+}
+.toca-cena .toca-etiqueta-texto {
+  font:
+    500 6px 'DM Mono',
+    monospace;
+}
+@media (prefers-reduced-motion: reduce) {
+  .toca-cena .toca-etiqueta {
+    transition: none;
+  }
+}

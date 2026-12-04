@@ -11,6 +11,7 @@ Leia o `ARQUITETURA.md` antes de mexer no código. Em resumo:
 - `css/main.css`: importa os arquivos de `css/base`, `css/layout`, `css/componentes`, `css/lugares` e `css/temas` **na ordem da cascata**. Não reordene os `@import` sem testar o visual.
 - `js/main.js`: ponto de partida (módulo ES). Carrega as cenas (`js/cenas.js`) e chama, em ordem, a função `iniciar…()` exportada por cada módulo.
 - `js/dados/`: dados puros (espécies). `js/dados/notas.js` é **gerado** por `scripts/obsidian_para_site.py` a partir das notas do Obsidian com `publico: true`: não edite à mão. `js/lugares/`, `js/mapa/`, `js/jogo/`, `js/tema/`, `js/layout/`: comportamento.
+- `biblioteca-da-matilde/`: páginas próprias da Biblioteca da Matilde, **geradas** por `scripts/gerar_biblioteca.py` a partir do Obsidian (estilo em `css/paginas/livro.css`, fora do `main.css`). Não edite à mão: mude a nota e rode o script.
 - `assets/cenas/*.svg`: desenhos grandes, inseridos inline por `js/cenas.js` no lugar de `<div class="cena" data-cena="…">`.
 - `assets/fontes/`: fontes do próprio site (licença SIL OFL), declaradas em `css/base/fontes-locais.css`. Não volte a usar fontes de serviços externos.
 - `scripts/verificar_site.py` e `scripts/verificar_acessibilidade.py`: verificações automáticas. Rodam também no GitHub Actions (`verificar-site.yml` e `acessibilidade.yml`).

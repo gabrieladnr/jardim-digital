@@ -1,7 +1,7 @@
 <!-- A toca da Matilde: Matilde lendo seu livro secreto. A classe .perto muda a cena (veja js/lugares/toca.js).
      Pixel art provisória: cada <rect> é um bloco de cor. x e y são a posição; width e height, o tamanho.
      Este arquivo é inserido na página por js/cenas.js. -->
-<svg xmlns="http://www.w3.org/2000/svg" class="toca-cena" viewBox="0 0 320 180" role="img" aria-labelledby="toca-cena-titulo" shape-rendering="crispEdges"><title id="toca-cena-titulo">Matilde, uma coelha tapiti, lê seu livro secreto à luz de uma lamparina, sentada numa almofada dentro da toca, debaixo da terra.</title>
+<svg xmlns="http://www.w3.org/2000/svg" class="toca-cena" viewBox="0 0 320 180" aria-labelledby="toca-cena-titulo" shape-rendering="crispEdges"><title id="toca-cena-titulo">Matilde, uma coelha tapiti, lê seu livro secreto à luz de uma lamparina, sentada numa almofada dentro da toca, debaixo da terra. Ao lado, duas prateleiras com nove livros numerados: é a Biblioteca da Matilde.</title>
 <rect x="0" y="0" width="320" height="18" fill="#cfe8e0"/>
 <rect x="0" y="0" width="320" height="8" fill="#bfe0db"/>
 <g class="toca-nuvens">
@@ -265,12 +265,141 @@
 <rect x="226" y="112" width="66" height="4" fill="#9a6b45"/>
 <rect x="230" y="116" width="3" height="10" fill="#7a5236"/>
 <rect x="285" y="116" width="3" height="10" fill="#7a5236"/>
-<rect x="258" y="100" width="4" height="12" fill="#c0453a"/>
-<rect x="263" y="98" width="4" height="14" fill="#4f8fa8"/>
-<rect x="268" y="100" width="4" height="12" fill="#e8c289"/>
-<rect x="273" y="98" width="4" height="14" fill="#6f9e55"/>
-<rect x="278" y="100" width="4" height="12" fill="#8a4466"/>
-<rect x="283" y="98" width="4" height="14" fill="#d0694f"/>
+<!-- BIBLIOTECA DA MATILDE: duas prateleiras com os livros 1 a 9 (o livro 0 é o que a Matilde segura).
+     Cada livro é um link para a página dele em biblioteca-da-matilde/ (gerada por scripts/gerar_biblioteca.py).
+     A cor da lombada se repete na faixa do topo da página do livro. -->
+<rect x="238" y="134" width="46" height="3" fill="#9a6b45"/>
+<rect x="242" y="137" width="3" height="8" fill="#7a5236"/>
+<rect x="277" y="137" width="3" height="8" fill="#7a5236"/>
+<a href="biblioteca-da-matilde/livro-1-como-a-colecao-foi-feita.html" class="toca-livro" aria-label="Livro 1: Como a coleção foi feita" data-rotulo="1 · Como a coleção foi feita">
+<g>
+<rect x="256" y="98" width="5" height="14" fill="#c0453a"/>
+<rect x="260" y="98" width="1" height="14" fill="#2b1d12"/>
+<rect x="258" y="100" width="1" height="1" fill="#f3e2b8"/>
+<rect x="257" y="101" width="1" height="1" fill="#f3e2b8"/>
+<rect x="258" y="101" width="1" height="1" fill="#f3e2b8"/>
+<rect x="258" y="102" width="1" height="1" fill="#f3e2b8"/>
+<rect x="258" y="103" width="1" height="1" fill="#f3e2b8"/>
+<rect x="257" y="104" width="1" height="1" fill="#f3e2b8"/>
+<rect x="258" y="104" width="1" height="1" fill="#f3e2b8"/>
+<rect x="259" y="104" width="1" height="1" fill="#f3e2b8"/>
+</g>
+</a>
+<a href="biblioteca-da-matilde/livro-2-internet-e-cultura-digital.html" class="toca-livro" aria-label="Livro 2: Internet e cultura digital" data-rotulo="2 · Internet e cultura digital">
+<g>
+<rect x="262" y="100" width="5" height="12" fill="#4f8fa8"/>
+<rect x="266" y="100" width="1" height="12" fill="#2b1d12"/>
+<rect x="263" y="102" width="1" height="1" fill="#3a2a1c"/>
+<rect x="264" y="102" width="1" height="1" fill="#3a2a1c"/>
+<rect x="265" y="103" width="1" height="1" fill="#3a2a1c"/>
+<rect x="264" y="104" width="1" height="1" fill="#3a2a1c"/>
+<rect x="263" y="105" width="1" height="1" fill="#3a2a1c"/>
+<rect x="263" y="106" width="1" height="1" fill="#3a2a1c"/>
+<rect x="264" y="106" width="1" height="1" fill="#3a2a1c"/>
+<rect x="265" y="106" width="1" height="1" fill="#3a2a1c"/>
+</g>
+</a>
+<a href="biblioteca-da-matilde/livro-3-politica-e-liberdade.html" class="toca-livro" aria-label="Livro 3: Política e liberdade" data-rotulo="3 · Política e liberdade">
+<g>
+<rect x="268" y="98" width="5" height="14" fill="#e8c289"/>
+<rect x="272" y="98" width="1" height="14" fill="#2b1d12"/>
+<rect x="269" y="100" width="1" height="1" fill="#3a2a1c"/>
+<rect x="270" y="100" width="1" height="1" fill="#3a2a1c"/>
+<rect x="271" y="101" width="1" height="1" fill="#3a2a1c"/>
+<rect x="270" y="102" width="1" height="1" fill="#3a2a1c"/>
+<rect x="271" y="103" width="1" height="1" fill="#3a2a1c"/>
+<rect x="269" y="104" width="1" height="1" fill="#3a2a1c"/>
+<rect x="270" y="104" width="1" height="1" fill="#3a2a1c"/>
+</g>
+</a>
+<a href="biblioteca-da-matilde/livro-4-feminismos-e-dissidencias.html" class="toca-livro" aria-label="Livro 4: Feminismos e dissidências" data-rotulo="4 · Feminismos e dissidências">
+<g>
+<rect x="274" y="100" width="5" height="12" fill="#6f9e55"/>
+<rect x="278" y="100" width="1" height="12" fill="#2b1d12"/>
+<rect x="275" y="102" width="1" height="1" fill="#3a2a1c"/>
+<rect x="277" y="102" width="1" height="1" fill="#3a2a1c"/>
+<rect x="275" y="103" width="1" height="1" fill="#3a2a1c"/>
+<rect x="277" y="103" width="1" height="1" fill="#3a2a1c"/>
+<rect x="275" y="104" width="1" height="1" fill="#3a2a1c"/>
+<rect x="276" y="104" width="1" height="1" fill="#3a2a1c"/>
+<rect x="277" y="104" width="1" height="1" fill="#3a2a1c"/>
+<rect x="277" y="105" width="1" height="1" fill="#3a2a1c"/>
+<rect x="277" y="106" width="1" height="1" fill="#3a2a1c"/>
+</g>
+</a>
+<a href="biblioteca-da-matilde/livro-5-arte-e-contraculturas.html" class="toca-livro" aria-label="Livro 5: Arte e contraculturas" data-rotulo="5 · Arte e contraculturas">
+<g>
+<rect x="280" y="98" width="5" height="14" fill="#8a4466"/>
+<rect x="284" y="98" width="1" height="14" fill="#2b1d12"/>
+<rect x="281" y="100" width="1" height="1" fill="#f3e2b8"/>
+<rect x="282" y="100" width="1" height="1" fill="#f3e2b8"/>
+<rect x="283" y="100" width="1" height="1" fill="#f3e2b8"/>
+<rect x="281" y="101" width="1" height="1" fill="#f3e2b8"/>
+<rect x="281" y="102" width="1" height="1" fill="#f3e2b8"/>
+<rect x="282" y="102" width="1" height="1" fill="#f3e2b8"/>
+<rect x="283" y="103" width="1" height="1" fill="#f3e2b8"/>
+<rect x="281" y="104" width="1" height="1" fill="#f3e2b8"/>
+<rect x="282" y="104" width="1" height="1" fill="#f3e2b8"/>
+</g>
+</a>
+<a href="biblioteca-da-matilde/livro-6-ecologia-e-alimentacao.html" class="toca-livro" aria-label="Livro 6: Ecologia e alimentação" data-rotulo="6 · Ecologia e alimentação">
+<g>
+<rect x="250" y="122" width="5" height="12" fill="#d0694f"/>
+<rect x="254" y="122" width="1" height="12" fill="#2b1d12"/>
+<rect x="252" y="124" width="1" height="1" fill="#3a2a1c"/>
+<rect x="253" y="124" width="1" height="1" fill="#3a2a1c"/>
+<rect x="251" y="125" width="1" height="1" fill="#3a2a1c"/>
+<rect x="251" y="126" width="1" height="1" fill="#3a2a1c"/>
+<rect x="252" y="126" width="1" height="1" fill="#3a2a1c"/>
+<rect x="251" y="127" width="1" height="1" fill="#3a2a1c"/>
+<rect x="253" y="127" width="1" height="1" fill="#3a2a1c"/>
+<rect x="252" y="128" width="1" height="1" fill="#3a2a1c"/>
+</g>
+</a>
+<a href="biblioteca-da-matilde/livro-7-territorio-e-lutas-do-campo.html" class="toca-livro" aria-label="Livro 7: Território e lutas do campo" data-rotulo="7 · Território e lutas do campo">
+<g>
+<rect x="256" y="120" width="5" height="14" fill="#9a8a3c"/>
+<rect x="260" y="120" width="1" height="14" fill="#2b1d12"/>
+<rect x="257" y="122" width="1" height="1" fill="#3a2a1c"/>
+<rect x="258" y="122" width="1" height="1" fill="#3a2a1c"/>
+<rect x="259" y="122" width="1" height="1" fill="#3a2a1c"/>
+<rect x="259" y="123" width="1" height="1" fill="#3a2a1c"/>
+<rect x="258" y="124" width="1" height="1" fill="#3a2a1c"/>
+<rect x="258" y="125" width="1" height="1" fill="#3a2a1c"/>
+<rect x="258" y="126" width="1" height="1" fill="#3a2a1c"/>
+</g>
+</a>
+<a href="biblioteca-da-matilde/livro-8-cuidado-e-justica-sem-exclusao.html" class="toca-livro" aria-label="Livro 8: Cuidado e justiça sem exclusão" data-rotulo="8 · Cuidado e justiça sem exclusão">
+<g>
+<rect x="262" y="122" width="5" height="12" fill="#5a7d8a"/>
+<rect x="266" y="122" width="1" height="12" fill="#2b1d12"/>
+<rect x="264" y="124" width="1" height="1" fill="#f3e2b8"/>
+<rect x="263" y="125" width="1" height="1" fill="#f3e2b8"/>
+<rect x="265" y="125" width="1" height="1" fill="#f3e2b8"/>
+<rect x="264" y="126" width="1" height="1" fill="#f3e2b8"/>
+<rect x="263" y="127" width="1" height="1" fill="#f3e2b8"/>
+<rect x="265" y="127" width="1" height="1" fill="#f3e2b8"/>
+<rect x="264" y="128" width="1" height="1" fill="#f3e2b8"/>
+</g>
+</a>
+<a href="biblioteca-da-matilde/livro-9-cidade-e-mobilidade.html" class="toca-livro" aria-label="Livro 9: Cidade e mobilidade" data-rotulo="9 · Cidade e mobilidade">
+<g>
+<rect x="268" y="120" width="5" height="14" fill="#b5835a"/>
+<rect x="272" y="120" width="1" height="14" fill="#2b1d12"/>
+<rect x="270" y="122" width="1" height="1" fill="#3a2a1c"/>
+<rect x="269" y="123" width="1" height="1" fill="#3a2a1c"/>
+<rect x="271" y="123" width="1" height="1" fill="#3a2a1c"/>
+<rect x="270" y="124" width="1" height="1" fill="#3a2a1c"/>
+<rect x="271" y="124" width="1" height="1" fill="#3a2a1c"/>
+<rect x="271" y="125" width="1" height="1" fill="#3a2a1c"/>
+<rect x="269" y="126" width="1" height="1" fill="#3a2a1c"/>
+<rect x="270" y="126" width="1" height="1" fill="#3a2a1c"/>
+</g>
+</a>
+<g class="toca-etiqueta" aria-hidden="true">
+<rect class="toca-etiqueta-fundo" x="200" y="80" width="100" height="11" rx="1" fill="#f3e2b8" stroke="#5e4128" stroke-width="1"/>
+<text class="toca-etiqueta-texto" x="250" y="88" text-anchor="middle" fill="#3a2a1c"></text>
+</g>
 <rect x="240" y="98" width="10" height="14" fill="#6b5139"/>
 <rect x="242" y="94" width="6" height="4" fill="#6b5139"/>
 <rect x="242" y="101" width="6" height="8" fill="#f4c46a"/>
@@ -338,6 +467,7 @@
 <rect x="189" y="118" width="6" height="1" fill="#efe6d6"/>
 <rect x="160" y="121" width="6" height="1" fill="#efe6d6"/>
 <rect x="189" y="121" width="6" height="1" fill="#efe6d6"/>
+<a href="biblioteca-da-matilde/livro-0-manuscrito-da-matilde.html" class="toca-livro toca-livro-0" aria-label="Livro 0: Manuscrito da Matilde" data-rotulo="0 · Manuscrito da Matilde">
 <g class="livro">
 <rect x="174" y="126" width="30" height="20" fill="#894f59"/>
 <rect x="175" y="127" width="13" height="18" fill="#eed6a5"/>
@@ -357,6 +487,7 @@
 <rect x="171" y="134" width="6" height="6" fill="#ad906b"/>
 <rect x="201" y="134" width="6" height="6" fill="#ad906b"/>
 </g>
+</a>
 </g>
 <rect class="faisca f0" x="186" y="120" width="2" height="2" fill="#f4d47f"/>
 <rect class="faisca f1" x="194" y="116" width="2" height="2" fill="#f4d47f"/>

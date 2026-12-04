@@ -143,6 +143,26 @@ O plano é migrar para o [Astro](https://astro.build), que monta as páginas a p
 
 Como os módulos já usam `import`/`export`, a maior parte do JavaScript pode ser levada quase sem mudanças.
 
+### Biblioteca da Matilde: páginas próprias geradas do Obsidian
+
+A Biblioteca da Matilde, dentro da toca, é a primeira parte do site com **páginas próprias**, fora do `index.html`. Elas ficam em `biblioteca-da-matilde/` e são geradas por `scripts/gerar_biblioteca.py`:
+
+```
+python scripts/gerar_biblioteca.py --cofre "<pasta do cofre>"            # simulação
+python scripts/gerar_biblioteca.py --cofre "<pasta do cofre>" --aplicar  # reescreve a pasta
+```
+
+- **Livro 0:** a nota `Manuscrito da Matilde` (pasta `Quintal da Matilde/Biblioteca da Matilde` do Obsidian).
+- **Livro 1:** as quatro notas da raiz da pasta `Manifestos` (coleção, guia de leitura, metodologia e disponibilidade).
+- **Livros 2 a 9:** um por pasta temática de `Manifestos`, com o índice do tema e as fichas.
+- **`obras/`:** uma página para cada ficha com `texto_integral: true`.
+
+O script converte o Markdown com um conversor próprio e pequeno, sem biblioteca externa. Os links entre notas viram links entre páginas. Links para notas de lugares com `ancora` voltam para o `index.html`. Links para notas privadas, como o Vocabulário digital, viram texto. Uma seção `## Nota da Matilde` em qualquer dessas notas vira uma nota na margem da página.
+
+As páginas carregam só `css/paginas/livro.css` (papel creme, faixa com a cor da lombada, modo noturno) e repetem o pequeno script de tema do `<head>`, para respeitar o modo salvo no navegador. Elas são geradas: para mudar um texto, edite o Obsidian e rode o script de novo. O `verificar_site.py` confere os links e as âncoras dessas páginas.
+
+Na toca (`assets/cenas/toca.svg`), cada livro é um `<a>` dentro do SVG. Por isso o SVG não tem mais `role="img"`: uma imagem não pode ter links dentro. A etiqueta com o nome do livro é desenhada por `js/lugares/biblioteca-da-matilde.js`. A lista em `#biblioteca-da-matilde` oferece os mesmos dez links em texto, com área de toque maior, para quem usa leitor de tela ou celular.
+
 ### Primeira ponte: fichas que vêm do Obsidian
 
 Antes do Astro, uma ponte pequena já leva notas do Obsidian para o site. O primeiro caso é o gato-do-mato-pequeno da Casinha.

@@ -1,0 +1,296 @@
+/* ========================================================================
+   Páginas dos livros da Biblioteca da Matilde
+   ------------------------------------------------------------------------
+   Usado só pelas páginas de biblioteca-da-matilde/ (geradas por
+   scripts/gerar_biblioteca.py). Não entra no css/main.css: as páginas dos
+   livros são mais simples que o site e carregam só este arquivo.
+   Aparência de papel de livro antigo: fundo creme, margens largas, títulos em
+   Fraunces e uma faixa no topo com a cor da lombada (--cor-livro, definida no
+   <body> de cada página). À noite, papel escuro com luz de lamparina.
+   ======================================================================== */
+@import url('../base/fontes-locais.css');
+
+:root {
+  --papel: #f7eedb;
+  --papel-borda: #e3d3b0;
+  --mesa: #d9c7a1;
+  --texto: #33261b;
+  --texto-suave: #5e4a37;
+  --link: #7c3b23;
+  --nota-fundo: #efe1c0;
+  --linha: #cbb58b;
+  --foco: #283d30;
+  color-scheme: light;
+}
+:root[data-mode='night'] {
+  --papel: #241d16;
+  --papel-borda: #3a2f23;
+  --mesa: #17120d;
+  --texto: #eee2cb;
+  --texto-suave: #cdbb9c;
+  --link: #f2c27e;
+  --nota-fundo: #33291e;
+  --linha: #5a4a36;
+  --foco: #ffe5a3;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--mesa);
+  color: var(--texto);
+  font:
+    1.06rem/1.7 'Nunito',
+    system-ui,
+    sans-serif;
+}
+/* À noite, uma luz quente no alto da página, como a lamparina da toca. */
+:root[data-mode='night'] body {
+  background: radial-gradient(ellipse at 50% 0, #3b2c18 0, var(--mesa) 60%);
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.pular {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--papel);
+  padding: 8px 12px;
+  z-index: 2;
+}
+.pular:focus {
+  left: 8px;
+}
+
+.livro-topo,
+.livro-rodape {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 16px 20px;
+  font-size: 0.95rem;
+}
+.livro-trilha {
+  color: var(--texto-suave);
+}
+
+/* A folha de papel, com a fita marcadora da cor do livro no topo. */
+.livro-papel {
+  position: relative;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 48px clamp(20px, 7vw, 72px) 56px;
+  background: var(--papel);
+  border: 1px solid var(--papel-borda);
+  box-shadow:
+    0 2px 0 var(--papel-borda),
+    0 10px 30px rgb(0 0 0 / 0.12);
+}
+.livro-papel::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 12px;
+  background: var(--cor-livro, #894f59);
+}
+.livro-papel:focus {
+  outline: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Fraunces', Georgia, serif;
+  line-height: 1.2;
+  margin: 1.6em 0 0.5em;
+}
+h1 {
+  font-size: clamp(2rem, 6vw, 2.9rem);
+  margin-top: 0.2em;
+}
+h2 {
+  font-size: 1.6rem;
+  padding-top: 0.6em;
+  border-top: 1px solid var(--linha);
+}
+h3 {
+  font-size: 1.25rem;
+}
+h4,
+h5,
+h6 {
+  font-size: 1.05rem;
+}
+.livro-numero {
+  margin: 0;
+  font:
+    500 0.85rem/1.4 'DM Mono',
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.livro-subtitulo {
+  font-size: 1.15rem;
+  color: var(--texto-suave);
+  margin-top: 0;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 1em;
+}
+hr {
+  border: 0;
+  border-top: 1px dashed var(--linha);
+  margin: 2em 0;
+}
+code {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.92em;
+}
+
+.sumario {
+  background: var(--nota-fundo);
+  padding: 12px 20px;
+  border-radius: 4px;
+  margin: 1.5em 0;
+}
+.sumario ol {
+  margin: 0;
+}
+
+/* Tabelas largas rolam de lado em vez de estourar a página no celular. */
+.tabela {
+  overflow-x: auto;
+  margin: 0 0 1.2em;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95rem;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--linha);
+}
+th {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+/* Fichas dos manifestos, dentro de cada livro de tema. */
+.ficha {
+  padding: 4px 0 8px;
+  border-top: 1px dotted var(--linha);
+  scroll-margin-top: 16px;
+}
+.ficha h3 {
+  margin-top: 0.9em;
+}
+.selo-integral {
+  font-weight: 700;
+}
+.ficha-da-obra {
+  background: var(--nota-fundo);
+  padding: 4px 20px 8px;
+  border-radius: 4px;
+  font-size: 0.97rem;
+}
+
+/* Notas da Matilde: na margem, com o desenho dela (vem da seção "Nota da Matilde" da nota). */
+.nota-matilde {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 1.4em 0;
+  padding: 12px 16px;
+  background: var(--nota-fundo);
+  border-left: 4px solid var(--cor-livro, #894f59);
+  font-style: italic;
+}
+.nota-matilde p:last-child {
+  margin-bottom: 0;
+}
+.nota-matilde-quem {
+  margin: 0 0 0.2em;
+  font:
+    500 0.8rem 'DM Mono',
+    monospace;
+  font-style: normal;
+  color: var(--texto-suave);
+}
+.matilde-mini {
+  flex: none;
+  width: 40px;
+  height: 44px;
+  image-rendering: pixelated;
+}
+@media (min-width: 72rem) {
+  /* Em telas largas, a nota sai para a margem esquerda da folha. */
+  .nota-matilde {
+    position: absolute;
+    left: -15rem;
+    width: 13rem;
+    margin: 0;
+    border-left: 0;
+    border-right: 4px solid var(--cor-livro, #894f59);
+  }
+}
+
+.manuscrito {
+  font-size: 1.1rem;
+}
+
+.notas-rodape {
+  font-size: 0.92rem;
+  border-top: 1px solid var(--linha);
+  margin-top: 2em;
+  padding-top: 0.5em;
+}
+
+.livro-rodape {
+  text-align: center;
+  color: var(--texto-suave);
+}
+.livro-rodape .matilde-mini {
+  display: block;
+  margin: 8px auto;
+}
+.livro-credito {
+  font-size: 0.85rem;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .livro-papel {
+    box-shadow: none;
+    border: 0;
+  }
+  .pular,
+  .livro-topo,
+  .livro-rodape {
+    display: none;
+  }
+}
