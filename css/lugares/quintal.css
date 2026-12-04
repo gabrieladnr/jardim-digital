@@ -39,23 +39,3 @@
   outline: none;
 }
 
-/* Vapor da xícara do Café Virtual, no mapa. Para com movimento reduzido. */
-.map .cafe-vapor {
-  animation: cafe-vapor 3s ease-in-out infinite;
-}
-@keyframes cafe-vapor {
-  0%,
-  100% {
-    opacity: 0.2;
-    transform: translateY(1px);
-  }
-  50% {
-    opacity: 0.9;
-    transform: translateY(-1px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .map .cafe-vapor {
-    animation: none;
-  }
-}
