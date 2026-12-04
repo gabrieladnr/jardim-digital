@@ -32,6 +32,22 @@
   transform-origin: center bottom;
   animation: estufa-balanco 3.2s ease-in-out infinite;
 }
+/* Orquídeas do Orquidário (js/especies/especies.js): cada uma é um botão que abre a ficha. */
+.estufa-cena .orquidario-planta {
+  cursor: pointer;
+  outline: none;
+}
+.estufa-cena .orquidario-fundo {
+  fill: transparent;
+}
+.estufa-cena .orquidario-planta:is(:hover, :focus-visible) {
+  filter: drop-shadow(0 0 2px #fff7c2) brightness(1.08);
+}
+.estufa-cena .orquidario-planta:focus-visible .orquidario-fundo {
+  fill: #fff7c255;
+  stroke: #283d30;
+  stroke-width: 1;
+}
 .estufa-cena .orq-pendurada {
   transform-origin: center top;
   animation: estufa-balanco 4s ease-in-out infinite;

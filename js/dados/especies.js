@@ -117,6 +117,24 @@ export const speciesByBiome = {
       'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1150080/1/AGRICULTURA-BAIXA-EMISSAO-CARBONO-ed01-2022.pdf#page=173',
       '#8a674b',
     ],
+    [
+      'cacto',
+      'Xique-xique',
+      'Xiquexique gounellei',
+      'Comunidades do Semiárido usam o xique-xique, o facheiro e a coroa-de-frade para fazer biscoitos, doces, pudins e bolos.',
+      'Journal of Ethnobiology and Ethnomedicine',
+      'https://ethnobiomed.biomedcentral.com/articles/10.1186/1746-4269-9-62',
+      '#5f9a7a',
+    ],
+    [
+      'cacto',
+      'Facheiro',
+      'Pilosocereus pachycladus',
+      'Num estudo na Paraíba, o facheiro teve flores e frutos durante todo o período observado, de outubro a abril.',
+      'Universidade Federal da Paraíba',
+      'https://repositorio.ufpb.br/jspui/bitstream/123456789/26036/1/VagnerSousaDaCosta_Monografia.pdf',
+      '#6aa2a8',
+    ],
   ],
   cerrado: [
     [
@@ -226,6 +244,24 @@ export const speciesByBiome = {
       'Embrapa',
       'https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1042301/1/ManualdeViveiroeproducaodemudas.pdf#page=23',
       '#9d593d',
+    ],
+    [
+      'cacto',
+      'Cacto-colunar-do-cerrado',
+      'Pilosocereus machrisii',
+      'Cacto colunar do cerrado rupestre. Um registro na Chapada dos Veadeiros descreve uma planta de 2 m, com fruto maduro roxo e mais de cem sementes.',
+      'SiBBr (herbário da UnB)',
+      'https://ala-hub.sibbr.gov.br/ala-hub/occurrences/2c997d91-b863-4db1-a23d-325b834b5639',
+      '#5a9a5a',
+    ],
+    [
+      'cacto',
+      'Uebelmânia',
+      'Uebelmannia pectinifera',
+      'Cresce só nos campos rupestres da Cadeia do Espinhaço, em Minas Gerais, e está ameaçada de extinção.',
+      'Universidade de Brasília',
+      'https://www.repositorio.unb.br/bitstream/10482/45985/1/2022_HellenRochaMan%c3%aate.pdf',
+      '#6a3a32',
     ],
   ],
   mata: [
@@ -337,6 +373,24 @@ export const speciesByBiome = {
       'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/944591/1/manualtecnicorestauracao.pdf#page=64',
       '#98594c',
     ],
+    [
+      'cacto',
+      'Ora-pro-nóbis',
+      'Pereskia aculeata',
+      'Diferente da maioria dos cactos, que não têm folhas, as espécies de Pereskia têm folhas de verdade.',
+      'Paubrasilia (Flora do Espírito Santo)',
+      'https://core.ac.uk/download/480679222.pdf',
+      '#4f8a3a',
+    ],
+    [
+      'cacto',
+      'Lepismium',
+      'Lepismium cruciforme',
+      'Cacto da Mata Atlântica registrado no Parque Estadual do Itacolomi, em Minas Gerais, junto com outros cactos que vivem sobre árvores e rochas.',
+      'Rodriguésia (Jardim Botânico do Rio de Janeiro)',
+      'https://www.scielo.br/j/rod/a/DQbWpBffjkFfkDMdkfBJQNS/?lang=en',
+      '#b4406a',
+    ],
   ],
 };
 
@@ -353,7 +407,10 @@ export const listasOficiais = {
     nome: 'Portaria MMA nº 1.704, de 16/06/2026',
     link: 'https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf',
   },
-  flora: { nome: 'Portaria GM/MMA nº 1.783, de 26/10/2026', link: '' },
+  flora: {
+    nome: 'Portaria GM/MMA nº 1.783, de 26/10/2026',
+    link: 'https://dados.mma.gov.br/dataset/especies-ameacadas',
+  },
 };
 export const conservacao = {
   'Anodorhynchus leari': ['VU', 'fauna'],
@@ -363,6 +420,14 @@ export const conservacao = {
   'Leontopithecus rosalia': ['EN', 'fauna'],
   'Brachyteles arachnoides': ['EN', 'fauna'],
   'Leopardus tigrinus': ['EN', 'fauna'],
+  'Cattleya labiata': ['VU', 'flora'],
+  'Cattleya tenuis': ['EN', 'flora'],
+  'Cattleya walkeriana': ['VU', 'flora'],
+  'Cattleya intermedia': ['VU', 'flora'],
+  'Cattleya purpurata': ['VU', 'flora'],
+  'Discocactus horstii': ['EN', 'flora'],
+  'Discocactus pseudoinsignis': ['EN', 'flora'],
+  'Uebelmannia pectinifera': ['EN', 'flora'],
   'Paubrasilia echinata': ['CR', 'flora'],
   'Cariniana legalis': ['EN', 'flora'],
 };
@@ -376,6 +441,10 @@ export const categorias = { VU: 'Vulnerável', EN: 'Em Perigo', CR: 'Criticament
  * tenuis, Discocactus pseudoinsignis, Melipona mondury e Frieseomelitta doederleini.
  */
 export const wikipedia = {
+  'Catasetum macrocarpum': 'https://en.wikipedia.org/wiki/Catasetum_macrocarpum',
+  'Cattleya purpurata': 'https://en.wikipedia.org/wiki/Cattleya_purpurata',
+  'Uebelmannia pectinifera': 'https://en.wikipedia.org/wiki/Uebelmannia_pectinifera',
+  'Pilosocereus machrisii': 'https://en.wikipedia.org/wiki/Pilosocereus_machrisii',
   'Anodorhynchus leari': 'https://pt.wikipedia.org/wiki/Anodorhynchus_leari',
   'Tolypeutes tricinctus': 'https://pt.wikipedia.org/wiki/Tolypeutes_tricinctus',
   'Cattleya labiata': 'https://pt.wikipedia.org/wiki/Cattleya_labiata',
@@ -485,3 +554,95 @@ export const noQuintal = {
     'Pau-brasil',
   ],
 };
+
+/**
+ * Orquídeas que só aparecem no Orquidário da Estufa (as outras seis vêm de
+ * `speciesByBiome`). Mesmo formato dos registros do mapa: tipo, nome, nome
+ * científico, curiosidade, fonte, endereço da fonte e cor.
+ */
+export const especiesDoOrquidario = [
+  [
+    'orquidea',
+    'Cirtopódio-das-palmeiras',
+    'Cyrtopodium saintlegerianum',
+    'Entre os cirtopódios da Caatinga, é o único que vive sobre outras plantas. No Brasil, aparece na Amazônia, na Caatinga e no Cerrado.',
+    'Hoehnea (Instituto de Botânica de São Paulo)',
+    'https://scielo.br/j/hoehnea/a/BHvM4xJs6T5WVqHF3PnDQFN/?lang=en',
+    '#efc23a',
+  ],
+  [
+    'orquidea',
+    'Catasetum',
+    'Catasetum macrocarpum',
+    'Orquídea epífita registrada crescendo sobre árvores numa reserva do agreste de Alagoas.',
+    'Diversitas Journal',
+    'https://doi.org/10.17648/diversitas-journal-v6i2-1461',
+    '#9ac24a',
+  ],
+  [
+    'orquidea',
+    'Epidendro-da-noite',
+    'Epidendrum nocturnum',
+    'Cresce sobre rochas no cerrado rupestre, e suas sementes germinam com a ajuda de fungos das raízes.',
+    'CORE (estudo sobre orquídeas do Cerrado)',
+    'https://core.ac.uk/works/120893072',
+    '#f6f4e6',
+  ],
+  [
+    'orquidea',
+    'Cirtopódio-dos-campos',
+    'Cyrtopodium eugenii',
+    'Vive nos campos rupestres da Serra de Caldas Novas, em Goiás, onde foi estudada a polinização das suas flores.',
+    'Universidade Federal de Goiás',
+    'https://repositorio.bc.ufg.br/tede/bitstreams/a16fca05-9a1e-4ed4-8364-81f8dd5c71c6/download',
+    '#e8b83a',
+  ],
+  [
+    'orquidea',
+    'Laelia-púrpura',
+    'Cattleya purpurata',
+    'É a flor-símbolo de Santa Catarina desde 1983, com o nome antigo de Laelia purpurata.',
+    'Governo de Santa Catarina',
+    'https://estado.sc.gov.br/conheca-sc/simbolos/',
+    '#6e1f5e',
+  ],
+  [
+    'orquidea',
+    'Zigopétalo',
+    'Zygopetalum maxillare',
+    'Orquídea da Mata Atlântica do Sudeste, com flores de 4 a 5 cm.',
+    'Brazil Plants',
+    'https://brazilplants.com/orchidaceae/8/zygopetalum-maxillare.html',
+    '#6a5ab8',
+  ],
+  [
+    'orquidea',
+    'Bifrenária',
+    'Bifrenaria harrisoniae',
+    'Orquídea da Mata Atlântica do Sudeste, encontrada em lugares abertos, muitas vezes sobre rochas. As flores têm cerca de 7 cm.',
+    'Brazil Plants',
+    'https://brazilplants.com/orchidaceae/1/bifrenaria-harrisoniae.html',
+    '#a8285a',
+  ],
+];
+
+/**
+ * As 13 orquídeas do Orquidário, na ordem dos vasos: a prateleira de baixo
+ * (5, Mata Atlântica), a do meio (4, Cerrado), a de cima (3, Caatinga) e o
+ * vaso pendurado (Caatinga). É a mesma coleção nos três biomas.
+ */
+export const orquidario = [
+  ['mata', 'Cattleya intermedia'],
+  ['mata', 'Miltonia clowesii'],
+  ['mata', 'Cattleya purpurata'],
+  ['mata', 'Zygopetalum maxillare'],
+  ['mata', 'Bifrenaria harrisoniae'],
+  ['cerrado', 'Cattleya nobilior'],
+  ['cerrado', 'Cattleya walkeriana'],
+  ['cerrado', 'Epidendrum nocturnum'],
+  ['cerrado', 'Cyrtopodium eugenii'],
+  ['caatinga', 'Cattleya labiata'],
+  ['caatinga', 'Cattleya tenuis'],
+  ['caatinga', 'Cyrtopodium saintlegerianum'],
+  ['caatinga', 'Catasetum macrocarpum'],
+];

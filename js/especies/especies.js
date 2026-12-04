@@ -17,6 +17,8 @@ import {
   apelidos,
   nomeComApelido,
   wikipedia,
+  especiesDoOrquidario,
+  orquidario,
 } from '../dados/especies.js';
 import { notas } from '../dados/notas.js';
 import { desenhosDePlantas } from '../dados/plantas-pixel.js';
@@ -136,21 +138,24 @@ export function iniciarEspecies() {
   const found = new Set();
   let activeBiome;
   let opener;
-  // Mesmas posições nos três biomas: pistas de animais na mata do Quintal, orquídeas junto ao Orquidário,
-  // cactos junto ao Ateliê, frutíferas junto ao Pomar e sementes junto ao Banco de Sementes.
+  // Mesmas posições nos três biomas: pistas de animais e orquídeas (selvagens) na mata do Quintal,
+  // cactos dentro do canteiro do Ateliê (os 4 últimos números de cada lista: 2 do começo e 2 do fim),
+  // floríferas no meio, frutíferas junto ao Pomar e sementes junto ao Banco de Sementes.
   const posicoesComuns = [
     [90, 57],
     [77, 92],
-    [38, 34],
-    [45, 34],
-    [43, 8],
-    [43, 17],
+    [80, 52],
+    [91.5, 43],
+    [27, 11],
+    [31.5, 16],
     [35, 60],
     [45, 60],
     [75.5, 9],
     [75.5, 18],
     [38, 45],
     [45, 45],
+    [35.5, 11],
+    [38.5, 16],
   ];
   const positions = { caatinga: posicoesComuns, cerrado: posicoesComuns, mata: posicoesComuns };
   const forms = {
@@ -191,6 +196,76 @@ export function iniciarEspecies() {
       }
     });
     return svg;
+  }
+  /**
+   * Orquidário da Estufa: desenha as 13 orquídeas (`orquidario`, em js/dados/especies.js)
+   * nos vasos da prateleira. É a mesma coleção nos três biomas, e cada orquídea abre a
+   * sua ficha, com o bioma de origem no rótulo.
+   */
+  function montarOrquidario() {
+    const camada = document.getElementById('orquidario-plantas');
+    if (!camada) return;
+    const SVG = 'http://www.w3.org/2000/svg';
+    // Canto de cima de cada vaso (x, y) na cena da Estufa, na ordem de `orquidario`.
+    const vasos = [
+      [16, 126],
+      [34, 126],
+      [52, 126],
+      [70, 126],
+      [86, 126],
+      [20, 96],
+      [40, 96],
+      [60, 96],
+      [78, 96],
+      [26, 66],
+      [46, 66],
+      [62, 66],
+      [107, 64],
+    ];
+    const todos = [...Object.values(speciesByBiome).flat(), ...especiesDoOrquidario];
+    orquidario.forEach(([bioma, cientifico], i) => {
+      const registro = todos.find((r) => r[2] === cientifico);
+      const desenho = desenhosDePlantas[cientifico];
+      if (!registro || !desenho || !vasos[i]) return;
+      const [, nome, , fact, source, url] = registro;
+      const [x, y] = vasos[i];
+      const planta = document.createElementNS(SVG, 'g');
+      planta.setAttribute('class', 'orquidario-planta');
+      planta.setAttribute('transform', `translate(${x - 1} ${y - 16})`);
+      planta.setAttribute('role', 'button');
+      planta.setAttribute('tabindex', '0');
+      planta.setAttribute('aria-label', `${nome} (${cientifico}), ${names[bioma]}. Abrir a ficha.`);
+      const titulo = document.createElementNS(SVG, 'title');
+      titulo.textContent = `${nome} · ${names[bioma]}`;
+      // Fundo transparente: área de clique do tamanho do desenho inteiro.
+      const fundo = document.createElementNS(SVG, 'rect');
+      fundo.setAttribute('class', 'orquidario-fundo');
+      fundo.setAttribute('width', 16);
+      fundo.setAttribute('height', 16);
+      const flor = document.createElementNS(SVG, 'g');
+      flor.setAttribute('class', 'orq-flor');
+      flor.style.animationDelay = `${(i % 5) * 0.4}s`;
+      flor.append(...desenharPlanta(desenho).childNodes);
+      planta.append(titulo, fundo, flor);
+      const abrir = () =>
+        openSpeciesCard({
+          name: nome,
+          scientific: cientifico,
+          fact,
+          source,
+          url,
+          button: planta,
+          rotulo: `${names[bioma]} · Orquidário`,
+        });
+      planta.addEventListener('click', abrir);
+      planta.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          abrir();
+        }
+      });
+      camada.append(planta);
+    });
   }
   /** Cria o botão invisível que fica sobre cada marcador de espécie no mapa. */
   function createButton(label) {
@@ -528,4 +603,5 @@ export function iniciarEspecies() {
   });
   document.addEventListener('sitio-ambiente', showSpecies);
   showSpecies();
+  montarOrquidario();
 }
