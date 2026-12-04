@@ -7,6 +7,7 @@ desktop.ini
 # Configurações pessoais do editor ficam fora; a lista de extensões recomendadas entra.
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 .idea/
 *.swp
 
@@ -29,3 +30,6 @@ _to_delete/
 
 # Ferramentas instaladas só para testes (npm install --no-save axe-core@4)
 node_modules/
+
+# Prints gerados por scripts/tirar_prints.py
+prints/

@@ -1,0 +1,24 @@
+# Configuração do lychee, a ferramenta que confere os links externos do Sítio.
+# Usada pelo workflow .github/workflows/links.yml, uma vez por semana.
+# Documentação: https://lychee.cli.rs/config/
+
+# Tempo de espera por site e novas tentativas: sites do governo às vezes demoram.
+timeout = 30
+max_retries = 3
+retry_wait_time = 5
+max_concurrency = 8
+
+# Respostas aceitas além de 200–299:
+# 403 e 999: sites que bloqueiam robôs (a página existe para quem visita);
+# 429: "muitas visitas", o site pediu para esperar.
+accept = ["200..=299", "403", "429", "999"]
+
+# Links que não são páginas para visitar.
+exclude = [
+  '^https?://www\.w3\.org/',  # endereços de "namespace" dos SVGs
+  '^https?://localhost',
+  '^https?://127\.0\.0\.1',
+]
+
+# As âncoras internas (#lugar) não entram aqui: quem confere é o verificar_site.py.
+exclude_path = ["node_modules", "prints", "versoes-anteriores"]

@@ -14,6 +14,8 @@ Leia o `ARQUITETURA.md` antes de mexer no código. Em resumo:
 - `assets/cenas/*.svg`: desenhos grandes, inseridos inline por `js/cenas.js` no lugar de `<div class="cena" data-cena="…">`.
 - `assets/fontes/`: fontes do próprio site (licença SIL OFL), declaradas em `css/base/fontes-locais.css`. Não volte a usar fontes de serviços externos.
 - `scripts/verificar_site.py` e `scripts/verificar_acessibilidade.py`: verificações automáticas. Rodam também no GitHub Actions (`verificar-site.yml` e `acessibilidade.yml`).
+- `scripts/tirar_prints.py`: prints do site em várias situações. O workflow `prints.yml` roda em cada pull request e comenta o link para baixar. `links.yml` confere os links externos toda semana (configuração em `lychee.toml`).
+- `.github/pull_request_template.md`: modelo que todo pull request segue.
 - `BACKLOG.md`, `backlog/entregas.json` e `scripts/preparar_issues.py`: entregas planejadas e a automação que as transforma em issues.
 - `scripts/sincronizar_backlog.py`: sincroniza o status das tarefas entre as notas do Obsidian e as issues. Não edite à mão as linhas `<!-- chave:… -->` das issues nem as propriedades `issue`, `chave` e `sincronizado` das notas.
 
@@ -63,7 +65,7 @@ Depois abra http://localhost:8000.
 ## Branches, commits e pull requests
 - Nunca trabalhe direto no `main`. Use uma branch por tarefa, nomeada por tipo: `conteudo/…`, `visual/…`, `acess/…`, `codigo/…`, `docs/…`, `conserto/…`.
 - Commits pequenos, no formato `tipo: descrição curta` (por exemplo, `acess: foco visível nas placas do mapa`).
-- Todo pull request diz o que mudou, por quê, como foi testado (com as verificações acima) e o que ficou de fora. Ligue a issue com `Closes #número`.
+- Todo pull request segue o modelo `.github/pull_request_template.md`: o que mudou, por quê, como foi testado (com as verificações acima) e o que ficou de fora. Ligue a issue com `Closes #número`.
 - Mudanças visíveis para quem visita entram no `CHANGELOG.md`, na seção "Não lançado".
 - Não junte pull requests ao `main`. Quem decide é a dona do projeto.
 
