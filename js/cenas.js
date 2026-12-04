@@ -16,7 +16,10 @@ export async function carregarCenas() {
     marcadores.map(async (marcador) => {
       const nome = marcador.dataset.cena;
       try {
-        const resposta = await fetch(`assets/cenas/${nome}.svg`);
+        // cache: 'no-cache' faz o navegador perguntar ao servidor se o desenho mudou.
+        // Sem isso, ele pode mostrar uma versão antiga da cena guardada no cache,
+        // mesmo depois de a página ser atualizada. Se nada mudou, a resposta é rápida (304).
+        const resposta = await fetch(`assets/cenas/${nome}.svg`, { cache: 'no-cache' });
         if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
         // <template> lê o texto com as mesmas regras do HTML, como se o SVG
         // estivesse escrito direto na página.
