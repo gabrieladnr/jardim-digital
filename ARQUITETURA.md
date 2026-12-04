@@ -82,6 +82,10 @@ Por segurança, os navegadores não deixam uma página aberta com dois cliques (
 
 As cenas poderiam entrar como imagem (`<img src="mapa.svg">`). Mas assim o CSS e o JavaScript não alcançariam o que está dentro delas: o modo noturno não escureceria o desenho, os links da mangueira e da toca não funcionariam e o Mural não mostraria o mês. Por isso `js/cenas.js` busca o arquivo e coloca o SVG dentro do HTML, como se ele estivesse escrito lá.
 
+### Cache das cenas
+
+O navegador guarda cópias dos arquivos (o *cache*) para carregar mais rápido. As cenas são buscadas por JavaScript (`fetch`), e o navegador pode reaproveitar uma cópia antiga sem perguntar ao servidor, mesmo depois de a página ser atualizada. Por isso, `js/cenas.js` usa `fetch(…, { cache: 'no-cache' })`: o navegador sempre confere com o servidor se o desenho mudou e só baixa de novo quando mudou.
+
 ### Eventos personalizados
 
 Algumas partes do site conversam por avisos, sem depender umas das outras:
