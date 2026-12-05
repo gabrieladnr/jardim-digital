@@ -106,7 +106,7 @@
     },
     {
       "id": "JD-06",
-      "titulo": "Publicar um projeto da Estufa e uma ferramenta do Ateliê",
+      "titulo": "Publicar um projeto da Estufa e uma ferramenta da Oficina",
       "marco": "Abertura editorial",
       "prioridade": "P3",
       "area": "conteúdo",
@@ -120,7 +120,7 @@
       "resumo": "Preencher dois espaços da abertura com trabalhos reais e aproveitar o Pomar para obras já concluídas.",
       "aceite": [
         "Apresentar um projeto da Estufa com estágio, descrição e próximo passo.",
-        "Publicar uma ferramenta que possa ser usada no Ateliê.",
+        "Publicar uma ferramenta que possa ser usada na Oficina.",
         "Adicionar ao Pomar uma obra concluída se houver material aprovado."
       ]
     },
