@@ -8,6 +8,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - As cenas (toca, Casinha, Mural…) não ficam mais presas numa versão antiga no cache do navegador depois de uma atualização.
 
 ### Mudado
+- Todos os botões do site têm o mesmo jeito de placa de madeira clara, pequena e discreta. Isso vale também para os seletores de bioma e de modo, o "Voltar ao mapa" e os botões das páginas da Biblioteca. Ao apertar, o botão afunda. Um botão ligado fica afundado e mais escuro. O foco do teclado e o contraste são os mesmos em todo o site, de dia e à noite.
 - As placas do mapa voltaram para a letra do texto. O Silkscreen continua nas etiquetas pequenas.
 - A Estufa foi um pouco para a esquerda e mostra o Orquidário pelo vidro: duas prateleirinhas de orquídeas floridas e uma orquídea pendurada.
 - No Café, a mesa ganhou pés, veios e bordas, e os bancos ganharam ripas, almofadas e pés.
