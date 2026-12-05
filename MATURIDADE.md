@@ -1,0 +1,130 @@
+# Maturidade do Sítio
+
+Avaliação de como o site está em oito áreas, com uma nota de 1 a 5 para cada uma. Cada pendência tem uma issue e uma nota no backlog do Obsidian (tag `sitio/maturidade`). Assim, a avaliação avança junto com o trabalho.
+
+**Última avaliação:** 05/12/2026 · **Nota média:** 3,0 de 5 ("definido")
+
+## Escala
+
+| Nota | Nível | O que quer dizer |
+| --- | --- | --- |
+| 1 | Inicial | Feito caso a caso, sem regra |
+| 2 | Em formação | Algumas regras, aplicadas às vezes |
+| 3 | Definido | Regras escritas e seguidas na maior parte do site |
+| 4 | Gerenciado | Regras seguidas e conferidas por verificações automáticas |
+| 5 | Otimizado | Medido sempre, com metas e melhoria contínua |
+
+## Notas por área
+
+| Área | Nota | Resumo |
+| --- | --- | --- |
+| Acessibilidade | 4 | Teste automático em 21 situações e cuidado com movimento, som e contraste. Falta o `<h1>` e falta testar com leitor de tela. |
+| Boas práticas de programação | 4 | Módulos, comentários, Prettier, fluxo de branches e pull requests. Alguns arquivos grandes demais. |
+| Peso e desempenho | 3 | 870 KB e primeira pintura em 0,55 s. São 9.086 elementos na página e ainda não há compressão. |
+| Segurança e privacidade | 3 | Sem rastreadores nem serviços de fora, e há verificação de segredos. Faltam a CSP e os cabeçalhos de segurança. |
+| Navegabilidade e UX | 3 | Cinco caminhos até cada lugar. O caminho pelo teclado é longo e há lugares "em breve". |
+| Padronização e design | 3 | Botões, pontos clicáveis e fontes seguem um padrão. São 389 cores escritas à mão. |
+| Infraestrutura e publicação | 2 | Repositório privado e publicação suspensa. Hospedagem e domínio ainda não foram escolhidos. |
+| Qualidade dos testes | 2 | Há verificações de estrutura e de acessibilidade. Nada testa o comportamento do código nem os dados. |
+
+## Medidas
+
+Medidas de 05/12/2026, na branch do pull request #86, com o site servido localmente e o Chromium (Playwright).
+
+| Medida | Valor | Meta |
+| --- | --- | --- |
+| Peso da página inicial, sem compressão | 870 KB em 69 arquivos | até 1 MB |
+| Primeira pintura, conexão rápida | 0,55 s | até 1,8 s |
+| Primeira pintura, 3G lento e processador 4× mais lento | 1,9 s | até 1,8 s |
+| Elementos na página | 9.086 (6.981 retângulos de SVG) | até 2.000 |
+| Maior arquivo | `mapa.svg`, 254 KB (31 KB comprimido) | — |
+| Cores escritas à mão no CSS | 389 (51 variáveis) | a maioria em variáveis |
+| `!important` no CSS | 6 | 0 |
+| Maior arquivo de JavaScript | `banho-de-mangueira.js`, 1.491 linhas | até 600 linhas |
+| `<h1>` na página | 0 | 1 |
+| Situações no teste de acessibilidade | 21, sem problemas críticos ou sérios | sem problemas moderados também |
+
+## Pendências por área
+
+### Infraestrutura e publicação
+
+| Pendência | Issue | Prioridade |
+| --- | --- | --- |
+| Escolher hospedagem e domínio | #17 | P1 |
+| Criar a página 404 e o robots.txt | #94 | P1 |
+| Proteger as contas e testar uma cópia de segurança | #1 | P1 |
+| Ver cada pull request numa prévia no navegador | #111 | P3 |
+
+### Peso e desempenho
+
+| Pendência | Issue | Prioridade |
+| --- | --- | --- |
+| Ligar compressão e cache na hospedagem | #102 | P1 |
+| Aliviar o mapa juntando os retângulos de cada cor | #88 | P2 |
+| Carregar o jogo só quando o Quintal for aberto | #90 | P2 |
+| Meta de desempenho na verificação automática | #103 | P3 |
+
+### Segurança e privacidade
+
+| Pendência | Issue | Prioridade |
+| --- | --- | --- |
+| Configurar a CSP e os cabeçalhos de segurança | #93 | P1 |
+| Revisar o que fica privado e o que pode ir para a web | #2 | P1 |
+
+### Navegabilidade e UX
+
+| Pendência | Issue | Prioridade |
+| --- | --- | --- |
+| Validar a prévia no celular e no computador, observando pessoas usando o site | #4 | P1 |
+| Caminho mais curto pelo teclado no mapa | #89 | P2 |
+| Decidir o que mostrar nos lugares em breve | #96 | P2 |
+| Endereço próprio para cada lugar, com o Astro | #14 | P3 |
+
+### Acessibilidade
+
+| Pendência | Issue | Prioridade |
+| --- | --- | --- |
+| Devolver o título principal (`<h1>`) à página | #97 | P1 |
+| Incluir as regras moderadas no teste de acessibilidade | #99 | P1 |
+| Testar o site com leitor de tela | #106 | P2 |
+| Jogar o Banho de Mangueira só pelo teclado | #100 | P2 |
+
+### Padronização e design
+
+| Pendência | Issue | Prioridade |
+| --- | --- | --- |
+| Juntar as cores do site numa paleta em variáveis | #101 | P2 |
+| Tirar os remendos de especificidade do CSS | #110 | P3 |
+| Criar um guia de estilo interno | #95 | P3 |
+| Ilustrações definitivas, feitas por um artista | #16 (item da entrega JD-15) | P4 |
+
+### Boas práticas de programação
+
+| Pendência | Issue | Prioridade |
+| --- | --- | --- |
+| Dividir o jogo Banho de Mangueira em módulos | #37 | P3 |
+| Dividir o `especies.js` em módulos | #98 | P3 |
+| Gerar as fichas de espécies a partir do Obsidian | #68 | P3 |
+| Conferir as issues citadas nos pull requests | #92 | P3 |
+
+### Qualidade dos testes
+
+| Pendência | Issue | Prioridade |
+| --- | --- | --- |
+| Testar os dados de espécies e desenhos | #107 | P1 |
+| Prettier e checagem de sintaxe no GitHub Actions | #104 | P1 |
+| Testes de comportamento com o Playwright | #109 | P2 |
+| Testar os scripts em Python | #108 | P2 |
+| Comparar prints para achar mudanças sem querer | #91 | P3 |
+
+## Como manter esta avaliação em dia
+
+1. **Ao fechar uma issue desta lista**, o pull request atualiza a linha da pendência (riscando-a ou tirando-a) e, se for o caso, a medida correspondente. Cada uma dessas issues já traz esse passo no checklist.
+2. **Pendência nova** encontrada no caminho vira uma nota no backlog do Obsidian com a tag `sitio/maturidade` e entra aqui com o número da issue. Para criar a issue, rode `scripts/sincronizar_backlog.py --criar`.
+3. **A cada versão nova do CHANGELOG**, as notas e as medidas são revistas e uma linha entra no histórico abaixo (issue #105). Uma nota só sobe quando todas as pendências P1 e P2 da área estiverem resolvidas.
+
+## Histórico
+
+| Data | Versão | Média | Infra | Peso | Segurança | Navegação | Acessibilidade | Design | Programação | Testes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 05/12/2026 | Não lançado (depois da 0.1.0) | 3,0 | 2 | 3 | 3 | 3 | 4 | 3 | 4 | 2 |

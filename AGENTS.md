@@ -63,6 +63,12 @@ Depois abra http://localhost:8000.
 5. `python scripts/verificar_acessibilidade.py` sem problemas críticos ou sérios (precisa de `npm install --no-save axe-core@4` e do Playwright).
 6. As verificações do GitHub Actions precisam passar no pull request.
 
+## Maturidade
+O `MATURIDADE.md` guarda a avaliação de maturidade do site: uma nota de 1 a 5 em oito áreas, as medidas e uma pendência por linha, cada uma ligada a uma issue.
+- Ao fechar uma dessas issues, atualize a linha da pendência e, se mudou, a medida correspondente.
+- Pendência nova vira nota no backlog do Obsidian, com a tag `sitio/maturidade`, e uma linha no `MATURIDADE.md`.
+- As notas das áreas só mudam numa reavaliação (a cada versão do CHANGELOG), com uma linha nova no histórico.
+
 ## Branches, commits e pull requests
 - Nunca trabalhe direto no `main`. Use uma branch por tarefa, nomeada por tipo: `conteudo/…`, `visual/…`, `acess/…`, `codigo/…`, `docs/…`, `conserto/…`.
 - Commits pequenos, no formato `tipo: descrição curta` (por exemplo, `acess: foco visível nas placas do mapa`).

@@ -239,6 +239,7 @@ As issues de cada marco estão em **Issues → Milestones**.
 | Arquivo | Para quê |
 |---|---|
 | [`ARQUITETURA.md`](ARQUITETURA.md) | Guia do código: pastas, conceitos, tarefas comuns e ponte para o Astro |
+| [`MATURIDADE.md`](MATURIDADE.md) | Avaliação de maturidade do site: notas por área, medidas e pendências com issue |
 | [`AGENTS.md`](AGENTS.md) | Regras para as IAs (Codex e Claude): o que não pode quebrar, verificações e convenções |
 | [`BACKLOG.md`](BACKLOG.md) | Como o backlog se divide entre Obsidian e issues, e como sincronizar |
 | [`CHANGELOG.md`](CHANGELOG.md) | O que mudou em cada versão |
