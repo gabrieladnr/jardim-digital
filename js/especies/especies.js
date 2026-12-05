@@ -154,8 +154,9 @@ export function iniciarEspecies() {
     [45, 60],
     [75.5, 9],
     [75.5, 18],
-    [38, 45],
-    [45, 45],
+    // Sementes: no lado esquerdo de cima da Estufa.
+    [13.5, 34],
+    [18, 29.5],
     [35.5, 11],
     [38.5, 16],
   ];
