@@ -50,6 +50,46 @@
   }
 }
 .estufa-cena .semente-banco:is(:hover, :focus-visible),
+/* As borboletas do bioma voam pela Estufa, cada uma num caminho. O voo e as asas param
+   quando o ponteiro ou o foco do teclado chega nelas, para dar tempo de abrir a ficha. */
+.estufa-cena .borboleta-voo {
+  animation: borboleta-voo-0 24s ease-in-out infinite;
+}
+.estufa-cena .borboleta-voo.voo-1 {
+  animation-name: borboleta-voo-1;
+  animation-duration: 28s;
+}
+.estufa-cena .borboleta-estufa:is(:hover, :focus-visible) :is(.borboleta-voo, .borboleta-asas) {
+  animation-play-state: paused;
+}
+@keyframes borboleta-voo-0 {
+  20% {
+    transform: translate(40px, -22px);
+  }
+  40% {
+    transform: translate(95px, 8px);
+  }
+  60% {
+    transform: translate(35px, 32px);
+  }
+  80% {
+    transform: translate(-70px, 10px);
+  }
+}
+@keyframes borboleta-voo-1 {
+  20% {
+    transform: translate(-50px, 18px);
+  }
+  45% {
+    transform: translate(-115px, -8px);
+  }
+  70% {
+    transform: translate(-60px, -26px);
+  }
+  85% {
+    transform: translate(25px, 22px);
+  }
+}
 .estufa-cena .borboleta-estufa:is(:hover, :focus-visible) {
   filter: drop-shadow(0 0 2px #fff7c2) brightness(1.08);
 }
