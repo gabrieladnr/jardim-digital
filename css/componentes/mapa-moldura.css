@@ -26,7 +26,9 @@
 }
 .map .pin {
   z-index: 2;
-  font-family: var(--font-body);
+  /* Placas em letra de pixel (Silkscreen), como nas telas dos primeiros sites. */
+  font-family: var(--font-placa);
+  font-weight: 400;
   /* Placas numa linha só, mesmo perto da borda do mapa (antes "Toca da Matilde" quebrava). */
   white-space: nowrap;
 }

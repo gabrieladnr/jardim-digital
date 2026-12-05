@@ -40,7 +40,7 @@ js/
   lugares/                 comportamento de cada lugar (Toca, Mural, Poleiro, Agenda...)
   layout/                  cabeçalho e contagem para a abertura
 assets/cenas/              mapa.svg, estufa.svg, casinha.svg, toca.svg, mural.svg
-assets/fontes/             Fraunces, Nunito e DM Mono, com as licenças
+assets/fontes/             Gelasio, Atkinson Hyperlegible e Silkscreen, com as licenças
 scripts/                   ferramentas de manutenção (verificação do site, criação de issues)
 ```
 
@@ -107,7 +107,7 @@ Placas, espécies, a pena do Poleiro, a toca e a mangueira seguem um padrão só
 
 ### Fontes do próprio site
 
-As letras (Fraunces nos títulos, Nunito no texto, DM Mono nos detalhes) ficam em `assets/fontes/` e são declaradas com `@font-face` em `css/base/fontes-locais.css`. Antes elas vinham do Google Fonts, o que fazia cada visita passar pelo Google. Com os arquivos no próprio site, nenhuma visita é contada por outra empresa e a página não depende de outro serviço para aparecer. O `unicode-range` de cada `@font-face` faz o navegador baixar só os arquivos com as letras que a página usa.
+As letras do conjunto "web antiga" (Gelasio nos títulos, Atkinson Hyperlegible no texto e Silkscreen, uma letra de pixel, nas placas do mapa e nas etiquetas) ficam em `assets/fontes/` e são declaradas com `@font-face` em `css/base/fontes-locais.css`. Antes elas vinham do Google Fonts, o que fazia cada visita passar pelo Google. Com os arquivos no próprio site, nenhuma visita é contada por outra empresa e a página não depende de outro serviço para aparecer. O `unicode-range` de cada `@font-face` faz o navegador baixar só os arquivos com as letras que a página usa. Para trocar as letras, mude as variáveis `--font-head`, `--font-body` e `--font-placa` em `css/base/fontes.css`. A Gelasio tem as mesmas medidas da Georgia, uma letra comum nos sites dos anos 2000. A Atkinson Hyperlegible foi desenhada pelo Braille Institute para ser fácil de ler por pessoas com baixa visão. A Silkscreen é uma letra de pixel feita para ficar nítida em tamanhos pequenos, por isso aparece só em textos curtos.
 
 ### Acessibilidade no código
 
