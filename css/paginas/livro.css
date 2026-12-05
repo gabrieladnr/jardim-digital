@@ -5,7 +5,7 @@
    scripts/gerar_biblioteca.py). Não entra no css/main.css: as páginas dos
    livros são mais simples que o site e carregam só este arquivo.
    Aparência de papel de livro antigo: fundo creme, margens largas, títulos em
-   Fraunces e uma faixa no topo com a cor da lombada (--cor-livro, definida no
+   Gelasio e uma faixa no topo com a cor da lombada (--cor-livro, definida no
    <body> de cada página). À noite, papel escuro com luz de lamparina.
    ======================================================================== */
 @import url('../base/fontes-locais.css');
@@ -43,7 +43,9 @@ body {
   background: var(--mesa);
   color: var(--texto);
   font:
-    1.06rem/1.7 'Nunito',
+    1.06rem/1.7 'Atkinson Hyperlegible',
+    Verdana,
+    sans-serif,
     system-ui,
     sans-serif;
 }
@@ -116,7 +118,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Gelasio', Georgia, serif;
   line-height: 1.2;
   margin: 1.6em 0 0.5em;
 }
@@ -140,7 +142,7 @@ h6 {
 .livro-numero {
   margin: 0;
   font:
-    500 0.85rem/1.4 'DM Mono',
+    400 0.85rem/1.4 'Silkscreen',
     monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -163,7 +165,7 @@ hr {
   margin: 2em 0;
 }
 code {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Silkscreen', monospace;
   font-size: 0.92em;
 }
 
@@ -195,7 +197,7 @@ td {
   border-bottom: 1px solid var(--linha);
 }
 th {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Gelasio', Georgia, serif;
 }
 
 /* Fichas dos manifestos, dentro de cada livro de tema. */
@@ -239,7 +241,7 @@ th {
   image-rendering: pixelated;
 }
 .selo-nome {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Silkscreen', monospace;
   font-weight: 500;
 }
 .selo-explica {
@@ -263,7 +265,7 @@ th {
 .nota-matilde-quem {
   margin: 0 0 0.2em;
   font:
-    500 0.8rem 'DM Mono',
+    400 0.8rem 'Silkscreen',
     monospace;
   font-style: normal;
   color: var(--texto-suave);
@@ -286,7 +288,7 @@ th {
   align-items: center;
   margin: 0.4em 0 0.8em;
   font:
-    500 0.85rem 'DM Mono',
+    400 0.85rem 'Silkscreen',
     monospace;
   color: var(--texto-suave);
 }
@@ -304,7 +306,7 @@ th {
 }
 .leitura-resumo {
   font:
-    500 0.9rem 'DM Mono',
+    400 0.9rem 'Silkscreen',
     monospace;
   color: var(--texto-suave);
 }
@@ -445,7 +447,7 @@ th {
 .teia-no text {
   fill: var(--texto);
   font:
-    500 var(--rotulo, 12px) 'DM Mono',
+    400 var(--rotulo, 12px) 'Silkscreen',
     monospace;
   text-anchor: middle;
   paint-order: stroke;

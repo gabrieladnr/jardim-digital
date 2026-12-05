@@ -106,7 +106,7 @@ css/                visual: base, layout, componentes, lugares, temas
 js/                 comportamento em módulos; main.js é o ponto de partida
 js/dados/           dados puros (espécies de cada bioma)
 assets/cenas/       mapa, Estufa, Casinha, Toca e Mural em SVG
-assets/fontes/      Fraunces, Nunito e DM Mono (licença SIL OFL)
+assets/fontes/      Gelasio, Atkinson Hyperlegible e Silkscreen (licença SIL OFL)
 scripts/            ferramentas de manutenção em Python
 backlog/            catálogo das entregas e inventário de origem
 .github/            modelos de issue e automações
