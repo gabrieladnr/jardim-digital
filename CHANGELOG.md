@@ -8,8 +8,13 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - As cenas (toca, Casinha, Mural…) não ficam mais presas numa versão antiga no cache do navegador depois de uma atualização.
 
 ### Mudado
+- As placas do mapa voltaram para a letra do texto. O Silkscreen continua nas etiquetas pequenas.
+- A Estufa foi um pouco para a esquerda e mostra o Orquidário pelo vidro: duas prateleirinhas de orquídeas floridas e uma orquídea pendurada.
+- No Café, a mesa ganhou pés, veios e bordas, e os bancos ganharam ripas, almofadas e pés.
+- As borboletas da Estufa ficaram um pouco menores e voam pela Estufa. O voo para quando o ponteiro ou o foco chega nelas, e com "reduzir movimento".
+- Saiu a caixa de correio perto da Casinha, porque o Fale comigo já tem uma.
 - Mapa com mais detalhes nas construções:
-  - **Casinha:** telhas, tábuas, caixilhos e cortinas, porta com maçaneta, tapete, vasos e caixa de correio.
+  - **Casinha:** telhas, tábuas, caixilhos e cortinas, porta com maçaneta, tapete e vasos.
   - **Estufa:** janela de ventilação, vaso pendurado, brilhos no vidro, mureta e regador.
   - **Horta:** plaquinhas, pedrinhas, regador e enxada.
   - **Pomar:** escada, balaio e frutas caídas.

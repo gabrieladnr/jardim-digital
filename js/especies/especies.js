@@ -309,7 +309,15 @@ export function iniciarEspecies() {
       asas.setAttribute('class', 'borboleta-asas');
       asas.style.animationDelay = `${i * 0.7}s`;
       asas.append(...desenharPlanta(desenho).childNodes);
-      borboleta.append(titulo, fundo, asas);
+      // Voo: a borboleta passeia pela Estufa (caminho no CSS, .voo-0 e .voo-1) num tamanho
+      // um pouco menor (75%). O voo para quando o ponteiro ou o foco do teclado chega nela.
+      const voo = document.createElementNS(SVG, 'g');
+      voo.setAttribute('class', `borboleta-voo voo-${i}`);
+      const corpo = document.createElementNS(SVG, 'g');
+      corpo.setAttribute('transform', 'scale(0.75)');
+      corpo.append(fundo, asas);
+      voo.append(corpo);
+      borboleta.append(titulo, voo);
       const abrir = () =>
         openSpeciesCard({
           name: nome,
