@@ -8,6 +8,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - As cenas (toca, Casinha, Mural…) não ficam mais presas numa versão antiga no cache do navegador depois de uma atualização.
 
 ### Mudado
+- Mapa: as árvores floríferas e frutíferas de cada bioma ficaram quase duas vezes maiores, no porte das árvores da mata do Quintal. O tamanho acompanha a largura do mapa, também no celular.
 - Mapa: a Estufa ficou cerca de 25% menor e a Oficina cerca de 35% maior, para as duas construções ficarem proporcionais. O Banco de Sementes continua dentro da Estufa. As duas sementes clicáveis que ficavam soltas na frente da Oficina foram para o lado esquerdo de cima da Estufa.
 
 ### Adicionado
