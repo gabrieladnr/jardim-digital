@@ -26,6 +26,7 @@
 .map .especie-marca:hover,
 #poleiro-mapa:hover,
 .map svg a.mangueira-link:hover > g,
+.map svg a.galinha-link:hover > g,
 #matilde-burrow:hover {
   outline: none;
   filter: var(--brilho-hover);
@@ -40,6 +41,7 @@
 .map .especie-marca:focus-visible,
 #poleiro-mapa:focus-visible,
 .map svg a.mangueira-link:focus-visible,
+.map svg a.galinha-link:focus-visible,
 #matilde-burrow:focus-visible,
 #matilde-read:focus-visible {
   outline: 2px solid var(--contorno-foco);

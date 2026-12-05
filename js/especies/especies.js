@@ -19,6 +19,7 @@ import {
   wikipedia,
   especiesDoOrquidario,
   orquidario,
+  galinhasDoGalinheiro,
 } from '../dados/especies.js';
 import { notas } from '../dados/notas.js';
 import { desenhosDePlantas } from '../dados/plantas-pixel.js';
@@ -323,6 +324,7 @@ export function iniciarEspecies() {
     extra,
     rotulo,
     aviso,
+    apelido: apelidoProprio,
   }) {
     // `rotulo` substitui "bioma da tela · categoria" quando a espécie tem bioma próprio (ex.: cogumelos da toca).
     document.getElementById('ficha-categoria').textContent =
@@ -331,9 +333,11 @@ export function iniciarEspecies() {
     document.getElementById('ficha-cientifico').textContent = scientific;
     document.getElementById('ficha-curiosidade').textContent = fact;
     // Apelido: só os bichos fixos do Sítio têm um (ver `apelidos` em js/dados/especies.js).
+    // As galinhas do Galinheiro são da mesma espécie, então cada uma passa o seu (`apelido`).
     const apelido = document.getElementById('ficha-apelido');
-    apelido.hidden = !apelidos[name];
-    apelido.textContent = apelidos[name] ? `No Sítio, atende por ${apelidos[name][0]}.` : '';
+    const nomeNoSitio = apelidoProprio || (apelidos[name] && apelidos[name][0]);
+    apelido.hidden = !nomeNoSitio;
+    apelido.textContent = nomeNoSitio ? `No Sítio, atende por ${nomeNoSitio}.` : '';
     // Situação de ameaça: aparece só para as espécies que estão na Lista Nacional Oficial.
     const ameaca = document.getElementById('ficha-conservacao');
     const situacao = conservacao[scientific];
@@ -555,6 +559,15 @@ export function iniciarEspecies() {
       grupo('Personagens', [
         link('Matilde, a tapiti', '#toca-da-matilde', ' · na toca, nos três biomas'),
         botaoNota('Leopardus tigrinus', ' · cochilando no sofá da Casinha, nos três biomas'),
+        ...galinhasDoGalinheiro.map((galinha, i) => {
+          const li = document.createElement('li');
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = `${galinha.apelido}, a galinha-d’angola`;
+          b.dataset.galinha = String(i);
+          li.append(b, ' · no Galinheiro, nos três biomas');
+          return li;
+        }),
       ]),
     ];
   }
@@ -600,6 +613,33 @@ export function iniciarEspecies() {
     if (!alvo || e.key !== ' ') return;
     e.preventDefault();
     abrirNota(alvo.dataset.fichaNota, alvo);
+  });
+  /** As três galinhas do Galinheiro (links do mapa com data-galinha) abrem a ficha de cada uma. */
+  function abrirGalinha(alvo) {
+    const galinha = galinhasDoGalinheiro[Number(alvo.dataset.galinha)];
+    if (!galinha) return;
+    openSpeciesCard({
+      name: 'Galinha-d’angola',
+      scientific: 'Numida meleagris',
+      fact: galinha.fact,
+      source: galinha.source,
+      url: galinha.url,
+      button: alvo,
+      rotulo: 'Galinheiro · ave de origem africana',
+      apelido: galinha.apelido,
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const alvo = e.target.closest && e.target.closest('[data-galinha]');
+    if (!alvo) return;
+    e.preventDefault();
+    abrirGalinha(alvo);
+  });
+  document.addEventListener('keydown', (e) => {
+    const alvo = e.target.closest && e.target.closest('[data-galinha]');
+    if (!alvo || e.key !== ' ') return;
+    e.preventDefault();
+    abrirGalinha(alvo);
   });
   document.addEventListener('sitio-ambiente', showSpecies);
   showSpecies();

@@ -441,6 +441,7 @@ export const categorias = { VU: 'Vulnerável', EN: 'Em Perigo', CR: 'Criticament
  * tenuis, Discocactus pseudoinsignis, Melipona mondury e Frieseomelitta doederleini.
  */
 export const wikipedia = {
+  'Numida meleagris': 'https://pt.wikipedia.org/wiki/Galinha-d%27angola',
   'Catasetum macrocarpum': 'https://en.wikipedia.org/wiki/Catasetum_macrocarpum',
   'Cattleya purpurata': 'https://en.wikipedia.org/wiki/Cattleya_purpurata',
   'Uebelmannia pectinifera': 'https://en.wikipedia.org/wiki/Uebelmannia_pectinifera',
@@ -645,4 +646,29 @@ export const orquidario = [
   ['caatinga', 'Cattleya tenuis'],
   ['caatinga', 'Cyrtopodium saintlegerianum'],
   ['caatinga', 'Catasetum macrocarpum'],
+];
+
+/**
+ * As três galinhas-d'angola do Galinheiro. São a mesma espécie (vinda da África,
+ * não de um dos biomas), cada uma com seu nome e uma curiosidade diferente.
+ */
+export const galinhasDoGalinheiro = [
+  {
+    apelido: 'Capote',
+    fact: 'A galinha-d’angola veio da África, ao sul do Saara, e chegou ao Brasil com os portugueses. Capote, guiné, pintada e galinha-do-mato são alguns dos seus nomes.',
+    source: 'InfoEscola',
+    url: 'https://www.infoescola.com/aves/galinha-angola/',
+  },
+  {
+    apelido: 'Guiné',
+    fact: 'Para os iorubás, a galinha-d’angola se chama etu e é um animal sagrado.',
+    source: 'Redalyc (Universidade Federal do Tocantins)',
+    url: 'https://www.redalyc.org/journal/7375/737578461018/737578461018.pdf',
+  },
+  {
+    apelido: 'Tôfraco',
+    fact: 'O famoso canto “tô-fraco” é da fêmea. O macho faz outro som, bem menos conhecido.',
+    source: 'Redalyc (Universidade Federal do Tocantins)',
+    url: 'https://www.redalyc.org/journal/7375/737578461018/737578461018.pdf',
+  },
 ];
