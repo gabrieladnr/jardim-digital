@@ -8,6 +8,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - As cenas (toca, Casinha, Mural…) não ficam mais presas numa versão antiga no cache do navegador depois de uma atualização.
 
 ### Mudado
+- Mapa com mais detalhes nas construções:
+  - **Casinha:** telhas, tábuas, caixilhos e cortinas, porta com maçaneta, tapete, vasos e caixa de correio.
+  - **Estufa:** janela de ventilação, vaso pendurado, brilhos no vidro, mureta e regador.
+  - **Horta:** plaquinhas, pedrinhas, regador e enxada.
+  - **Pomar:** escada, balaio e frutas caídas.
+  - **Lojinha:** telhas, vitrine com potes, panos, placa e cesto.
+- Cores do bioma: o telhado, a terra e as folhas da Horta e as folhas e frutas do Pomar mudam com o bioma. No Pomar, as frutas são umbu na Caatinga, pequi no Cerrado e uvaia na Mata Atlântica.
+- À noite, as janelas da Casinha e da Lojinha acendem e a Estufa brilha de leve.
+- Pequenos movimentos: a fumaça sobe da chaminé e as folhas da Horta balançam. Os dois param quando o "reduzir movimento" está ligado.
 - Mapa principal mais limpo: as orquídeas e as sementes saíram do mapa. As orquídeas ficam no Orquidário, e as duas sementes do bioma ficam na frente do armário do Banco de Sementes, dentro da Estufa, onde abrem a ficha. As duas continuam no jogo e na lista do Guia.
 - As pistas dos bichos (fezes) no mapa ficaram menores, com a mesma área de toque.
 - O Quintal da Matilde ganhou um contorno de pedrinhas.
