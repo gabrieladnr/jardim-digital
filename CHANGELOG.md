@@ -8,7 +8,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - As cenas (toca, Casinha, Mural…) não ficam mais presas numa versão antiga no cache do navegador depois de uma atualização.
 
 ### Mudado
-- Mapa: a Estufa ficou cerca de 25% menor e a Oficina cerca de 35% maior, para as duas construções ficarem proporcionais. O Banco de Sementes continua dentro da Estufa.
+- Mapa: a Estufa ficou cerca de 25% menor e a Oficina cerca de 35% maior, para as duas construções ficarem proporcionais. O Banco de Sementes continua dentro da Estufa. As duas sementes clicáveis que ficavam soltas na frente da Oficina foram para o lado esquerdo de cima da Estufa.
 
 ### Adicionado
 - Borboletas na Estufa: duas borboletas do bioma escolhido, em pixel art, batendo as asas devagar. Caatinga: borboleta-do-maracujá e borboleta-amarela. Cerrado: morfo-azul e borboleta-zebrinha. Mata Atlântica: borboleta-da-praia (Vulnerável) e morfo-branca. Cada uma abre a sua ficha, e elas mudam com o bioma.
