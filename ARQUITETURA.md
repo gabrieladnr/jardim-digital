@@ -247,3 +247,11 @@ O `css/temas/detalhes-do-mapa.css` cuida de três coisas:
 2. **Noite:** acende `.janela-noite` e `.estufa-brilho`. O mapa inteiro escurece à noite com `filter: brightness()`, por isso a cor da janela acesa já é um amarelo forte.
 3. **Movimento:** anima `.fumaca` e `.folha-balanca` com `@keyframes`, e os dois param com `prefers-reduced-motion`.
 
+## Botões de madeira e o truque do `:not(#_)`
+
+`css/componentes/botoes.css` dá o mesmo visual a todos os botões, aos seletores (`select`), aos links `.btn` e ao `.back-link`. As cores ficam em variáveis (`--botao-…`), trocadas no modo Noturno.
+
+O arquivo é importado por último no `main.css`, e o `livro.css` também o importa. Como alguns arquivos antigos têm regras de botão com id, os seletores terminam em `:not(#_)`. Um `:not()` soma a especificidade do que está dentro dele, então ganha o peso de um id. Nenhum elemento tem o id `_`, por isso o `:not(#_)` não muda quais elementos são pegos. O resultado é que as regras de botão valem sobre as outras sem precisar de `!important`.
+
+Ficam de fora os marcadores transparentes do mapa (`.especie-marca`) e os botões dos cogumelos da toca, que parecem links de propósito.
+

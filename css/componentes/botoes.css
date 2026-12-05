@@ -1,0 +1,102 @@
+/* ========================================================================
+   Botões de madeira
+   ------------------------------------------------------------------------
+   Todos os botões do site (e os seletores de bioma e de modo, e o link "Voltar ao mapa") têm o mesmo
+   jeito de placa de madeira clara: borda escura, cantos pouco arredondados e
+   uma sombra embaixo, como a espessura da tábua. São discretos: madeira clara,
+   borda fina e tamanho pequeno. Ao apertar, o botão "afunda" (desce 2px e a
+   sombra some). Um botão ligado (aria-pressed ou
+   aria-expanded="true") fica afundado e com a madeira mais escura.
+
+   Por que o seletor termina em :not(#_)?
+   Vários arquivos antigos têm regras próprias para botões, algumas com id
+   (#toggle-menu). Um :not() conta a especificidade do que está dentro dele,
+   então :not(#_) dá a estas regras o peso de um id sem mudar quem elas
+   pegam (nenhum elemento tem o id "_"). Assim este arquivo vale sobre os
+   outros, sem precisar de !important.
+
+   Ficam de fora:
+   - .especie-marca: os botões transparentes sobre os desenhos do mapa;
+   - os botões dos cogumelos da toca, que parecem links de propósito.
+   ======================================================================== */
+:root {
+  --botao-madeira: #f3e2c0;
+  --botao-madeira-hover: #f8ecd2;
+  --botao-madeira-ligado: #e2c591;
+  --botao-tinta: #3d2a17;
+  --botao-borda: #a07a50;
+  --botao-sombra: #a07a50;
+  --botao-foco: #2f6e4a;
+}
+:root[data-mode='night'] {
+  --botao-madeira: #5e4630;
+  --botao-madeira-hover: #523c28;
+  --botao-madeira-ligado: #3f2e1f;
+  --botao-tinta: #fff3dd;
+  --botao-borda: #b8966a;
+  --botao-sombra: #0e1612;
+  --botao-foco: #f5d46a;
+}
+
+:is(button, .btn, .back-link, select):not(.especie-marca, .cogumelos-da-toca button, #_) {
+  min-height: 34px;
+  padding: 3px 11px;
+  background: var(--botao-madeira);
+  color: var(--botao-tinta);
+  border: 1.5px solid var(--botao-borda);
+  border-radius: 5px;
+  box-shadow: 0 2px 0 var(--botao-sombra);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.92em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+/* O espaço da sombra fica reservado embaixo, para o botão não encostar no que vem depois. */
+:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button, #_) {
+  margin-bottom: 2px;
+}
+:is(button, .btn, .back-link, select):not(.especie-marca, .cogumelos-da-toca button, #_):hover {
+  background: var(--botao-madeira-hover);
+  color: var(--botao-tinta);
+  transform: none;
+}
+:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button, #_):active,
+:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button, #_):is(
+    [aria-pressed='true'],
+    [aria-expanded='true']
+  ) {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--botao-sombra);
+}
+:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button, #_):is(
+    [aria-pressed='true'],
+    [aria-expanded='true']
+  ) {
+  background: var(--botao-madeira-ligado);
+}
+:is(button, .btn, .back-link, select):not(
+    .especie-marca,
+    .cogumelos-da-toca button,
+    #_
+  ):focus-visible {
+  outline: 3px solid var(--botao-foco);
+  outline-offset: 3px;
+}
+/* Sem animação para quem pede menos movimento: o botão só muda de cor. */
+@media (prefers-reduced-motion: reduce) {
+  :is(button, .btn, .back-link, select):not(.especie-marca, .cogumelos-da-toca button, #_) {
+    transition: background 0.15s;
+  }
+  :is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button, #_):is(
+      :active,
+      [aria-pressed='true'],
+      [aria-expanded='true']
+    ) {
+    transform: none;
+  }
+}

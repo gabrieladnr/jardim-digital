@@ -72,8 +72,3 @@
 :root[data-mode='night'] .apiario-ficha:focus-visible {
   outline-color: #e7c475;
 }
-:root[data-mode='night'] #apiario .back-link {
-  color: #f2ead7;
-  background: #34483d;
-  border-color: #87966d;
-}

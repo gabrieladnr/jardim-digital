@@ -42,3 +42,4 @@
 @import url('lugares/quintal.css'); /* Quintal da Matilde */
 @import url('componentes/pontos-clicaveis.css'); /* Padrão de hover, foco e área de toque do mapa */
 @import url('temas/modo.css'); /* Modo Sistema, Diurno e Noturno */
+@import url('componentes/botoes.css'); /* Botões de madeira (por último: vale sobre os outros) */
