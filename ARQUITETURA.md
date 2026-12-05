@@ -235,3 +235,15 @@ O Orquidário usa os mesmos desenhos. Em `js/dados/especies.js`, a lista `orquid
 A mata, as árvores soltas e o lago do mapa mudam de duas maneiras, ambas em `css/temas/paisagem-por-bioma.css`:
 - **Troca de cores:** um seletor de atributo (por exemplo, `[fill='#5f9a5a']`) troca cada cor do desenho original por outra, só quando o `<html>` tem aquele `data-biome`. O SVG continua um só, e o navegador repinta sem recarregar nada.
 - **Grupos extras:** `#paisagem-caatinga` e `#paisagem-cerrado`, no `assets/cenas/mapa.svg`, trazem o que não existe na Mata Atlântica (mandacarus, lama rachada, buritis, cupinzeiros). Eles ficam escondidos (`display: none`) e aparecem só no bioma deles.
+
+## Detalhes das construções do mapa
+
+Os detalhes ficam no próprio `assets/cenas/mapa.svg`:
+- **Casinha e Horta:** nos grupos `#detalhes-casinha` e `#detalhes-horta`, em coordenadas do mapa.
+- **Estufa, Lojinha e Pomar:** dentro do grupo de cada desenho, em coordenadas locais, para acompanhar a escala.
+
+O `css/temas/detalhes-do-mapa.css` cuida de três coisas:
+1. **Cores do bioma:** troca o atributo `fill` dentro de `#horta-mapa`, `#horta-ramas` e `#pomar-mapa`, do mesmo jeito que em `paisagem-por-bioma.css`.
+2. **Noite:** acende `.janela-noite` e `.estufa-brilho`. O mapa inteiro escurece à noite com `filter: brightness()`, por isso a cor da janela acesa já é um amarelo forte.
+3. **Movimento:** anima `.fumaca` e `.folha-balanca` com `@keyframes`, e os dois param com `prefers-reduced-motion`.
+
