@@ -69,6 +69,8 @@ class GitHub:
                 'Accept': 'application/vnd.github+json',
                 'X-GitHub-Api-Version': '2022-11-28',
                 'User-Agent': 'sitio-da-gabriela-backlog',
+                # Sem isto, o Python manda os dados como formulário e o GitHub responde 415.
+                'Content-Type': 'application/json',
             },
         )
         try:
