@@ -29,6 +29,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - `.editorconfig`, `.gitattributes` e `.prettierrc.json` para manter o estilo do código.
 
 ### Mudado
+- O Ateliê de Código e Cactos virou o Jardim Seco (`#jardim-seco`): um canteiro com os cactos de cada bioma. As ferramentas gratuitas mudaram para a Oficina (`#oficina`), um galpão de madeira novo perto da Estufa. Os links antigos continuam funcionando: `#atelie` leva à Oficina, e `#cactos` leva ao Jardim Seco.
 - Fontes novas, no conjunto "web antiga": Gelasio nos títulos, Atkinson Hyperlegible no texto e Silkscreen, uma letra de pixel, nas placas do mapa e nas etiquetas. Elas substituem a Fraunces, a Nunito e a DM Mono e continuam guardadas no próprio site.
 - A mata do Quintal, as árvores soltas, as moitas e o lago do mapa mudam com o bioma. Na Caatinga, as copas ficam cinza-esverdeadas, o lago vira um açude de água barrenta com lama rachada, e aparecem mandacarus, xique-xiques e macambiras. No Cerrado, as copas ficam cor de oliva, e o lago vira uma vereda com buritis, cupinzeiros e capim. A Mata Atlântica continua com a floresta densa e o lago com plantas aquáticas.
 - As duas orquídeas clicáveis do mapa saíram de perto da Estufa e foram para a beira da mata, como orquídeas selvagens. Os cactos soltos ao lado do Ateliê foram para dentro do canteiro.

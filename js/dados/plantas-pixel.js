@@ -525,7 +525,7 @@ export const desenhosDePlantas = {
       '................',
     ],
   },
-  // Cactáceas do canteiro do Ateliê
+  // Cactáceas do canteiro do Jardim Seco
   'Xiquexique gounellei': {
     cores: { g: '#5f9a7a', G: '#3e6e58', l: '#8ac2a2', w: '#f2f0e4', b: '#8a6a45' },
     linhas: [

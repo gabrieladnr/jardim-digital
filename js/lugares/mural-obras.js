@@ -18,7 +18,7 @@ export function iniciarMuralObras() {
     'Horta de Bits e Estufa de Protótipos': [
       ['html', 'Colocar um HTML no ar'],
       ['project', 'Apresentar um projeto na Estufa de Protótipos'],
-      ['material', 'Publicar um material do Ateliê no outono'],
+      ['material', 'Publicar um material da Oficina no outono'],
     ],
     'Diário, Café e Biblioteca': [
       ['diary', 'Publicar a primeira entrada do Diário'],

@@ -34,7 +34,11 @@ Os nomes continuam visíveis: a navegação não depende apenas da cor. */
   --place-color: #2c8078;
   --place-bg: #eaf8f3;
 }
-#atelie {
+#oficina {
+  --place-color: #7a5232;
+  --place-bg: #f7efe3;
+}
+#jardim-seco {
   --place-color: #a66935;
   --place-bg: #fcf2df;
 }
