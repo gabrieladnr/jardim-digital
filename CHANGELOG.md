@@ -8,6 +8,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - As cenas (toca, Casinha, Mural…) não ficam mais presas numa versão antiga no cache do navegador depois de uma atualização.
 
 ### Adicionado
+- Borboletas na Estufa: duas borboletas do bioma escolhido, em pixel art, batendo as asas devagar. Caatinga: borboleta-do-maracujá e borboleta-amarela. Cerrado: morfo-azul e borboleta-zebrinha. Mata Atlântica: borboleta-da-praia (Vulnerável) e morfo-branca. Cada uma abre a sua ficha, e elas mudam com o bioma.
 - Galinheiro (`#galinheiro`, em breve): uma casinha com cercado ao lado da Cesta da Estação. As três galinhas-d'angola ficaram menores, moram lá e se chamam Capote, Guiné e Tôfraco. Cada uma abre uma ficha com o seu nome e uma curiosidade diferente, e as três aparecem na lista de moradores.
 - Versões do Manuscrito: a página do livro 0 mostra a versão atual e a lista das versões anteriores. Cada versão antiga tem página própria, com uma faixa tracejada no topo, o aviso "Esta é uma versão antiga" e um link para a atual. As versões são guardadas no Obsidian por `scripts/versoes_do_manuscrito.py`.
 - Teia do Manuscrito: no fim da página do livro 0, um grafo navegável como o do Obsidian, com as palavras e os lugares que o Manuscrito cita. Dá para arrastar as bolinhas, mover e aproximar a vista e clicar para abrir cada página. Ao passar o mouse ou focar com o teclado, as vizinhas se destacam. Uma caixinha mostra também o segundo passo, e a mesma teia existe em lista.

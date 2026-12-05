@@ -20,9 +20,10 @@ import {
   especiesDoOrquidario,
   orquidario,
   galinhasDoGalinheiro,
+  borboletasDaEstufa,
 } from '../dados/especies.js';
 import { notas } from '../dados/notas.js';
-import { desenhosDePlantas } from '../dados/plantas-pixel.js';
+import { desenhosDePlantas, desenhosDeBorboletas } from '../dados/plantas-pixel.js';
 
 export function iniciarEspecies() {
   // Os dados vêm de js/dados/especies.js (import no topo deste arquivo).
@@ -266,6 +267,61 @@ export function iniciarEspecies() {
         }
       });
       camada.append(planta);
+    });
+  }
+  /**
+   * Borboletas da Estufa: as duas do bioma escolhido, desenhadas em pixel art na cena
+   * e trocadas quando o bioma muda. Cada uma é um botão que abre a sua ficha.
+   */
+  function montarBorboletas() {
+    const camada = document.getElementById('borboletas-estufa');
+    if (!camada) return;
+    const SVG = 'http://www.w3.org/2000/svg';
+    const lugares = [
+      [150, 84],
+      [212, 62],
+    ];
+    camada.replaceChildren();
+    (borboletasDaEstufa[activeBiome] || []).forEach((registro, i) => {
+      const [, nome, cientifico, fact, source, url] = registro;
+      const desenho = desenhosDeBorboletas[cientifico];
+      if (!desenho || !lugares[i]) return;
+      const [x, y] = lugares[i];
+      const borboleta = document.createElementNS(SVG, 'g');
+      borboleta.setAttribute('class', 'borboleta-estufa');
+      borboleta.setAttribute('transform', `translate(${x} ${y})`);
+      borboleta.setAttribute('role', 'button');
+      borboleta.setAttribute('tabindex', '0');
+      borboleta.setAttribute('aria-label', `${nome} (${cientifico}). Abrir a ficha.`);
+      const titulo = document.createElementNS(SVG, 'title');
+      titulo.textContent = nome;
+      const fundo = document.createElementNS(SVG, 'rect');
+      fundo.setAttribute('class', 'orquidario-fundo');
+      fundo.setAttribute('width', 16);
+      fundo.setAttribute('height', 16);
+      const asas = document.createElementNS(SVG, 'g');
+      asas.setAttribute('class', 'borboleta-asas');
+      asas.style.animationDelay = `${i * 0.7}s`;
+      asas.append(...desenharPlanta(desenho).childNodes);
+      borboleta.append(titulo, fundo, asas);
+      const abrir = () =>
+        openSpeciesCard({
+          name: nome,
+          scientific: cientifico,
+          fact,
+          source,
+          url,
+          button: borboleta,
+          category: 'Borboleta da Estufa',
+        });
+      borboleta.addEventListener('click', abrir);
+      borboleta.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          abrir();
+        }
+      });
+      camada.append(borboleta);
     });
   }
   /** Cria o botão invisível que fica sobre cada marcador de espécie no mapa. */
@@ -642,6 +698,8 @@ export function iniciarEspecies() {
     abrirGalinha(alvo);
   });
   document.addEventListener('sitio-ambiente', showSpecies);
+  document.addEventListener('sitio-ambiente', montarBorboletas);
   showSpecies();
   montarOrquidario();
+  montarBorboletas();
 }

@@ -428,6 +428,7 @@ export const conservacao = {
   'Discocactus horstii': ['EN', 'flora'],
   'Discocactus pseudoinsignis': ['EN', 'flora'],
   'Uebelmannia pectinifera': ['EN', 'flora'],
+  'Parides ascanius': ['VU', 'fauna'],
   'Paubrasilia echinata': ['CR', 'flora'],
   'Cariniana legalis': ['EN', 'flora'],
 };
@@ -672,3 +673,70 @@ export const galinhasDoGalinheiro = [
     url: 'https://www.redalyc.org/journal/7375/737578461018/737578461018.pdf',
   },
 ];
+
+/**
+ * Borboletas da Estufa: duas por bioma, no mesmo formato dos registros do mapa
+ * (tipo, nome, nome científico, curiosidade, fonte, endereço da fonte e cor).
+ */
+export const borboletasDaEstufa = {
+  caatinga: [
+    [
+      'borboleta',
+      'Borboleta-do-maracujá',
+      'Agraulis vanillae',
+      'Num levantamento na Caatinga de Salgueiro (PE), apareceu na seca e na chuva, mas bem mais na estação chuvosa: 23 contra 8 registros.',
+      'Anais do CONIDIS (2017)',
+      'https://editorarealize.com.br/editora/anais/conidis/2017/TRABALHO_EV074_MD1_SA15_ID256_17102017004109.pdf',
+      '#ee7a24',
+    ],
+    [
+      'borboleta',
+      'Borboleta-amarela',
+      'Phoebis sennae',
+      'Está entre as borboletas que visitam flores numa fazenda da Caatinga no sertão da Paraíba.',
+      'Anais do CONIDIS (2017)',
+      'https://editorarealize.com.br/editora/anais/conidis/2017/TRABALHO_EV074_MD4_SA15_ID565_01102017132228.pdf',
+      '#f6e04a',
+    ],
+  ],
+  cerrado: [
+    [
+      'borboleta',
+      'Morfo-azul',
+      'Morpho helenor',
+      'Está no guia do ICMBio para monitorar as borboletas que se alimentam de frutas no Cerrado, ao lado de outras morfos.',
+      'ICMBio',
+      'https://www.gov.br/icmbio/pt-br/assuntos/monitoramento/guia_de_identificacao_de_borboletas_cerrado_versao_final.pdf',
+      '#3a8ae0',
+    ],
+    [
+      'borboleta',
+      'Borboleta-zebrinha',
+      'Colobura dirce',
+      'Também está no guia do ICMBio de borboletas frugívoras do Cerrado: em vez de néctar, ela se alimenta de frutas caídas.',
+      'ICMBio',
+      'https://www.gov.br/icmbio/pt-br/assuntos/monitoramento/guia_de_identificacao_de_borboletas_cerrado_versao_final.pdf',
+      '#f2e6c0',
+    ],
+  ],
+  mata: [
+    [
+      'borboleta',
+      'Borboleta-da-praia',
+      'Parides ascanius',
+      'Foi a primeira borboleta registrada como ameaçada de extinção no Brasil, em 1973.',
+      'A União',
+      'https://auniao.pb.gov.br/noticias/caderno_diversidade/sumico-das-borboletas',
+      '#2a2a2e',
+    ],
+    [
+      'borboleta',
+      'Morfo-branca',
+      'Morpho epistrophus',
+      'Uma subespécie que vive na Mata Atlântica da Paraíba está ameaçada de extinção.',
+      'A União',
+      'https://auniao.pb.gov.br/noticias/caderno_diversidade/sumico-das-borboletas',
+      '#e8eef6',
+    ],
+  ],
+};

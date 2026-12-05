@@ -258,4 +258,6 @@
 <rect x="5" y="4" width="3" height="3" fill="#e98a4a"/>
 <rect x="4" y="0" width="1" height="7" fill="#3a2f28"/>
 </g>
+<!-- Borboletas do bioma escolhido (duas), desenhadas e trocadas por js/especies/especies.js. Cada uma abre a sua ficha. -->
+<g id="borboletas-estufa"></g>
 </svg>
