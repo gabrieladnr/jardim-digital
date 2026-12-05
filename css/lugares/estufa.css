@@ -33,6 +33,29 @@
   animation: estufa-balanco 3.2s ease-in-out infinite;
 }
 /* Orquídeas do Orquidário (js/especies/especies.js): cada uma é um botão que abre a ficha. */
+.estufa-cena .borboleta-estufa {
+  cursor: pointer;
+  outline: none;
+}
+/* As borboletas batem as asas devagar (encolhem e voltam), paradas com "reduzir movimento". */
+.estufa-cena .borboleta-asas {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: borboleta-asas 1.8s ease-in-out infinite;
+}
+@keyframes borboleta-asas {
+  50% {
+    transform: scaleX(0.55);
+  }
+}
+.estufa-cena .borboleta-estufa:is(:hover, :focus-visible) {
+  filter: drop-shadow(0 0 2px #fff7c2) brightness(1.08);
+}
+.estufa-cena .borboleta-estufa:focus-visible .orquidario-fundo {
+  fill: #fff7c255;
+  stroke: #283d30;
+  stroke-width: 1;
+}
 .estufa-cena .orquidario-planta {
   cursor: pointer;
   outline: none;
