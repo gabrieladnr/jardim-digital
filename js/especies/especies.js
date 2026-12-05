@@ -139,7 +139,7 @@ export function iniciarEspecies() {
   let activeBiome;
   let opener;
   // Mesmas posições nos três biomas: pistas de animais e orquídeas (selvagens) na mata do Quintal,
-  // cactos dentro do canteiro do Ateliê (os 4 últimos números de cada lista: 2 do começo e 2 do fim),
+  // cactos dentro do canteiro do Jardim Seco (os 4 últimos números de cada lista: 2 do começo e 2 do fim),
   // floríferas no meio, frutíferas junto ao Pomar e sementes junto ao Banco de Sementes.
   const posicoesComuns = [
     [90, 57],

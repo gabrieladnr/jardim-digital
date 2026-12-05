@@ -54,8 +54,9 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | | Guia dos lugares (`#guia`) | Lista de todos os lugares, legenda do mapa e espécies |
 | **Canteiros** | Horta de Bits (`#horta-de-bits`) | Notas em crescimento, com o Canteiro de Cultura Pop e o Canteiro Delas |
 | | Estufa de Protótipos (`#estufa`) | Projetos em andamento, com o Orquidário (imagens) e o Banco de Sementes (referências) |
+| | Oficina (`#oficina`; âncora antiga `#atelie`) | Ferramentas gratuitas |
 | **Colheitas** | Pomar de Pixels (`#pomar-de-pixels`) | Portfólio |
-| | Ateliê de Código e Cactos (`#atelie`) | Ferramentas gratuitas |
+| | Jardim Seco (`#jardim-seco`; âncora antiga `#cactos`) | Os cactos nativos de cada bioma |
 | | Lojinha (`#lojinha`) | Comprar e apoiar · em breve |
 | **Ao ar livre** | Quintal da Matilde (`#quintal-da-matilde`) | O jogo Banho de Mangueira |
 | | A toca da Matilde (`#toca-da-matilde`) | A coelha e seu livro secreto |

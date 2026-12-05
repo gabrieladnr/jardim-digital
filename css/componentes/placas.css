@@ -29,7 +29,11 @@
   --place-color: #2c8078;
   --place-bg: #eaf8f3;
 }
-.map .pin[href='#atelie'] {
+.map .pin[href='#oficina'] {
+  --place-color: #7a5232;
+  --place-bg: #f7efe3;
+}
+.map .pin[href='#jardim-seco'] {
   --place-color: #a66935;
   --place-bg: #fcf2df;
 }
