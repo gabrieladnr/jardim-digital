@@ -163,7 +163,7 @@ export function iniciarEspecies() {
     [38.5, 16],
     // Floríferas e suculentas, também dentro do Jardim Seco.
     [25, 15.5],
-    [33.2, 8.6],
+    [31.3, 7.6],
   ];
   const positions = { caatinga: posicoesComuns, cerrado: posicoesComuns, mata: posicoesComuns };
   const forms = {
