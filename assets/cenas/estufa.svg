@@ -260,4 +260,6 @@
 </g>
 <!-- Borboletas do bioma escolhido (duas), desenhadas e trocadas por js/especies/especies.js. Cada uma abre a sua ficha. -->
 <g id="borboletas-estufa"></g>
+<!-- Sementes do bioma escolhido (duas), na frente do armário do Banco de Sementes; desenhadas por js/especies/especies.js. -->
+<g id="sementes-banco"></g>
 </svg>

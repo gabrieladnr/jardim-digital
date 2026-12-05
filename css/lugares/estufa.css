@@ -33,6 +33,7 @@
   animation: estufa-balanco 3.2s ease-in-out infinite;
 }
 /* Orquídeas do Orquidário (js/especies/especies.js): cada uma é um botão que abre a ficha. */
+.estufa-cena .semente-banco,
 .estufa-cena .borboleta-estufa {
   cursor: pointer;
   outline: none;
@@ -48,9 +49,11 @@
     transform: scaleX(0.55);
   }
 }
+.estufa-cena .semente-banco:is(:hover, :focus-visible),
 .estufa-cena .borboleta-estufa:is(:hover, :focus-visible) {
   filter: drop-shadow(0 0 2px #fff7c2) brightness(1.08);
 }
+.estufa-cena .semente-banco:focus-visible .orquidario-fundo,
 .estufa-cena .borboleta-estufa:focus-visible .orquidario-fundo {
   fill: #fff7c255;
   stroke: #283d30;

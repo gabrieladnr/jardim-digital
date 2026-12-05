@@ -142,7 +142,8 @@ export function iniciarEspecies() {
   let opener;
   // Mesmas posições nos três biomas: pistas de animais e orquídeas (selvagens) na mata do Quintal,
   // cactos dentro do canteiro do Jardim Seco (os 4 últimos números de cada lista: 2 do começo e 2 do fim),
-  // floríferas no meio, frutíferas junto ao Pomar e sementes junto ao Banco de Sementes.
+  // floríferas no meio e frutíferas junto ao Pomar. Orquídeas e sementes têm posição guardada,
+  // mas não aparecem no mapa (ver showSpecies).
   const posicoesComuns = [
     [90, 57],
     [77, 92],
@@ -323,6 +324,57 @@ export function iniciarEspecies() {
         }
       });
       camada.append(borboleta);
+    });
+  }
+  /**
+   * Sementes do Banco de Sementes: as duas sementes do bioma escolhido, em pixel art, na frente
+   * do armário de gavetinhas da Estufa. Cada uma abre a sua ficha.
+   */
+  function montarSementesDoBanco() {
+    const camada = document.getElementById('sementes-banco');
+    if (!camada) return;
+    const SVG = 'http://www.w3.org/2000/svg';
+    const lugares = [
+      [236, 162],
+      [280, 162],
+    ];
+    camada.replaceChildren();
+    const sementes = (speciesByBiome[activeBiome] || []).filter(([tipo]) => tipo === 'semente');
+    sementes.forEach(([, nome, cientifico, fact, source, url], i) => {
+      const desenho = desenhosDePlantas[cientifico];
+      if (!desenho || !lugares[i]) return;
+      const [x, y] = lugares[i];
+      const semente = document.createElementNS(SVG, 'g');
+      semente.setAttribute('class', 'semente-banco');
+      semente.setAttribute('transform', `translate(${x} ${y})`);
+      semente.setAttribute('role', 'button');
+      semente.setAttribute('tabindex', '0');
+      semente.setAttribute('aria-label', `${nome} (${cientifico}). Abrir a ficha.`);
+      const titulo = document.createElementNS(SVG, 'title');
+      titulo.textContent = nome;
+      const fundo = document.createElementNS(SVG, 'rect');
+      fundo.setAttribute('class', 'orquidario-fundo');
+      fundo.setAttribute('width', 16);
+      fundo.setAttribute('height', 16);
+      semente.append(titulo, fundo, ...desenharPlanta(desenho).childNodes);
+      const abrir = () =>
+        openSpeciesCard({
+          name: nome,
+          scientific: cientifico,
+          fact,
+          source,
+          url,
+          button: semente,
+          category: 'Banco de Sementes',
+        });
+      semente.addEventListener('click', abrir);
+      semente.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          abrir();
+        }
+      });
+      camada.append(semente);
     });
   }
   /** Cria o botão invisível que fica sobre cada marcador de espécie no mapa. */
@@ -531,7 +583,9 @@ export function iniciarEspecies() {
       }
       marker.append(art);
       marker.addEventListener('click', () => discover(record, marker, index));
-      marks.push(marker);
+      // Orquídeas e sementes não aparecem no mapa principal: elas moram no Orquidário,
+      // no Banco de Sementes (dentro da Estufa) e no jogo. Continuam na lista do Guia.
+      if (kind !== 'orquidea' && kind !== 'semente') marks.push(marker);
 
       if (!groups.has(kind)) {
         const group = document.createElement('div'),
@@ -700,7 +754,9 @@ export function iniciarEspecies() {
   });
   document.addEventListener('sitio-ambiente', showSpecies);
   document.addEventListener('sitio-ambiente', montarBorboletas);
+  document.addEventListener('sitio-ambiente', montarSementesDoBanco);
   showSpecies();
   montarOrquidario();
   montarBorboletas();
+  montarSementesDoBanco();
 }
