@@ -24,6 +24,12 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - Mapa: a Estufa ficou cerca de 25% menor e a Oficina cerca de 35% maior, para as duas construções ficarem proporcionais. O Banco de Sementes continua dentro da Estufa. As duas sementes clicáveis que ficavam soltas na frente da Oficina foram para o lado esquerdo de cima da Estufa.
 
 ### Adicionado
+- Jardim Seco com floríferas e suculentas: duas por bioma, ao lado dos cactos, em pixel art e com ficha.
+  - **Caatinga:** macambira-de-flecha e breu (*Euphorbia phosphorea*).
+  - **Cerrado:** canela-de-ema e sinningia-do-cerrado.
+  - **Mata Atlântica:** rainha-do-abismo e dyckia-dos-costões.
+
+  Nenhuma das seis está na lista oficial de flora ameaçada (Portaria MMA nº 1.783/2026).
 - Borboletas na Estufa: duas borboletas do bioma escolhido, em pixel art, batendo as asas devagar. Caatinga: borboleta-do-maracujá e borboleta-amarela. Cerrado: morfo-azul e borboleta-zebrinha. Mata Atlântica: borboleta-da-praia (Vulnerável) e morfo-branca. Cada uma abre a sua ficha, e elas mudam com o bioma.
 - Galinheiro (`#galinheiro`, em breve): uma casinha com cercado ao lado da Cesta da Estação. As três galinhas-d'angola ficaram menores, moram lá e se chamam Capote, Guiné e Tôfraco. Cada uma abre uma ficha com o seu nome e uma curiosidade diferente, e as três aparecem na lista de moradores.
 - Versões do Manuscrito: a página do livro 0 mostra a versão atual e a lista das versões anteriores. Cada versão antiga tem página própria, com uma faixa tracejada no topo, o aviso "Esta é uma versão antiga" e um link para a atual. As versões são guardadas no Obsidian por `scripts/versoes_do_manuscrito.py`.

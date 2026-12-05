@@ -124,6 +124,7 @@ export function iniciarEspecies() {
     florifera: 'Árvores floríferas',
     frutifera: 'Árvores frutíferas',
     semente: 'Sementes',
+    suculenta: 'Floríferas e suculentas',
   };
   const map = document.querySelector('.map');
   const layer = document.createElement('div');
@@ -160,6 +161,9 @@ export function iniciarEspecies() {
     [18, 29.5],
     [35.5, 11],
     [38.5, 16],
+    // Floríferas e suculentas, também dentro do Jardim Seco.
+    [25, 15.5],
+    [33.2, 8.6],
   ];
   const positions = { caatinga: posicoesComuns, cerrado: posicoesComuns, mata: posicoesComuns };
   const forms = {
