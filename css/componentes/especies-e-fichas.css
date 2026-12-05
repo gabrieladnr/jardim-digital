@@ -300,3 +300,19 @@
 :root:not([data-biome='mata']) #harpia-mapa {
   display: none;
 }
+
+/* Árvores do bioma (floríferas e frutíferas): maiores que as outras plantas, no porte das
+   árvores da mata do Quintal. O tamanho é uma fração da largura do mapa (5,6%), então
+   acompanha o mapa no celular; nunca fica menor que 42px, a área mínima de toque. */
+.map .especie-marca:is([data-tipo='florifera'], [data-tipo='frutifera']) {
+  width: max(42px, 5.6%);
+  height: auto;
+  aspect-ratio: 1;
+  transform: translate(-50%, -85%);
+}
+.map .especie-marca:is([data-tipo='florifera'], [data-tipo='frutifera']) .especie-figura,
+.map .especie-marca:is([data-tipo='florifera'], [data-tipo='frutifera']) .especie-figura svg {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
