@@ -1,0 +1,41 @@
+# Qualidade do código, a cada pull request e a cada mudança no main.
+# Faz duas conferências que antes dependiam de alguém lembrar de rodar:
+# 1. Formatação: o Prettier, no modo de conferência (--check), avisa se algum
+#    arquivo de JavaScript ou CSS está fora do padrão do .prettierrc.json.
+#    Ele não muda nada: para arrumar, rode localmente
+#    npx prettier@3.10.2 --write "js/**/*.js" "css/**/*.css"
+# 2. Sintaxe: o "node --check" lê cada arquivo de JavaScript sem executá-lo e
+#    falha se houver um erro de escrita (um parêntese a mais, uma vírgula
+#    esquecida), que quebraria o site inteiro no navegador.
+# A versão do Prettier fica fixa para o resultado não mudar sozinho.
+name: Qualidade do código
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  formatacao-e-sintaxe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Conferir a formatação (Prettier)
+        run: npx --yes prettier@3.10.2 --check "js/**/*.js" "css/**/*.css"
+      - name: Conferir a sintaxe do JavaScript (node --check)
+        run: |
+          falhou=0
+          for arquivo in $(git ls-files '*.js' '*.mjs'); do
+            node --check "$arquivo" || { echo "::error file=$arquivo::Erro de sintaxe"; falhou=1; }
+          done
+          exit $falhou
