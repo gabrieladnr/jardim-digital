@@ -10,7 +10,7 @@
 }
 body {
   margin: 0;
-  color: #382b22;
+  color: var(--cor-terra-tinta);
   font: 16px system-ui;
 }
 main {
@@ -30,7 +30,7 @@ h1 {
 small {
   font: bold 0.78rem monospace;
   letter-spacing: 0.12em;
-  color: #4a6648;
+  color: var(--cor-folha-musgo);
 }
 header {
   margin-bottom: 24px;
@@ -53,7 +53,7 @@ svg {
   background: #fff1c9;
   border: 2px solid #624735;
   box-shadow: 0 3px #624735;
-  color: #382b22;
+  color: var(--cor-terra-tinta);
   padding: 6px;
   border-radius: 4px;
   font: bold clamp(10px, 2vw, 15px) monospace;
@@ -68,8 +68,8 @@ svg {
   outline-offset: 3px;
 }
 .card {
-  border: 1px solid #cdb58f;
-  background: #fff8e7;
+  border: 1px solid var(--cor-papel-borda);
+  background: var(--cor-papel);
   border-radius: 8px;
 }
 .hint {
@@ -81,17 +81,17 @@ svg {
 button {
   font: inherit;
   background: #d9eddb;
-  border: 1px solid #4a6648;
+  border: 1px solid var(--cor-folha-musgo);
   border-radius: 4px;
   cursor: pointer;
 }
 footer {
   margin: 16px 0;
-  color: #4a6648;
+  color: var(--cor-folha-musgo);
   font-size: 0.85rem;
 }
 a {
-  color: #36553b;
+  color: var(--cor-folha);
 }
 
 table {

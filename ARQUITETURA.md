@@ -62,6 +62,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | --- | --- |
 | `css/base/elementos.css` | Estilos das tags HTML (body, títulos, links, tabelas, botões) e das primeiras regras do mapa e das placas. |
 | `css/base/fontes-locais.css` | As letras ficam em assets/fontes/ em vez de virem do Google Fonts. |
+| `css/base/paleta.css` | A paleta de cores: papel, terra, folha, água e madeira, cada cor com versão de dia e de noite. |
 | `css/base/fontes.css` | Troque as variáveis --font-head, --font-body e --font-placa para mudar as letras do site inteiro. |
 
 ### `css/layout/`
@@ -272,6 +273,8 @@ As letras do conjunto "web antiga" (Gelasio nos títulos, Atkinson Hyperlegible 
 
 **Mudar a cor de um canto:** `css/componentes/cores-dos-cantos.css`.
 
+**Mudar uma cor da interface** (fundo dos cartões, texto, links, botões): mude a variável em `css/base/paleta.css`, nas duas versões (dia e noite). Ela muda em todo o site de uma vez.
+
 **Acrescentar uma espécie:** copie uma linha em `js/dados/especies.js` e troque os valores. Confira o nome científico e a fonte antes.
 
 **Criar um lugar novo:**
@@ -397,9 +400,25 @@ O `css/temas/detalhes-do-mapa.css` cuida de três coisas:
 2. **Noite:** acende `.janela-noite` e `.estufa-brilho`. O mapa inteiro escurece à noite com `filter: brightness()`, por isso a cor da janela acesa já é um amarelo forte.
 3. **Movimento:** anima `.fumaca` e `.folha-balanca` com `@keyframes`, e os dois param com `prefers-reduced-motion`.
 
+## Paleta de cores
+
+As cores da interface ficam em `css/base/paleta.css`, como **variáveis do CSS** (nomes como `--cor-papel`, que guardam uma cor e são usados com `var(--cor-papel)`). São cinco famílias com nomes do sítio:
+
+| Família | Para quê | Exemplos |
+| --- | --- | --- |
+| Papel | fundos de cartões, menus, campos e da página | `--cor-papel`, `--cor-papel-palha`, `--cor-papel-campo` |
+| Terra | a tinta do texto e a moldura do mapa | `--cor-terra-tinta`, `--cor-terra` |
+| Folha | links, destaques e textos miúdos | `--cor-folha`, `--cor-folha-musgo` |
+| Água | o azul do Quintal e do Banho de Mangueira | `--cor-agua`, `--cor-agua-funda` |
+| Madeira | os botões | `--cor-madeira`, `--cor-madeira-veio` |
+
+Cada variável tem um valor de dia (em `:root`) e um de noite (em `:root[data-mode='night']`). Uma regra que usa `var(--cor-papel)` troca de cor sozinha quando o modo muda, sem precisar de uma regra noturna só para ela. Por isso algumas regras noturnas foram tiradas.
+
+Ficam fora da paleta, de propósito: as cores das ilustrações (paisagens, bichos, construções do mapa), que fazem parte do desenho e vão mudar com a arte do ilustrador, e as cores de cada canto (`cores-dos-cantos.css`), que já têm sistema próprio. O `testes/test_css.py` confere que toda cor da paleta tem as duas versões.
+
 ## Botões de madeira e a força das regras
 
-`css/componentes/botoes.css` dá o mesmo visual a todos os botões, aos seletores (`select`), aos links `.btn` e ao `.back-link`. As cores ficam em variáveis (`--botao-…`), trocadas no modo Noturno. O arquivo vem quase no fim do `main.css`, e o `livro.css` também o importa.
+`css/componentes/botoes.css` dá o mesmo visual a todos os botões, aos seletores (`select`), aos links `.btn` e ao `.back-link`. As cores vêm da família madeira da paleta (`--cor-madeira…`), que já troca no modo Noturno. O arquivo vem quase no fim do `main.css`, e o `livro.css` também o importa.
 
 Quando duas regras do CSS pegam o mesmo elemento, vale a mais **específica** (um id pesa mais que uma classe, que pesa mais que uma tag) e, se empatarem, a que vem depois. Antes, várias regras antigas pintavam botões com seletores fortes, e o `botoes.css` usava um truque (`:not(#_)`, que dá a força de um id sem pegar nenhum elemento a mais) para ganhar delas. Essas regras antigas foram tiradas, e o truque saiu junto. Agora, para mudar a cara de um botão, basta mudar o `botoes.css`.
 

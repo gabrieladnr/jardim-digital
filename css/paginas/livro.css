@@ -9,6 +9,7 @@
    <body> de cada página). À noite, papel escuro com luz de lamparina.
    ======================================================================== */
 @import url('../base/fontes-locais.css');
+@import url('../base/paleta.css');
 @import url('../componentes/botoes.css');
 
 :root {

@@ -81,6 +81,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - Arquivos da publicação no GitHub Pages preparados antes (fluxo `publicar-pages.yml`, `verificar_pages.py`, cópia antiga em `docs/` e `CONFIGURACAO-GITHUB.md`). A publicação está suspensa e a história continua no Git.
 
 ### Bastidores
+- Paleta de cores em `css/base/paleta.css`: papel, terra, folha, água e madeira, cada cor com versão de dia e de noite. A interface (cartões, menus, textos, links e botões) passou a usar a paleta, e saíram regras de botão que não valiam mais. O visual não mudou.
 - CSS sem `!important` e sem o truque `:not(#_)`: saíram as regras antigas que brigavam com os botões de madeira, as animações das cenas só existem para quem não pediu menos movimento, e a impressão ganhou um arquivo próprio (`css/base/impressao.css`). Novos testes conferem as três coisas.
 - README atualizado (Galinheiro, workflows, testes, scripts e números) e conferido automaticamente: o `verificar_site.py` falha se ele deixar de citar um lugar, um script, um workflow ou um documento, ou se os números dele não baterem com o código.
 - O jogo Banho de Mangueira (1.491 linhas) foi dividido em seis módulos: o jogo em si, os dados das paisagens, o pincel, o cenário, o quintal e o som. O jogo continua igual.

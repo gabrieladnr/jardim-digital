@@ -1,0 +1,73 @@
+/* ========================================================================
+   Paleta do Sítio
+   ------------------------------------------------------------------------
+   As cores da interface moram aqui, em cinco famílias com nomes do sítio:
+     papel   fundos de cartões, menus, campos e da página;
+     terra   a tinta do texto e a moldura do mapa;
+     folha   links, destaques e textos miúdos;
+     água    o azul do Quintal e do Banho de Mangueira;
+     madeira os botões (componentes/botoes.css).
+
+   Cada cor tem uma versão de dia (em :root) e uma de noite (em
+   :root[data-mode='night']). Quem usa var(--cor-…) troca de cor sozinho
+   quando o modo muda, sem precisar de uma regra noturna para cada peça.
+
+   Ficam fora da paleta as cores das ilustrações (paisagens, bichos,
+   construções do mapa), que são parte do desenho, e as cores de cada
+   canto (componentes/cores-dos-cantos.css), que têm sistema próprio.
+   ======================================================================== */
+:root {
+  /* Papel */
+  --cor-papel: #fff8e7; /* cartões e fichas */
+  --cor-papel-claro: #fffdf6; /* cartões da entrada */
+  --cor-papel-palha: #fff4d9; /* topo, menu e rodapé */
+  --cor-papel-campo: #fffdf6; /* campos de texto */
+  --cor-papel-fundo: #f7eed9; /* fundo da página */
+  --cor-papel-borda: #cdb58f; /* borda dos cartões */
+
+  /* Terra */
+  --cor-terra-tinta: #382b22; /* texto */
+  --cor-terra: #4a3a2e; /* texto secundário */
+  --cor-terra-moldura: #5a3f2d; /* moldura do mapa */
+
+  /* Folha */
+  --cor-folha: #36553b; /* links e destaques */
+  --cor-folha-musgo: #4a6648; /* textos miúdos e rodapé */
+
+  /* Água */
+  --cor-agua: #337eaa;
+  --cor-agua-funda: #25607f;
+
+  /* Madeira (botões) */
+  --cor-madeira: #f3e2c0;
+  --cor-madeira-clara: #f8ecd2; /* botão sob o mouse */
+  --cor-madeira-escura: #e2c591; /* botão ligado */
+  --cor-madeira-veio: #a07a50; /* borda do botão */
+  --cor-madeira-sombra: #a07a50; /* espessura da tábua */
+  --cor-madeira-tinta: #3d2a17; /* texto do botão */
+}
+:root[data-mode='night'] {
+  --cor-papel: #25362e;
+  --cor-papel-claro: #25362e;
+  --cor-papel-palha: #25362e;
+  --cor-papel-campo: #34483d;
+  --cor-papel-fundo: #151e1a;
+  --cor-papel-borda: #657c68;
+
+  --cor-terra-tinta: #f2ead7;
+  --cor-terra: #efe6d2;
+  --cor-terra-moldura: #5a3f2d;
+
+  --cor-folha: #b8d5a5;
+  --cor-folha-musgo: #c9d8bf;
+
+  --cor-agua: #6fb3d6;
+  --cor-agua-funda: #cfe8f5;
+
+  --cor-madeira: #5e4630;
+  --cor-madeira-clara: #523c28;
+  --cor-madeira-escura: #3f2e1f;
+  --cor-madeira-veio: #b8966a;
+  --cor-madeira-sombra: #0e1612;
+  --cor-madeira-tinta: #fff3dd;
+}

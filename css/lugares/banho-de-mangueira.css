@@ -21,28 +21,6 @@
   gap: 10px;
   margin: 14px 0 6px;
 }
-.game-main {
-  min-height: 52px;
-  padding: 10px 26px;
-  font-size: 1.05rem;
-  background: #337eaa;
-  color: #fff;
-  border-color: #25607f;
-}
-.game-main:hover {
-  background: #2b6d94;
-}
-.game-main[aria-pressed='true'] {
-  background: #e9f6fb;
-  color: #25607f;
-}
-.game-main[aria-pressed='true']:hover {
-  background: #d6edf7;
-}
-.game-bar button[aria-pressed='true']:not(.game-main) {
-  background: #cfe8f5;
-  border-color: #337eaa;
-}
 .game-stage {
   position: relative;
   margin: 6px 0;
@@ -58,11 +36,11 @@
   left: 50%;
   transform: translateX(-50%);
   padding: 6px 16px;
-  background: #fffdf6;
-  border: 2px solid #337eaa;
+  background: var(--cor-papel-claro);
+  border: 2px solid var(--cor-agua);
   border-radius: 999px;
   font-weight: 800;
-  color: #25607f;
+  color: var(--cor-agua-funda);
   box-shadow: 0 6px 14px #0003;
   pointer-events: none;
   white-space: nowrap;
@@ -104,7 +82,7 @@
 #found-list li.on {
   opacity: 1;
   filter: none;
-  border: 1.5px solid #337eaa;
+  border: 1.5px solid var(--cor-agua);
   background: #fff;
   font-weight: 700;
   animation: found-pop 0.4s;
@@ -118,7 +96,7 @@
 }
 .how summary {
   font-weight: 800;
-  color: #25607f;
+  color: var(--cor-agua-funda);
 }
 #banho-de-mangueira h3 {
   margin: 20px 0 8px;

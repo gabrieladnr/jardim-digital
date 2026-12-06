@@ -10,7 +10,7 @@
   border: 1px solid #5a3f2d55;
   border-left: 3px solid var(--place-color, #7b895d);
   box-shadow: 0 1px 2px #2a1a0a40;
-  color: #4a3a2e;
+  color: var(--cor-terra);
   font-weight: 700;
   border-radius: 3px;
   padding: 2px 7px;
@@ -34,7 +34,7 @@
 }
 :root[data-mode='night'] .map .pin {
   background: #1e2a24c7;
-  color: #efe6d2;
+  color: var(--cor-terra);
   border-color: #c8dcbe44;
   border-left-color: var(--place-color);
 }

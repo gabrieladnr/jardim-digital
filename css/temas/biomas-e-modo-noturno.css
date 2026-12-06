@@ -48,16 +48,6 @@
   gap: 8px;
   font-weight: 700;
 }
-.ambiente-controles select,
-.agenda-controles button {
-  min-height: 42px;
-  padding: 5px 10px;
-  border: 1px solid var(--garden-accent);
-  border-radius: 6px;
-  background: #fffdf6;
-  color: #382b22;
-  font: inherit;
-}
 .ambiente p {
   margin: 8px 0 0;
   font-size: 0.92rem;
@@ -79,15 +69,12 @@
 }
 :root[data-mode='night'] {
   color-scheme: dark;
-  --ink: #f2ead7;
-  --green: #b8d5a5;
   --garden-panel: #25362e;
   --garden-sky: #202e4a;
   --garden-sun: #e5e6d0;
 }
 :root[data-mode='night'] body {
-  background: #151e1a;
-  color: #f2ead7;
+  background: var(--cor-papel-fundo);
 }
 :root[data-mode='night']
   :is(
@@ -107,9 +94,9 @@
     #found-list li,
     .found-toast
   ) {
-  background: #25362e;
-  color: #f2ead7;
-  border-color: #657c68;
+  background: var(--cor-papel);
+  color: var(--cor-terra-tinta);
+  border-color: var(--cor-papel-borda);
 }
 :root[data-mode='night']
   :is(
@@ -132,7 +119,7 @@
    e os botões que não são de madeira (os desenhos do mapa e os cogumelos da toca). */
 :root[data-mode='night'] :is(input, textarea),
 :root[data-mode='night'] button:where(.especie-marca, .cogumelos-da-toca button) {
-  background: #34483d;
+  background: var(--cor-papel-campo);
   color: #f7f0df;
   border-color: #71876f;
 }
@@ -145,9 +132,9 @@
   color: #f7f0df;
 }
 :root[data-mode='night'] .space-table :is(th, td) {
-  background: #25362e;
-  color: #f2ead7;
-  border-color: #657c68;
+  background: var(--cor-papel);
+  color: var(--cor-terra-tinta);
+  border-color: var(--cor-papel-borda);
 }
 :root[data-mode='night'] .map svg {
   filter: brightness(0.59) saturate(0.82);

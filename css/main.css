@@ -14,6 +14,7 @@
    ======================================================================== */
 
 @import url('base/fontes-locais.css'); /* Fontes do próprio site (assets/fontes) */
+@import url('base/paleta.css'); /* Paleta de cores: papel, terra, folha, água e madeira */
 @import url('base/elementos.css'); /* Elementos básicos */
 @import url('layout/inicio-e-guia.css'); /* Página inicial e Guia dos lugares */
 @import url('layout/estrutura.css'); /* Estrutura da página */

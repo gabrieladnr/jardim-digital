@@ -232,8 +232,8 @@
   max-width: min(520px, calc(100vw - 28px));
   max-height: calc(100dvh - 32px);
   padding: 22px;
-  background: #fff8e7;
-  color: #382b22;
+  background: var(--cor-papel);
+  color: var(--cor-terra-tinta);
   border: 2px solid var(--garden-accent);
   border-radius: 14px;
 }
@@ -258,10 +258,6 @@
   border-left-color: #f2a07a;
   background: #3a2a22;
   color: #ffe2d2;
-}
-:root[data-mode='night'] #ficha-especie {
-  background: #25362e;
-  color: #f2ead7;
 }
 /* Plantas desenhadas em pixel art (js/dados/plantas-pixel.js): sem as formas de CSS. */
 .especie-marca[data-desenho='pixel'] .especie-figura {

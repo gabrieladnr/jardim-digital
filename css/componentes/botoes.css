@@ -18,22 +18,17 @@
    - .especie-marca: os botões transparentes sobre os desenhos do mapa;
    - os botões dos cogumelos da toca, que parecem links de propósito.
    ======================================================================== */
+/* As cores vêm da família madeira da paleta (base/paleta.css), que já troca no modo Noturno. */
 :root {
-  --botao-madeira: #f3e2c0;
-  --botao-madeira-hover: #f8ecd2;
-  --botao-madeira-ligado: #e2c591;
-  --botao-tinta: #3d2a17;
-  --botao-borda: #a07a50;
-  --botao-sombra: #a07a50;
+  --botao-madeira: var(--cor-madeira);
+  --botao-madeira-hover: var(--cor-madeira-clara);
+  --botao-madeira-ligado: var(--cor-madeira-escura);
+  --botao-tinta: var(--cor-madeira-tinta);
+  --botao-borda: var(--cor-madeira-veio);
+  --botao-sombra: var(--cor-madeira-sombra);
   --botao-foco: #2f6e4a;
 }
 :root[data-mode='night'] {
-  --botao-madeira: #5e4630;
-  --botao-madeira-hover: #523c28;
-  --botao-madeira-ligado: #3f2e1f;
-  --botao-tinta: #fff3dd;
-  --botao-borda: #b8966a;
-  --botao-sombra: #0e1612;
   --botao-foco: #f5d46a;
 }
 
