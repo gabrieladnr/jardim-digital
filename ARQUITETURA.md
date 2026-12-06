@@ -262,4 +262,7 @@ Os testes ficam na pasta `testes/` e rodam no workflow `testes.yml`.
 - **Dados (`testes/dados.test.mjs`):** usa o executor de testes que já vem com o Node (`node:test` e `node:assert`), sem instalar nada. Cada `test('…', () => { … })` é uma conferência com nome em português. Dentro dela, `assert` para tudo se algo estiver errado e mostra a mensagem. O teste importa os mesmos módulos de `js/dados/` que o site usa, então confere exatamente o que vai para a tela.
   - Rode com `node --test "testes/*.test.mjs"`.
   - **Por que as posições saíram do `especies.js`:** a posição de cada planta no mapa vale pela ordem da espécie no bioma. Por isso `posicoesNoMapa` e `tiposForaDoMapa` ficam em `js/dados/posicoes-do-mapa.js`, onde o teste também consegue lê-las. O teste confere que os três biomas mantêm os tipos na mesma ordem e que nenhuma planta clicável fica a menos de 30 unidades de outra (unidades do mapa de 900 × 650).
+- **Scripts em Python (`testes/test_*.py`):** usam o `unittest`, da biblioteca padrão. Cada teste monta um cofre de mentira numa pasta temporária (`tempfile`), então o cofre de verdade nunca é tocado.
+  - Para o `sincronizar_backlog.py`, o GitHub é trocado por um **dublê** (`GitHubFalso`): uma classe com os mesmos métodos, que guarda as issues na memória e anota cada mudança pedida. É o que permite testar, sem internet, o que acontece quando só a nota mudou, só a issue mudou ou os dois mudaram.
+  - Rode com `python -m unittest discover -s testes -v`.
 
