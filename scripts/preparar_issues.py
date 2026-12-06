@@ -1,3 +1,13 @@
+"""Cria as issues das entregas planejadas (JD-01 a JD-19) a partir de backlog/entregas.json.
+
+Uso (na pasta do repositório):
+    python scripts/preparar_issues.py --lote todos            # mostra o que faria
+    python scripts/preparar_issues.py --lote todos --aplicar  # cria rótulos, marcos e issues que faltam
+(com --aplicar, precisa de GH_TOKEN e de --repo ou GITHUB_REPOSITORY)
+
+Uma entrega que já tem issue (achada pela marca <!-- backlog-jd:JD-… --> no texto ou pelo título)
+não é criada de novo nem alterada. Roda também pelo workflow preparar-issues.yml.
+"""
 import argparse
 import json
 import os

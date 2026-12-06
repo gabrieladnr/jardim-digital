@@ -1,0 +1,94 @@
+"""Confere se a documentação acompanha o código do site.
+
+Uso (na pasta do repositório):
+    python scripts/verificar_documentacao.py                 # confere o repositório como está
+    python scripts/verificar_documentacao.py --base origin/main   # e compara a branch com o main
+
+O que confere
+-------------
+1. **Mapa dos arquivos:** cada arquivo de `css/` e `js/` aparece citado no
+   `ARQUITETURA.md` (pelo caminho, como `js/busca.js`). Um arquivo novo sem citação
+   faz a verificação falhar: quem chega ao projeto precisa achar o que cada arquivo faz.
+2. **Cabeçalho:** cada arquivo de `css/`, `js/`, `scripts/` e `testes/` começa com um
+   comentário que explica o que ele faz (regra do AGENTS.md). Sem ele, também falha.
+3. **CHANGELOG (só com --base):** se a branch mudou o site (`index.html`, `css/`, `js/`
+   ou `assets/`) e não mudou o `CHANGELOG.md`, avisa. É só um aviso, porque nem toda
+   mudança interna precisa entrar no CHANGELOG.
+
+O `verificar_site.py` roda as conferências 1 e 2. O workflow `verificar-site.yml`
+roda este script com --base nos pull requests, para incluir a 3.
+Usa só a biblioteca padrão do Python.
+"""
+import argparse
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+PASTAS_DO_SITE = ('index.html', 'css/', 'js/', 'assets/')
+# Arquivos gerados por scripts: o cabeçalho vem do próprio script que os gera.
+GERADOS = {'js/dados/notas.js'}
+# Como cada tipo de arquivo começa um comentário.
+INICIO_DE_COMENTARIO = {'.css': ('/*',), '.js': ('/*', '//'), '.mjs': ('/*', '//'), '.py': ('"""', '#')}
+
+
+def arquivos(*pastas):
+    """Lista os arquivos que o Git acompanha nas pastas pedidas."""
+    saida = subprocess.run(['git', 'ls-files', *pastas], cwd=RAIZ, capture_output=True, text=True, check=True)
+    return [linha for linha in saida.stdout.split('\n') if linha]
+
+
+def sem_citacao():
+    """Arquivos de css/ e js/ que não aparecem no ARQUITETURA.md."""
+    texto = (RAIZ / 'ARQUITETURA.md').read_text(encoding='utf-8')
+    return [a for a in arquivos('css', 'js') if a.endswith(('.css', '.js')) and a not in texto]
+
+
+def sem_cabecalho():
+    """Arquivos que não começam com um comentário."""
+    faltando = []
+    for arquivo in arquivos('css', 'js', 'scripts', 'testes'):
+        inicio = INICIO_DE_COMENTARIO.get(Path(arquivo).suffix)
+        if not inicio or arquivo in GERADOS:
+            continue
+        texto = (RAIZ / arquivo).read_text(encoding='utf-8').lstrip()
+        if not texto.startswith(inicio):
+            faltando.append(arquivo)
+    return faltando
+
+
+def changelog_esquecido(base):
+    """True se a branch mudou o site e não mudou o CHANGELOG.md, comparando com `base`."""
+    saida = subprocess.run(['git', 'diff', '--name-only', f'{base}...HEAD'], cwd=RAIZ, capture_output=True, text=True)
+    if saida.returncode != 0:
+        print(f'Aviso: não consegui comparar com {base} ({saida.stderr.strip()}).')
+        return False
+    mudados = saida.stdout.split()
+    mexeu_no_site = any(m == p or m.startswith(p) for m in mudados for p in PASTAS_DO_SITE)
+    return mexeu_no_site and 'CHANGELOG.md' not in mudados
+
+
+def conferir(base=None):
+    """Roda as conferências e devolve a lista de problemas (os avisos só são mostrados)."""
+    problemas = [f'{a}: não aparece no ARQUITETURA.md (acrescente na seção "Mapa dos arquivos")' for a in sem_citacao()]
+    problemas += [f'{a}: falta o comentário de cabeçalho dizendo o que o arquivo faz' for a in sem_cabecalho()]
+    if base and changelog_esquecido(base):
+        aviso = 'O site mudou nesta branch, mas o CHANGELOG.md não. Se a mudança aparece para quem visita, registre-a.'
+        print(f'::warning::{aviso}' if 'GITHUB_ACTIONS' in __import__('os').environ else f'Aviso: {aviso}')
+    return problemas
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Confere se a documentação acompanha o código.')
+    parser.add_argument('--base', help='branch para comparar (por exemplo, origin/main)')
+    args = parser.parse_args()
+    problemas = conferir(args.base)
+    for problema in problemas:
+        print(f'- {problema}')
+    print(f'{len(problemas)} problema(s) na documentação.' if problemas else 'Documentação em dia.')
+    return 1 if problemas else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
