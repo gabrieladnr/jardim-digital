@@ -56,7 +56,7 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | | Estufa de Protótipos (`#estufa`) | Projetos em andamento, com o Orquidário (imagens) e o Banco de Sementes (referências) |
 | | Oficina (`#oficina`; âncora antiga `#atelie`) | Ferramentas gratuitas |
 | **Colheitas** | Pomar de Pixels (`#pomar-de-pixels`) | Portfólio |
-| | Jardim Seco (`#jardim-seco`; âncora antiga `#cactos`) | Os cactos nativos de cada bioma |
+| | Jardim Seco (`#jardim-seco`; âncora antiga `#cactos`) | Cactos, floríferas e suculentas nativas de cada bioma |
 | | Lojinha (`#lojinha`) | Comprar e apoiar · em breve |
 | **Ao ar livre** | Quintal da Matilde (`#quintal-da-matilde`) | O jogo Banho de Mangueira |
 | | A toca da Matilde (`#toca-da-matilde`) | A coelha e seu livro secreto |
@@ -67,6 +67,7 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | **Cafezinho** | Café Virtual (`#cafe-virtual`) | Podcast e transcrições · em breve |
 | | Cesta da Estação (`#cesta-da-estacao`) | Newsletter, uma carta por estação (nome em definição) |
 | | Varanda (`#varanda`) | Sites que recomendo |
+| | Galinheiro (`#galinheiro`) | A casa das galinhas-d'angola Capote, Guiné e Tôfraco · em breve |
 
 O menu lateral organiza os mesmos lugares por **categoria**: Sobre mim, Textos, Projetos meus, Recomendações, Newsletter, Explorar, Redes, Dinheiro e Bastidores.
 
@@ -95,7 +96,7 @@ flowchart LR
 **Como a página carrega:**
 
 1. Um script pequeno no `<head>` aplica o bioma e o modo salvos antes de a página aparecer, para as cores não piscarem.
-2. O `css/main.css` importa 26 arquivos de estilo, na ordem da cascata.
+2. O `css/main.css` importa 30 arquivos de estilo, na ordem da cascata.
 3. O `js/main.js` busca os desenhos grandes em `assets/cenas/` e os coloca na página.
 4. Em seguida, ele inicia cada parte do site em ordem: navegação, jogo, busca, Poleiro, tema, espécies, e assim por diante. Se uma parte falhar, as outras continuam.
 
@@ -105,10 +106,11 @@ flowchart LR
 index.html          conteúdo (um <section class="card" id="…"> por lugar)
 css/                visual: base, layout, componentes, lugares, temas
 js/                 comportamento em módulos; main.js é o ponto de partida
-js/dados/           dados puros (espécies de cada bioma)
+js/dados/           dados puros (espécies, desenhos em pixel art e posições no mapa)
 assets/cenas/       mapa, Estufa, Casinha, Toca e Mural em SVG
 assets/fontes/      Gelasio, Atkinson Hyperlegible e Silkscreen (licença SIL OFL)
 scripts/            ferramentas de manutenção em Python
+testes/             testes automáticos (dados, scripts e comportamento no navegador)
 backlog/            catálogo das entregas e inventário de origem
 .github/            modelos de issue e automações
 ```
@@ -191,9 +193,10 @@ Também dá para pedir ao Claude: "sincroniza o backlog". Os detalhes estão no 
 - **[`CHANGELOG.md`](CHANGELOG.md)** registra o que muda para quem visita. As mudanças entram em "Não lançado" e, a cada versão, ganham um número.
 - **Versões** seguem o [versionamento semântico](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORREÇÃO`. Hoje o site está na série `0.x`, de construção. A abertura deve virar a `1.0.0`, marcada com uma *tag* (um marcador fixo no histórico) e uma *release* no GitHub.
 - **Marcos e versões:** a Prévia pública vira a `0.1.0` e a Abertura editorial, a `1.0.0`. Como marcar:
-  1. No `CHANGELOG.md`, troque "Não lançado" por `[0.1.0] - AAAA-MM-DD` e abra um "Não lançado" vazio acima.
-  2. Junte essa mudança ao `main` por um pull request.
-  3. No GitHub, em **Releases → Draft a new release**, crie a tag `v0.1.0` no `main` e cole o trecho do `CHANGELOG.md` como descrição.
+  1. No `CHANGELOG.md`, troque "Não lançado" por `0.1.0 · AAAA-MM-DD` (o título fica `## 0.1.0 · 2026-12-03`, por exemplo) e abra um "Não lançado" vazio acima.
+  2. Reavalie a maturidade: reveja as notas e as medidas do `MATURIDADE.md` e acrescente uma linha no histórico com o número da versão. Sem ela, o `verificar_site.py` falha.
+  3. Junte essa mudança ao `main` por um pull request.
+  4. No GitHub, em **Releases → Draft a new release**, crie a tag `v0.1.0` no `main` e cole o trecho do `CHANGELOG.md` como descrição.
 - **Proteção do `main`:** num repositório privado do plano gratuito, o GitHub não deixa travar o `main`. A regra combinada vale no lugar dela: nenhuma IA trabalha direto no `main`, e só a Gabriela junta os pull requests. Quando o repositório ficar público, a proteção passa a ser gratuita (issue #35).
 - **Estilo do código:** `.editorconfig`, `.gitattributes` (quebras de linha LF) e `.prettierrc.json` mantêm o mesmo padrão em qualquer editor.
 
@@ -208,9 +211,24 @@ Também dá para pedir ao Claude: "sincroniza o backlog". Os detalhes estão no 
   - as animações param com "reduzir movimento";
   - o som começa desligado.
 - **Verificações automáticas**, que rodam sozinhas no GitHub Actions a cada pull request:
-  - `scripts/verificar_site.py` confere ids repetidos, links internos sem destino, arquivos que faltam e senhas ou tokens colados por engano;
-  - `scripts/verificar_acessibilidade.py` roda o [axe-core](https://github.com/dequelabs/axe-core) em 12 situações (biomas, modos e lugares) e falha se aparecer um problema crítico ou sério. Para rodar no computador: `npm install --no-save axe-core@4`, `pip install playwright`, `playwright install chromium` e depois o script.
-  - `scripts/tirar_prints.py` fotografa o mapa nos três biomas, de dia e de noite, e no celular, mais a Casinha e o Mural. O resultado é um comentário no pull request com o link para baixar os prints, então dá para ver a mudança antes de juntar sem trocar de branch.
+  - `scripts/verificar_site.py` confere ids repetidos, links internos sem destino, arquivos que faltam, senhas ou tokens colados por engano e a documentação (`scripts/verificar_documentacao.py`: o mapa dos arquivos no ARQUITETURA, os cabeçalhos, este README e a reavaliação da maturidade a cada versão);
+  - `scripts/verificar_acessibilidade.py` roda o [axe-core](https://github.com/dequelabs/axe-core) em 21 situações (biomas, modos, lugares e páginas da Biblioteca) e falha se aparecer um problema crítico ou sério. Para rodar no computador: `npm install --no-save axe-core@4`, `pip install playwright`, `playwright install chromium` e depois o script.
+  - `scripts/tirar_prints.py` fotografa o mapa nos três biomas, de dia e de noite, e no celular, mais a Casinha e o Mural. `scripts/comparar_prints.py` compara esses prints com os do `main` e diz quais mudaram. O resultado é um comentário no pull request com o resumo e o link para baixar os prints.
+  - Os testes da pasta `testes/` conferem os dados de espécies e desenhos (`node --test`), os scripts em Python (`unittest`) e o comportamento do site no navegador (Playwright).
+  - Cada pull request também ganha um comentário com o título das issues que ele vai fechar.
+- **Workflows do GitHub Actions** (pasta `.github/workflows/`):
+
+  | Workflow | Quando roda | O que faz |
+  |---|---|---|
+  | `verificar-site.yml` | Pull request e `main` | `verificar_site.py` e, nos pull requests, o aviso de CHANGELOG esquecido |
+  | `acessibilidade.yml` | Pull request e `main` | Teste de acessibilidade com o axe-core |
+  | `qualidade-do-codigo.yml` | Pull request e `main` | Formatação (Prettier) e sintaxe do JavaScript |
+  | `testes.yml` | Pull request e `main` | Testes de dados, de scripts e no navegador |
+  | `prints.yml` | Pull request | Prints do site, comparados com os do `main` |
+  | `issues-citadas.yml` | Pull request | Comenta o título das issues citadas em `Closes #…` |
+  | `links.yml` | Toda segunda-feira | Confere os links externos |
+  | `preparar-issues.yml` | À mão | Cria as issues das entregas a partir do catálogo |
+
 - **Conferência semanal dos links externos:** toda segunda-feira, o workflow `links.yml` usa o [lychee](https://lychee.cli.rs/) (configurado em `lychee.toml`) para abrir cada link externo do site. Se algum quebrar, ele abre a issue "Links externos quebrados" com a lista.
 - **Modelo de pull request:** `.github/pull_request_template.md` traz as partes que todo pull request preenche (o que mudou, por quê, como foi testado, o que falta) e a lista de verificações.
 - **VS Code:** `.vscode/settings.json` liga o `git.autofetch`. A barra de baixo mostra quantos commits faltam puxar (↓). Depois de um merge, puxe com `git pull` ou com o botão de sincronizar.
@@ -248,3 +266,8 @@ As issues de cada marco estão em **Issues → Milestones**.
 | `scripts/verificar_acessibilidade.py` | Teste de acessibilidade com o axe-core, nos três biomas e nos dois modos |
 | `scripts/sincronizar_backlog.py` | Sincronização entre o Obsidian e as issues |
 | `scripts/preparar_issues.py` | Cria as issues das entregas a partir do catálogo (usado pela automação "Preparar Issues do Jardim") |
+| `scripts/verificar_documentacao.py` | Confere se a documentação acompanha o código: mapa dos arquivos, cabeçalhos, este README, maturidade por versão e CHANGELOG |
+| `scripts/tirar_prints.py` e `scripts/comparar_prints.py` | Prints do site em várias situações e a comparação com os do `main` |
+| `scripts/gerar_biblioteca.py` e `scripts/obsidian_para_site.py` | Levam conteúdo aprovado do Obsidian para o site |
+| `scripts/versoes_do_manuscrito.py` | Guarda no Obsidian as versões do Manuscrito da Matilde |
+| `testes/` | Testes automáticos: dados (`*.test.mjs`), scripts (`test_*.py`) e navegador (`navegador/`) |
