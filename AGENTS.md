@@ -68,7 +68,7 @@ Depois abra http://localhost:8000.
 O `MATURIDADE.md` guarda a avaliação de maturidade do site: uma nota de 1 a 5 em oito áreas, as medidas e uma pendência por linha, cada uma ligada a uma issue.
 - Ao fechar uma dessas issues, atualize a linha da pendência e, se mudou, a medida correspondente.
 - Pendência nova vira nota no backlog do Obsidian, com a tag `sitio/maturidade`, e uma linha no `MATURIDADE.md`.
-- As notas das áreas só mudam numa reavaliação (a cada versão do CHANGELOG), com uma linha nova no histórico.
+- As notas das áreas só mudam numa reavaliação (a cada versão do CHANGELOG), com uma linha nova no histórico que traz o número da versão. O `verificar_site.py` falha se a versão mais nova do CHANGELOG não tiver essa linha.
 
 ## Issues
 - Todo título de issue começa com a área entre colchetes e tem o rótulo correspondente: `[Infra]`, `[Desempenho]`, `[Segurança]`, `[Navegação]`, `[Acessibilidade]`, `[Design]`, `[Código]`, `[Testes]` (as oito áreas do `MATURIDADE.md`) ou `[Conteúdo]` (textos, espécies, novidades do mapa, divulgação). Rótulos: `área: infra`, `área: testes` etc.

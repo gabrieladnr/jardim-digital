@@ -121,7 +121,7 @@ Medidas de 05/12/2026, na branch do pull request #86, com o site servido localme
 
 1. **Ao fechar uma issue desta lista**, o pull request atualiza a linha da pendência (riscando-a ou tirando-a) e, se for o caso, a medida correspondente. Cada uma dessas issues já traz esse passo no checklist.
 2. **Pendência nova** encontrada no caminho vira uma nota no backlog do Obsidian com a tag `sitio/maturidade` e a propriedade `area_maturidade`, e entra aqui com o número da issue. A issue nasce com o prefixo da área no título (por exemplo, `[Testes]`) e o rótulo `área: …`, o que permite filtrar as issues de cada área no GitHub. Para criar a issue, rode `scripts/sincronizar_backlog.py --criar`.
-3. **A cada versão nova do CHANGELOG**, as notas e as medidas são revistas e uma linha entra no histórico abaixo (issue #105). Uma nota só sobe quando todas as pendências P1 e P2 da área estiverem resolvidas.
+3. **A cada versão nova do CHANGELOG**, as notas e as medidas são revistas e uma linha entra no histórico abaixo, com o número da versão na coluna "Versão". O `verificar_site.py` falha enquanto a versão mais nova do CHANGELOG não tiver essa linha. Uma nota só sobe quando todas as pendências P1 e P2 da área estiverem resolvidas.
 
 ## Histórico
 

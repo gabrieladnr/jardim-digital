@@ -11,12 +11,15 @@ O que confere
    faz a verificação falhar: quem chega ao projeto precisa achar o que cada arquivo faz.
 2. **Cabeçalho:** cada arquivo de `css/`, `js/`, `scripts/` e `testes/` começa com um
    comentário que explica o que ele faz (regra do AGENTS.md). Sem ele, também falha.
-3. **CHANGELOG (só com --base):** se a branch mudou o site (`index.html`, `css/`, `js/`
+3. **Maturidade por versão:** quando o CHANGELOG ganha uma versão nova (`## 0.2.0 · data`),
+   o histórico do `MATURIDADE.md` precisa ter uma linha com essa versão: a reavaliação
+   faz parte de lançar uma versão. Versões anteriores à primeira avaliação não contam.
+4. **CHANGELOG (só com --base):** se a branch mudou o site (`index.html`, `css/`, `js/`
    ou `assets/`) e não mudou o `CHANGELOG.md`, avisa. É só um aviso, porque nem toda
    mudança interna precisa entrar no CHANGELOG.
 
-O `verificar_site.py` roda as conferências 1 e 2. O workflow `verificar-site.yml`
-roda este script com --base nos pull requests, para incluir a 3.
+O `verificar_site.py` roda as conferências 1, 2 e 3. O workflow `verificar-site.yml`
+roda este script com --base nos pull requests, para incluir a 4.
 Usa só a biblioteca padrão do Python.
 """
 import argparse
@@ -58,6 +61,28 @@ def sem_cabecalho():
     return faltando
 
 
+def versao_sem_reavaliacao():
+    """Devolve a versão mais nova do CHANGELOG se ela ainda não tem linha no histórico da maturidade."""
+    if not (RAIZ / 'CHANGELOG.md').exists() or not (RAIZ / 'MATURIDADE.md').exists():
+        return None
+    changelog = (RAIZ / 'CHANGELOG.md').read_text(encoding='utf-8')
+    maturidade = (RAIZ / 'MATURIDADE.md').read_text(encoding='utf-8')
+    achou = re.search(r'^## (\d+\.\d+\.\d+) · (\d{4})-(\d{2})-(\d{2})', changelog, re.M)
+    if not achou or '## Histórico' not in maturidade:
+        return None
+    versao, data_versao = achou.group(1), achou.group(2, 3, 4)
+    historico = maturidade.split('## Histórico', 1)[1]
+    linhas = re.findall(r'^\| (\d{2})/(\d{2})/(\d{4}) \| ([^|]*)\|', historico, re.M)
+    if not linhas:
+        return None
+    primeira = min((a, m, d) for d, m, a, _ in linhas)
+    if data_versao < primeira:
+        return None  # versão lançada antes da primeira avaliação
+    if any(re.search(rf'(?<![\d.]){re.escape(versao)}(?![\d.])', coluna) for *_, coluna in linhas):
+        return None
+    return versao
+
+
 def changelog_esquecido(base):
     """True se a branch mudou o site e não mudou o CHANGELOG.md, comparando com `base`."""
     saida = subprocess.run(['git', 'diff', '--name-only', f'{base}...HEAD'], cwd=RAIZ, capture_output=True, text=True)
@@ -73,6 +98,12 @@ def conferir(base=None):
     """Roda as conferências e devolve a lista de problemas (os avisos só são mostrados)."""
     problemas = [f'{a}: não aparece no ARQUITETURA.md (acrescente na seção "Mapa dos arquivos")' for a in sem_citacao()]
     problemas += [f'{a}: falta o comentário de cabeçalho dizendo o que o arquivo faz' for a in sem_cabecalho()]
+    versao = versao_sem_reavaliacao()
+    if versao:
+        problemas.append(
+            f'CHANGELOG.md: a versão {versao} não tem linha no histórico do MATURIDADE.md. '
+            'Reveja as notas e as medidas e acrescente a linha (issue #105).'
+        )
     if base and changelog_esquecido(base):
         aviso = 'O site mudou nesta branch, mas o CHANGELOG.md não. Se a mudança aparece para quem visita, registre-a.'
         print(f'::warning::{aviso}' if 'GITHUB_ACTIONS' in __import__('os').environ else f'Aviso: {aviso}')
