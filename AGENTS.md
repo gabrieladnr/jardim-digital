@@ -46,7 +46,7 @@ Depois abra http://localhost:8000.
 - Todo arquivo começa com um comentário que diz o que ele faz e por quê.
 - Funções importantes têm uma linha de comentário (`/** … */`) acima delas. Explique o porquê, não repita o que o código já diz.
 - Conceitos novos (um padrão, uma API do navegador) ganham uma explicação curta no `ARQUITETURA.md`.
-- Formate com o Prettier (`.prettierrc.json`): `npx prettier --write "js/**/*.js" "css/**/*.css"`.
+- Formate com o Prettier (`.prettierrc.json`): `npx prettier@3.10.2 --write "js/**/*.js" "css/**/*.css"`. O workflow `qualidade-do-codigo.yml` confere a formatação e a sintaxe do JavaScript (`node --check`) em cada pull request.
 
 ## Acessibilidade (meta WCAG 2.2 AA)
 - Tudo o que é clicável funciona por teclado e tem foco visível.
