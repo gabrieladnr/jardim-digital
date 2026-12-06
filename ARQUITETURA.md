@@ -265,4 +265,8 @@ Os testes ficam na pasta `testes/` e rodam no workflow `testes.yml`.
 - **Scripts em Python (`testes/test_*.py`):** usam o `unittest`, da biblioteca padrão. Cada teste monta um cofre de mentira numa pasta temporária (`tempfile`), então o cofre de verdade nunca é tocado.
   - Para o `sincronizar_backlog.py`, o GitHub é trocado por um **dublê** (`GitHubFalso`): uma classe com os mesmos métodos, que guarda as issues na memória e anota cada mudança pedida. É o que permite testar, sem internet, o que acontece quando só a nota mudou, só a issue mudou ou os dois mudaram.
   - Rode com `python -m unittest discover -s testes -v`.
+- **Comportamento no navegador (`testes/navegador/`):** o Playwright abre o site no Chromium sem janela e faz o que uma pessoa faria: escolhe opções, aperta Enter e Esc, clica. Depois confere o resultado (o `data-biome` do `<html>`, o `aria-expanded` do menu, o texto do placar).
+  - Cada teste começa num contexto novo do navegador, como uma janela anônima, sem nada guardado no `localStorage`.
+  - O teste também falha se aparecer qualquer erro de JavaScript.
+  - Fica numa pasta à parte porque precisa do navegador instalado. Rode com `python -m unittest discover -s testes/navegador -v`.
 
