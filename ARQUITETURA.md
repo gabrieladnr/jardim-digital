@@ -182,7 +182,12 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 
 | Arquivo | O que faz |
 | --- | --- |
-| `js/jogo/banho-de-mangueira.js` | Desenha o Quintal da Matilde num <canvas> e anima a água. |
+| `js/jogo/banho-de-mangueira.js` | Liga as partes do jogo: estado compartilhado, controles, gotas, descobertas e laço de animação. |
+| `js/jogo/paisagens.js` | Dados do jogo: nomes, cores e bichos de cada bioma, pontos do quintal, descobertas e paletas. |
+| `js/jogo/pincel.js` | Peças básicas da pixel art no canvas (retângulo, círculo, copas, folhas). Só funções auxiliares. |
+| `js/jogo/cenario.js` | Céu, chão, árvores, bichos e torneira do jogo. |
+| `js/jogo/quintal.js` | Rede, café, plantas e Matilde, com as reações à água. |
+| `js/jogo/som.js` | O chiado da água, feito com a Web Audio API. Só liga por escolha da pessoa. |
 
 ### `js/paginas/`
 
@@ -427,4 +432,14 @@ O `scripts/verificar_documentacao.py` confere três coisas:
 4. Com `--base origin/main`, compara a branch com o `main` e avisa se o site mudou (`index.html`, `css/`, `js/` ou `assets/`) e o `CHANGELOG.md` não mudou.
 
 As três primeiras fazem a verificação falhar. A quarta é só um aviso, porque nem toda mudança interna entra no CHANGELOG. O `verificar_site.py` roda as três primeiras, e o workflow `verificar-site.yml` roda as quatro nos pull requests. Para comparar com o `main`, esse workflow baixa o histórico inteiro (`fetch-depth: 0`).
+
+## O jogo em módulos e o objeto `estado`
+
+O Banho de Mangueira era um arquivo só, com 1.491 linhas. Hoje são seis módulos em `js/jogo/` (veja o "Mapa dos arquivos").
+
+As partes do desenho precisam ler e mudar os mesmos valores que os controles: o tamanho do canvas, a mira, se a torneira está aberta, quem já floriu. Por isso esses valores ficam num objeto só, `estado`, criado em `banho-de-mangueira.js` e entregue a `criarCenario()` e a `criarQuintal()`.
+
+Um objeto passado para outra função continua sendo o mesmo objeto. Quando um módulo faz `estado.bloom = 1`, o outro vê o valor novo no quadro seguinte. Com variáveis soltas (`let bloom`), cada módulo teria a sua cópia.
+
+As funções `criar…()` são **fábricas**: recebem o que precisam (o contexto do canvas, o `estado`, o pincel) e devolvem as funções de desenho já ligadas a eles.
 

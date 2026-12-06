@@ -79,6 +79,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - Arquivos da publicação no GitHub Pages preparados antes (fluxo `publicar-pages.yml`, `verificar_pages.py`, cópia antiga em `docs/` e `CONFIGURACAO-GITHUB.md`). A publicação está suspensa e a história continua no Git.
 
 ### Bastidores
+- O jogo Banho de Mangueira (1.491 linhas) foi dividido em seis módulos: o jogo em si, os dados das paisagens, o pincel, o cenário, o quintal e o som. O jogo continua igual.
 - O `js/especies/especies.js` (752 linhas) foi dividido em seis módulos: mapa e Guia, ficha, desenho em pixel art, Estufa, Apiário e outras fichas. O comportamento não mudou.
 - Lançar uma versão inclui reavaliar a maturidade: o `verificar_site.py` falha se a versão mais nova do CHANGELOG não tiver linha no histórico do `MATURIDADE.md`.
 - `scripts/verificar_documentacao.py`: falha se um arquivo de `css/` ou `js/` não estiver no novo "Mapa dos arquivos" do ARQUITETURA, ou se um arquivo não tiver comentário de cabeçalho. Nos pull requests, também avisa quando o site muda e o CHANGELOG não.

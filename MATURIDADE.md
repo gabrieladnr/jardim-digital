@@ -40,7 +40,7 @@ Medidas de 05/12/2026, na branch do pull request #86, com o site servido localme
 | Maior arquivo | `mapa.svg`, 254 KB (31 KB comprimido) | — |
 | Cores escritas à mão no CSS | 389 (51 variáveis) | a maioria em variáveis |
 | `!important` no CSS | 6 | 0 |
-| Maior arquivo de JavaScript | `banho-de-mangueira.js`, 1.491 linhas | até 600 linhas |
+| Maior arquivo de JavaScript (sem contar os dados) | `banho-de-mangueira.js`, 617 linhas (eram 1.491 em 05/12) | até 600 linhas |
 | `<h1>` na página | 0 | 1 |
 | Situações no teste de acessibilidade | 21, sem problemas críticos ou sérios | sem problemas moderados também |
 
@@ -102,7 +102,7 @@ Medidas de 05/12/2026, na branch do pull request #86, com o site servido localme
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
-| Dividir o jogo Banho de Mangueira em módulos | #37 | P3 |
+| ~~Dividir o jogo Banho de Mangueira em módulos~~ (feito) | #37 | P3 |
 | ~~Dividir o `especies.js` em módulos~~ (feito) | #98 | P3 |
 | Gerar as fichas de espécies a partir do Obsidian | #68 | P3 |
 | ~~Conferir as issues citadas nos pull requests~~ (feito) | #92 | P3 |
