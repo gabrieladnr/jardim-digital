@@ -1,0 +1,95 @@
+/* ========================================================================
+   Guia de estilo interno (bastidores/guia-de-estilo.html)
+   ------------------------------------------------------------------------
+   Só arruma a página do guia: as peças mostradas usam o CSS do próprio
+   site (css/main.css), que vem antes deste arquivo.
+
+   A página tem duas formas:
+   - aberta normalmente: um cabeçalho e duas janelas (iframes) lado a lado,
+     uma de dia e uma de noite;
+   - aberta com ?modo=day ou ?modo=night (data-embutido no <html>): só as
+     peças, num modo. É o que aparece dentro de cada janela.
+   ======================================================================== */
+.guia-estilo main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.guia-estilo code {
+  font-size: 0.9em;
+}
+
+/* Página principal: cabeçalho e as duas janelas; as peças ficam só dentro delas. */
+:root:not([data-embutido]) .guia-pecas {
+  display: none;
+}
+:root[data-embutido] .guia-topo,
+:root[data-embutido] .guia-janelas {
+  display: none;
+}
+.guia-janelas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 16px;
+}
+.guia-janelas iframe {
+  width: 100%;
+  height: 2200px;
+  border: 1px solid var(--cor-papel-borda);
+  border-radius: 6px;
+}
+
+.guia-pecas section {
+  margin: 0 0 28px;
+}
+.guia-modo {
+  font-size: 1.3rem;
+}
+.guia-paleta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.guia-familia {
+  grid-column: 1 / -1;
+  margin: 10px 0 0;
+}
+.guia-amostra {
+  margin: 0;
+  border: 1px solid var(--cor-papel-borda);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--cor-papel);
+}
+.guia-amostra span {
+  display: block;
+  height: 44px;
+  border-bottom: 1px solid var(--cor-papel-borda);
+}
+.guia-amostra figcaption {
+  padding: 4px 6px;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.guia-letra {
+  font-size: 1.2rem;
+  margin: 6px 0;
+}
+.guia-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+/* Um pedaço de mapa só para as placas aparecerem no lugar de verdade. */
+.guia-mapa {
+  aspect-ratio: auto;
+  height: 90px;
+  max-width: 640px;
+}
+/* A ficha de verdade é uma janela (dialog) por cima do mapa; aqui ela fica no fluxo da página. */
+.guia-ficha {
+  position: static;
+  max-width: 520px;
+}

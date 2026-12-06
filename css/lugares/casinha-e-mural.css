@@ -177,5 +177,5 @@
   border-top: 2px dashed #d8c39a;
 }
 :root[data-mode='night'] .mural-bloco {
-  border-top-color: #657c68;
+  border-top-color: var(--cor-papel-borda);
 }

@@ -1,0 +1,79 @@
+"""Testes dos pontos clicáveis do mapa: tamanho, teclado e toque.
+
+Cada ponto do mapa (placas, plantas e bichos, a pena do Poleiro, a toca, a
+mangueira e as galinhas) precisa:
+- ter pelo menos 24 x 24 px de área de clique (WCAG 2.2, critério 2.5.8),
+  contando a área invisível das placas;
+- ser alcançado pelo Tab (teclado) e mostrar um contorno ao receber foco;
+- receber o toque no meio dele, sem outro desenho por cima.
+Roda no computador (1280 px) e no celular (390 px, com toque).
+
+Rode na pasta do repositório:
+    python -m unittest discover -s testes/navegador -v
+"""
+import unittest
+
+from test_comportamento import SiteNoNavegador
+
+PONTOS = (
+    '.map .pin, .map .especie-marca, #poleiro-mapa, .map svg a.mangueira-link, '
+    '.map svg a.galinha-link, #matilde-burrow'
+)
+# Placas: a área de toque invisível (::after em pontos-clicaveis.css) passa 2 px de cada lado e 4 px em cima e embaixo.
+FOLGA_DAS_PLACAS = (4, 8)
+
+MEDIR = """([seletor, folga]) => [...document.querySelectorAll(seletor)]
+  .filter((e) => e.getBoundingClientRect().width > 0)
+  .map((e, i) => {
+    e.scrollIntoView({ block: 'center', inline: 'center' });
+    const r = e.getBoundingClientRect();
+    const placa = e.classList.contains('pin');
+    const topo = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return {
+      nome: e.getAttribute('aria-label') || e.textContent.trim().slice(0, 40) || e.id,
+      largura: r.width + (placa ? folga[0] : 0),
+      altura: r.height + (placa ? folga[1] : 0),
+      tab: e.tabIndex,
+      tocado: !!topo && (topo === e || e.contains(topo)),
+    };
+  })"""
+
+
+class TestesDosPontosDoMapa(SiteNoNavegador):
+    def medir(self, largura, celular):
+        self.contexto.close()
+        self.contexto = self.navegador.new_context(
+            viewport={'width': largura, 'height': 900}, is_mobile=celular, has_touch=celular, reduced_motion='reduce'
+        )
+        self.pagina = self.contexto.new_page()
+        self.pagina.on('pageerror', lambda erro: self.erros.append(str(erro)))
+        self.abrir()
+        return self.pagina.evaluate(MEDIR, [PONTOS, FOLGA_DAS_PLACAS])
+
+    def test_tamanho_teclado_e_toque(self):
+        for tela, largura, celular in (('computador', 1280, False), ('celular', 390, True)):
+            pontos = self.medir(largura, celular)
+            self.assertGreater(len(pontos), 20)
+            for ponto in pontos:
+                with self.subTest(tela=tela, ponto=ponto['nome']):
+                    self.assertGreaterEqual(round(ponto['largura']), 24)
+                    self.assertGreaterEqual(round(ponto['altura']), 24)
+                    self.assertGreaterEqual(ponto['tab'], 0)
+                    self.assertTrue(ponto['tocado'], 'outro desenho está por cima do meio do ponto')
+
+    def test_foco_pelo_teclado_mostra_contorno(self):
+        self.abrir()
+        for seletor in ('.map .pin', '.map .especie-marca', '#poleiro-mapa', '.map svg a.galinha-link'):
+            with self.subTest(ponto=seletor):
+                self.pagina.locator(seletor).first.focus()
+                self.pagina.keyboard.press('Shift')  # o navegador passa a tratar o foco como vindo do teclado
+                estilo = self.pagina.evaluate(
+                    "(s) => { const c = getComputedStyle(document.querySelector(s)); return [c.outlineStyle, c.outlineWidth]; }",
+                    seletor,
+                )
+                self.assertEqual(estilo[0], 'solid')
+                self.assertNotEqual(estilo[1], '0px')
+
+
+if __name__ == '__main__':
+    unittest.main()

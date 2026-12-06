@@ -5,7 +5,7 @@
    ======================================================================== */
 /* ===== MAPA: moldura, profundidade e placas mais legíveis ===== */
 .map {
-  border: 6px solid #5a3f2d;
+  border: 6px solid var(--cor-terra-moldura);
   border-radius: 12px;
   box-shadow:
     inset 0 0 0 2px #9a7752,

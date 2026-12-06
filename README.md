@@ -96,7 +96,7 @@ flowchart LR
 **Como a página carrega:**
 
 1. Um script pequeno no `<head>` aplica o bioma e o modo salvos antes de a página aparecer, para as cores não piscarem.
-2. O `css/main.css` importa 31 arquivos de estilo, na ordem da cascata.
+2. O `css/main.css` importa 32 arquivos de estilo, na ordem da cascata.
 3. O `js/main.js` busca os desenhos grandes em `assets/cenas/` e os coloca na página.
 4. Em seguida, ele inicia cada parte do site em ordem: navegação, jogo, busca, Poleiro, tema, espécies, e assim por diante. Se uma parte falhar, as outras continuam.
 
@@ -212,7 +212,7 @@ Também dá para pedir ao Claude: "sincroniza o backlog". Os detalhes estão no 
   - o som começa desligado.
 - **Verificações automáticas**, que rodam sozinhas no GitHub Actions a cada pull request:
   - `scripts/verificar_site.py` confere ids repetidos, links internos sem destino, arquivos que faltam, senhas ou tokens colados por engano e a documentação (`scripts/verificar_documentacao.py`: o mapa dos arquivos no ARQUITETURA, os cabeçalhos, este README e a reavaliação da maturidade a cada versão);
-  - `scripts/verificar_acessibilidade.py` roda o [axe-core](https://github.com/dequelabs/axe-core) em 21 situações (biomas, modos, lugares e páginas da Biblioteca) e falha se aparecer um problema crítico ou sério. Para rodar no computador: `npm install --no-save axe-core@4`, `pip install playwright`, `playwright install chromium` e depois o script.
+  - `scripts/verificar_acessibilidade.py` roda o [axe-core](https://github.com/dequelabs/axe-core) em 23 situações (biomas, modos, lugares e páginas da Biblioteca) e falha se aparecer um problema crítico ou sério. Para rodar no computador: `npm install --no-save axe-core@4`, `pip install playwright`, `playwright install chromium` e depois o script.
   - `scripts/tirar_prints.py` fotografa o mapa nos três biomas, de dia e de noite, e no celular, mais a Casinha e o Mural. `scripts/comparar_prints.py` compara esses prints com os do `main` e diz quais mudaram. O resultado é um comentário no pull request com o resumo e o link para baixar os prints.
   - Os testes da pasta `testes/` conferem os dados de espécies e desenhos (`node --test`), os scripts em Python (`unittest`) e o comportamento do site no navegador (Playwright).
   - Cada pull request também ganha um comentário com o título das issues que ele vai fechar.
@@ -270,4 +270,5 @@ As issues de cada marco estão em **Issues → Milestones**.
 | `scripts/tirar_prints.py` e `scripts/comparar_prints.py` | Prints do site em várias situações e a comparação com os do `main` |
 | `scripts/gerar_biblioteca.py` e `scripts/obsidian_para_site.py` | Levam conteúdo aprovado do Obsidian para o site |
 | `scripts/versoes_do_manuscrito.py` | Guarda no Obsidian as versões do Manuscrito da Matilde |
+| `bastidores/guia-de-estilo.html` | Guia de estilo interno, fora do menu: cada peça do site de dia e de noite |
 | `testes/` | Testes automáticos: dados (`*.test.mjs`), scripts (`test_*.py`) e navegador (`navegador/`) |

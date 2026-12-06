@@ -45,7 +45,7 @@
   border: 2px solid var(--area);
   border-radius: 7px;
   background: var(--area-bg);
-  color: #382b22;
+  color: var(--cor-terra-tinta);
   font-weight: 800;
 }
 .legenda-em-breve {
@@ -124,8 +124,7 @@
   display: block;
 }
 :root[data-mode='night'] .legenda-mapa span[data-area] {
-  background: #25362e;
-  color: #f2ead7;
+  background: var(--cor-papel);
 }
 :root[data-mode='night'] .trilha {
   color: #d8e4d0;
@@ -134,11 +133,11 @@
   color: #d8eacb;
 }
 :root[data-mode='night'] .trilha strong {
-  color: #f2ead7;
+  color: var(--cor-terra-tinta);
 }
 :root[data-mode='night'] .site-side .side-sub {
-  color: #c9d8bf;
+  color: var(--cor-folha-musgo);
 }
 :root[data-mode='night'] .subplace {
-  border-top-color: #657c68;
+  border-top-color: var(--cor-papel-borda);
 }

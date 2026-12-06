@@ -73,6 +73,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - `scripts/verificar_site.py` passou a conferir também as cenas SVG e os arquivos pedidos pelo HTML e pelo CSS.
 
 ### Corrigido
+- A mangueira do mapa respondia ao clique só em cima da linha fina do desenho, e o contorno de pedrinhas do Quintal, por cima dela, roubava parte dos cliques. Agora toda a área da mangueira funciona.
+- As galinhas do mapa ganharam uma área de toque maior, de pelo menos 24 px, como pede a WCAG 2.2.
 - No modo Noturno, passar o mouse sobre uma planta ou um bicho do mapa (e sobre os cogumelos da toca) mostrava um quadrado verde atrás do desenho. Agora o realce é o mesmo de dia, só o brilho.
 - As sementes do Banco de Sementes voltaram a brilhar quando o mouse ou o foco do teclado chega nelas. Por um seletor solto no CSS, elas saíam voando no caminho de uma borboleta.
 - As cenas (toca, Casinha, Mural…) não ficam mais presas numa versão antiga no cache do navegador depois de uma atualização.
@@ -81,6 +83,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - Arquivos da publicação no GitHub Pages preparados antes (fluxo `publicar-pages.yml`, `verificar_pages.py`, cópia antiga em `docs/` e `CONFIGURACAO-GITHUB.md`). A publicação está suspensa e a história continua no Git.
 
 ### Bastidores
+- Guia de estilo interno em `bastidores/guia-de-estilo.html`, fora do menu: paleta, cores dos cantos, letras, botões, placas, cartão e ficha, de dia e de noite lado a lado. Entrou no teste de acessibilidade.
+- Paleta de cores em `css/base/paleta.css`: papel, terra, folha, água e madeira, cada cor com versão de dia e de noite. A interface (cartões, menus, textos, links e botões) passou a usar a paleta, e saíram regras de botão que não valiam mais. O visual não mudou.
 - CSS sem `!important` e sem o truque `:not(#_)`: saíram as regras antigas que brigavam com os botões de madeira, as animações das cenas só existem para quem não pediu menos movimento, e a impressão ganhou um arquivo próprio (`css/base/impressao.css`). Novos testes conferem as três coisas.
 - README atualizado (Galinheiro, workflows, testes, scripts e números) e conferido automaticamente: o `verificar_site.py` falha se ele deixar de citar um lugar, um script, um workflow ou um documento, ou se os números dele não baterem com o código.
 - O jogo Banho de Mangueira (1.491 linhas) foi dividido em seis módulos: o jogo em si, os dados das paisagens, o pincel, o cenário, o quintal e o som. O jogo continua igual.

@@ -7,8 +7,6 @@
 /* ===== MELHORIAS: aparência, usabilidade e navegação ===== */
 :root {
   --header-h: 64px;
-  --ink: #382b22;
-  --green: #36553b;
 }
 html {
   scroll-behavior: smooth;
@@ -22,7 +20,7 @@ body {
   font-size: 17px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  background: #f7eed9 radial-gradient(circle at 12% 0, #fff6dc 0, transparent 45%);
+  background: var(--cor-papel-fundo) radial-gradient(circle at 12% 0, #fff6dc 0, transparent 45%);
 }
 h1,
 h2,
@@ -54,9 +52,9 @@ a:hover {
   top: -80px;
   z-index: 100;
   background: #fff;
-  color: var(--ink);
+  color: var(--cor-terra-tinta);
   padding: 10px 14px;
-  border: 2px solid var(--green);
+  border: 2px solid var(--cor-folha);
   border-radius: 6px;
   font-weight: bold;
 }
@@ -78,9 +76,6 @@ button {
     background 0.15s,
     transform 0.15s;
 }
-button:hover {
-  background: #c5e3c9;
-}
 button:active {
   transform: translateY(1px);
 }
@@ -90,20 +85,12 @@ button:active {
 }
 .site-header > a {
   font-size: 1.15rem;
-  color: var(--ink);
+  color: var(--cor-terra-tinta);
   white-space: nowrap;
 }
 .site-search input {
   min-height: 42px;
-  background: #fffdf6;
-}
-.site-search button {
-  background: var(--green);
-  color: #fff;
-  border-color: var(--green);
-}
-.site-search button:hover {
-  background: #2a4430;
+  background: var(--cor-papel-campo);
 }
 .map .pin {
   transition:
@@ -131,17 +118,6 @@ button:active {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  text-decoration: none;
-  color: var(--place-color, var(--green));
-  background: #ffffffaa;
-  border: 1.5px solid var(--place-color, var(--green));
-  border-radius: 999px;
-}
-.back-link:hover {
-  background: #fff;
 }
 .garden-note {
   transition:
@@ -170,7 +146,7 @@ button:active {
   font: 700 0.72rem monospace;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #4a6648;
+  color: var(--cor-folha-musgo);
 }
 .site-side a {
   min-height: 38px;
@@ -197,7 +173,7 @@ button:active {
   content: '●';
   margin-left: auto;
   font-size: 0.6rem;
-  color: var(--place-color, #4a6648);
+  color: var(--place-color, var(--cor-folha-musgo));
 }
 .site-bottom {
   display: grid;
@@ -215,7 +191,7 @@ button:active {
   justify-content: center;
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--cor-terra-tinta);
   border-radius: 8px;
 }
 .site-bottom a span {

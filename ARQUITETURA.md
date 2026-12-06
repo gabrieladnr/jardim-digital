@@ -20,6 +20,7 @@ Separar as camadas é uma das práticas mais antigas da web. Para mudar a cor de
 
 ```
 index.html                 conteúdo de todos os lugares (um <section> por lugar)
+bastidores/guia-de-estilo.html   guia de estilo interno, fora do menu
 css/
   main.css                 índice: importa os outros arquivos na ordem certa
   base/                    tags HTML (títulos, links, tabelas) e fontes
@@ -62,6 +63,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | --- | --- |
 | `css/base/elementos.css` | Estilos das tags HTML (body, títulos, links, tabelas, botões) e das primeiras regras do mapa e das placas. |
 | `css/base/fontes-locais.css` | As letras ficam em assets/fontes/ em vez de virem do Google Fonts. |
+| `css/base/paleta.css` | A paleta de cores: papel, terra, folha, água e madeira, cada cor com versão de dia e de noite. |
 | `css/base/fontes.css` | Troque as variáveis --font-head, --font-body e --font-placa para mudar as letras do site inteiro. |
 
 ### `css/layout/`
@@ -117,6 +119,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | Arquivo | O que faz |
 | --- | --- |
 | `css/paginas/livro.css` | Usado só pelas páginas de biblioteca-da-matilde/ (geradas por scripts/gerar_biblioteca.py). |
+| `css/paginas/guia-de-estilo.css` | Arruma a página do guia de estilo interno (bastidores/guia-de-estilo.html). |
 
 ### `js/`
 
@@ -195,6 +198,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | Arquivo | O que faz |
 | --- | --- |
 | `js/paginas/teia.js` | Teia do Manuscrito: grafo de links navegável na página do livro 0. |
+| `js/paginas/guia-de-estilo.js` | Guia de estilo: desenha as amostras da paleta e ajusta a altura das duas janelas. |
 
 ## Como a página carrega
 
@@ -253,7 +257,15 @@ O bioma, o modo e as marcações de tarefas ficam no `localStorage`, uma pequena
 
 ### Pontos clicáveis do mapa
 
-Placas, espécies, a pena do Poleiro, a toca e a mangueira seguem um padrão só, em `css/componentes/pontos-clicaveis.css`: com o mouse por cima aparece um brilho suave, sem caixa; com o foco do teclado aparece um contorno bem visível. As placas ganham uma área de toque invisível (`::after`) para chegar aos 24 px que a WCAG 2.2 pede.
+Placas, espécies, a pena do Poleiro, a toca e a mangueira seguem um padrão só, em `css/componentes/pontos-clicaveis.css`: com o mouse por cima aparece um brilho suave, sem caixa; com o foco do teclado aparece um contorno bem visível. As placas ganham uma área de toque invisível (`::after`) para chegar aos 24 px que a WCAG 2.2 pede. A mangueira e as galinhas, que são desenhos finos ou pequenos, ganham um retângulo transparente dentro do próprio desenho (`assets/cenas/mapa.svg`), e o contorno de pedrinhas do Quintal deixa os cliques passarem (`pointer-events: none`).
+
+O teste `testes/navegador/test_pontos_do_mapa.py` confere, no computador e no celular, que cada ponto tem pelo menos 24 x 24 px, entra no Tab, mostra contorno no foco e recebe o toque no meio, sem outro desenho por cima.
+
+**Ajustes que dependem da arte nova** (anotados para quando chegarem as ilustrações do artista):
+- **Áreas de toque feitas à mão:** a da mangueira e as das galinhas têm a medida do desenho provisório. Ao trocar o desenho, refaça o retângulo transparente com a medida nova; o teste avisa se ficar pequeno ou coberto.
+- **Caminhos:** hoje são faixas de cor, sem destaque. Com a arte nova, dá para decidir se o caminho até um lugar acende quando o mouse ou o foco chega na placa.
+- **Placas:** a área invisível delas conta com placas de 17 a 20 px de altura. Se a arte mudar o tamanho das placas, confira de novo.
+- **Contorno do Quintal:** é só desenho; se a arte nova trouxer uma cerca ou muro, ele também deve deixar os cliques passarem.
 
 ### Fontes do próprio site
 
@@ -271,6 +283,8 @@ As letras do conjunto "web antiga" (Gelasio nos títulos, Atkinson Hyperlegible 
 ## Tarefas comuns
 
 **Mudar a cor de um canto:** `css/componentes/cores-dos-cantos.css`.
+
+**Mudar uma cor da interface** (fundo dos cartões, texto, links, botões): mude a variável em `css/base/paleta.css`, nas duas versões (dia e noite). Ela muda em todo o site de uma vez.
 
 **Acrescentar uma espécie:** copie uma linha em `js/dados/especies.js` e troque os valores. Confira o nome científico e a fonte antes.
 
@@ -397,9 +411,35 @@ O `css/temas/detalhes-do-mapa.css` cuida de três coisas:
 2. **Noite:** acende `.janela-noite` e `.estufa-brilho`. O mapa inteiro escurece à noite com `filter: brightness()`, por isso a cor da janela acesa já é um amarelo forte.
 3. **Movimento:** anima `.fumaca` e `.folha-balanca` com `@keyframes`, e os dois param com `prefers-reduced-motion`.
 
+## Paleta de cores
+
+As cores da interface ficam em `css/base/paleta.css`, como **variáveis do CSS** (nomes como `--cor-papel`, que guardam uma cor e são usados com `var(--cor-papel)`). São cinco famílias com nomes do sítio:
+
+| Família | Para quê | Exemplos |
+| --- | --- | --- |
+| Papel | fundos de cartões, menus, campos e da página | `--cor-papel`, `--cor-papel-palha`, `--cor-papel-campo` |
+| Terra | a tinta do texto e a moldura do mapa | `--cor-terra-tinta`, `--cor-terra` |
+| Folha | links, destaques e textos miúdos | `--cor-folha`, `--cor-folha-musgo` |
+| Água | o azul do Quintal e do Banho de Mangueira | `--cor-agua`, `--cor-agua-funda` |
+| Madeira | os botões | `--cor-madeira`, `--cor-madeira-veio` |
+
+Cada variável tem um valor de dia (em `:root`) e um de noite (em `:root[data-mode='night']`). Uma regra que usa `var(--cor-papel)` troca de cor sozinha quando o modo muda, sem precisar de uma regra noturna só para ela. Por isso algumas regras noturnas foram tiradas.
+
+Ficam fora da paleta, de propósito: as cores das ilustrações (paisagens, bichos, construções do mapa), que fazem parte do desenho e vão mudar com a arte do ilustrador, e as cores de cada canto (`cores-dos-cantos.css`), que já têm sistema próprio. O `testes/test_css.py` confere que toda cor da paleta tem as duas versões.
+
+## Guia de estilo interno
+
+`bastidores/guia-de-estilo.html` mostra as peças do Sítio de dia e de noite, lado a lado: paleta, cores dos cantos, letras, botões, placas do mapa, cartão de lugar e ficha de espécie. Serve para a Gabriela, para o Codex e para o artista das ilustrações conferirem o padrão.
+
+- **Fora do menu:** nenhum link do site leva até ela, e o `<meta name="robots" content="noindex">` pede aos buscadores para não listá-la.
+- **Peças de verdade:** a página carrega o mesmo `css/main.css` do site. Uma mudança no CSS aparece no guia na hora.
+- **Dois modos lado a lado:** a página principal tem duas janelas (`<iframe>`, uma página dentro da outra). Cada uma abre o próprio guia com `?modo=day` ou `?modo=night`. O script de tema do `<head>` lê esse `?modo=`, mostra só as peças e esconde o cabeçalho.
+- **Paleta sempre em dia:** as amostras não são escritas à mão. O `js/paginas/guia-de-estilo.js` lê as variáveis `--cor-…` direto das folhas de estilo, então uma cor nova na paleta aparece sozinha no guia.
+- **Peça nova:** ao criar uma peça que se repete no site, acrescente um exemplo dela no guia.
+
 ## Botões de madeira e a força das regras
 
-`css/componentes/botoes.css` dá o mesmo visual a todos os botões, aos seletores (`select`), aos links `.btn` e ao `.back-link`. As cores ficam em variáveis (`--botao-…`), trocadas no modo Noturno. O arquivo vem quase no fim do `main.css`, e o `livro.css` também o importa.
+`css/componentes/botoes.css` dá o mesmo visual a todos os botões, aos seletores (`select`), aos links `.btn` e ao `.back-link`. As cores vêm da família madeira da paleta (`--cor-madeira…`), que já troca no modo Noturno. O arquivo vem quase no fim do `main.css`, e o `livro.css` também o importa.
 
 Quando duas regras do CSS pegam o mesmo elemento, vale a mais **específica** (um id pesa mais que uma classe, que pesa mais que uma tag) e, se empatarem, a que vem depois. Antes, várias regras antigas pintavam botões com seletores fortes, e o `botoes.css` usava um truque (`:not(#_)`, que dá a força de um id sem pegar nenhum elemento a mais) para ganhar delas. Essas regras antigas foram tiradas, e o truque saiu junto. Agora, para mudar a cara de um botão, basta mudar o `botoes.css`.
 

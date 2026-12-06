@@ -136,11 +136,11 @@ Os nomes continuam visíveis: a navegação não depende apenas da cor. */
   --place-bg: #f1f3fa;
 }
 section.card {
-  background: var(--place-bg, #fff8e7);
+  background: var(--place-bg, var(--cor-papel));
   border-top: 5px solid var(--place-color, #7b895d);
 }
 section.card h2 {
-  color: var(--place-color, #382b22);
+  color: var(--place-color, var(--cor-terra-tinta));
 }
 .site-side a {
   border-left: 4px solid var(--place-color, #8a9970);
@@ -150,5 +150,5 @@ section.card h2 {
   font-weight: bold;
 }
 .site-side a:focus-visible {
-  outline: 2px solid #4a6648;
+  outline: 2px solid var(--cor-folha-musgo);
 }

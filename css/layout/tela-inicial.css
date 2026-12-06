@@ -60,15 +60,6 @@ body.in-place .map-dica {
   font-weight: 700;
   font-size: 0.85rem;
 }
-.ambiente-topo select {
-  min-height: 38px;
-  padding: 4px 8px;
-  border: 1px solid #9a896c;
-  border-radius: 6px;
-  background: #fffdf6;
-  color: #382b22;
-  font: inherit;
-}
 @media (max-width: 900px) {
   .ambiente-topo .rotulo {
     position: absolute;

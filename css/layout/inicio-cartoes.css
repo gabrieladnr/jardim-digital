@@ -12,7 +12,7 @@ header.hero {
   font-size: 1.15rem;
   max-width: 50ch;
   margin: 0.6em 0 0;
-  color: #4a3a2e;
+  color: var(--cor-terra);
 }
 .hero-cta {
   display: flex;
@@ -24,33 +24,6 @@ header.hero {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 46px;
-  padding: 10px 20px;
-  border: 2px solid var(--green);
-  border-radius: 999px;
-  background: #fffdf6;
-  color: var(--green);
-  font-weight: 800;
-  text-decoration: none;
-  box-shadow: 0 3px #36553b33;
-  transition:
-    transform 0.15s,
-    box-shadow 0.15s,
-    background 0.15s;
-}
-.btn:hover {
-  background: #eef5e6;
-  transform: translateY(-2px);
-  box-shadow: 0 5px #36553b33;
-  color: var(--green);
-}
-.btn.primary {
-  background: var(--green);
-  color: #fff;
-}
-.btn.primary:hover {
-  background: #2a4430;
-  color: #fff;
 }
 .hero-chip {
   display: inline-flex;
@@ -79,12 +52,12 @@ header.hero {
   flex-direction: column;
   gap: 4px;
   padding: 14px 16px;
-  background: #fffdf6;
+  background: var(--cor-papel-claro);
   border: 1px solid #d7e0c2;
   border-left: 6px solid var(--c);
   border-radius: 10px;
   text-decoration: none;
-  color: var(--ink);
+  color: var(--cor-terra-tinta);
   box-shadow: 0 2px #00000010;
   transition:
     transform 0.15s,
@@ -102,7 +75,7 @@ header.hero {
 .start-grid span {
   font-size: 0.92rem;
   line-height: 1.5;
-  color: #4a3a2e;
+  color: var(--cor-terra);
 }
 .start-more {
   margin-top: 18px;

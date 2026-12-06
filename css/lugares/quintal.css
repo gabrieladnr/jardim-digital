@@ -11,14 +11,6 @@
   transform: translateX(-50%);
   white-space: nowrap;
   z-index: 3;
-  padding: 6px 12px;
-  min-height: 36px;
-  border-radius: 999px;
-  background: #fffaf0e6;
-  color: #25607f;
-  border: 1.5px solid #337eaa;
-  font-weight: 800;
-  font-size: 0.88rem;
 }
 .comecar-jogo[hidden] {
   display: none;

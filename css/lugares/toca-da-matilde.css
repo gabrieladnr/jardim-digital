@@ -12,7 +12,7 @@
   width: 100%;
   max-width: 720px;
   height: auto;
-  border: 4px solid #5a3f2d;
+  border: 4px solid var(--cor-terra-moldura);
   border-radius: 10px;
   background: #4a3524;
   image-rendering: pixelated;

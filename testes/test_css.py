@@ -1,5 +1,8 @@
 """Testes do CSS: regras que valem para todos os arquivos de estilo.
 
+A paleta (css/base/paleta.css) tem as cinco famílias, cada cor com versão de dia
+e de noite, e todo var(--cor-…) usado no CSS existe nela.
+
 Sem !important e sem o truque :not(#_): quando duas regras brigam, a solução é
 tirar a regra antiga ou acertar a ordem, não aumentar a força de uma delas.
 As exceções legítimas (menos movimento, impressão) também são resolvidas sem
@@ -43,6 +46,24 @@ class TestesDoCss(unittest.TestCase):
                 fora = texto[:inicio]
                 fora = re.sub(r'@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}', '', fora)
                 self.assertIsNone(re.search(r'\banimation(-name)?\s*:(?!\s*none)', fora))
+
+    def test_cada_cor_da_paleta_tem_versao_de_dia_e_de_noite(self):
+        texto = sem_comentarios((RAIZ / 'css' / 'base' / 'paleta.css').read_text(encoding='utf-8'))
+        dia, noite = texto.split(":root[data-mode='night']")
+        nomes_dia = set(re.findall(r'(--cor-[\w-]+)\s*:', dia))
+        nomes_noite = set(re.findall(r'(--cor-[\w-]+)\s*:', noite))
+        self.assertTrue(nomes_dia)
+        self.assertEqual(nomes_dia, nomes_noite)
+        for familia in ('papel', 'terra', 'folha', 'agua', 'madeira'):
+            self.assertTrue(any(n.startswith(f'--cor-{familia}') for n in nomes_dia), familia)
+
+    def test_cores_usadas_existem_na_paleta(self):
+        texto = (RAIZ / 'css' / 'base' / 'paleta.css').read_text(encoding='utf-8')
+        existentes = set(re.findall(r'(--cor-[\w-]+)\s*:', texto))
+        for arquivo in self.arquivos():
+            usadas = set(re.findall(r'var\((--cor-(?:papel|terra|folha|agua|madeira)[\w-]*)\)', arquivo.read_text(encoding='utf-8')))
+            with self.subTest(arquivo=arquivo.relative_to(RAIZ).as_posix()):
+                self.assertEqual(usadas - existentes, set())
 
 
 if __name__ == '__main__':

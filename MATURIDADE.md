@@ -23,7 +23,7 @@ Avaliação de como o site está em oito áreas, com uma nota de 1 a 5 para cada
 | Peso e desempenho | 3 | 870 KB e primeira pintura em 0,55 s. São 9.086 elementos na página e ainda não há compressão. |
 | Segurança e privacidade | 3 | Sem rastreadores nem serviços de fora, e há verificação de segredos. Faltam a CSP e os cabeçalhos de segurança. |
 | Navegabilidade e UX | 3 | Cinco caminhos até cada lugar. O caminho pelo teclado é longo e há lugares "em breve". |
-| Padronização e design | 3 | Botões, pontos clicáveis e fontes seguem um padrão. São 389 cores escritas à mão. |
+| Padronização e design | 3 | Botões, pontos clicáveis e fontes seguem um padrão. A interface usa uma paleta em variáveis, com versão de dia e de noite; as cores escritas à mão ficaram nas ilustrações. Há um guia de estilo interno. |
 | Infraestrutura e publicação | 2 | Repositório privado e publicação suspensa. Hospedagem e domínio ainda não foram escolhidos. |
 | Qualidade dos testes | 2 | Há verificações de estrutura e de acessibilidade. Nada testa o comportamento do código nem os dados. |
 
@@ -38,11 +38,11 @@ Medidas de 05/12/2026, na branch do pull request #86, com o site servido localme
 | Primeira pintura, 3G lento e processador 4× mais lento | 1,9 s | até 1,8 s |
 | Elementos na página | 9.086 (6.981 retângulos de SVG) | até 2.000 |
 | Maior arquivo | `mapa.svg`, 254 KB (31 KB comprimido) | — |
-| Cores escritas à mão no CSS | 389 (51 variáveis) | a maioria em variáveis |
+| Cores escritas à mão no CSS | 341 diferentes, quase todas das ilustrações (eram 389); paleta com 19 cores, cada uma de dia e de noite | interface toda na paleta |
 | `!important` no CSS | 0 (eram 6 em 05/12) | 0 |
 | Maior arquivo de JavaScript (sem contar os dados) | `banho-de-mangueira.js`, 617 linhas (eram 1.491 em 05/12) | até 600 linhas |
 | `<h1>` na página | 0 | 1 |
-| Situações no teste de acessibilidade | 21, sem problemas críticos ou sérios | sem problemas moderados também |
+| Situações no teste de acessibilidade | 23, sem problemas críticos ou sérios | sem problemas moderados também |
 
 ## Pendências por área
 
@@ -93,9 +93,9 @@ Medidas de 05/12/2026, na branch do pull request #86, com o site servido localme
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
-| Juntar as cores do site numa paleta em variáveis | #101 | P2 |
+| ~~Juntar as cores do site numa paleta em variáveis~~ (feito) | #101 | P2 |
 | ~~Tirar os remendos de especificidade do CSS~~ (feito) | #110 | P3 |
-| Criar um guia de estilo interno | #95 | P3 |
+| ~~Criar um guia de estilo interno~~ (feito) | #95 | P3 |
 | Ilustrações definitivas, feitas por um artista | #16 (item da entrega JD-15) | P4 |
 
 ### Boas práticas de programação
