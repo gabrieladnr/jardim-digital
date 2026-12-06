@@ -1,0 +1,56 @@
+# Issues citadas no pull request.
+# Quando um pull request diz "Closes #12", o GitHub fecha a issue #12 assim que ele
+# entra no main. Se o número estiver trocado, fecha a issue errada (aconteceu em 05/12).
+# Este workflow lê o texto do pull request, procura cada "Closes/Fixes/Resolves #número"
+# e deixa um comentário com o título de cada issue citada, para conferir antes de juntar.
+# Ele avisa também quando a issue não existe, já está fechada ou é outro pull request.
+# Não bloqueia nada: só mostra.
+name: Issues citadas
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: write
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request;
+            const texto = `${pr.title}\n${pr.body || ''}`;
+            // As palavras que o GitHub entende para fechar uma issue, seguidas de #número.
+            const padrao = /\b(close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+#(\d+)/gi;
+            const numeros = [...new Set([...texto.matchAll(padrao)].map((m) => Number(m[2])))];
+            const linhas = [];
+            for (const numero of numeros) {
+              try {
+                const { data: issue } = await github.rest.issues.get({ owner, repo, issue_number: numero });
+                let aviso = '';
+                if (issue.pull_request) aviso = ' ⚠️ é um pull request, não uma issue';
+                else if (issue.state === 'closed') aviso = ' ⚠️ já está fechada';
+                linhas.push(`- #${numero} · **${issue.title}**${aviso}`);
+              } catch (erro) {
+                linhas.push(`- #${numero} · ⚠️ não encontrei esta issue`);
+              }
+            }
+            const marca = '<!-- issues-citadas -->';
+            const corpo = numeros.length
+              ? `${marca}\n### Issues que este pull request vai fechar\n\n${linhas.join('\n')}\n\n` +
+                'Confira se cada título corresponde ao que o pull request resolve. ' +
+                'Se o número estiver errado, corrija o texto do pull request antes de juntar.'
+              : `${marca}\n### Issues que este pull request vai fechar\n\n` +
+                'Nenhuma. Se ele resolve uma issue, acrescente `Closes #número` ao texto.';
+            await core.summary.addRaw(corpo).write();
+            const comentarios = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number });
+            const antigo = comentarios.find((c) => c.body.includes(marca));
+            if (antigo) await github.rest.issues.updateComment({ owner, repo, comment_id: antigo.id, body: corpo });
+            else await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body: corpo });

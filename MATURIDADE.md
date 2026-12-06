@@ -105,7 +105,7 @@ Medidas de 05/12/2026, na branch do pull request #86, com o site servido localme
 | Dividir o jogo Banho de Mangueira em módulos | #37 | P3 |
 | Dividir o `especies.js` em módulos | #98 | P3 |
 | Gerar as fichas de espécies a partir do Obsidian | #68 | P3 |
-| Conferir as issues citadas nos pull requests | #92 | P3 |
+| ~~Conferir as issues citadas nos pull requests~~ (feito) | #92 | P3 |
 
 ### Qualidade dos testes
 

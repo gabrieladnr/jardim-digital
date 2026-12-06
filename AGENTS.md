@@ -73,7 +73,7 @@ O `MATURIDADE.md` guarda a avaliação de maturidade do site: uma nota de 1 a 5 
 ## Issues
 - Todo título de issue começa com a área entre colchetes e tem o rótulo correspondente: `[Infra]`, `[Desempenho]`, `[Segurança]`, `[Navegação]`, `[Acessibilidade]`, `[Design]`, `[Código]`, `[Testes]` (as oito áreas do `MATURIDADE.md`) ou `[Conteúdo]` (textos, espécies, novidades do mapa, divulgação). Rótulos: `área: infra`, `área: testes` etc.
 - No Obsidian, a área fica na propriedade `area_maturidade` da nota. A propriedade `area` das notas é outra classificação, da Gabriela: não a altere. O `sincronizar_backlog.py --criar` usa `area_maturidade` para o prefixo e o rótulo.
-- Ao citar uma issue com `Closes #número`, confira o título dela antes de abrir o pull request.
+- Ao citar uma issue com `Closes #número`, confira o título dela antes de abrir o pull request. O workflow `issues-citadas.yml` comenta no pull request o título de cada issue citada.
 
 ## Branches, commits e pull requests
 - Nunca trabalhe direto no `main`. Use uma branch por tarefa, nomeada por tipo: `conteudo/…`, `visual/…`, `acess/…`, `codigo/…`, `docs/…`, `conserto/…`.
