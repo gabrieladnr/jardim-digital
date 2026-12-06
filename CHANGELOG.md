@@ -4,31 +4,6 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
-### Corrigido
-- As cenas (toca, Casinha, Mural…) não ficam mais presas numa versão antiga no cache do navegador depois de uma atualização.
-
-### Mudado
-- Todos os botões do site têm o mesmo jeito de placa de madeira clara, pequena e discreta. Isso vale também para os seletores de bioma e de modo, o "Voltar ao mapa" e os botões das páginas da Biblioteca. Ao apertar, o botão afunda. Um botão ligado fica afundado e mais escuro. O foco do teclado e o contraste são os mesmos em todo o site, de dia e à noite.
-- As placas do mapa voltaram para a letra do texto. O Silkscreen continua nas etiquetas pequenas.
-- A Estufa foi um pouco para a esquerda e mostra o Orquidário pelo vidro: duas prateleirinhas de orquídeas floridas e uma orquídea pendurada.
-- No Café, a mesa ganhou pés, veios e bordas, e os bancos ganharam ripas, almofadas e pés.
-- As borboletas da Estufa ficaram um pouco menores e voam pela Estufa. O voo para quando o ponteiro ou o foco chega nelas, e com "reduzir movimento".
-- Saiu a caixa de correio perto da Casinha, porque o Fale comigo já tem uma.
-- Mapa com mais detalhes nas construções:
-  - **Casinha:** telhas, tábuas, caixilhos e cortinas, porta com maçaneta, tapete e vasos.
-  - **Estufa:** janela de ventilação, vaso pendurado, brilhos no vidro, mureta e regador.
-  - **Horta:** plaquinhas, pedrinhas, regador e enxada.
-  - **Pomar:** escada, balaio e frutas caídas.
-  - **Lojinha:** telhas, vitrine com potes, panos, placa e cesto.
-- Cores do bioma: o telhado, a terra e as folhas da Horta e as folhas e frutas do Pomar mudam com o bioma. No Pomar, as frutas são umbu na Caatinga, pequi no Cerrado e uvaia na Mata Atlântica.
-- À noite, as janelas da Casinha e da Lojinha acendem e a Estufa brilha de leve.
-- Pequenos movimentos: a fumaça sobe da chaminé e as folhas da Horta balançam. Os dois param quando o "reduzir movimento" está ligado.
-- Mapa principal mais limpo: as orquídeas e as sementes saíram do mapa. As orquídeas ficam no Orquidário, e as duas sementes do bioma ficam na frente do armário do Banco de Sementes, dentro da Estufa, onde abrem a ficha. As duas continuam no jogo e na lista do Guia.
-- As pistas dos bichos (fezes) no mapa ficaram menores, com a mesma área de toque.
-- O Quintal da Matilde ganhou um contorno de pedrinhas.
-- Mapa: as árvores floríferas e frutíferas de cada bioma ficaram quase duas vezes maiores, no porte das árvores da mata do Quintal. O tamanho acompanha a largura do mapa, também no celular.
-- Mapa: a Estufa ficou cerca de 25% menor e a Oficina cerca de 35% maior, para as duas construções ficarem proporcionais. O Banco de Sementes continua dentro da Estufa. As duas sementes clicáveis que ficavam soltas na frente da Oficina foram para o lado esquerdo de cima da Estufa.
-
 ### Adicionado
 - Jardim Seco com floríferas e suculentas: duas por bioma, ao lado dos cactos, em pixel art e com ficha.
   - **Caatinga:** macambira-de-flecha e breu (*Euphorbia phosphorea*).
@@ -59,6 +34,26 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - `.editorconfig`, `.gitattributes` e `.prettierrc.json` para manter o estilo do código.
 
 ### Mudado
+- Todos os botões do site têm o mesmo jeito de placa de madeira clara, pequena e discreta. Isso vale também para os seletores de bioma e de modo, o "Voltar ao mapa" e os botões das páginas da Biblioteca. Ao apertar, o botão afunda. Um botão ligado fica afundado e mais escuro. O foco do teclado e o contraste são os mesmos em todo o site, de dia e à noite.
+- As placas do mapa voltaram para a letra do texto. O Silkscreen continua nas etiquetas pequenas.
+- A Estufa foi um pouco para a esquerda e mostra o Orquidário pelo vidro: duas prateleirinhas de orquídeas floridas e uma orquídea pendurada.
+- No Café, a mesa ganhou pés, veios e bordas, e os bancos ganharam ripas, almofadas e pés.
+- As borboletas da Estufa ficaram um pouco menores e voam pela Estufa. O voo para quando o ponteiro ou o foco chega nelas, e com "reduzir movimento".
+- Saiu a caixa de correio perto da Casinha, porque o Fale comigo já tem uma.
+- Mapa com mais detalhes nas construções:
+  - **Casinha:** telhas, tábuas, caixilhos e cortinas, porta com maçaneta, tapete e vasos.
+  - **Estufa:** janela de ventilação, vaso pendurado, brilhos no vidro, mureta e regador.
+  - **Horta:** plaquinhas, pedrinhas, regador e enxada.
+  - **Pomar:** escada, balaio e frutas caídas.
+  - **Lojinha:** telhas, vitrine com potes, panos, placa e cesto.
+- Cores do bioma: o telhado, a terra e as folhas da Horta e as folhas e frutas do Pomar mudam com o bioma. No Pomar, as frutas são umbu na Caatinga, pequi no Cerrado e uvaia na Mata Atlântica.
+- À noite, as janelas da Casinha e da Lojinha acendem e a Estufa brilha de leve.
+- Pequenos movimentos: a fumaça sobe da chaminé e as folhas da Horta balançam. Os dois param quando o "reduzir movimento" está ligado.
+- Mapa principal mais limpo: as orquídeas e as sementes saíram do mapa. As orquídeas ficam no Orquidário, e as duas sementes do bioma ficam na frente do armário do Banco de Sementes, dentro da Estufa, onde abrem a ficha. As duas continuam no jogo e na lista do Guia.
+- As pistas dos bichos (fezes) no mapa ficaram menores, com a mesma área de toque.
+- O Quintal da Matilde ganhou um contorno de pedrinhas.
+- Mapa: as árvores floríferas e frutíferas de cada bioma ficaram quase duas vezes maiores, no porte das árvores da mata do Quintal. O tamanho acompanha a largura do mapa, também no celular.
+- Mapa: a Estufa ficou cerca de 25% menor e a Oficina cerca de 35% maior, para as duas construções ficarem proporcionais. O Banco de Sementes continua dentro da Estufa. As duas sementes clicáveis que ficavam soltas na frente da Oficina foram para o lado esquerdo de cima da Estufa.
 - O Ateliê de Código e Cactos virou o Jardim Seco (`#jardim-seco`): um canteiro com os cactos de cada bioma. As ferramentas gratuitas mudaram para a Oficina (`#oficina`), um galpão de madeira novo perto da Estufa. Os links antigos continuam funcionando: `#atelie` leva à Oficina, e `#cactos` leva ao Jardim Seco.
 - Fontes novas, no conjunto "web antiga": Gelasio nos títulos, Atkinson Hyperlegible no texto e Silkscreen, uma letra de pixel, nas placas do mapa e nas etiquetas. Elas substituem a Fraunces, a Nunito e a DM Mono e continuam guardadas no próprio site.
 - A mata do Quintal, as árvores soltas, as moitas e o lago do mapa mudam com o bioma. Na Caatinga, as copas ficam cinza-esverdeadas, o lago vira um açude de água barrenta com lama rachada, e aparecem mandacarus, xique-xiques e macambiras. No Cerrado, as copas ficam cor de oliva, e o lago vira uma vereda com buritis, cupinzeiros e capim. A Mata Atlântica continua com a floresta densa e o lago com plantas aquáticas.
@@ -76,6 +71,9 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - O site agora precisa ser aberto por um servidor local (veja o README).
 - Código formatado com o Prettier e comentado para estudo; novo guia `ARQUITETURA.md`.
 - `scripts/verificar_site.py` passou a conferir também as cenas SVG e os arquivos pedidos pelo HTML e pelo CSS.
+
+### Corrigido
+- As cenas (toca, Casinha, Mural…) não ficam mais presas numa versão antiga no cache do navegador depois de uma atualização.
 
 ### Removido
 - Arquivos da publicação no GitHub Pages preparados antes (fluxo `publicar-pages.yml`, `verificar_pages.py`, cópia antiga em `docs/` e `CONFIGURACAO-GITHUB.md`). A publicação está suspensa e a história continua no Git.

@@ -133,11 +133,6 @@
   color: #f7f0df;
   border-color: #71876f;
 }
-:root[data-mode='night'] #toggle-menu {
-  background: #34483d;
-  color: #f7f0df;
-  border-color: #71876f;
-}
 :root[data-mode='night'] input::placeholder {
   color: #d2ddcb;
   opacity: 1;
