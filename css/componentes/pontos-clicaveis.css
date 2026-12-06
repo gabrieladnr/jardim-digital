@@ -9,7 +9,10 @@
        quem navega com Tab precisa saber exatamente onde está.
    As placas têm só 17 a 20 px de altura. A WCAG 2.2 pede alvos de pelo
    menos 24 px, então cada placa ganha uma área de toque invisível maior
-   (::after), sem mudar o desenho.
+   (::after), sem mudar o desenho. As galinhas do mapa fazem o mesmo com um
+   retângulo transparente dentro do desenho (assets/cenas/mapa.svg).
+   O teste testes/navegador/test_pontos_do_mapa.py confere tamanho, teclado
+   e toque de todos os pontos, no computador e no celular.
    Este arquivo vem depois dos outros estilos do mapa para valer sobre eles.
    ======================================================================== */
 
@@ -47,6 +50,12 @@
   outline: 2px solid var(--contorno-foco);
   outline-offset: 2px;
   filter: var(--brilho-hover);
+}
+
+/* O contorno de pedrinhas do Quintal é só desenho: os cliques passam por ele e
+   chegam à mangueira, que fica por baixo. */
+#matilde-yard-border {
+  pointer-events: none;
 }
 
 /* Área de toque de pelo menos 24 px nas placas (invisível) */

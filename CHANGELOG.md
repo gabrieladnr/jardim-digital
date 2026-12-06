@@ -73,6 +73,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - `scripts/verificar_site.py` passou a conferir também as cenas SVG e os arquivos pedidos pelo HTML e pelo CSS.
 
 ### Corrigido
+- A mangueira do mapa respondia ao clique só em cima da linha fina do desenho, e o contorno de pedrinhas do Quintal, por cima dela, roubava parte dos cliques. Agora toda a área da mangueira funciona.
+- As galinhas do mapa ganharam uma área de toque maior, de pelo menos 24 px, como pede a WCAG 2.2.
 - No modo Noturno, passar o mouse sobre uma planta ou um bicho do mapa (e sobre os cogumelos da toca) mostrava um quadrado verde atrás do desenho. Agora o realce é o mesmo de dia, só o brilho.
 - As sementes do Banco de Sementes voltaram a brilhar quando o mouse ou o foco do teclado chega nelas. Por um seletor solto no CSS, elas saíam voando no caminho de uma borboleta.
 - As cenas (toca, Casinha, Mural…) não ficam mais presas numa versão antiga no cache do navegador depois de uma atualização.
