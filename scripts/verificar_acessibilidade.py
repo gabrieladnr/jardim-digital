@@ -51,6 +51,9 @@ SITUACOES = [
     ('mata', 'night', 'biblioteca-da-matilde/livro-0-manuscrito-da-matilde.html'),
     ('mata', 'day', 'biblioteca-da-matilde/vocabulario/index.html'),
     ('mata', 'night', 'biblioteca-da-matilde/vocabulario/web.html'),
+    # Guia de estilo interno, num modo de cada vez (a página principal só junta as duas janelas).
+    ('mata', 'day', 'bastidores/guia-de-estilo.html?modo=day'),
+    ('mata', 'night', 'bastidores/guia-de-estilo.html?modo=night'),
 ]
 
 
@@ -81,7 +84,7 @@ def testar(endereco_base):
                 f"localStorage.setItem('sitio-bioma','{bioma}');localStorage.setItem('sitio-modo','{modo}')"
             )
             pagina = contexto.new_page()
-            if lugar.endswith('.html'):
+            if '.html' in lugar:
                 pagina.goto(endereco_base + lugar)
             else:
                 pagina.goto(endereco_base + (f'#{lugar}' if lugar else ''))

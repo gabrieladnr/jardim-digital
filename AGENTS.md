@@ -55,6 +55,7 @@ Depois abra http://localhost:8000.
 - Animações respeitam `prefers-reduced-motion`: as novas ficam dentro de `@media (prefers-reduced-motion: no-preference)`. O som começa desligado.
 - Sem `!important` e sem truques de especificidade no CSS (`testes/test_css.py`). Se duas regras brigam, tire a antiga ou mude a ordem. A cara dos botões fica só no `css/componentes/botoes.css`.
 - Cores da interface vêm da paleta (`css/base/paleta.css`, `var(--cor-…)`), com versão de dia e de noite. Cor nova escrita à mão só nas ilustrações.
+- Peça nova que se repete (botão, placa, cartão) ganha um exemplo no guia de estilo interno, `bastidores/guia-de-estilo.html`, que fica fora do menu.
 - Um único `<h1>`, sem pular níveis de título. Use `lang="pt-BR"`.
 
 ## Verificações antes de abrir um pull request

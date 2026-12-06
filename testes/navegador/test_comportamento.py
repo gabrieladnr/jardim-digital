@@ -15,6 +15,7 @@ Rode na pasta do repositório:
     python -m unittest discover -s testes/navegador -v
 """
 import contextlib
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -170,3 +171,24 @@ class TestesDasPreferencias(SiteNoNavegador):
                 )
                 self.assertEqual(visiveis, [])
                 self.pagina.emulate_media(media='screen')
+
+
+class TestesDoGuiaDeEstilo(SiteNoNavegador):
+    def test_guia_mostra_a_paleta_nos_dois_modos(self):
+        for modo in ('day', 'night'):
+            with self.subTest(modo=modo):
+                self.pagina.goto(self.base + f'bastidores/guia-de-estilo.html?modo={modo}')
+                self.pagina.wait_for_selector('.guia-amostra')
+                self.assertEqual(self.html('mode'), modo)
+                amostras = self.pagina.locator('.guia-amostra').count()
+                with open('css/base/paleta.css', encoding='utf-8') as arquivo:
+                    # Cada cor aparece duas vezes na paleta: uma de dia e uma de noite.
+                    na_paleta = len(re.findall(r'^  --cor-', arquivo.read(), re.M)) // 2
+                self.assertEqual(amostras, na_paleta)
+
+    def test_guia_fica_fora_do_menu_e_dos_buscadores(self):
+        self.pagina.goto(self.base + 'bastidores/guia-de-estilo.html')
+        self.assertIn('noindex', self.pagina.get_attribute('meta[name="robots"]', 'content'))
+        self.assertEqual(self.pagina.locator('iframe').count(), 2)
+        self.abrir()
+        self.assertEqual(self.pagina.locator('a[href*="guia-de-estilo"]').count(), 0)
