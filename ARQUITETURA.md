@@ -20,6 +20,7 @@ Separar as camadas é uma das práticas mais antigas da web. Para mudar a cor de
 
 ```
 index.html                 conteúdo de todos os lugares (um <section> por lugar)
+bastidores/guia-de-estilo.html   guia de estilo interno, fora do menu
 css/
   main.css                 índice: importa os outros arquivos na ordem certa
   base/                    tags HTML (títulos, links, tabelas) e fontes
@@ -118,6 +119,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | Arquivo | O que faz |
 | --- | --- |
 | `css/paginas/livro.css` | Usado só pelas páginas de biblioteca-da-matilde/ (geradas por scripts/gerar_biblioteca.py). |
+| `css/paginas/guia-de-estilo.css` | Arruma a página do guia de estilo interno (bastidores/guia-de-estilo.html). |
 
 ### `js/`
 
@@ -196,6 +198,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | Arquivo | O que faz |
 | --- | --- |
 | `js/paginas/teia.js` | Teia do Manuscrito: grafo de links navegável na página do livro 0. |
+| `js/paginas/guia-de-estilo.js` | Guia de estilo: desenha as amostras da paleta e ajusta a altura das duas janelas. |
 
 ## Como a página carrega
 
@@ -415,6 +418,16 @@ As cores da interface ficam em `css/base/paleta.css`, como **variáveis do CSS**
 Cada variável tem um valor de dia (em `:root`) e um de noite (em `:root[data-mode='night']`). Uma regra que usa `var(--cor-papel)` troca de cor sozinha quando o modo muda, sem precisar de uma regra noturna só para ela. Por isso algumas regras noturnas foram tiradas.
 
 Ficam fora da paleta, de propósito: as cores das ilustrações (paisagens, bichos, construções do mapa), que fazem parte do desenho e vão mudar com a arte do ilustrador, e as cores de cada canto (`cores-dos-cantos.css`), que já têm sistema próprio. O `testes/test_css.py` confere que toda cor da paleta tem as duas versões.
+
+## Guia de estilo interno
+
+`bastidores/guia-de-estilo.html` mostra as peças do Sítio de dia e de noite, lado a lado: paleta, cores dos cantos, letras, botões, placas do mapa, cartão de lugar e ficha de espécie. Serve para a Gabriela, para o Codex e para o artista das ilustrações conferirem o padrão.
+
+- **Fora do menu:** nenhum link do site leva até ela, e o `<meta name="robots" content="noindex">` pede aos buscadores para não listá-la.
+- **Peças de verdade:** a página carrega o mesmo `css/main.css` do site. Uma mudança no CSS aparece no guia na hora.
+- **Dois modos lado a lado:** a página principal tem duas janelas (`<iframe>`, uma página dentro da outra). Cada uma abre o próprio guia com `?modo=day` ou `?modo=night`. O script de tema do `<head>` lê esse `?modo=`, mostra só as peças e esconde o cabeçalho.
+- **Paleta sempre em dia:** as amostras não são escritas à mão. O `js/paginas/guia-de-estilo.js` lê as variáveis `--cor-…` direto das folhas de estilo, então uma cor nova na paleta aparece sozinha no guia.
+- **Peça nova:** ao criar uma peça que se repete no site, acrescente um exemplo dela no guia.
 
 ## Botões de madeira e a força das regras
 

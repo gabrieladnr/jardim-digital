@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- GUIA DE ESTILO INTERNO: mostra as peças do Sítio (cores, letras, botões, placas, cartões e fichas)
+     de dia e de noite. Fica fora do menu e pede aos buscadores para não ser listada.
+     Usa o mesmo CSS do site (css/main.css), então cada peça aqui é a peça de verdade.
+     Com ?modo=day ou ?modo=night a página abre num modo só, sem cabeçalho: é assim que
+     ela aparece dentro das duas janelas lado a lado. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<!-- TEMA: aplica bioma e modo antes da pintura, como no index.html. O ?modo= da janela vale sobre a escolha guardada. -->
+<script>
+(function(){
+ var r=document.documentElement,pref='system',bioma='mata',q=new URLSearchParams(location.search).get('modo');
+ try{pref=localStorage.getItem('sitio-modo')||'system';bioma=localStorage.getItem('sitio-bioma')||'mata'}catch(e){}
+ if(q==='day'||q==='night'){pref=q;r.dataset.embutido='sim'}
+ if(pref!=='day'&&pref!=='night')pref='system';
+ if(['caatinga','cerrado','mata'].indexOf(bioma)<0)bioma='mata';
+ var escuro=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+ r.dataset.modePref=pref;
+ r.dataset.mode=pref==='system'?(escuro?'night':'day'):pref;
+ r.dataset.biome=bioma;
+})();
+</script>
+<title>Guia de estilo · Bastidores · Sítio da Gabriela</title>
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/paginas/guia-de-estilo.css">
+</head>
+<body class="guia-estilo">
+<a class="skip" href="#conteudo">Pular para o guia</a>
+<main id="conteudo" tabindex="-1">
+
+<header class="guia-topo">
+<p class="guia-voltar"><a class="back-link" href="../index.html">← Voltar ao mapa</a></p>
+<h1>Guia de estilo do Sítio</h1>
+<p>Página interna, fora do menu. Mostra as peças do site como elas são de verdade: estas peças usam o mesmo CSS do Sítio. Abaixo, o guia aparece duas vezes, de dia e de noite. Para mudar uma cor, mude a variável em <code>css/base/paleta.css</code>.</p>
+<p>Abrir num modo só: <a href="?modo=day">dia</a> · <a href="?modo=night">noite</a></p>
+</header>
+
+<div class="guia-janelas">
+<iframe title="Guia de estilo de dia" src="guia-de-estilo.html?modo=day" loading="lazy"></iframe>
+<iframe title="Guia de estilo de noite" src="guia-de-estilo.html?modo=night" loading="lazy"></iframe>
+</div>
+
+<div class="guia-pecas">
+<h1 class="guia-modo">Guia de estilo · modo <span id="guia-modo-nome">dia</span></h1>
+
+<section aria-labelledby="t-paleta">
+<h2 id="t-paleta">Paleta</h2>
+<p>As cores da interface, em cinco famílias. Cada amostra mostra o nome da variável e a cor neste modo.</p>
+<div id="guia-paleta" class="guia-paleta"></div>
+</section>
+
+<section aria-labelledby="t-cantos">
+<h2 id="t-cantos">Cores dos cantos</h2>
+<p>Cada canto do mapa tem sua cor (<code>css/layout/cantos-trilha-menu.css</code>).</p>
+<p class="legenda-mapa"><b>Cantos do Sítio:</b> <span data-area="casa">Casa</span> <span data-area="canteiros">Canteiros</span> <span data-area="colheitas">Colheitas</span> <span data-area="arlivre">Ao ar livre</span> <span data-area="cafezinho">Cafezinho</span> <span class="legenda-em-breve">placa tracejada = em breve</span></p>
+</section>
+
+<section aria-labelledby="t-letras">
+<h2 id="t-letras">Letras</h2>
+<p class="guia-letra" style="font-family: var(--font-head)">Gelasio, nos títulos: Sítio da Gabriela</p>
+<p class="guia-letra" style="font-family: var(--font-body)">Atkinson Hyperlegible, no texto: um jardim digital com links em vez de feed.</p>
+<p class="guia-letra" style="font-family: var(--font-placa)">Silkscreen, nas etiquetas curtas</p>
+<p>Texto com <a href="#t-letras">um link</a> e <small>um texto miúdo</small>.</p>
+</section>
+
+<section aria-labelledby="t-botoes">
+<h2 id="t-botoes">Botões de madeira</h2>
+<p>Todos os botões, seletores e o "Voltar ao mapa" (<code>css/componentes/botoes.css</code>).</p>
+<div class="guia-linha">
+<button type="button">Botão</button>
+<button type="button" aria-pressed="true">Botão ligado</button>
+<a class="back-link" href="#t-botoes">← Voltar ao mapa</a>
+<label>Bioma <select><option>Mata Atlântica</option><option>Cerrado</option><option>Caatinga</option></select></label>
+</div>
+<div class="guia-linha estufa-portas">
+<a class="btn porta" href="#t-botoes"><b>🌱 Porta</b><span>link com jeito de botão</span></a>
+</div>
+</section>
+
+<section aria-labelledby="t-placas">
+<h2 id="t-placas">Placas do mapa</h2>
+<p>As placas ficam sobre o desenho do mapa. A tracejada é de um lugar que abre em breve.</p>
+<div class="map guia-mapa">
+<a class="pin" data-area="casa" href="#t-placas" style="left: 22%; top: 50%">Casinha</a>
+<a class="pin" data-area="canteiros" href="#t-placas" aria-current="page" style="left: 50%; top: 50%">Estufa (atual)</a>
+<a class="pin em-breve" data-area="cafezinho" href="#t-placas" style="left: 78%; top: 50%">Galinheiro</a>
+</div>
+</section>
+
+<section aria-labelledby="t-cartao">
+<h2 id="t-cartao">Cartão de lugar</h2>
+<div class="card" data-area="canteiros">
+<h3>Nome do lugar</h3>
+<p class="place-subtitle">O que há neste lugar, em uma frase simples.</p>
+<p>Texto do lugar, com <a href="#t-cartao">um link</a>.</p>
+</div>
+</section>
+
+<section aria-labelledby="t-ficha">
+<h2 id="t-ficha">Ficha de espécie</h2>
+<p>A ficha que abre ao tocar numa planta ou num bicho do mapa (exemplo com textos de mentira).</p>
+<div id="ficha-especie" class="guia-ficha">
+<p><small>Planta do bioma</small></p>
+<h3>Nome popular</h3>
+<p><i>Nome científico</i></p>
+<p>Uma curiosidade curta sobre a espécie.</p>
+<p class="ficha-aviso">Aviso de conservação, quando a espécie está ameaçada.</p>
+<p><a href="#t-ficha">Consultar fonte</a></p>
+</div>
+</section>
+</div>
+</main>
+<script type="module" src="../js/paginas/guia-de-estilo.js"></script>
+</body>
+</html>
