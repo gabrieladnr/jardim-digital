@@ -56,7 +56,7 @@ Depois abra http://localhost:8000.
 - Um único `<h1>`, sem pular níveis de título. Use `lang="pt-BR"`.
 
 ## Verificações antes de abrir um pull request
-1. `python scripts/verificar_site.py` termina sem problemas (ids repetidos, links internos sem destino, arquivos que faltam, segredos).
+1. `python scripts/verificar_site.py` termina sem problemas (ids repetidos, links internos sem destino, arquivos que faltam, segredos e documentação). Todo arquivo novo de `css/` ou `js/` entra no "Mapa dos arquivos" do `ARQUITETURA.md`, e todo arquivo começa com um comentário de cabeçalho (`scripts/verificar_documentacao.py`).
 2. A página abre, pelo servidor local, sem erros no console.
 3. O site foi conferido nos três biomas, nos dois modos e em telas de 360 px, 768 px e 1280 px.
 4. Navegação por teclado no mapa, no menu e no jogo.

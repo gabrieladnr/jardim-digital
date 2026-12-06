@@ -113,6 +113,10 @@ def verificar():
         if not (RAIZ / pagina.split('#')[0]).exists():
             problemas.append(f'Link para página que não existe: {pagina}')
     problemas += verificar_biblioteca(set(leitor.ids))
+    # Documentação: cada arquivo citado no ARQUITETURA.md e com comentário de cabeçalho.
+    import verificar_documentacao
+
+    problemas += verificar_documentacao.conferir()
     if problemas:
         print(f'{len(problemas)} problema(s):')
         for p in problemas:

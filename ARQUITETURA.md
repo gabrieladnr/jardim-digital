@@ -46,6 +46,145 @@ scripts/                   ferramentas de manutenção (verificação do site, c
 
 As pastas de CSS e de JS seguem os mesmos nomes (`layout`, `lugares`). O visual da Toca está em `css/lugares/toca-da-matilde.css` e o comportamento, em `js/lugares/toca.js`.
 
+## Mapa dos arquivos
+
+Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `scripts/verificar_documentacao.py` (rodado também pelo `verificar_site.py`) falha se um arquivo novo não for citado nesta seção: ao criar um arquivo, acrescente a linha dele.
+
+### `css/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `css/main.css` | Índice do CSS: importa os outros arquivos na ordem da cascata. |
+
+### `css/base/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `css/base/elementos.css` | Estilos das tags HTML (body, títulos, links, tabelas, botões) e das primeiras regras do mapa e das placas. |
+| `css/base/fontes-locais.css` | As letras ficam em assets/fontes/ em vez de virem do Google Fonts. |
+| `css/base/fontes.css` | Troque as variáveis --font-head, --font-body e --font-placa para mudar as letras do site inteiro. |
+
+### `css/layout/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `css/layout/cantos-trilha-menu.css` | Cor de cada canto nas páginas, trilha "Canto › Lugar", grupos do menu e lugares dentro de lugares. |
+| `css/layout/estrutura.css` | Cabeçalho fixo, busca, menu lateral, barra inferior do celular, tabelas e grades de conteúdo. |
+| `css/layout/inicio-cartoes.css` | Apresentação, botões e cartões de entrada, e o topo compacto quando um lugar está aberto. |
+| `css/layout/inicio-e-guia.css` | Ajustes das placas em telas pequenas, painel de entrada e cartões do Guia. |
+| `css/layout/mapa-responsivo.css` | O mapa ocupa o maior tamanho que cabe na tela; no celular em pé, ele se arrasta para os lados. |
+| `css/layout/navegacao.css` | Altura do cabeçalho, link para pular ao conteúdo, botão de voltar ao mapa e estilos de impressão. |
+| `css/layout/tela-inicial.css` | A primeira tela mostra só o mapa; o restante fica no Guia dos lugares. |
+
+### `css/componentes/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `css/componentes/botoes.css` | Botões de madeira: o mesmo visual para todos os botões, seletores e o "Voltar ao mapa". |
+| `css/componentes/cores-dos-cantos.css` | Cada canto do mapa (Casa, Canteiros, Colheitas, Ao ar livre, Cafezinho) tem uma cor de borda e um fundo claro. |
+| `css/componentes/especies-e-fichas.css` | Marcadores de espécies no mapa (desenhados só com CSS), catálogo do bioma e janela da ficha. |
+| `css/componentes/mapa-moldura.css` | Borda, sombra e legibilidade das placas sobre o desenho. |
+| `css/componentes/placas-discretas.css` | Plaquinhas de madeira, menores e integradas ao desenho. |
+| `css/componentes/placas.css` | As placas clicáveis usam a cor do canto. |
+| `css/componentes/pontos-clicaveis.css` | Padrão único dos pontos clicáveis do mapa: brilho ao passar o mouse, contorno no foco e área de toque. |
+
+### `css/lugares/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `css/lugares/agenda.css` | Grade do calendário público. |
+| `css/lugares/apiario.css` | Botões de bioma e fichas das abelhas nativas. |
+| `css/lugares/banho-de-mangueira.css` | Painel do jogo, descobertas e avisos. |
+| `css/lugares/casinha-e-mural.css` | Cenas internas da Casinha e do Mural, e a folha de calendário. |
+| `css/lugares/estufa.css` | Cena da Estufa e as portas para o Orquidário e o Banco de Sementes. |
+| `css/lugares/poleiro-corujas.css` | À noite, a coruja do bioma aparece no tronco do Poleiro. |
+| `css/lugares/poleiro-no-mapa.css` | Pena que leva ao Poleiro e cartões das aves. |
+| `css/lugares/quintal.css` | Botão que começa o jogo e destaque da mangueira no mapa. |
+| `css/lugares/toca-da-matilde.css` | Animações da cena da toca. |
+
+### `css/temas/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `css/temas/biomas-e-modo-noturno.css` | Variáveis de cor de cada bioma (atributo data-biome no <html>) e as cores do modo noturno (data-mode="night"). |
+| `css/temas/detalhes-do-mapa.css` | Detalhes das construções do mapa: cores do bioma, janelas acesas à noite e pequenos movimentos. |
+| `css/temas/modo.css` | Seletor de modo e ajustes finais do tema escuro. |
+| `css/temas/paisagem-por-bioma.css` | Mata, árvores e lago do mapa mudam com o bioma. |
+
+### `css/paginas/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `css/paginas/livro.css` | Usado só pelas páginas de biblioteca-da-matilde/ (geradas por scripts/gerar_biblioteca.py). |
+
+### `js/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `js/busca.js` | A busca lê o texto das seções desta página; não consulta outros sites. |
+| `js/cenas.js` | Insere na página os desenhos SVG de `assets/cenas/`. |
+| `js/main.js` | Ponto de partida do JavaScript: carrega as cenas e chama o `iniciar…()` de cada módulo. |
+| `js/navegacao.js` | Mostra o lugar indicado no endereço (#casinha, #estufa…). |
+
+### `js/tema/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `js/tema/ambiente.js` | Liga os seletores de bioma e de modo, salva a escolha neste navegador e avisa o resto do site com o evento "sitio-ambiente". |
+
+### `js/layout/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `js/layout/cabecalho.js` | Mede a altura do cabeçalho, mostra o botão de voltar ao mapa, troca o título da aba e cria o atalho "/" para a busca. |
+| `js/layout/contagem-portao.js` | Mostra quantos dias faltam para 21 de dezembro e compacta o topo quando um lugar está aberto. |
+
+### `js/mapa/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `js/mapa/mapa-celular.js` | No celular em pé, o mapa começa centralizado e mostra a dica de arrastar. |
+| `js/mapa/toca-no-mapa.js` | Chama a Matilde para fora da toca sem sair do mapa. |
+
+### `js/especies/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `js/especies/especies.js` | Põe no mapa as plantas e os bichos do bioma escolhido e abre a ficha de cada um. |
+
+### `js/dados/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `js/dados/especies.js` | Plantas, bichos e abelhas de cada bioma. |
+| `js/dados/notas.js` | Fichas de espécies vindas do Obsidian. Arquivo gerado por `scripts/obsidian_para_site.py`. |
+| `js/dados/plantas-pixel.js` | Desenhos de 16 × 16 pixels das plantas e das borboletas. |
+| `js/dados/posicoes-do-mapa.js` | Posição de cada espécie no mapa e os tipos que não aparecem nele. |
+
+### `js/lugares/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `js/lugares/agenda.js` | Datas públicas e a navegação por mês do calendário. |
+| `js/lugares/biblioteca-da-matilde.js` | Os dez livros da toca são links para as páginas de biblioteca-da-matilde/. |
+| `js/lugares/estufa-teste.js` | Botão que confere, na própria página, se os links internos têm destino. |
+| `js/lugares/mural-obras.js` | Lista de tarefas marcáveis do bloco "Obras no Sítio" (#progresso), dentro do Mural. |
+| `js/lugares/mural.js` | Preenche a folha de calendário com o mês atual (horário de Brasília), o dia de hoje e as datas com evento. |
+| `js/lugares/poleiro.js` | A pena no mapa leva às aves do bioma; à noite aparecem as corujas. |
+| `js/lugares/toca.js` | Botão "Chegar mais perto": a Matilde esconde o livro secreto. |
+
+### `js/jogo/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `js/jogo/banho-de-mangueira.js` | Desenha o Quintal da Matilde num <canvas> e anima a água. |
+
+### `js/paginas/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `js/paginas/teia.js` | Teia do Manuscrito: grafo de links navegável na página do livro 0. |
+
 ## Como a página carrega
 
 1. O navegador lê o `index.html` de cima para baixo.
@@ -273,4 +412,13 @@ Os testes ficam na pasta `testes/` e rodam no workflow `testes.yml`.
   - O script compara as duas pastas pixel a pixel com o Pillow. Diferenças pequenas de cor (até 16 em 255) e mudanças em menos de 0,1% da imagem não contam.
   - Para cada print que mudou, ele monta um quadro com antes, depois e as diferenças em magenta.
   - O script nunca falha: mudar o visual costuma ser o objetivo do pull request. Ele só avisa, para alguém conferir. Não há imagens de referência guardadas no repositório, porque o `main` é sempre a referência.
+
+## Documentação em dia
+
+O `scripts/verificar_documentacao.py` confere três coisas:
+1. Cada arquivo de `css/` e `js/` está citado no "Mapa dos arquivos", acima.
+2. Cada arquivo de `css/`, `js/`, `scripts/` e `testes/` começa com um comentário de cabeçalho.
+3. Com `--base origin/main`, compara a branch com o `main` e avisa se o site mudou (`index.html`, `css/`, `js/` ou `assets/`) e o `CHANGELOG.md` não mudou.
+
+As duas primeiras fazem a verificação falhar. A terceira é só um aviso, porque nem toda mudança interna entra no CHANGELOG. O `verificar_site.py` roda as duas primeiras, e o workflow `verificar-site.yml` roda as três nos pull requests. Para comparar com o `main`, esse workflow baixa o histórico inteiro (`fetch-depth: 0`).
 
