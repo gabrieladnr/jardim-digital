@@ -15,7 +15,7 @@ Leia o `ARQUITETURA.md` antes de mexer no código. Em resumo:
 - `assets/cenas/*.svg`: desenhos grandes, inseridos inline por `js/cenas.js` no lugar de `<div class="cena" data-cena="…">`.
 - `assets/fontes/`: fontes do próprio site (licença SIL OFL), declaradas em `css/base/fontes-locais.css`. Não volte a usar fontes de serviços externos.
 - `scripts/verificar_site.py` e `scripts/verificar_acessibilidade.py`: verificações automáticas. Rodam também no GitHub Actions (`verificar-site.yml` e `acessibilidade.yml`).
-- `scripts/tirar_prints.py`: prints do site em várias situações. O workflow `prints.yml` roda em cada pull request e comenta o link para baixar. `links.yml` confere os links externos toda semana (configuração em `lychee.toml`).
+- `scripts/tirar_prints.py`: prints do site em várias situações. O workflow `prints.yml` roda em cada pull request, tira também os prints do `main` e os compara com `scripts/comparar_prints.py`; o comentário no pull request diz quais prints mudaram. Confira se cada mudança era esperada. `links.yml` confere os links externos toda semana (configuração em `lychee.toml`).
 - `.github/pull_request_template.md`: modelo que todo pull request segue.
 - `BACKLOG.md`, `backlog/entregas.json` e `scripts/preparar_issues.py`: entregas planejadas e a automação que as transforma em issues.
 - `scripts/sincronizar_backlog.py`: sincroniza o status das tarefas entre as notas do Obsidian e as issues. Não edite à mão as linhas `<!-- chave:… -->` das issues nem as propriedades `issue`, `chave` e `sincronizado` das notas.
@@ -61,7 +61,7 @@ Depois abra http://localhost:8000.
 3. O site foi conferido nos três biomas, nos dois modos e em telas de 360 px, 768 px e 1280 px.
 4. Navegação por teclado no mapa, no menu e no jogo.
 5. `python scripts/verificar_acessibilidade.py` sem problemas críticos ou sérios (precisa de `npm install --no-save axe-core@4` e do Playwright).
-6. `node --test "testes/*.test.mjs"` (dados de espécies, desenhos e posições do mapa) `python -m unittest discover -s testes` (scripts em Python) e `python -m unittest discover -s testes/navegador` (comportamento no navegador) passam. Ao mudar um script, ajuste ou acrescente o teste dele.
+6. `node --test "testes/*.test.mjs"` (dados de espécies, desenhos e posições do mapa), `python -m unittest discover -s testes` (scripts em Python) e `python -m unittest discover -s testes/navegador` (comportamento no navegador) passam. Ao mudar um script, ajuste ou acrescente o teste dele.
 7. As verificações do GitHub Actions precisam passar no pull request.
 
 ## Maturidade

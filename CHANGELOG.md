@@ -79,6 +79,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - Arquivos da publicação no GitHub Pages preparados antes (fluxo `publicar-pages.yml`, `verificar_pages.py`, cópia antiga em `docs/` e `CONFIGURACAO-GITHUB.md`). A publicação está suspensa e a história continua no Git.
 
 ### Bastidores
+- Comparação de prints em cada pull request (`scripts/comparar_prints.py`): os prints do pull request são comparados com os do `main`, e o comentário diz quais mudaram, com antes, depois e as diferenças em magenta.
 - Testes de comportamento no navegador (`testes/navegador/test_comportamento.py`): bioma, modo, fichas, menu pelo teclado e uma rodada do Banho de Mangueira, sem erros de JavaScript.
 - Testes dos scripts em Python (`testes/test_sincronizar_backlog.py` e `testes/test_versoes_do_manuscrito.py`), com um cofre de mentira e sem internet.
 - Testes automáticos dos dados (`testes/dados.test.mjs`, workflow `testes.yml`): fichas de espécies, desenhos de 16 × 16 pixels, Orquidário, borboletas, galinhas e distância entre as plantas do mapa. As posições do mapa foram para `js/dados/posicoes-do-mapa.js`.
