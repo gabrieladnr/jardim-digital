@@ -3,7 +3,8 @@
  * ---------------------------------------------------
  * Um desenho de 16 × 16 pixels para cada espécie (pelo nome científico), usado pelas
  * plantas clicáveis do mapa, pelo Orquidário e pelo Banco de Sementes da Estufa
- * (js/especies/especies.js). `desenhosDeBorboletas` tem as borboletas da Estufa.
+ * (js/especies/especies.js e js/especies/estufa-especies.js). `desenhosDeBorboletas` tem as
+ * borboletas da Estufa.
  * Cada desenho tem `cores` (uma letra para cada cor) e `linhas` (16 linhas de 16
  * letras; o ponto "." é transparente). Para mudar um desenho, troque as letras.
  * Desenhos provisórios, feitos com IA (Claude), até as ilustrações definitivas.
@@ -1212,7 +1213,7 @@ export const desenhosDePlantas = {
 
 /**
  * Borboletas da Estufa: mesmo formato dos desenhos de plantas (16 × 16, uma letra
- * por cor). Duas por bioma, desenhadas por js/especies/especies.js na cena da Estufa.
+ * por cor). Duas por bioma, desenhadas por js/especies/estufa-especies.js na cena da Estufa.
  */
 export const desenhosDeBorboletas = {
   'Agraulis vanillae': {

@@ -150,7 +150,12 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 
 | Arquivo | O que faz |
 | --- | --- |
-| `js/especies/especies.js` | Põe no mapa as plantas e os bichos do bioma escolhido e abre a ficha de cada um. |
+| `js/especies/especies.js` | Põe no mapa as plantas e os bichos do bioma escolhido, monta a lista de moradores do Guia e conta as pistas. Inicia os módulos vizinhos abaixo. |
+| `js/especies/ficha.js` | A janela da ficha (`abrirFicha()`), usada por todas as partes que mostram espécies. |
+| `js/especies/desenho-pixel.js` | Funções de desenho em pixel art (`desenharPlanta()`, `botaoSvg()`). Só funções auxiliares, sem `iniciar…()`. |
+| `js/especies/estufa-especies.js` | Orquidário, borboletas e Banco de Sementes dentro da cena da Estufa. |
+| `js/especies/apiario.js` | As abelhas nativas do Apiário e os botões de bioma de lá. |
+| `js/especies/outras-fichas.js` | Fichas do Obsidian (gato da Casinha, cogumelos) e das galinhas do Galinheiro. |
 
 ### `js/dados/`
 
