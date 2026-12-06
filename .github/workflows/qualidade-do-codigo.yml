@@ -31,7 +31,7 @@ jobs:
         with:
           node-version: '22'
       - name: Conferir a formatação (Prettier)
-        run: npx --yes prettier@3.10.2 --check "js/**/*.js" "css/**/*.css"
+        run: npx --yes prettier@3.10.2 --check "js/**/*.js" "css/**/*.css" "testes/**/*.mjs"
       - name: Conferir a sintaxe do JavaScript (node --check)
         run: |
           falhou=0

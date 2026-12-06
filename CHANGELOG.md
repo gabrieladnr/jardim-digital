@@ -79,6 +79,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - Arquivos da publicação no GitHub Pages preparados antes (fluxo `publicar-pages.yml`, `verificar_pages.py`, cópia antiga em `docs/` e `CONFIGURACAO-GITHUB.md`). A publicação está suspensa e a história continua no Git.
 
 ### Bastidores
+- Testes automáticos dos dados (`testes/dados.test.mjs`, workflow `testes.yml`): fichas de espécies, desenhos de 16 × 16 pixels, Orquidário, borboletas, galinhas e distância entre as plantas do mapa. As posições do mapa foram para `js/dados/posicoes-do-mapa.js`.
 - O GitHub Actions confere a formatação (Prettier) e a sintaxe do JavaScript em cada pull request (workflow `qualidade-do-codigo.yml`).
 - Avaliação de maturidade do site no `MATURIDADE.md`: nota média 3 de 5, com 24 pendências novas no backlog e nas issues (#88 a #111).
 - Backlog organizado em issues: 19 entregas com checklist das tarefas do Obsidian, 9 tarefas soltas, rótulos de prioridade (P0–P4), tema, `fazendo` e `engavetado`, e quatro marcos.
