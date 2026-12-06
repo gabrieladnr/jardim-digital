@@ -71,6 +71,27 @@ class TestesDaDocumentacao(RepositorioDeMentira):
         problemas, _ = self.conferir()
         self.assertEqual(problemas, ['css/sem.css: falta o comentário de cabeçalho dizendo o que o arquivo faz'])
 
+    def maturidade(self, *linhas):
+        tabela = '\n'.join(linhas)
+        self.escrever('MATURIDADE.md', f'# Maturidade\n\n## Histórico\n\n| Data | Versão | Média |\n| --- | --- | --- |\n{tabela}\n')
+
+    def test_versao_nova_sem_reavaliacao_falha(self):
+        self.maturidade('| 05/12/2026 | Não lançado (depois da 0.1.0) | 3,0 |')
+        self.escrever('CHANGELOG.md', '# Mudanças\n\n## 0.2.0 · 2026-12-21\n\n## 0.1.0 · 2026-12-03\n')
+        problemas, _ = self.conferir()
+        self.assertEqual(len(problemas), 1)
+        self.assertIn('a versão 0.2.0 não tem linha no histórico', problemas[0])
+
+    def test_versao_nova_com_reavaliacao_passa(self):
+        self.maturidade('| 05/12/2026 | Não lançado (depois da 0.1.0) | 3,0 |', '| 21/12/2026 | 0.2.0 | 3,4 |')
+        self.escrever('CHANGELOG.md', '# Mudanças\n\n## 0.2.0 · 2026-12-21\n\n## 0.1.0 · 2026-12-03\n')
+        self.assertEqual(self.conferir()[0], [])
+
+    def test_versao_anterior_a_primeira_avaliacao_nao_conta(self):
+        self.maturidade('| 05/12/2026 | Não lançado (depois da 0.1.0) | 3,0 |')
+        self.escrever('CHANGELOG.md', '# Mudanças\n\n## 0.1.0 · 2026-12-03\n')
+        self.assertEqual(self.conferir()[0], [])
+
     def test_site_mudou_sem_changelog_avisa_sem_falhar(self):
         self.git('checkout', '-q', '-b', 'tarefa')
         self.escrever('js/busca.js', '/** Busca e menu. */\nexport function iniciarBusca() { return 1; }\n')
