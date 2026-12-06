@@ -92,6 +92,24 @@ class TestesDaDocumentacao(RepositorioDeMentira):
         self.escrever('CHANGELOG.md', '# Mudanças\n\n## 0.1.0 · 2026-12-03\n')
         self.assertEqual(self.conferir()[0], [])
 
+    def test_readme_sem_lugar_script_ou_workflow_falha(self):
+        self.escrever('index.html', '<section class="card" data-area="casa" id="casinha"></section>\n')
+        self.escrever('scripts/novo.py', '"""Script novo."""\n')
+        self.escrever('.github/workflows/novo.yml', '# Workflow novo\n')
+        self.escrever('README.md', '# Sítio\n')
+        problemas, _ = self.conferir()
+        self.assertIn('README.md: falta o lugar #casinha na tabela de lugares', problemas)
+        self.assertIn('README.md: falta o script scripts/novo.py em "Documentos do repositório"', problemas)
+        self.assertIn('README.md: falta o workflow novo.yml', problemas)
+        self.assertIn('README.md: falta o documento ARQUITETURA.md', problemas)
+
+    def test_readme_com_numero_errado_falha(self):
+        self.escrever('css/main.css', "/* Índice. */\n@import url('a.css');\n@import url('b.css');\n")
+        self.escrever('ARQUITETURA.md', '`js/busca.js` `css/main.css` ARQUITETURA.md CHANGELOG.md\n')
+        self.escrever('README.md', 'O `css/main.css` importa 5 arquivos de estilo. ARQUITETURA.md CHANGELOG.md\n')
+        problemas, _ = self.conferir()
+        self.assertEqual(problemas, ['README.md: diz que o css/main.css importa 5 arquivos, mas são 2'])
+
     def test_site_mudou_sem_changelog_avisa_sem_falhar(self):
         self.git('checkout', '-q', '-b', 'tarefa')
         self.escrever('js/busca.js', '/** Busca e menu. */\nexport function iniciarBusca() { return 1; }\n')

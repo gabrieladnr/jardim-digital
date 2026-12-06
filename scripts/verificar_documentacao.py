@@ -14,12 +14,16 @@ O que confere
 3. **Maturidade por versão:** quando o CHANGELOG ganha uma versão nova (`## 0.2.0 · data`),
    o histórico do `MATURIDADE.md` precisa ter uma linha com essa versão: a reavaliação
    faz parte de lançar uma versão. Versões anteriores à primeira avaliação não contam.
-4. **CHANGELOG (só com --base):** se a branch mudou o site (`index.html`, `css/`, `js/`
+4. **README em dia:** o `README.md` cita cada lugar do site (`#id` de cada seção com
+   `data-area`), cada script de `scripts/`, cada workflow de `.github/workflows/` e cada
+   documento `.md` da raiz. Os números que ele dá também são conferidos: quantos arquivos
+   o `css/main.css` importa e em quantas situações roda o teste de acessibilidade.
+5. **CHANGELOG (só com --base):** se a branch mudou o site (`index.html`, `css/`, `js/`
    ou `assets/`) e não mudou o `CHANGELOG.md`, avisa. É só um aviso, porque nem toda
    mudança interna precisa entrar no CHANGELOG.
 
-O `verificar_site.py` roda as conferências 1, 2 e 3. O workflow `verificar-site.yml`
-roda este script com --base nos pull requests, para incluir a 4.
+O `verificar_site.py` roda as conferências 1 a 4. O workflow `verificar-site.yml`
+roda este script com --base nos pull requests, para incluir a 5.
 Usa só a biblioteca padrão do Python.
 """
 import argparse
@@ -83,6 +87,43 @@ def versao_sem_reavaliacao():
     return versao
 
 
+def readme_desatualizado():
+    """O que o README.md deixou de citar ou conta errado."""
+    readme = (RAIZ / 'README.md').read_text(encoding='utf-8') if (RAIZ / 'README.md').exists() else ''
+    if not readme:
+        return []
+    faltas = []
+    html = (RAIZ / 'index.html').read_text(encoding='utf-8') if (RAIZ / 'index.html').exists() else ''
+    for lugar in re.findall(r'<section class="card"[^>]*\bdata-area="[^"]*"[^>]*\bid="([^"]+)"', html):
+        if f'#{lugar}' not in readme:
+            faltas.append(f'README.md: falta o lugar #{lugar} na tabela de lugares')
+    for arquivo in arquivos('scripts'):
+        if arquivo.endswith('.py') and arquivo not in readme:
+            faltas.append(f'README.md: falta o script {arquivo} em "Documentos do repositório"')
+    for arquivo in arquivos('.github/workflows'):
+        if Path(arquivo).name not in readme:
+            faltas.append(f'README.md: falta o workflow {Path(arquivo).name}')
+    for arquivo in sorted(RAIZ.glob('*.md')):
+        if arquivo.name != 'README.md' and arquivo.name not in readme:
+            faltas.append(f'README.md: falta o documento {arquivo.name}')
+    # Números que o README dá e que mudam com o código.
+    main_css = RAIZ / 'css' / 'main.css'
+    numero = re.search(r'importa (\d+) arquivos de estilo', readme)
+    if numero and main_css.exists():
+        imports = len(re.findall(r'^@import', main_css.read_text(encoding='utf-8'), re.M))
+        if int(numero.group(1)) != imports:
+            faltas.append(f'README.md: diz que o css/main.css importa {numero.group(1)} arquivos, mas são {imports}')
+    numero = re.search(r'axe-core\]\([^)]*\) em (\d+) situações', readme)
+    teste = RAIZ / 'scripts' / 'verificar_acessibilidade.py'
+    if numero and teste.exists():
+        codigo = teste.read_text(encoding='utf-8')
+        bloco = re.search(r'^SITUACOES = \[(.*?)^\]', codigo, re.M | re.S)
+        situacoes = len(re.findall(r"\(\s*'", bloco.group(1))) if bloco else None
+        if situacoes and int(numero.group(1)) != situacoes:
+            faltas.append(f'README.md: diz que o teste de acessibilidade roda em {numero.group(1)} situações, mas são {situacoes}')
+    return faltas
+
+
 def changelog_esquecido(base):
     """True se a branch mudou o site e não mudou o CHANGELOG.md, comparando com `base`."""
     saida = subprocess.run(['git', 'diff', '--name-only', f'{base}...HEAD'], cwd=RAIZ, capture_output=True, text=True)
@@ -98,6 +139,7 @@ def conferir(base=None):
     """Roda as conferências e devolve a lista de problemas (os avisos só são mostrados)."""
     problemas = [f'{a}: não aparece no ARQUITETURA.md (acrescente na seção "Mapa dos arquivos")' for a in sem_citacao()]
     problemas += [f'{a}: falta o comentário de cabeçalho dizendo o que o arquivo faz' for a in sem_cabecalho()]
+    problemas += readme_desatualizado()
     versao = versao_sem_reavaliacao()
     if versao:
         problemas.append(
