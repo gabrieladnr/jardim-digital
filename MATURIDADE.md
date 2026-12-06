@@ -111,7 +111,7 @@ Medidas de 05/12/2026, na branch do pull request #86, com o site servido localme
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
-| Testar os dados de espécies e desenhos | #107 | P1 |
+| ~~Testar os dados de espécies e desenhos~~ (feito) | #107 | P1 |
 | ~~Prettier e checagem de sintaxe no GitHub Actions~~ (feito) | #104 | P1 |
 | Testes de comportamento com o Playwright | #109 | P2 |
 | Testar os scripts em Python | #108 | P2 |

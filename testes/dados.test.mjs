@@ -1,0 +1,207 @@
+/**
+ * Testes dos dados de espécies e desenhos
+ * ---------------------------------------
+ * Confere, sem abrir o navegador, os dados que o site mostra nas fichas e no mapa:
+ * cada espécie tem nome científico, fonte com endereço e o tipo certo; cada desenho
+ * em pixel art tem 16 × 16 pixels e só usa as cores que declara; e nenhuma planta
+ * clicável do mapa fica em cima de outra.
+ *
+ * Usa o executor de testes que já vem com o Node (node:test), sem instalar nada.
+ * Rode na pasta do repositório:
+ *     node --test "testes/*.test.mjs"
+ * Um erro aqui aparece antes de alguém abrir o site e encontrar uma ficha quebrada.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  speciesByBiome,
+  conservacao,
+  listasOficiais,
+  wikipedia,
+  especiesDoOrquidario,
+  orquidario,
+  galinhasDoGalinheiro,
+  borboletasDaEstufa,
+} from '../js/dados/especies.js';
+import { desenhosDePlantas, desenhosDeBorboletas } from '../js/dados/plantas-pixel.js';
+import { posicoesNoMapa, tiposForaDoMapa } from '../js/dados/posicoes-do-mapa.js';
+
+const BIOMAS = ['caatinga', 'cerrado', 'mata'];
+const TIPOS = ['animal', 'orquidea', 'cacto', 'florifera', 'frutifera', 'semente', 'suculenta'];
+// Gênero com maiúscula e epíteto em minúsculas; aceita subespécie e hífen (ex.: Paubrasilia echinata).
+const NOME_CIENTIFICO = /^[A-Z][a-z]+ [a-z-]+( [a-z-]+)?$/;
+const COR = /^#[0-9a-f]{6}$/i;
+// Distância mínima entre duas plantas clicáveis, em unidades do mapa (viewBox de 900 × 650).
+// Abaixo disso, as áreas de toque de 24 px se sobrepõem em telas pequenas.
+const DISTANCIA_MINIMA = 30;
+
+/** Confere um registro no formato [tipo, nome, científico, curiosidade, fonte, link, pista ou cor]. */
+function conferirRegistro(registro, onde) {
+  assert.equal(registro.length, 7, `${onde}: o registro deve ter 7 campos`);
+  const [tipo, nome, cientifico, curiosidade, fonte, link, extra] = registro;
+  assert.ok(TIPOS.includes(tipo), `${onde}: tipo desconhecido "${tipo}"`);
+  assert.ok(nome.trim(), `${onde}: falta o nome popular`);
+  assert.match(cientifico, NOME_CIENTIFICO, `${onde}: nome científico estranho "${cientifico}"`);
+  assert.ok(curiosidade.length >= 20, `${onde} (${cientifico}): curiosidade curta demais`);
+  assert.ok(fonte.trim(), `${onde} (${cientifico}): falta a fonte`);
+  assert.match(
+    link,
+    /^https:\/\//,
+    `${onde} (${cientifico}): o link da fonte deve começar com https://`
+  );
+  if (tipo === 'animal') {
+    assert.ok(extra.trim(), `${onde} (${cientifico}): falta a pista do animal`);
+  } else {
+    assert.match(extra, COR, `${onde} (${cientifico}): a cor deve ser #rrggbb`);
+  }
+}
+
+/** Confere um desenho de 16 × 16 pixels: linhas do tamanho certo e só letras com cor. */
+function conferirDesenho(desenho, nome) {
+  assert.ok(desenho.cores && desenho.linhas, `${nome}: o desenho precisa de "cores" e "linhas"`);
+  for (const [letra, cor] of Object.entries(desenho.cores)) {
+    assert.equal(letra.length, 1, `${nome}: cada cor usa uma letra só ("${letra}")`);
+    assert.notEqual(letra, '.', `${nome}: o ponto é reservado para o transparente`);
+    assert.match(cor, COR, `${nome}: cor estranha "${cor}" na letra "${letra}"`);
+  }
+  assert.equal(desenho.linhas.length, 16, `${nome}: o desenho deve ter 16 linhas`);
+  desenho.linhas.forEach((linha, i) => {
+    assert.equal(linha.length, 16, `${nome}: a linha ${i + 1} deve ter 16 letras`);
+    for (const letra of linha) {
+      assert.ok(
+        letra === '.' || letra in desenho.cores,
+        `${nome}: a letra "${letra}" da linha ${i + 1} não tem cor`
+      );
+    }
+  });
+}
+
+test('cada bioma tem espécies com todos os campos', () => {
+  for (const bioma of BIOMAS) {
+    assert.ok(speciesByBiome[bioma]?.length, `falta a lista do bioma ${bioma}`);
+    speciesByBiome[bioma].forEach((registro, i) => conferirRegistro(registro, `${bioma}[${i}]`));
+  }
+});
+
+test('nenhuma espécie aparece duas vezes no mesmo bioma', () => {
+  for (const bioma of BIOMAS) {
+    const nomes = speciesByBiome[bioma].map(([, , cientifico]) => cientifico);
+    const repetidos = nomes.filter((nome, i) => nomes.indexOf(nome) !== i);
+    assert.deepEqual(repetidos, [], `${bioma}: espécies repetidas`);
+  }
+});
+
+test('os três biomas têm os tipos na mesma ordem (as posições do mapa valem pela ordem)', () => {
+  const ordem = (bioma) => speciesByBiome[bioma].map(([tipo]) => tipo);
+  assert.deepEqual(ordem('cerrado'), ordem('caatinga'));
+  assert.deepEqual(ordem('mata'), ordem('caatinga'));
+});
+
+test('toda espécie tem uma posição no mapa, dentro dos limites', () => {
+  for (const bioma of BIOMAS) {
+    assert.ok(
+      posicoesNoMapa.length >= speciesByBiome[bioma].length,
+      `${bioma}: há ${speciesByBiome[bioma].length} espécies e só ${posicoesNoMapa.length} posições`
+    );
+  }
+  posicoesNoMapa.forEach(([x, y], i) => {
+    assert.ok(x >= 0 && x <= 100 && y >= 0 && y <= 100, `a posição ${i} sai do mapa: ${x}, ${y}`);
+  });
+});
+
+test('nenhuma planta clicável do mapa fica em cima de outra', () => {
+  for (const bioma of BIOMAS) {
+    const visiveis = speciesByBiome[bioma]
+      .map(([tipo, , cientifico], i) => ({ tipo, cientifico, i }))
+      .filter(({ tipo }) => !tiposForaDoMapa.includes(tipo));
+    for (const a of visiveis) {
+      for (const b of visiveis) {
+        if (a.i >= b.i) continue;
+        const [xa, ya] = posicoesNoMapa[a.i];
+        const [xb, yb] = posicoesNoMapa[b.i];
+        const distancia = Math.hypot((xa - xb) * 9, (ya - yb) * 6.5);
+        assert.ok(
+          distancia >= DISTANCIA_MINIMA,
+          `${bioma}: ${a.cientifico} e ${b.cientifico} estão a ${distancia.toFixed(1)} unidades (mínimo ${DISTANCIA_MINIMA})`
+        );
+      }
+    }
+  }
+});
+
+test('toda planta (do mapa e do Orquidário) tem um desenho em pixel art', () => {
+  const plantas = [
+    ...BIOMAS.flatMap((bioma) => speciesByBiome[bioma]),
+    ...especiesDoOrquidario,
+  ].filter(([tipo]) => tipo !== 'animal');
+  const semDesenho = plantas
+    .map(([, , cientifico]) => cientifico)
+    .filter((nome) => !desenhosDePlantas[nome]);
+  assert.deepEqual(semDesenho, [], 'plantas sem desenho em js/dados/plantas-pixel.js');
+});
+
+test('todos os desenhos de plantas e borboletas têm 16 × 16 pixels e cores válidas', () => {
+  for (const [nome, desenho] of Object.entries(desenhosDePlantas)) conferirDesenho(desenho, nome);
+  for (const [nome, desenho] of Object.entries(desenhosDeBorboletas))
+    conferirDesenho(desenho, nome);
+});
+
+test('o Orquidário tem 13 orquídeas diferentes, todas com ficha', () => {
+  assert.equal(orquidario.length, 13);
+  especiesDoOrquidario.forEach((registro, i) =>
+    conferirRegistro(registro, `especiesDoOrquidario[${i}]`)
+  );
+  const nomes = orquidario.map(([, cientifico]) => cientifico);
+  assert.equal(new Set(nomes).size, nomes.length, 'orquídeas repetidas no Orquidário');
+  for (const [bioma, cientifico] of orquidario) {
+    const doMapa = speciesByBiome[bioma]?.some(
+      ([tipo, , nome]) => tipo === 'orquidea' && nome === cientifico
+    );
+    const extra = especiesDoOrquidario.some(([, , nome]) => nome === cientifico);
+    assert.ok(doMapa || extra, `${cientifico} (${bioma}) está no Orquidário mas não tem ficha`);
+  }
+});
+
+test('a Estufa tem duas borboletas por bioma, todas com desenho', () => {
+  for (const bioma of BIOMAS) {
+    assert.equal(borboletasDaEstufa[bioma]?.length, 2, `${bioma}: deve ter 2 borboletas`);
+    for (const [tipo, nome, cientifico, curiosidade, fonte, link, cor] of borboletasDaEstufa[
+      bioma
+    ]) {
+      assert.equal(tipo, 'borboleta');
+      assert.ok(
+        nome.trim() && curiosidade.length >= 20 && fonte.trim(),
+        `${cientifico}: faltam dados`
+      );
+      assert.match(cientifico, NOME_CIENTIFICO);
+      assert.match(link, /^https:\/\//);
+      assert.match(cor, COR);
+      assert.ok(desenhosDeBorboletas[cientifico], `${cientifico}: falta o desenho da borboleta`);
+    }
+  }
+});
+
+test('as galinhas do Galinheiro têm apelido, curiosidade e fonte', () => {
+  assert.equal(galinhasDoGalinheiro.length, 3);
+  for (const galinha of galinhasDoGalinheiro) {
+    assert.ok(
+      galinha.apelido && galinha.fact && galinha.source,
+      `galinha sem dados: ${galinha.apelido}`
+    );
+    assert.match(galinha.url, /^https:\/\//);
+  }
+});
+
+test('a situação de ameaça usa as categorias e as listas oficiais', () => {
+  for (const [nome, [categoria, lista]] of Object.entries(conservacao)) {
+    assert.ok(['VU', 'EN', 'CR'].includes(categoria), `${nome}: categoria "${categoria}"`);
+    assert.ok(lista in listasOficiais, `${nome}: lista "${lista}" desconhecida`);
+    assert.match(nome, NOME_CIENTIFICO, `${nome}: nome científico estranho`);
+  }
+});
+
+test('os links da Wikipédia apontam para verbetes', () => {
+  for (const [nome, link] of Object.entries(wikipedia)) {
+    assert.match(link, /^https:\/\/[a-z]{2}\.wikipedia\.org\/wiki\//, `${nome}: link estranho`);
+  }
+});

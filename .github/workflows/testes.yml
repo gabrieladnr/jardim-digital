@@ -1,0 +1,29 @@
+# Testes automáticos, a cada pull request e a cada mudança no main.
+# - Dados: testes/dados.test.mjs confere as fichas de espécies, os desenhos em
+#   pixel art e as posições das plantas no mapa. Usa o executor de testes que já
+#   vem com o Node (node --test), sem instalar nada.
+# Para rodar localmente, na pasta do repositório: node --test "testes/*.test.mjs"
+name: Testes
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dados:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Testar os dados de espécies e desenhos
+        run: node --test "testes/*.test.mjs"

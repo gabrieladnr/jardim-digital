@@ -10,7 +10,7 @@ Leia o `ARQUITETURA.md` antes de mexer no código. Em resumo:
 - `index.html`: conteúdo. Cada lugar é um `<section class="card">`.
 - `css/main.css`: importa os arquivos de `css/base`, `css/layout`, `css/componentes`, `css/lugares` e `css/temas` **na ordem da cascata**. Não reordene os `@import` sem testar o visual.
 - `js/main.js`: ponto de partida (módulo ES). Carrega as cenas (`js/cenas.js`) e chama, em ordem, a função `iniciar…()` exportada por cada módulo.
-- `js/dados/`: dados puros (espécies). `js/dados/notas.js` é **gerado** por `scripts/obsidian_para_site.py` a partir das notas do Obsidian com `publico: true`: não edite à mão. `js/lugares/`, `js/mapa/`, `js/jogo/`, `js/tema/`, `js/layout/`: comportamento.
+- `js/dados/`: dados puros (espécies, desenhos em pixel art e posições no mapa, em `posicoes-do-mapa.js`). `js/dados/notas.js` é **gerado** por `scripts/obsidian_para_site.py` a partir das notas do Obsidian com `publico: true`: não edite à mão. `js/lugares/`, `js/mapa/`, `js/jogo/`, `js/tema/`, `js/layout/`: comportamento.
 - `biblioteca-da-matilde/`: páginas próprias da Biblioteca da Matilde, **geradas** por `scripts/gerar_biblioteca.py` a partir do Obsidian (estilo em `css/paginas/livro.css`, fora do `main.css`). Não edite à mão: mude a nota e rode o script. O selo de procedência de uma página vem da propriedade `selo` da nota; não invente nem mude selos: quem decide a autoria é a Gabriela. O mesmo vale para a leitura da Matilde (`leitura`, `progresso`, `lido_em`): só a Gabriela marca. Os módulos de `js/paginas/` servem às páginas próprias (como a teia do livro 0): exportam `iniciar…()` mas se iniciam sozinhos, porque essas páginas não carregam o `js/main.js`. Uma nota privada do Obsidian só vira página quando tiver `publico: true`, com o aval da Gabriela. As versões do Manuscrito ficam no Obsidian, guardadas por `scripts/versoes_do_manuscrito.py`: rode-o com `--aplicar` antes de gerar a biblioteca e nunca edite nem apague uma versão guardada.
 - `assets/cenas/*.svg`: desenhos grandes, inseridos inline por `js/cenas.js` no lugar de `<div class="cena" data-cena="…">`.
 - `assets/fontes/`: fontes do próprio site (licença SIL OFL), declaradas em `css/base/fontes-locais.css`. Não volte a usar fontes de serviços externos.
@@ -61,7 +61,8 @@ Depois abra http://localhost:8000.
 3. O site foi conferido nos três biomas, nos dois modos e em telas de 360 px, 768 px e 1280 px.
 4. Navegação por teclado no mapa, no menu e no jogo.
 5. `python scripts/verificar_acessibilidade.py` sem problemas críticos ou sérios (precisa de `npm install --no-save axe-core@4` e do Playwright).
-6. As verificações do GitHub Actions precisam passar no pull request.
+6. `node --test "testes/*.test.mjs"` passa (dados de espécies, desenhos e posições do mapa).
+7. As verificações do GitHub Actions precisam passar no pull request.
 
 ## Maturidade
 O `MATURIDADE.md` guarda a avaliação de maturidade do site: uma nota de 1 a 5 em oito áreas, as medidas e uma pendência por linha, cada uma ligada a uma issue.

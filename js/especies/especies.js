@@ -24,6 +24,7 @@ import {
 } from '../dados/especies.js';
 import { notas } from '../dados/notas.js';
 import { desenhosDePlantas, desenhosDeBorboletas } from '../dados/plantas-pixel.js';
+import { posicoesNoMapa, tiposForaDoMapa } from '../dados/posicoes-do-mapa.js';
 
 export function iniciarEspecies() {
   // Os dados vêm de js/dados/especies.js (import no topo deste arquivo).
@@ -141,31 +142,8 @@ export function iniciarEspecies() {
   const found = new Set();
   let activeBiome;
   let opener;
-  // Mesmas posições nos três biomas: pistas de animais e orquídeas (selvagens) na mata do Quintal,
-  // cactos dentro do canteiro do Jardim Seco (os 4 últimos números de cada lista: 2 do começo e 2 do fim),
-  // floríferas no meio e frutíferas junto ao Pomar. Orquídeas e sementes têm posição guardada,
-  // mas não aparecem no mapa (ver showSpecies).
-  const posicoesComuns = [
-    [90, 57],
-    [77, 92],
-    [80, 52],
-    [91.5, 43],
-    [27, 11],
-    [31.5, 16],
-    [35, 60],
-    [45, 60],
-    [75.5, 9],
-    [75.5, 18],
-    // Sementes: no lado esquerdo de cima da Estufa.
-    [13.5, 34],
-    [18, 29.5],
-    [35.5, 11],
-    [38.5, 16],
-    // Floríferas e suculentas, também dentro do Jardim Seco.
-    [25, 15.5],
-    [31.3, 7.6],
-  ];
-  const positions = { caatinga: posicoesComuns, cerrado: posicoesComuns, mata: posicoesComuns };
+  // As posições e os tipos que ficam fora do mapa estão em js/dados/posicoes-do-mapa.js.
+  const positions = { caatinga: posicoesNoMapa, cerrado: posicoesNoMapa, mata: posicoesNoMapa };
   const forms = {
     'Melocactus zehntneri': 'redonda',
     'Discocactus horstii': 'redonda',
@@ -597,7 +575,7 @@ export function iniciarEspecies() {
       marker.addEventListener('click', () => discover(record, marker, index));
       // Orquídeas e sementes não aparecem no mapa principal: elas moram no Orquidário,
       // no Banco de Sementes (dentro da Estufa) e no jogo. Continuam na lista do Guia.
-      if (kind !== 'orquidea' && kind !== 'semente') marks.push(marker);
+      if (!tiposForaDoMapa.includes(kind)) marks.push(marker);
 
       if (!groups.has(kind)) {
         const group = document.createElement('div'),
