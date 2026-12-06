@@ -61,7 +61,7 @@ Depois abra http://localhost:8000.
 3. O site foi conferido nos três biomas, nos dois modos e em telas de 360 px, 768 px e 1280 px.
 4. Navegação por teclado no mapa, no menu e no jogo.
 5. `python scripts/verificar_acessibilidade.py` sem problemas críticos ou sérios (precisa de `npm install --no-save axe-core@4` e do Playwright).
-6. `node --test "testes/*.test.mjs"` passa (dados de espécies, desenhos e posições do mapa).
+6. `node --test "testes/*.test.mjs"` (dados de espécies, desenhos e posições do mapa) e `python -m unittest discover -s testes` (scripts em Python) passam. Ao mudar um script, ajuste ou acrescente o teste dele.
 7. As verificações do GitHub Actions precisam passar no pull request.
 
 ## Maturidade
