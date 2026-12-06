@@ -1,0 +1,24 @@
+/* ========================================================================
+   Impressão
+   ------------------------------------------------------------------------
+   Ao imprimir uma página do Sítio, só o conteúdo vai para o papel: o topo,
+   o menu, o rodapé, o "Voltar ao mapa" e o link de pular somem.
+
+   Por que este arquivo é o último do css/main.css?
+   Algumas regras de tela mostram esses elementos com um seletor mais forte
+   (o menu aberto, o "Voltar ao mapa" dentro de um cartão). Vindo por último,
+   e repetindo esses seletores, estas regras valem sobre aquelas sem precisar
+   de !important. O teste de navegador "impressão esconde a navegação" confere.
+   ======================================================================== */
+@media print {
+  .site-header,
+  .site-side,
+  .site-side.open,
+  body:not(.in-place) .site-side.open,
+  .site-bottom,
+  .back-link,
+  .card > .back-link,
+  .skip {
+    display: none;
+  }
+}

@@ -33,38 +33,18 @@
 }
 .casa-cena .casa-rabo {
   transform-origin: right center;
-  animation: casa-rabo 2.4s ease-in-out infinite;
-}
-.casa-cena .casa-gato {
-  animation: casa-respira 3s ease-in-out infinite;
-}
-.casa-cena .cursor {
-  animation: casa-cursor 1s steps(1) infinite;
-}
-.casa-cena .tela {
-  animation: casa-tela 5s ease-in-out infinite;
 }
 .casa-cena .vapor {
   opacity: 0;
-  animation: casa-vapor 2.4s linear infinite;
-}
-.casa-cena .v1 {
-  animation-delay: 1.2s;
 }
 .casa-cena .ponteiro {
   transform-origin: left center;
-  animation: casa-relogio 60s linear infinite;
 }
 .casa-cena .postal {
   transform-origin: center top;
-  animation: casa-postal 3s ease-in-out infinite;
-}
-.casa-cena .casa-abajur {
-  animation: estufa-luz 4s ease-in-out infinite;
 }
 .mural-cena .bilhete {
   transform-origin: center top;
-  animation: mural-bilhete 5s ease-in-out infinite;
 }
 .mural-cena .dia.hoje rect {
   fill: #f8da8e;
@@ -154,9 +134,38 @@
     transform: rotate(2deg);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  :is(.casa-cena, .mural-cena) * {
-    animation: none !important;
+/* Os movimentos da cena só existem para quem não pediu menos movimento no sistema.
+   Quem pediu vê a cena parada, sem precisar desligar nada com !important. */
+@media (prefers-reduced-motion: no-preference) {
+  .casa-cena .casa-rabo {
+    animation: casa-rabo 2.4s ease-in-out infinite;
+  }
+  .casa-cena .casa-gato {
+    animation: casa-respira 3s ease-in-out infinite;
+  }
+  .casa-cena .cursor {
+    animation: casa-cursor 1s steps(1) infinite;
+  }
+  .casa-cena .tela {
+    animation: casa-tela 5s ease-in-out infinite;
+  }
+  .casa-cena .vapor {
+    animation: casa-vapor 2.4s linear infinite;
+  }
+  .casa-cena .v1 {
+    animation-delay: 1.2s;
+  }
+  .casa-cena .ponteiro {
+    animation: casa-relogio 60s linear infinite;
+  }
+  .casa-cena .postal {
+    animation: casa-postal 3s ease-in-out infinite;
+  }
+  .casa-cena .casa-abajur {
+    animation: estufa-luz 4s ease-in-out infinite;
+  }
+  .mural-cena .bilhete {
+    animation: mural-bilhete 5s ease-in-out infinite;
   }
 }
 :root[data-mode='night'] :is(.casa-cena, .mural-cena) {

@@ -8,12 +8,11 @@
    sombra some). Um botão ligado (aria-pressed ou
    aria-expanded="true") fica afundado e com a madeira mais escura.
 
-   Por que o seletor termina em :not(#_)?
-   Vários arquivos antigos têm regras próprias para botões, algumas com id
-   (#toggle-menu). Um :not() conta a especificidade do que está dentro dele,
-   então :not(#_) dá a estas regras o peso de um id sem mudar quem elas
-   pegam (nenhum elemento tem o id "_"). Assim este arquivo vale sobre os
-   outros, sem precisar de !important.
+   Este arquivo vem quase no fim do css/main.css, e as regras antigas que
+   brigavam com ele (pintando botões com seletores mais fortes) foram tiradas.
+   Para mudar a cara de um botão, mude aqui. Uma exceção que continua: à
+   noite, os links com jeito de botão (.btn, como as portas da Estufa) usam
+   o verde dos painéis (temas/biomas-e-modo-noturno.css).
 
    Ficam de fora:
    - .especie-marca: os botões transparentes sobre os desenhos do mapa;
@@ -38,7 +37,7 @@
   --botao-foco: #f5d46a;
 }
 
-:is(button, .btn, .back-link, select):not(.especie-marca, .cogumelos-da-toca button, #_) {
+:is(button, .btn, .back-link, select):not(.especie-marca, .cogumelos-da-toca button) {
   min-height: 34px;
   padding: 3px 11px;
   background: var(--botao-madeira);
@@ -57,42 +56,38 @@
     box-shadow 0.1s;
 }
 /* O espaço da sombra fica reservado embaixo, para o botão não encostar no que vem depois. */
-:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button, #_) {
+:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button) {
   margin-bottom: 2px;
 }
-:is(button, .btn, .back-link, select):not(.especie-marca, .cogumelos-da-toca button, #_):hover {
+:is(button, .btn, .back-link, select):not(.especie-marca, .cogumelos-da-toca button):hover {
   background: var(--botao-madeira-hover);
   color: var(--botao-tinta);
   transform: none;
 }
-:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button, #_):active,
-:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button, #_):is(
+:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button):active,
+:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button):is(
     [aria-pressed='true'],
     [aria-expanded='true']
   ) {
   transform: translateY(2px);
   box-shadow: 0 0 0 var(--botao-sombra);
 }
-:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button, #_):is(
+:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button):is(
     [aria-pressed='true'],
     [aria-expanded='true']
   ) {
   background: var(--botao-madeira-ligado);
 }
-:is(button, .btn, .back-link, select):not(
-    .especie-marca,
-    .cogumelos-da-toca button,
-    #_
-  ):focus-visible {
+:is(button, .btn, .back-link, select):not(.especie-marca, .cogumelos-da-toca button):focus-visible {
   outline: 3px solid var(--botao-foco);
   outline-offset: 3px;
 }
 /* Sem animação para quem pede menos movimento: o botão só muda de cor. */
 @media (prefers-reduced-motion: reduce) {
-  :is(button, .btn, .back-link, select):not(.especie-marca, .cogumelos-da-toca button, #_) {
+  :is(button, .btn, .back-link, select):not(.especie-marca, .cogumelos-da-toca button) {
     transition: background 0.15s;
   }
-  :is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button, #_):is(
+  :is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button):is(
       :active,
       [aria-pressed='true'],
       [aria-expanded='true']

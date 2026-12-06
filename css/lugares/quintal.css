@@ -23,11 +23,6 @@
 .comecar-jogo[hidden] {
   display: none;
 }
-:root[data-mode='night'] .comecar-jogo {
-  background: #1e2a24e6;
-  color: #cfe8f5;
-  border-color: #6fb3d6;
-}
 
 .map svg a.mangueira-link {
   cursor: pointer;

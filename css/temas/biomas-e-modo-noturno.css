@@ -118,7 +118,7 @@
     h3,
     h4,
     small,
-    a,
+    a:not(.back-link),
     .hero .tagline,
     .place-subtitle,
     .start-grid b,
@@ -128,7 +128,10 @@
   ) {
   color: #d8eacb;
 }
-:root[data-mode='night'] :is(button, input, select, textarea) {
+/* Os botões de madeira têm cor própria (componentes/botoes.css). Aqui ficam os campos de texto
+   e os botões que não são de madeira (os desenhos do mapa e os cogumelos da toca). */
+:root[data-mode='night'] :is(input, textarea),
+:root[data-mode='night'] button:where(.especie-marca, .cogumelos-da-toca button) {
   background: #34483d;
   color: #f7f0df;
   border-color: #71876f;
@@ -137,8 +140,7 @@
   color: #d2ddcb;
   opacity: 1;
 }
-:root[data-mode='night']
-  :is(.site-side a[aria-current], .site-bottom a[aria-current], button:hover, .btn:hover) {
+:root[data-mode='night'] :is(.site-side a[aria-current], .site-bottom a[aria-current]) {
   background: #3d5645;
   color: #f7f0df;
 }
