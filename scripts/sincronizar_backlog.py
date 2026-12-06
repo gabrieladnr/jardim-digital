@@ -13,6 +13,10 @@ Cada nota de tarefa em `Sítio da Gabriela/Projeto/Backlog` pode ter três propr
     issue:        endereço da issue no GitHub
     chave:        nome curto e fixo da tarefa (aparece escondido no texto da issue)
     sincronizado: o status que os dois lados tinham na última sincronização
+E, ao criar uma issue nova, usa:
+    area_maturidade: a área da tarefa (Infra, Desempenho, Segurança, Navegação,
+                     Acessibilidade, Design, Código, Testes ou Conteúdo), que vira o
+                     prefixo do título ("[Testes] …") e o rótulo "área: testes"
 
 Uma tarefa pode estar ligada a:
   - uma issue própria ("tarefa solta"): o status da nota acompanha a issue inteira;
@@ -47,6 +51,10 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 PASTA_BACKLOG = Path('Sítio da Gabriela') / 'Projeto' / 'Backlog'
+# Áreas da avaliação de maturidade (MATURIDADE.md), mais Conteúdo. A propriedade
+# `area_maturidade` da nota vira o prefixo do título da issue ("[Testes] …") e o rótulo
+# "área: …". Uma área fora desta lista é ignorada, com aviso.
+AREAS = ['Infra', 'Desempenho', 'Segurança', 'Navegação', 'Acessibilidade', 'Design', 'Código', 'Testes', 'Conteúdo']
 ABERTOS = {'A fazer', 'Fazendo'}
 
 
@@ -221,6 +229,9 @@ def sincronizar(cofre, gh, aplicar, criar, saida=print):
         url = nota.get('issue')
         if not url:
             if criar and nota.get('status') in ABERTOS:
+                if nota.get('area_maturidade') and nota.get('area_maturidade') not in AREAS:
+                    resumo['avisos'] += 1
+                    saida(f'! {nota.titulo}: área "{nota.get("area_maturidade")}" desconhecida; a issue sai sem prefixo.')
                 resumo['novas issues'] += 1
                 saida(f'+ nova issue: {nota.titulo}')
                 if aplicar:
@@ -300,10 +311,15 @@ def criar_issue(gh, nota):
         rotulos.append(prioridade)
     if nota.get('status') == 'Fazendo':
         rotulos.append('fazendo')
+    titulo = nota.titulo
+    area = nota.get('area_maturidade')
+    if area in AREAS:
+        titulo = f'[{area}] {titulo}'
+        rotulos.append(f'área: {area.lower()}')
     chave = nota.get('chave') or chave_de(nota.titulo)
     corpo = (f'<!-- chave:{chave} -->\n\n## Objetivo\n\n{nota.titulo}.\n\n## Quando concluir\n\n'
              '- [ ] Definir o que conta como pronto antes de começar.\n')
-    issue = gh.criar(title=nota.titulo, body=corpo, labels=rotulos)
+    issue = gh.criar(title=titulo, body=corpo, labels=rotulos)
     nota.definir('issue', issue['html_url'])
     nota.definir('chave', chave)
     nota.definir('sincronizado', nota.get('status'))

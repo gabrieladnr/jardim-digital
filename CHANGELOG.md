@@ -79,6 +79,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - Arquivos da publicação no GitHub Pages preparados antes (fluxo `publicar-pages.yml`, `verificar_pages.py`, cópia antiga em `docs/` e `CONFIGURACAO-GITHUB.md`). A publicação está suspensa e a história continua no Git.
 
 ### Bastidores
+- Todas as issues ganharam a área no começo do título (`[Infra]`, `[Testes]`, `[Conteúdo]`…) e um rótulo `área: …`. O `sincronizar_backlog.py` cria as issues novas já com a área, lida da propriedade `area_maturidade` da nota.
 - Comparação de prints em cada pull request (`scripts/comparar_prints.py`): os prints do pull request são comparados com os do `main`, e o comentário diz quais mudaram, com antes, depois e as diferenças em magenta.
 - Testes de comportamento no navegador (`testes/navegador/test_comportamento.py`): bioma, modo, fichas, menu pelo teclado e uma rodada do Banho de Mangueira, sem erros de JavaScript.
 - Testes dos scripts em Python (`testes/test_sincronizar_backlog.py` e `testes/test_versoes_do_manuscrito.py`), com um cofre de mentira e sem internet.
