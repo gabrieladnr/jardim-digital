@@ -1,0 +1,139 @@
+"""Testes de comportamento: o site abre num navegador de verdade e alguém "usa" ele.
+
+Os outros testes conferem dados e scripts. Estes conferem o que acontece quando uma
+pessoa clica e usa o teclado: trocar de bioma e de modo, abrir e fechar uma ficha,
+abrir o menu pelo teclado e jogar uma rodada do Banho de Mangueira. Também falham
+se aparecer qualquer erro de JavaScript no caminho.
+
+Usa o Playwright, o mesmo navegador sem janela do verificar_acessibilidade.py, e o
+unittest, da biblioteca padrão. Fica numa pasta à parte (testes/navegador/) porque
+precisa do navegador instalado; os testes de testes/ rodam sem ele.
+
+Rode na pasta do repositório:
+    pip install playwright && python -m playwright install chromium   # uma vez
+    python -m unittest discover -s testes/navegador -v
+"""
+import contextlib
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
+from verificar_acessibilidade import servidor  # noqa: E402
+from playwright.sync_api import sync_playwright  # noqa: E402
+
+
+class SiteNoNavegador(unittest.TestCase):
+    """Sobe o servidor local e o navegador uma vez; cada teste abre uma página nova."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls._pilha = contextlib.ExitStack()
+        cls.base = cls._pilha.enter_context(servidor())
+        cls._playwright = cls._pilha.enter_context(sync_playwright())
+        cls.navegador = cls._playwright.chromium.launch()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.navegador.close()
+        cls._pilha.close()
+
+    def setUp(self):
+        # Cada teste começa sem nada guardado no navegador (bioma e modo padrão).
+        self.contexto = self.navegador.new_context(viewport={'width': 1280, 'height': 900})
+        self.pagina = self.contexto.new_page()
+        self.erros = []
+        self.pagina.on('pageerror', lambda erro: self.erros.append(str(erro)))
+
+    def tearDown(self):
+        self.contexto.close()
+        self.assertEqual(self.erros, [], 'apareceram erros de JavaScript durante o teste')
+
+    def abrir(self, ancora=''):
+        self.pagina.goto(self.base + 'index.html' + ancora)
+        self.pagina.wait_for_function("document.querySelectorAll('.map .especie-marca').length > 0")
+
+    def html(self, atributo):
+        return self.pagina.evaluate(f'document.documentElement.dataset.{atributo}')
+
+    def ficha_aberta(self):
+        return self.pagina.evaluate("document.getElementById('ficha-especie').open")
+
+
+class TestesDoAmbiente(SiteNoNavegador):
+    def test_trocar_de_bioma_muda_o_mapa_e_fica_guardado(self):
+        self.abrir()
+        lista_antes = self.pagina.locator('#lista-especies-bioma').text_content()
+        self.pagina.select_option('#bioma-sitio', 'cerrado')
+        self.assertEqual(self.html('biome'), 'cerrado')
+        self.assertIn('Cerrado', self.pagina.locator('#pistas-do-bioma').text_content())
+        self.assertNotEqual(self.pagina.locator('#lista-especies-bioma').text_content(), lista_antes)
+        self.abrir()  # recarrega: o bioma escolhido continua
+        self.assertEqual(self.html('biome'), 'cerrado')
+
+    def test_trocar_de_modo_e_fica_guardado(self):
+        self.abrir()
+        self.pagina.select_option('#modo-sitio', 'night')
+        self.assertEqual(self.html('mode'), 'night')
+        self.abrir()
+        self.assertEqual(self.html('mode'), 'night')
+        self.pagina.select_option('#modo-sitio', 'day')
+        self.assertEqual(self.html('mode'), 'day')
+
+
+class TestesDasFichas(SiteNoNavegador):
+    def test_ficha_abre_e_fecha_pelo_teclado_e_o_foco_volta(self):
+        self.abrir()
+        marca = self.pagina.locator('.map .especie-marca').first
+        marca.focus()
+        self.pagina.keyboard.press('Enter')
+        self.assertTrue(self.ficha_aberta())
+        self.assertTrue(self.pagina.locator('#ficha-nome').text_content().strip())
+        self.pagina.keyboard.press('Escape')
+        self.assertFalse(self.ficha_aberta())
+        self.assertEqual(self.pagina.evaluate("document.activeElement.className"), 'especie-marca')
+
+    def test_achar_uma_pista_conta_no_contador(self):
+        self.abrir()
+        self.assertIn('0 de', self.pagina.locator('#pistas-do-bioma').text_content())
+        self.pagina.locator('.map .especie-marca[data-tipo="animal"]').first.click()
+        self.assertTrue(self.ficha_aberta())
+        self.assertIn('Animal encontrado', self.pagina.locator('#ficha-categoria').text_content())
+        self.pagina.keyboard.press('Escape')
+        self.assertIn('1 de', self.pagina.locator('#pistas-do-bioma').text_content())
+
+
+class TestesDoMenu(SiteNoNavegador):
+    def test_menu_abre_e_fecha_pelo_teclado(self):
+        self.abrir()
+        botao = self.pagina.locator('#toggle-menu')
+        botao.focus()
+        self.pagina.keyboard.press('Enter')
+        self.assertEqual(botao.get_attribute('aria-expanded'), 'true')
+        self.pagina.keyboard.press('Escape')
+        self.assertEqual(botao.get_attribute('aria-expanded'), 'false')
+        self.assertEqual(self.pagina.evaluate('document.activeElement.id'), 'toggle-menu')
+
+
+class TestesDoJogo(SiteNoNavegador):
+    def test_uma_rodada_do_banho_de_mangueira(self):
+        self.abrir('#quintal-da-matilde')
+        self.assertFalse(self.pagina.locator('#jogo-controles').is_visible())
+        self.pagina.click('#comecar-jogo')
+        self.assertTrue(self.pagina.locator('#jogo-controles').is_visible())
+        self.assertIn('Torneira aberta', self.pagina.locator('#water-status').text_content())
+        # O som começa desligado (regra de acessibilidade do projeto).
+        self.assertIn('som desligado', self.pagina.locator('#water-status').text_content())
+        # Fechar a torneira pelo teclado.
+        self.pagina.locator('#tap').focus()
+        self.pagina.keyboard.press('Enter')
+        self.assertIn('Torneira fechada', self.pagina.locator('#water-status').text_content())
+        # Colher um fruto conta como descoberta.
+        self.assertIn('Descobertas: 0', self.pagina.locator('#found-count').text_content())
+        self.pagina.click('[data-garden="fruit"]')
+        self.assertIn('colhidos: 1', self.pagina.locator('#garden-discovery').text_content())
+        self.assertIn('Descobertas: 1', self.pagina.locator('#found-count').text_content())
+
+
+if __name__ == '__main__':
+    unittest.main()
