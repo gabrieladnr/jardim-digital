@@ -257,7 +257,15 @@ O bioma, o modo e as marcações de tarefas ficam no `localStorage`, uma pequena
 
 ### Pontos clicáveis do mapa
 
-Placas, espécies, a pena do Poleiro, a toca e a mangueira seguem um padrão só, em `css/componentes/pontos-clicaveis.css`: com o mouse por cima aparece um brilho suave, sem caixa; com o foco do teclado aparece um contorno bem visível. As placas ganham uma área de toque invisível (`::after`) para chegar aos 24 px que a WCAG 2.2 pede.
+Placas, espécies, a pena do Poleiro, a toca e a mangueira seguem um padrão só, em `css/componentes/pontos-clicaveis.css`: com o mouse por cima aparece um brilho suave, sem caixa; com o foco do teclado aparece um contorno bem visível. As placas ganham uma área de toque invisível (`::after`) para chegar aos 24 px que a WCAG 2.2 pede. A mangueira e as galinhas, que são desenhos finos ou pequenos, ganham um retângulo transparente dentro do próprio desenho (`assets/cenas/mapa.svg`), e o contorno de pedrinhas do Quintal deixa os cliques passarem (`pointer-events: none`).
+
+O teste `testes/navegador/test_pontos_do_mapa.py` confere, no computador e no celular, que cada ponto tem pelo menos 24 x 24 px, entra no Tab, mostra contorno no foco e recebe o toque no meio, sem outro desenho por cima.
+
+**Ajustes que dependem da arte nova** (anotados para quando chegarem as ilustrações do artista):
+- **Áreas de toque feitas à mão:** a da mangueira e as das galinhas têm a medida do desenho provisório. Ao trocar o desenho, refaça o retângulo transparente com a medida nova; o teste avisa se ficar pequeno ou coberto.
+- **Caminhos:** hoje são faixas de cor, sem destaque. Com a arte nova, dá para decidir se o caminho até um lugar acende quando o mouse ou o foco chega na placa.
+- **Placas:** a área invisível delas conta com placas de 17 a 20 px de altura. Se a arte mudar o tamanho das placas, confira de novo.
+- **Contorno do Quintal:** é só desenho; se a arte nova trouxer uma cerca ou muro, ele também deve deixar os cliques passarem.
 
 ### Fontes do próprio site
 
