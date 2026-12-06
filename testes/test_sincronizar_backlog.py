@@ -206,6 +206,24 @@ class TestesDaSincronizacao(CofreDeMentira):
         self.assertEqual(n.get('chave'), 'tarefa-nova')
         self.assertEqual(n.get('sincronizado'), 'A fazer')
 
+    def test_area_vira_prefixo_e_rotulo(self):
+        texto = nota('Tarefa nova', 'A fazer').replace('prioridade: P1', 'area_maturidade: "Testes"\nprioridade: P1')
+        self.escrever('Tarefa nova', texto)
+        gh = GitHubFalso({})
+        self.rodar(gh, criar=True)
+        criada = gh.criadas[0]
+        self.assertEqual(criada['title'], '[Testes] Tarefa nova')
+        self.assertIn('área: testes', criada['labels'])
+        self.assertEqual(self.ler('Tarefa nova').get('chave'), 'tarefa-nova')  # a chave não leva o prefixo
+
+    def test_area_desconhecida_gera_aviso_e_fica_sem_prefixo(self):
+        texto = nota('Tarefa nova', 'A fazer').replace('prioridade: P1', 'area_maturidade: "Jardinagem"\nprioridade: P1')
+        self.escrever('Tarefa nova', texto)
+        gh = GitHubFalso({})
+        resumo = self.rodar(gh, criar=True)
+        self.assertEqual(resumo['avisos'], 1)
+        self.assertEqual(gh.criadas[0]['title'], 'Tarefa nova')
+
     def test_sem_criar_tarefa_nova_fica_como_esta(self):
         self.escrever('Tarefa nova', nota('Tarefa nova', 'A fazer'))
         gh = GitHubFalso({})
