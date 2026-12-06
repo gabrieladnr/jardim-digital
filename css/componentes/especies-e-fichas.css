@@ -226,10 +226,7 @@
   margin: 0;
 }
 #lista-especies-bioma button {
-  font: inherit;
   text-align: left;
-  min-height: 38px;
-  margin-bottom: 4px;
 }
 #ficha-especie {
   max-width: min(520px, calc(100vw - 28px));

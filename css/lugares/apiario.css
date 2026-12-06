@@ -59,16 +59,3 @@
   outline: 2px solid #6f541e;
   outline-offset: 2px;
 }
-:root[data-mode='night'] :is(.apiario-biomas button, .apiario-ficha) {
-  color: #f2ead7;
-  background: #34483d;
-  border-color: #87966d;
-}
-:root[data-mode='night'] .apiario-biomas button[aria-pressed='true'] {
-  color: #28210d;
-  background: #e7c475;
-  border-color: #e7c475;
-}
-:root[data-mode='night'] .apiario-ficha:focus-visible {
-  outline-color: #e7c475;
-}

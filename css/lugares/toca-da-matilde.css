@@ -30,48 +30,21 @@
 }
 .toca-cena .olhos {
   transform-origin: center;
-  animation: toca-piscar 5s infinite;
 }
 .toca-cena .orelha-e {
   transform-origin: center bottom;
-  animation: toca-orelha 6s infinite;
 }
 .toca-cena .orelha-d {
   transform-origin: center bottom;
-  animation: toca-orelha 6s 2.3s infinite;
-}
-.toca-cena .nariz {
-  animation: toca-nariz 1.4s steps(2) infinite;
 }
 .toca-cena .folha {
   transform-origin: left center;
-  animation: toca-folha 4.5s infinite;
 }
 .toca-cena .faisca {
   opacity: 0;
-  animation: toca-faisca 3s infinite;
-}
-.toca-cena .f1 {
-  animation-delay: 0.7s;
-}
-.toca-cena .f2 {
-  animation-delay: 1.5s;
-}
-.toca-cena .f3 {
-  animation-delay: 2.2s;
-}
-.toca-cena .toca-luz {
-  animation: toca-luz 2.6s ease-in-out infinite;
-}
-.toca-cena .toca-chama {
-  animation: toca-luz 0.9s steps(2) infinite;
-}
-.toca-cena .livro {
-  transition: transform 0.5s ease;
 }
 .toca-cena .psiu {
   opacity: 0;
-  transition: opacity 0.3s;
 }
 .toca-cena.perto .livro {
   transform: translate(-34px, 12px) scale(0.55);
@@ -153,10 +126,47 @@
     opacity: 1;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .toca-cena * {
-    animation: none !important;
-    transition: none !important;
+/* Os movimentos da cena só existem para quem não pediu menos movimento no sistema.
+   Quem pediu vê a cena parada, sem precisar desligar nada com !important. */
+@media (prefers-reduced-motion: no-preference) {
+  .toca-cena .olhos {
+    animation: toca-piscar 5s infinite;
+  }
+  .toca-cena .orelha-e {
+    animation: toca-orelha 6s infinite;
+  }
+  .toca-cena .orelha-d {
+    animation: toca-orelha 6s 2.3s infinite;
+  }
+  .toca-cena .nariz {
+    animation: toca-nariz 1.4s steps(2) infinite;
+  }
+  .toca-cena .folha {
+    animation: toca-folha 4.5s infinite;
+  }
+  .toca-cena .faisca {
+    animation: toca-faisca 3s infinite;
+  }
+  .toca-cena .f1 {
+    animation-delay: 0.7s;
+  }
+  .toca-cena .f2 {
+    animation-delay: 1.5s;
+  }
+  .toca-cena .f3 {
+    animation-delay: 2.2s;
+  }
+  .toca-cena .toca-luz {
+    animation: toca-luz 2.6s ease-in-out infinite;
+  }
+  .toca-cena .toca-chama {
+    animation: toca-luz 0.9s steps(2) infinite;
+  }
+  .toca-cena .livro {
+    transition: transform 0.5s ease;
+  }
+  .toca-cena .psiu {
+    transition: opacity 0.3s;
   }
 }
 

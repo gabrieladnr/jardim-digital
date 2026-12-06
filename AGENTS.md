@@ -52,7 +52,8 @@ Depois abra http://localhost:8000.
 - Tudo o que é clicável funciona por teclado e tem foco visível.
 - Contraste de texto de pelo menos 4,5:1 nos modos Diurno e Noturno, nos três biomas.
 - Imagens e SVGs com significado têm `<title>` ou `aria-label`. Os decorativos têm `aria-hidden="true"`.
-- Animações respeitam `prefers-reduced-motion`. O som começa desligado.
+- Animações respeitam `prefers-reduced-motion`: as novas ficam dentro de `@media (prefers-reduced-motion: no-preference)`. O som começa desligado.
+- Sem `!important` e sem truques de especificidade no CSS (`testes/test_css.py`). Se duas regras brigam, tire a antiga ou mude a ordem. A cara dos botões fica só no `css/componentes/botoes.css`.
 - Um único `<h1>`, sem pular níveis de título. Use `lang="pt-BR"`.
 
 ## Verificações antes de abrir um pull request

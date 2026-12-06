@@ -105,9 +105,6 @@ button:active {
 .site-search button:hover {
   background: #2a4430;
 }
-#toggle-menu {
-  background: #fffdf6;
-}
 .map .pin {
   transition:
     transform 0.15s,
@@ -277,14 +274,5 @@ div[id],
     flex-basis: 100%;
     max-width: none;
     order: 3;
-  }
-}
-@media print {
-  .site-header,
-  .site-side,
-  .site-bottom,
-  .back-link,
-  .skip {
-    display: none !important;
   }
 }

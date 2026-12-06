@@ -2,7 +2,8 @@
 
 Os outros testes conferem dados e scripts. Estes conferem o que acontece quando uma
 pessoa clica e usa o teclado: trocar de bioma e de modo, abrir e fechar uma ficha,
-abrir o menu pelo teclado e jogar uma rodada do Banho de Mangueira. Também falham
+abrir o menu pelo teclado, jogar uma rodada do Banho de Mangueira, ver as cenas
+paradas com "reduzir movimento" e imprimir sem a navegação. Também falham
 se aparecer qualquer erro de JavaScript no caminho.
 
 Usa o Playwright, o mesmo navegador sem janela do verificar_acessibilidade.py, e o
@@ -137,3 +138,35 @@ class TestesDoJogo(SiteNoNavegador):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestesDasPreferencias(SiteNoNavegador):
+    """O que a pessoa pede ao sistema (menos movimento, imprimir) vale sobre o visual da tela."""
+
+    def test_reduzir_movimento_para_as_cenas(self):
+        self.contexto.close()
+        self.contexto = self.navegador.new_context(viewport={'width': 1280, 'height': 900}, reduced_motion='reduce')
+        self.pagina = self.contexto.new_page()
+        self.pagina.on('pageerror', lambda erro: self.erros.append(str(erro)))
+        for lugar in ('#casinha', '#mural', '#estufa', '#toca-da-matilde'):
+            with self.subTest(lugar=lugar):
+                self.abrir(lugar)
+                animadas = self.pagina.evaluate(
+                    """() => [...document.querySelectorAll('.casa-cena *, .mural-cena *, .estufa-cena *, .toca-cena *')]
+                        .filter(e => getComputedStyle(e).animationName !== 'none').length"""
+                )
+                self.assertEqual(animadas, 0)
+
+    def test_impressao_esconde_a_navegacao(self):
+        for largura in (390, 1280):
+            with self.subTest(largura=largura):
+                self.pagina.set_viewport_size({'width': largura, 'height': 900})
+                self.abrir('#casinha')
+                self.pagina.evaluate("document.querySelector('.site-side').classList.add('open')")
+                self.pagina.emulate_media(media='print')
+                visiveis = self.pagina.evaluate(
+                    """() => [...document.querySelectorAll('.site-header, .site-side, .site-bottom, .back-link, .skip')]
+                        .filter(e => getComputedStyle(e).display !== 'none').map(e => e.className)"""
+                )
+                self.assertEqual(visiveis, [])
+                self.pagina.emulate_media(media='screen')

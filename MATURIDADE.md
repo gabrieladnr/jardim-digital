@@ -39,7 +39,7 @@ Medidas de 05/12/2026, na branch do pull request #86, com o site servido localme
 | Elementos na página | 9.086 (6.981 retângulos de SVG) | até 2.000 |
 | Maior arquivo | `mapa.svg`, 254 KB (31 KB comprimido) | — |
 | Cores escritas à mão no CSS | 389 (51 variáveis) | a maioria em variáveis |
-| `!important` no CSS | 6 | 0 |
+| `!important` no CSS | 0 (eram 6 em 05/12) | 0 |
 | Maior arquivo de JavaScript (sem contar os dados) | `banho-de-mangueira.js`, 617 linhas (eram 1.491 em 05/12) | até 600 linhas |
 | `<h1>` na página | 0 | 1 |
 | Situações no teste de acessibilidade | 21, sem problemas críticos ou sérios | sem problemas moderados também |
@@ -94,7 +94,7 @@ Medidas de 05/12/2026, na branch do pull request #86, com o site servido localme
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
 | Juntar as cores do site numa paleta em variáveis | #101 | P2 |
-| Tirar os remendos de especificidade do CSS | #110 | P3 |
+| ~~Tirar os remendos de especificidade do CSS~~ (feito) | #110 | P3 |
 | Criar um guia de estilo interno | #95 | P3 |
 | Ilustrações definitivas, feitas por um artista | #16 (item da entrega JD-15) | P4 |
 

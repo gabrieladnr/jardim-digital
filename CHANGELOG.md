@@ -73,12 +73,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - `scripts/verificar_site.py` passou a conferir também as cenas SVG e os arquivos pedidos pelo HTML e pelo CSS.
 
 ### Corrigido
+- No modo Noturno, passar o mouse sobre uma planta ou um bicho do mapa (e sobre os cogumelos da toca) mostrava um quadrado verde atrás do desenho. Agora o realce é o mesmo de dia, só o brilho.
+- As sementes do Banco de Sementes voltaram a brilhar quando o mouse ou o foco do teclado chega nelas. Por um seletor solto no CSS, elas saíam voando no caminho de uma borboleta.
 - As cenas (toca, Casinha, Mural…) não ficam mais presas numa versão antiga no cache do navegador depois de uma atualização.
 
 ### Removido
 - Arquivos da publicação no GitHub Pages preparados antes (fluxo `publicar-pages.yml`, `verificar_pages.py`, cópia antiga em `docs/` e `CONFIGURACAO-GITHUB.md`). A publicação está suspensa e a história continua no Git.
 
 ### Bastidores
+- CSS sem `!important` e sem o truque `:not(#_)`: saíram as regras antigas que brigavam com os botões de madeira, as animações das cenas só existem para quem não pediu menos movimento, e a impressão ganhou um arquivo próprio (`css/base/impressao.css`). Novos testes conferem as três coisas.
 - README atualizado (Galinheiro, workflows, testes, scripts e números) e conferido automaticamente: o `verificar_site.py` falha se ele deixar de citar um lugar, um script, um workflow ou um documento, ou se os números dele não baterem com o código.
 - O jogo Banho de Mangueira (1.491 linhas) foi dividido em seis módulos: o jogo em si, os dados das paisagens, o pincel, o cenário, o quintal e o som. O jogo continua igual.
 - O `js/especies/especies.js` (752 linhas) foi dividido em seis módulos: mapa e Guia, ficha, desenho em pixel art, Estufa, Apiário e outras fichas. O comportamento não mudou.

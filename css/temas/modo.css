@@ -13,14 +13,6 @@ O modo escolhido fica salvo neste navegador; "Sistema" segue o aparelho. */
   background: #25362e;
   color: #f2ead7;
 }
-:root[data-mode='night'] .back-link {
-  background: #34483d;
-  color: #f2ead7;
-  border-color: #87966d;
-}
-:root[data-mode='night'] .back-link:hover {
-  background: #3d5645;
-}
 :root[data-mode='night'] footer {
   color: #c9d8bf;
 }

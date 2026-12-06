@@ -73,7 +73,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/layout/inicio-cartoes.css` | Apresentação, botões e cartões de entrada, e o topo compacto quando um lugar está aberto. |
 | `css/layout/inicio-e-guia.css` | Ajustes das placas em telas pequenas, painel de entrada e cartões do Guia. |
 | `css/layout/mapa-responsivo.css` | O mapa ocupa o maior tamanho que cabe na tela; no celular em pé, ele se arrasta para os lados. |
-| `css/layout/navegacao.css` | Altura do cabeçalho, link para pular ao conteúdo, botão de voltar ao mapa e estilos de impressão. |
+| `css/layout/navegacao.css` | Altura do cabeçalho, link para pular ao conteúdo e botão de voltar ao mapa. |
 | `css/layout/tela-inicial.css` | A primeira tela mostra só o mapa; o restante fica no Guia dos lugares. |
 
 ### `css/componentes/`
@@ -81,6 +81,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | Arquivo | O que faz |
 | --- | --- |
 | `css/componentes/botoes.css` | Botões de madeira: o mesmo visual para todos os botões, seletores e o "Voltar ao mapa". |
+| `css/base/impressao.css` | Ao imprimir, esconde topo, menu, rodapé e "Voltar ao mapa". É o último arquivo do `main.css`. |
 | `css/componentes/cores-dos-cantos.css` | Cada canto do mapa (Casa, Canteiros, Colheitas, Ao ar livre, Cafezinho) tem uma cor de borda e um fundo claro. |
 | `css/componentes/especies-e-fichas.css` | Marcadores de espécies no mapa (desenhados só com CSS), catálogo do bioma e janela da ficha. |
 | `css/componentes/mapa-moldura.css` | Borda, sombra e legibilidade das placas sobre o desenho. |
@@ -396,13 +397,22 @@ O `css/temas/detalhes-do-mapa.css` cuida de três coisas:
 2. **Noite:** acende `.janela-noite` e `.estufa-brilho`. O mapa inteiro escurece à noite com `filter: brightness()`, por isso a cor da janela acesa já é um amarelo forte.
 3. **Movimento:** anima `.fumaca` e `.folha-balanca` com `@keyframes`, e os dois param com `prefers-reduced-motion`.
 
-## Botões de madeira e o truque do `:not(#_)`
+## Botões de madeira e a força das regras
 
-`css/componentes/botoes.css` dá o mesmo visual a todos os botões, aos seletores (`select`), aos links `.btn` e ao `.back-link`. As cores ficam em variáveis (`--botao-…`), trocadas no modo Noturno.
+`css/componentes/botoes.css` dá o mesmo visual a todos os botões, aos seletores (`select`), aos links `.btn` e ao `.back-link`. As cores ficam em variáveis (`--botao-…`), trocadas no modo Noturno. O arquivo vem quase no fim do `main.css`, e o `livro.css` também o importa.
 
-O arquivo é importado por último no `main.css`, e o `livro.css` também o importa. Como alguns arquivos antigos têm regras de botão com id, os seletores terminam em `:not(#_)`. Um `:not()` soma a especificidade do que está dentro dele, então ganha o peso de um id. Nenhum elemento tem o id `_`, por isso o `:not(#_)` não muda quais elementos são pegos. O resultado é que as regras de botão valem sobre as outras sem precisar de `!important`.
+Quando duas regras do CSS pegam o mesmo elemento, vale a mais **específica** (um id pesa mais que uma classe, que pesa mais que uma tag) e, se empatarem, a que vem depois. Antes, várias regras antigas pintavam botões com seletores fortes, e o `botoes.css` usava um truque (`:not(#_)`, que dá a força de um id sem pegar nenhum elemento a mais) para ganhar delas. Essas regras antigas foram tiradas, e o truque saiu junto. Agora, para mudar a cara de um botão, basta mudar o `botoes.css`.
 
-Ficam de fora os marcadores transparentes do mapa (`.especie-marca`) e os botões dos cogumelos da toca, que parecem links de propósito.
+Ficam de fora os marcadores transparentes do mapa (`.especie-marca`) e os botões dos cogumelos da toca, que parecem links de propósito. À noite, os links `.btn` (como as portas da Estufa) usam o verde dos painéis.
+
+## Preferências da pessoa: menos movimento e impressão
+
+O site não usa `!important` (o teste `testes/test_css.py` confere). Os dois lugares que usavam agora resolvem de outro jeito:
+
+- **Menos movimento:** nas cenas da Casinha, do Mural, da Estufa e da toca, as animações ficam dentro de `@media (prefers-reduced-motion: no-preference)`. Ou seja, elas só existem para quem *não* pediu menos movimento ao sistema; quem pediu vê a cena parada desde o começo, sem nenhuma regra precisar desligar as animações à força.
+- **Impressão:** as regras de impressão ficam em `css/base/impressao.css`, o último arquivo do `main.css`, e repetem os seletores fortes das regras de tela (o menu aberto, o "Voltar ao mapa" dentro de um cartão). Vindo por último, ganham delas.
+
+Os testes de navegador "reduzir movimento para as cenas" e "impressão esconde a navegação" conferem as duas coisas.
 
 ## Testes automáticos
 

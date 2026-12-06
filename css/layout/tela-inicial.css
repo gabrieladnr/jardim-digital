@@ -69,11 +69,6 @@ body.in-place .map-dica {
   color: #382b22;
   font: inherit;
 }
-:root[data-mode='night'] .ambiente-topo select {
-  background: #34483d;
-  color: #f7f0df;
-  border-color: #71876f;
-}
 @media (max-width: 900px) {
   .ambiente-topo .rotulo {
     position: absolute;

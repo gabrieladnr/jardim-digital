@@ -126,9 +126,6 @@ summary [id] {
 .site-bottom {
   flex-wrap: wrap;
 }
-#garden-actions button {
-  font-size: 13px;
-}
 #water-canvas {
   cursor: crosshair;
 }
