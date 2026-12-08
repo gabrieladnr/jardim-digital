@@ -22,6 +22,7 @@ Separar as camadas é uma das práticas mais antigas da web. Para mudar a cor de
 index.html                 conteúdo de todos os lugares (um <section> por lugar)
 bastidores/guia-de-estilo.html   guia de estilo interno, fora do menu
 404.html                   página para endereços que não existem
+favicon.ico                ícone da aba para navegadores antigos (o principal é assets/icones/favicon.svg)
 robots.txt                 o que os buscadores podem ler
 css/
   main.css                 índice: importa os outros arquivos na ordem certa
@@ -44,6 +45,7 @@ js/
   layout/                  cabeçalho e contagem para a abertura
 assets/cenas/              mapa.svg, estufa.svg, casinha.svg, toca.svg, mural.svg
 assets/fontes/             Gelasio, Atkinson Hyperlegible e Silkscreen, com as licenças
+assets/icones/             ícone da aba: a Matilde pequena (favicon.svg) e o ícone do celular
 scripts/                   ferramentas de manutenção (verificação do site, criação de issues)
 ```
 

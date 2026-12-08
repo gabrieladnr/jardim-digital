@@ -560,6 +560,9 @@ def pagina(numero, titulo, conteudo, nivel, trilha_extra='', descricao='', cor=N
 {TEMA}
 <title>{html.escape(titulo)} · Biblioteca da Matilde · Sítio da Gabriela</title>
 <meta name="description" content="{html.escape(descricao or titulo, quote=True)}">
+<link rel="icon" href="{base}assets/icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{base}favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="{base}assets/icones/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}css/paginas/livro.css">
 </head>
 <body style="--cor-livro: {cor}">
