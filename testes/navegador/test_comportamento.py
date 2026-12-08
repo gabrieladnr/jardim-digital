@@ -205,3 +205,16 @@ class TestesDaPaginaNaoEncontrada(SiteNoNavegador):
         self.pagina.click('a[href="/"]')
         self.pagina.wait_for_selector('.map')
         self.assertEqual(self.erros, [])
+
+
+class TestesDoTituloPrincipal(SiteNoNavegador):
+    def test_um_h1_invisivel_com_ou_sem_lugar_aberto(self):
+        for lugar in ('', '#casinha'):
+            with self.subTest(lugar=lugar or 'mapa'):
+                self.abrir(lugar)
+                titulos = self.pagina.evaluate(
+                    "[...document.querySelectorAll('h1')].filter(h => getComputedStyle(h).display !== 'none').map(h => [h.textContent, h.getBoundingClientRect().width])"
+                )
+                self.assertEqual(len(titulos), 1)
+                self.assertEqual(titulos[0][0], 'Sítio da Gabriela')
+                self.assertLessEqual(titulos[0][1], 1)  # invisível na tela

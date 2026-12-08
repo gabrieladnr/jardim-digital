@@ -18,7 +18,7 @@ Avaliação de como o site está em oito áreas, com uma nota de 1 a 5 para cada
 
 | Área | Nota | Resumo |
 | --- | --- | --- |
-| Acessibilidade | 4 | Teste automático em 21 situações e cuidado com movimento, som e contraste. Falta o `<h1>` e falta testar com leitor de tela. |
+| Acessibilidade | 4 | Teste automático em 21 situações e cuidado com movimento, som e contraste. O título principal (`<h1>`) é invisível e lido só pelos leitores de tela. Falta testar com leitor de tela. |
 | Boas práticas de programação | 4 | Módulos, comentários, Prettier, fluxo de branches e pull requests. Alguns arquivos grandes demais. |
 | Peso e desempenho | 3 | 870 KB e primeira pintura em 0,55 s. São 9.086 elementos na página e ainda não há compressão. |
 | Segurança e privacidade | 3 | Sem rastreadores nem serviços de fora, e há verificação de segredos. Faltam a CSP e os cabeçalhos de segurança. |
@@ -41,7 +41,7 @@ Medidas de 05/12/2026, na branch do pull request #86, com o site servido localme
 | Cores escritas à mão no CSS | 341 diferentes, quase todas das ilustrações (eram 389); paleta com 19 cores, cada uma de dia e de noite | interface toda na paleta |
 | `!important` no CSS | 0 (eram 6 em 05/12) | 0 |
 | Maior arquivo de JavaScript (sem contar os dados) | `banho-de-mangueira.js`, 617 linhas (eram 1.491 em 05/12) | até 600 linhas |
-| `<h1>` na página | 0 | 1 |
+| `<h1>` na página | 1 (invisível, só para leitores de tela) | 1 |
 | Situações no teste de acessibilidade | 25, sem problemas críticos ou sérios | sem problemas moderados também |
 
 ## Pendências por área
@@ -84,7 +84,7 @@ Medidas de 05/12/2026, na branch do pull request #86, com o site servido localme
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
-| Devolver o título principal (`<h1>`) à página | #97 | P1 |
+| ~~Devolver o título principal (`<h1>`) à página~~ (feito) | #97 | P1 |
 | Incluir as regras moderadas no teste de acessibilidade | #99 | P1 |
 | Testar o site com leitor de tela | #106 | P2 |
 | Jogar o Banho de Mangueira só pelo teclado | #100 | P2 |

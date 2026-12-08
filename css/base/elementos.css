@@ -127,3 +127,14 @@ progress {
 .garden-note time {
   font-size: 0.85rem;
 }
+
+/* Texto só para leitores de tela: some da tela, mas continua sendo lido.
+   Usado no título principal da página inicial e em avisos do jogo. */
+.sr {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}

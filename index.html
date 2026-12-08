@@ -38,7 +38,9 @@
 <body>
 <noscript><p class="hint">O mapa, os desenhos e o jogo precisam de JavaScript. Os textos dos lugares continuam disponíveis no Guia dos lugares.</p></noscript>
 <a class="skip" href="#entrada">Pular para o conteúdo</a>
-<div class="site-header">
+<!-- TOPO: role="banner" marca a faixa de cima como "cabeçalho" para os leitores de tela.
+     É uma <div> (e não <header>) porque o CSS antigo dá margens a todo <header>. -->
+<div class="site-header" role="banner">
 <a href="#entrada">🌿 Sítio da Gabriela</a>
 <button type="button" id="toggle-menu" aria-controls="site-menu" aria-expanded="false">☰ Menu</button>
 <form class="site-search" id="site-search" role="search">
@@ -99,6 +101,9 @@
 </nav>
 <main id="entrada">
 <div class="map-tela">
+<!-- TÍTULO INVISÍVEL: a página tem um único <h1>, lido só pelos leitores de tela.
+     Fica dentro de .map-tela porque, sem um lugar aberto, os outros filhos do <main> são escondidos. -->
+<h1 class="sr">Sítio da Gabriela</h1>
 <div class="map-scroll" id="mapa" tabindex="0" aria-label="Mapa ilustrado. Em telas pequenas, deslize horizontalmente.">
 <nav class="map" aria-label="Mapa do Sítio da Gabriela">
 <!-- MAPA ILUSTRADO: formas SVG. x/y são posições; fill é a cor.
