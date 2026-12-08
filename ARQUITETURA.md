@@ -443,6 +443,20 @@ Depois de copiar, ele confere se cada arquivo que uma página, um CSS ou o `js/c
 
 Na Cloudflare Pages, o comando de build é `python3 scripts/montar_publicacao.py` e a pasta de saída é `publico`. Para publicar um arquivo ou pasta novos na raiz, acrescente o nome nas listas `ARQUIVOS` ou `PASTAS` do script. A pasta `publico/` não entra no Git.
 
+## Cabeçalhos de segurança e cache
+
+O arquivo `_headers`, na raiz, diz à Cloudflare Pages que cabeçalhos mandar junto com cada página. Ele vai para a web pela pasta de publicação.
+
+- **CSP (política de segurança de conteúdo):** uma lista que diz ao navegador de onde o site pode carregar cada coisa.
+  - Scripts: só os arquivos do próprio site e os scripts escritos dentro do HTML cuja impressão digital (hash `sha256`) estiver na lista. O `scripts/montar_publicacao.py` calcula essas impressões a cada publicação e troca `{SCRIPTS_DA_PAGINA}` por elas. Assim, mudar o script de tema não quebra o site.
+  - Estilos: do site e escritos no HTML (`'unsafe-inline'`), porque algumas tags usam `style="…"`.
+  - Imagens, fontes e dados: só do próprio site.
+  - Áudio: do site e do xeno-canto, de onde vem a gravação da harpia no Poleiro.
+  - O site não pode ser aberto dentro de outro site (`frame-ancestors 'none'`).
+- **Outros cabeçalhos:** `X-Content-Type-Options: nosniff` (o navegador não "adivinha" o tipo dos arquivos), `Referrer-Policy` (outros sites só sabem que a visita veio do Sítio, não de qual página) e `Permissions-Policy` (o site não pede câmera, microfone nem localização).
+- **Cache:** fontes, ícones e o `favicon.ico` ficam guardados no navegador por 30 dias. O resto a Cloudflare revalida a cada visita, e ela comprime os arquivos de texto sozinha.
+- **Recurso de fora do site:** um vídeo, uma imagem ou um áudio de outro endereço só carrega se o endereço for acrescentado à CSP no `_headers`. O teste `testes/navegador/test_cabecalhos.py` abre as páginas com a CSP ligada e falha se o navegador bloquear alguma coisa.
+
 ## Página 404 e robots.txt
 
 - **`404.html`:** quando alguém abre um endereço que não existe, a hospedagem mostra esta página, com links para o mapa e para o guia dos lugares. Ela pode aparecer em qualquer endereço (`/textos/velho`, `/a/b/c`), então os caminhos dela começam na raiz do site (`/css/main.css`, `/#guia`). Um caminho relativo, como `css/main.css`, seria procurado na pasta errada. A página tem `noindex`, para os buscadores não guardarem o erro.

@@ -21,7 +21,7 @@ Avaliação de como o site está em oito áreas, com uma nota de 1 a 5 para cada
 | Acessibilidade | 4 | Teste automático em 21 situações e cuidado com movimento, som e contraste. O título principal (`<h1>`) é invisível e lido só pelos leitores de tela. Falta testar com leitor de tela. |
 | Boas práticas de programação | 4 | Módulos, comentários, Prettier, fluxo de branches e pull requests. Alguns arquivos grandes demais. |
 | Peso e desempenho | 3 | 870 KB e primeira pintura em 0,55 s. São 9.086 elementos na página e ainda não há compressão. |
-| Segurança e privacidade | 3 | Sem rastreadores nem serviços de fora, e há verificação de segredos. Faltam a CSP e os cabeçalhos de segurança. |
+| Segurança e privacidade | 3 | Sem rastreadores nem serviços de fora, e há verificação de segredos. A CSP e os cabeçalhos de segurança estão prontos no `_headers` e passam a valer quando o site for para a Cloudflare. |
 | Navegabilidade e UX | 3 | Cinco caminhos até cada lugar. O caminho pelo teclado é longo e há lugares "em breve". |
 | Padronização e design | 3 | Botões, pontos clicáveis e fontes seguem um padrão. A interface usa uma paleta em variáveis, com versão de dia e de noite; as cores escritas à mão ficaram nas ilustrações. Há um guia de estilo interno. |
 | Infraestrutura e publicação | 2 | Repositório privado e publicação suspensa. Hospedagem e domínio ainda não foram escolhidos. |
@@ -59,7 +59,7 @@ Medidas de 05/12/2026, na branch do pull request #86, com o site servido localme
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
-| Ligar compressão e cache na hospedagem | #102 | P1 |
+| Ligar compressão e cache na hospedagem (cache pronto no `_headers`; conferir no ar) | #102 | P1 |
 | Aliviar o mapa juntando os retângulos de cada cor | #88 | P2 |
 | Carregar o jogo só quando o Quintal for aberto | #90 | P2 |
 | Meta de desempenho na verificação automática | #103 | P3 |
@@ -68,7 +68,7 @@ Medidas de 05/12/2026, na branch do pull request #86, com o site servido localme
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
-| Configurar a CSP e os cabeçalhos de segurança | #93 | P1 |
+| Configurar a CSP e os cabeçalhos de segurança (prontos no `_headers`; conferir no ar) | #93 | P1 |
 | Revisar o que fica privado e o que pode ir para a web | #2 | P1 |
 
 ### Navegabilidade e UX

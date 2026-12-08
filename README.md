@@ -271,6 +271,7 @@ As issues de cada marco estão em **Issues → Milestones**.
 | `scripts/gerar_biblioteca.py` e `scripts/obsidian_para_site.py` | Levam conteúdo aprovado do Obsidian para o site |
 | `scripts/versoes_do_manuscrito.py` | Guarda no Obsidian as versões do Manuscrito da Matilde |
 | `scripts/montar_publicacao.py` | Monta a pasta `publico/` só com o que vai para a web (a Cloudflare Pages publica essa pasta) |
+| `_headers` | Cabeçalhos de segurança (CSP) e de cache que a Cloudflare Pages manda com cada página |
 | `404.html` e `robots.txt` | Página para endereços que não existem e o que os buscadores podem ler |
 | `bastidores/guia-de-estilo.html` | Guia de estilo interno, fora do menu: cada peça do site de dia e de noite |
 | `testes/` | Testes automáticos: dados (`*.test.mjs`), scripts (`test_*.py`) e navegador (`navegador/`) |

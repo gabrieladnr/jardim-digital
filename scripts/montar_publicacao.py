@@ -21,6 +21,8 @@ e a publicação não acontece.
 Usa só a biblioteca padrão do Python: nada para instalar.
 """
 import argparse
+import base64
+import hashlib
 import re
 import shutil
 import sys
@@ -49,6 +51,31 @@ def montar(destino):
         shutil.copy2(origem, destino / nome)
     for pasta in PASTAS:
         shutil.copytree(RAIZ / pasta, destino / pasta)
+    preencher_cabecalhos(destino)
+
+
+def hashes_dos_scripts(destino):
+    """Impressões digitais (sha256) dos scripts escritos dentro das páginas publicadas.
+
+    A CSP (política de segurança) só deixa rodar scripts de arquivos do próprio
+    site e os scripts internos cuja impressão digital estiver na lista. Se alguém
+    mudar uma vírgula do script de tema, a impressão muda, e por isso ela é
+    calculada aqui, a cada publicação, em vez de escrita à mão.
+    """
+    hashes = set()
+    for pagina in destino.rglob('*.html'):
+        for codigo in re.findall(r'<script>(.*?)</script>', pagina.read_text(encoding='utf-8'), re.S):
+            resumo = base64.b64encode(hashlib.sha256(codigo.encode('utf-8')).digest()).decode()
+            hashes.add(f"'sha256-{resumo}'")
+    return sorted(hashes)
+
+
+def preencher_cabecalhos(destino):
+    """Troca {SCRIPTS_DA_PAGINA} no _headers publicado pelas impressões digitais."""
+    cabecalhos = destino / '_headers'
+    if cabecalhos.exists():
+        texto = cabecalhos.read_text(encoding='utf-8')
+        cabecalhos.write_text(texto.replace('{SCRIPTS_DA_PAGINA}', ' '.join(hashes_dos_scripts(destino))), encoding='utf-8')
 
 
 def conferir(destino):
@@ -73,6 +100,9 @@ def conferir(destino):
     for nome in set(cenas):
         if not (destino / 'assets' / 'cenas' / f'{nome}.svg').exists():
             problemas.append(f'cena assets/cenas/{nome}.svg não foi publicada')
+    cabecalhos = destino / '_headers'
+    if cabecalhos.exists() and '{SCRIPTS_DA_PAGINA}' in cabecalhos.read_text(encoding='utf-8'):
+        problemas.append('_headers ainda tem {SCRIPTS_DA_PAGINA} sem preencher')
     return problemas
 
 

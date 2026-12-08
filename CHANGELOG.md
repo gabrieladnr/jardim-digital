@@ -85,6 +85,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - Arquivos da publicação no GitHub Pages preparados antes (fluxo `publicar-pages.yml`, `verificar_pages.py`, cópia antiga em `docs/` e `CONFIGURACAO-GITHUB.md`). A publicação está suspensa e a história continua no Git.
 
 ### Bastidores
+- Cabeçalhos de segurança e cache para a Cloudflare Pages (`_headers`): política de segurança de conteúdo (CSP) com as impressões digitais dos scripts calculadas na publicação, `nosniff`, `Referrer-Policy`, `Permissions-Policy` e 30 dias de cache para fontes e ícones. Um teste de navegador abre as páginas com a CSP ligada.
 - `scripts/montar_publicacao.py` monta a pasta `publico/` só com o que vai para a web e confere que nada do que o site pede ficou de fora. O guia de estilo, os scripts, os testes, o backlog e os documentos `.md` ficam fora da publicação. O `robots.txt` deixou de citar os bastidores, que nem vão para a web.
 - Página 404 (`404.html`), com links para o mapa e o guia dos lugares, e `robots.txt`, que libera os buscadores (menos os bastidores) e pede aos robôs de treino de inteligência artificial que não leiam o site. O `verificar_site.py` confere os dois e agora também confere os `@import` do CSS (antes só reconhecia aspas duplas, e o site usa aspas simples).
 - Guia de estilo interno em `bastidores/guia-de-estilo.html`, fora do menu: paleta, cores dos cantos, letras, botões, placas, cartão e ficha, de dia e de noite lado a lado. Entrou no teste de acessibilidade.
