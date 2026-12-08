@@ -6,7 +6,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ### Adicionado
 - Três selos de status para todo o site: sem selo quando o lugar está no ar, "em andamento" quando está sendo feito agora e "em breve" quando ainda vai abrir. Eles substituem as marcas antigas ("🚧 em breve", "em preparação", "beta", "rascunho", "pouso provisório").
-- No mapa, os lugares que ainda vão abrir têm a placa tracejada e o desenho acinzentado: Horta de Bits, Pomar de Pixels, Biblioteca, Lojinha, Cesta da Estação, Galinheiro, Café Virtual e Fale comigo.
+- No mapa, os lugares que ainda vão abrir têm a placa tracejada e o desenho acinzentado: Horta de Bits, Biblioteca, Lojinha, Cesta da Estação, Galinheiro, Café Virtual e Fale comigo.
 - Na versão publicada, os lugares que ainda vão abrir mostram só o nome, o selo e uma linha que explica o que vão ter. O rascunho continua no repositório.
 - Ícone da aba (favicon): a Matilde pequena do rodapé da Biblioteca, em todas as páginas. Há uma versão em SVG, uma `favicon.ico` e um ícone para a tela inicial do celular.
 - Jardim Seco com floríferas e suculentas: duas por bioma, ao lado dos cactos, em pixel art e com ficha.
