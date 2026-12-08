@@ -1,7 +1,7 @@
 <!-- Estufa por dentro: Prateleira do Orquidário, bancada e armário do Banco de Sementes.
      Pixel art provisória: cada <rect> é um bloco de cor. x e y são a posição; width e height, o tamanho.
      Este arquivo é inserido na página por js/cenas.js. -->
-<svg xmlns="http://www.w3.org/2000/svg" class="estufa-cena" viewBox="0 0 320 180" aria-labelledby="estufa-cena-titulo" shape-rendering="crispEdges"><title id="estufa-cena-titulo">Dentro da Estufa: à esquerda, a prateleira de orquídeas do Orquidário; no centro, a bancada de projetos com mudas e um caderno; à direita, o armário de gavetinhas do Banco de Sementes.</title>
+<svg xmlns="http://www.w3.org/2000/svg" class="estufa-cena" viewBox="0 0 320 180" aria-labelledby="estufa-cena-titulo" shape-rendering="crispEdges"><title id="estufa-cena-titulo">Dentro da Estufa: à esquerda, a prateleira de orquídeas d’O Precioso Orquidário; no centro, a bancada de projetos com mudas e um caderno; à direita, o armário de gavetinhas do Banco de Sementes.</title>
 <rect x="0" y="0" width="320" height="180" fill="#dff3ec"/>
 <polygon points="0,40 60,0 260,0 320,40" fill="#cdeee4"/>
 <rect x="0" y="0" width="3" height="150" fill="#5f8e75"/>
@@ -77,7 +77,7 @@
 <rect x="280" y="170" width="1" height="10" fill="#94603e"/>
 <rect x="300" y="170" width="1" height="10" fill="#94603e"/>
 <rect x="0" y="170" width="320" height="1" fill="#94603e"/>
-<a href="#orquidario" class="estufa-alvo" aria-label="Entrar no Orquidário">
+<a href="#orquidario" class="estufa-alvo" aria-label="Entrar n’O Precioso Orquidário">
 <g>
 <rect x="10" y="134" width="92" height="5" fill="#8a6a4c"/>
 <rect x="12" y="139" width="3" height="13" fill="#6c5139"/>
@@ -161,7 +161,7 @@
 <rect class="gota g2" x="168" y="62" width="2" height="3" fill="#8fd0e0"/>
 <rect class="gota g3" x="156" y="70" width="2" height="3" fill="#8fd0e0"/>
 <rect class="gota g4" x="164" y="68" width="2" height="3" fill="#8fd0e0"/>
-<a href="#banco-de-sementes" class="estufa-alvo" aria-label="Abrir o Banco de Sementes">
+<a href="#banco-de-sementes" class="estufa-alvo" aria-label="Abrir o Banco de Sementes (em breve)">
 <g>
 <rect x="222" y="66" width="88" height="84" fill="#8a6a4c"/>
 <rect x="224" y="68" width="84" height="80" fill="#6c5139"/>

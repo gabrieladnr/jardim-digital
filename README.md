@@ -96,7 +96,7 @@ flowchart LR
 **Como a página carrega:**
 
 1. Um script pequeno no `<head>` aplica o bioma e o modo salvos antes de a página aparecer, para as cores não piscarem.
-2. O `css/main.css` importa 32 arquivos de estilo, na ordem da cascata.
+2. O `css/main.css` importa 33 arquivos de estilo, na ordem da cascata.
 3. O `js/main.js` busca os desenhos grandes em `assets/cenas/` e os coloca na página.
 4. Em seguida, ele inicia cada parte do site em ordem: navegação, jogo, busca, Poleiro, tema, espécies, e assim por diante. Se uma parte falhar, as outras continuam.
 
@@ -271,6 +271,7 @@ As issues de cada marco estão em **Issues → Milestones**.
 | `scripts/gerar_biblioteca.py` e `scripts/obsidian_para_site.py` | Levam conteúdo aprovado do Obsidian para o site |
 | `scripts/versoes_do_manuscrito.py` | Guarda no Obsidian as versões do Manuscrito da Matilde |
 | `scripts/montar_publicacao.py` | Monta a pasta `publico/` só com o que vai para a web (a Cloudflare Pages publica essa pasta) |
+| `scripts/limpar_futuros.py` | Na versão publicada, deixa os lugares futuros só com título, selo e resumo |
 | `_headers` | Cabeçalhos de segurança (CSP) e de cache que a Cloudflare Pages manda com cada página |
 | `404.html` e `robots.txt` | Página para endereços que não existem e o que os buscadores podem ler |
 | `bastidores/guia-de-estilo.html` | Guia de estilo interno, fora do menu: cada peça do site de dia e de noite |

@@ -29,9 +29,6 @@
   --place-color: var(--area);
   --place-bg: var(--area-bg);
 }
-.map .pin.em-breve {
-  box-shadow: 0 2px #0002;
-}
 .legenda-mapa {
   display: flex;
   flex-wrap: wrap;
@@ -72,16 +69,6 @@
 }
 .trilha-sub {
   opacity: 0.9;
-}
-.selo-em-breve {
-  display: inline-block;
-  margin-left: 4px;
-  padding: 0 8px;
-  border: 1.5px dashed #8a7458;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 800;
-  white-space: nowrap;
 }
 .site-side a {
   flex-wrap: wrap;

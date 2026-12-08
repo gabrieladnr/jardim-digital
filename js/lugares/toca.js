@@ -1,5 +1,5 @@
 /**
- * A toca da Matilde
+ * Toca da Matilde
  * -----------------
  * Botão "Chegar mais perto": a Matilde esconde o livro secreto.
  */

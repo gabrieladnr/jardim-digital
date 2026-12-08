@@ -14,6 +14,10 @@ Na Cloudflare Pages:
     Comando de build:   python3 scripts/montar_publicacao.py
     Pasta de saída:     publico
 
+Na cópia do index.html, os lugares futuros (data-status="futuro") perdem o texto
+de dentro e ficam só com o título, o selo "em breve" e uma linha de resumo
+(ver scripts/limpar_futuros.py). No repositório, o rascunho continua inteiro.
+
 Depois de copiar, o script confere a pasta montada: cada arquivo que uma página,
 um CSS ou o js/cenas.js pede precisa estar dentro dela. Se faltar algo, ele falha,
 e a publicação não acontece.
@@ -27,6 +31,8 @@ import re
 import shutil
 import sys
 from pathlib import Path
+
+from limpar_futuros import limpar, problemas_dos_futuros
 
 RAIZ = Path(__file__).resolve().parents[1]
 
@@ -51,6 +57,8 @@ def montar(destino):
         shutil.copy2(origem, destino / nome)
     for pasta in PASTAS:
         shutil.copytree(RAIZ / pasta, destino / pasta)
+    pagina = destino / 'index.html'
+    pagina.write_text(limpar(pagina.read_text(encoding='utf-8')), encoding='utf-8')
     preencher_cabecalhos(destino)
 
 
@@ -91,7 +99,7 @@ def conferir(destino):
                 problemas.append(f'{pagina.relative_to(destino)} pede {alvo}, que não foi publicado')
     for css in destino.rglob('*.css'):
         for alvo in re.findall(r'url\(["\']?([^)"\']+)', css.read_text(encoding='utf-8')):
-            if alvo.startswith(('data:', 'http')):
+            if alvo.startswith(('data:', 'http', '#')):
                 continue
             if not (css.parent / alvo).resolve().exists():
                 problemas.append(f'{css.relative_to(destino)} pede {alvo}, que não foi publicado')
@@ -100,6 +108,13 @@ def conferir(destino):
     for nome in set(cenas):
         if not (destino / 'assets' / 'cenas' / f'{nome}.svg').exists():
             problemas.append(f'cena assets/cenas/{nome}.svg não foi publicada')
+    # Links internos (#lugar) da página publicada precisam ter destino, mesmo
+    # depois de os lugares futuros perderem o texto de dentro.
+    inicio = (destino / 'index.html').read_text(encoding='utf-8')
+    ids = set(re.findall(r'\bid="([^"]+)"', inicio))
+    for alvo in sorted(set(re.findall(r'href="#([^"]+)"', inicio)) - ids):
+        problemas.append(f'index.html tem um link para #{alvo}, que não existe na versão publicada')
+    problemas += [f'index.html: {p}' for p in problemas_dos_futuros((RAIZ / 'index.html').read_text(encoding='utf-8'))]
     cabecalhos = destino / '_headers'
     if cabecalhos.exists() and '{SCRIPTS_DA_PAGINA}' in cabecalhos.read_text(encoding='utf-8'):
         problemas.append('_headers ainda tem {SCRIPTS_DA_PAGINA} sem preencher')

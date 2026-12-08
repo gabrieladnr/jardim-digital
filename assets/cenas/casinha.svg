@@ -104,7 +104,7 @@
 <rect x="112" y="98" width="10" height="6" fill="#5f9a5a"/>
 <rect x="122" y="92" width="10" height="6" fill="#6fa070"/>
 <rect x="114" y="88" width="8" height="5" fill="#5f9a5a"/>
-<a href="#sobre" class="casa-alvo" aria-label="Quem sou eu">
+<a href="#sobre" class="casa-alvo" aria-label="Quem sou eu (em breve)">
 <g>
 <rect x="98" y="26" width="32" height="38" fill="#9a6b45"/>
 <rect x="101" y="29" width="26" height="32" fill="#e8d6b0"/>
@@ -115,7 +115,7 @@
 <text x="114" y="73" text-anchor="middle" font-size="6" font-family="sans-serif" font-weight="700" fill="#fff4d6">Quem sou eu</text>
 </g>
 </a>
-<a href="#trabalhadores" class="casa-alvo" aria-label="Quem cultiva o Sítio">
+<a href="#trabalhadores" class="casa-alvo" aria-label="Quem cultiva o Sítio (em breve)">
 <g>
 <rect x="140" y="30" width="13" height="13" fill="#fffaf0"/>
 <rect x="142" y="32" width="9" height="9" fill="#e0705f"/>
@@ -136,7 +136,7 @@
 <text x="163" y="69" text-anchor="middle" font-size="6" font-family="sans-serif" font-weight="700" fill="#fff4d6">Quem cultiva</text>
 </g>
 </a>
-<a href="#conexoes" class="casa-alvo" aria-label="Rede de Conexões: meus perfis">
+<a href="#conexoes" class="casa-alvo" aria-label="Meus perfis (em breve)">
 <g>
 <rect x="140" y="82" width="52" height="1" fill="#7a5236"/>
 <g class="postal" style="animation-delay:0.0s">
@@ -163,7 +163,7 @@
 <text x="166" y="101" text-anchor="middle" font-size="6" font-family="sans-serif" font-weight="700" fill="#fff4d6">Meus perfis</text>
 </g>
 </a>
-<a href="#escritorio" class="casa-alvo" aria-label="Entrar no Escritório">
+<a href="#escritorio" class="casa-alvo" aria-label="Entrar no Escritório (em breve)">
 <g>
 <rect x="204" y="96" width="104" height="6" fill="#7a5236"/>
 <rect x="204" y="96" width="104" height="2" fill="#9a7652"/>

@@ -93,6 +93,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/componentes/mapa-moldura.css` | Borda, sombra e legibilidade das placas sobre o desenho. |
 | `css/componentes/placas-discretas.css` | Plaquinhas de madeira, menores e integradas ao desenho. |
 | `css/componentes/placas.css` | As placas clicáveis usam a cor do canto. |
+| `css/componentes/status.css` | Status dos lugares: selos "em breve" e "em andamento", placas tracejadas e desenhos apagados no mapa. |
 | `css/componentes/pontos-clicaveis.css` | Padrão único dos pontos clicáveis do mapa: brilho ao passar o mouse, contorno no foco e área de toque. |
 
 ### `css/lugares/`
@@ -152,6 +153,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 
 | Arquivo | O que faz |
 | --- | --- |
+| `js/mapa/lugares-futuros.js` | Tira boa parte da cor do desenho dos lugares futuros no mapa, conforme o `data-status` da placa. |
 | `js/mapa/mapa-celular.js` | No celular em pé, o mapa começa centralizado e mostra a dica de arrastar. |
 | `js/mapa/toca-no-mapa.js` | Chama a Matilde para fora da toca sem sair do mapa. |
 
@@ -181,7 +183,6 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | --- | --- |
 | `js/lugares/agenda.js` | Datas públicas e a navegação por mês do calendário. |
 | `js/lugares/biblioteca-da-matilde.js` | Os dez livros da toca são links para as páginas de biblioteca-da-matilde/. |
-| `js/lugares/estufa-teste.js` | Botão que confere, na própria página, se os links internos têm destino. |
 | `js/lugares/mural-obras.js` | Lista de tarefas marcáveis do bloco "Obras no Sítio" (#progresso), dentro do Mural. |
 | `js/lugares/mural.js` | Preenche a folha de calendário com o mês atual (horário de Brasília), o dia de hoje e as datas com evento. |
 | `js/lugares/poleiro.js` | A pena no mapa leva às aves do bioma; à noite aparecem as corujas. |
@@ -439,9 +440,27 @@ O repositório guarda o site e também os bastidores: scripts, testes, backlog, 
 - `index.html`, `404.html`, `robots.txt`, `favicon.ico` e `_headers`;
 - as pastas `css/`, `js/`, `assets/` e `biblioteca-da-matilde/`.
 
-Depois de copiar, ele confere se cada arquivo que uma página, um CSS ou o `js/cenas.js` pede está dentro de `publico/`. Se faltar algo, ele falha e a publicação não acontece.
+Na cópia do `index.html`, os lugares futuros perdem o texto de dentro (ver "Status dos lugares", abaixo). Depois de copiar, ele confere se cada arquivo que uma página, um CSS ou o `js/cenas.js` pede está dentro de `publico/`. Se faltar algo, ele falha e a publicação não acontece.
 
 Na Cloudflare Pages, o comando de build é `python3 scripts/montar_publicacao.py` e a pasta de saída é `publico`. Para publicar um arquivo ou pasta novos na raiz, acrescente o nome nas listas `ARQUIVOS` ou `PASTAS` do script. A pasta `publico/` não entra no Git.
+
+## Status dos lugares
+
+Cada lugar e projeto do Sítio está numa de três situações:
+
+| Situação | No HTML | Como aparece |
+| --- | --- | --- |
+| No ar | sem `data-status` | Normal, sem selo. |
+| Em andamento | `data-status="andamento"` | Conteúdo completo e o selo `<span class="selo" data-selo="andamento">em andamento</span>` no título. |
+| Futuro | `data-status="futuro"` | Selo "em breve" no título, placa tracejada e desenho acinzentado no mapa. Na versão publicada, só o título e o resumo. |
+
+O atributo `data-status` vai no lugar (`<section>`, sublugar ou cartão), na placa do mapa (`.pin`) e no link do menu. O visual fica no `css/componentes/status.css`.
+
+**Desenho com menos cor.** No `assets/cenas/mapa.svg`, cada parte do desenho de um lugar (a construção, as árvores do Pomar, a caixa de correio) tem o atributo `data-lugar` com o id dele. O `js/mapa/lugares-futuros.js` procura as placas com `data-status="futuro"` e põe a classe `apagado` nas partes do desenho daquele lugar. O CSS aplica um filtro SVG (`feColorMatrix`, que mexe na saturação das cores), definido no próprio mapa, e um pouco de transparência. Só o desenho do lugar muda; o chão em volta continua igual. Desenho novo de um lugar ganha `data-lugar` também.
+
+**Rascunho no repositório, resumo na web.** O texto de dentro de um lugar futuro é rascunho: ajuda a planejar, mas não vai ao ar. O `scripts/limpar_futuros.py`, chamado pelo `montar_publicacao.py`, mantém só a trilha, as âncoras antigas, o título com o selo, o que tem `data-resumo` e os sublugares futuros (limpos do mesmo jeito). Cada id que estava no texto retirado vira uma âncora vazia, para nenhum link quebrar. Todo lugar futuro precisa de um título com selo e de uma linha com `data-resumo`; a montagem falha se faltar.
+
+**Quando um lugar abrir:** tire o `data-status` do lugar, da placa e do link do menu, e tire o selo do título. O desenho volta a ter cor sozinho. Atualize também a propriedade `abertura` da nota no Obsidian: `sim`, `em andamento`, `em breve` ou, para o que saiu do site, `fora do site`.
 
 ## Cabeçalhos de segurança e cache
 
