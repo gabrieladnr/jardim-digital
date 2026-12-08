@@ -192,3 +192,16 @@ class TestesDoGuiaDeEstilo(SiteNoNavegador):
         self.assertEqual(self.pagina.locator('iframe').count(), 2)
         self.abrir()
         self.assertEqual(self.pagina.locator('a[href*="guia-de-estilo"]').count(), 0)
+
+
+class TestesDaPaginaNaoEncontrada(SiteNoNavegador):
+    def test_404_tem_estilo_e_volta_ao_mapa(self):
+        self.pagina.goto(self.base + '404.html')
+        self.assertEqual(self.pagina.locator('h1').count(), 1)
+        self.assertIn('noindex', self.pagina.get_attribute('meta[name="robots"]', 'content'))
+        # O CSS carregou: o botão tem a borda dos botões de madeira.
+        borda = self.pagina.evaluate("getComputedStyle(document.querySelector('.btn')).borderTopStyle")
+        self.assertEqual(borda, 'solid')
+        self.pagina.click('a[href="/"]')
+        self.pagina.wait_for_selector('.map')
+        self.assertEqual(self.erros, [])

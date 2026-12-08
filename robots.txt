@@ -1,0 +1,27 @@
+# robots.txt do Sítio da Gabriela
+# Diz aos robôs da internet o que podem ler. Só passa a valer quando o site for publicado.
+# É um pedido, não uma tranca: os robôs sérios respeitam, mas nada impede um robô de ignorar.
+# Decidido com a Gabriela em 08/12/2026.
+
+# Robôs que coletam sites para treinar inteligência artificial: não podem ler nada.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: PerplexityBot
+User-agent: cohere-ai
+User-agent: Diffbot
+Disallow: /
+
+# Buscadores (Google, Bing e outros): podem ler tudo, menos os bastidores,
+# que são páginas internas, como o guia de estilo. Elas também têm
+# <meta name="robots" content="noindex">.
+User-agent: *
+Disallow: /bastidores/
+
+# O endereço do mapa do site (Sitemap: https://…/sitemap.xml) entra aqui
+# quando o domínio estiver definido (issue #17).
