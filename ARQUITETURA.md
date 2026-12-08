@@ -432,17 +432,28 @@ Cada variável tem um valor de dia (em `:root`) e um de noite (em `:root[data-mo
 
 Ficam fora da paleta, de propósito: as cores das ilustrações (paisagens, bichos, construções do mapa), que fazem parte do desenho e vão mudar com a arte do ilustrador, e as cores de cada canto (`cores-dos-cantos.css`), que já têm sistema próprio. O `testes/test_css.py` confere que toda cor da paleta tem as duas versões.
 
+## O que vai para a web
+
+O repositório guarda o site e também os bastidores: scripts, testes, backlog, documentos `.md` e o guia de estilo (`bastidores/`). Para só o site ir para a web, o `scripts/montar_publicacao.py` copia uma lista fixa para a pasta `publico/`:
+
+- `index.html`, `404.html`, `robots.txt`, `favicon.ico` e `_headers`;
+- as pastas `css/`, `js/`, `assets/` e `biblioteca-da-matilde/`.
+
+Depois de copiar, ele confere se cada arquivo que uma página, um CSS ou o `js/cenas.js` pede está dentro de `publico/`. Se faltar algo, ele falha e a publicação não acontece.
+
+Na Cloudflare Pages, o comando de build é `python3 scripts/montar_publicacao.py` e a pasta de saída é `publico`. Para publicar um arquivo ou pasta novos na raiz, acrescente o nome nas listas `ARQUIVOS` ou `PASTAS` do script. A pasta `publico/` não entra no Git.
+
 ## Página 404 e robots.txt
 
 - **`404.html`:** quando alguém abre um endereço que não existe, a hospedagem mostra esta página, com links para o mapa e para o guia dos lugares. Ela pode aparecer em qualquer endereço (`/textos/velho`, `/a/b/c`), então os caminhos dela começam na raiz do site (`/css/main.css`, `/#guia`). Um caminho relativo, como `css/main.css`, seria procurado na pasta errada. A página tem `noindex`, para os buscadores não guardarem o erro.
-- **`robots.txt`:** diz aos robôs da internet o que podem ler. Os buscadores leem tudo, menos `bastidores/`. Os robôs que coletam sites para treinar inteligência artificial (GPTBot, ClaudeBot, Google-Extended e outros listados no arquivo) não leem nada. O `robots.txt` é um pedido, não uma tranca: os robôs sérios respeitam, mas nada impede um robô de ignorar. Para incluir um robô novo, acrescente uma linha `User-agent:` no primeiro grupo. O endereço do mapa do site (`Sitemap:`) entra quando o domínio estiver definido (#17).
+- **`robots.txt`:** diz aos robôs da internet o que podem ler. Os buscadores leem tudo o que é publicado. Os robôs que coletam sites para treinar inteligência artificial (GPTBot, ClaudeBot, Google-Extended e outros listados no arquivo) não leem nada. O `robots.txt` é um pedido, não uma tranca: os robôs sérios respeitam, mas nada impede um robô de ignorar. Para incluir um robô novo, acrescente uma linha `User-agent:` no primeiro grupo. O endereço do mapa do site (`Sitemap:`) entra quando o domínio estiver definido (#17).
 - **Conferência:** o `verificar_site.py` falha se faltar algum dos dois, se um link da 404 levar a um arquivo ou âncora que não existe, ou se ela usar um caminho relativo.
 
 ## Guia de estilo interno
 
 `bastidores/guia-de-estilo.html` mostra as peças do Sítio de dia e de noite, lado a lado: paleta, cores dos cantos, letras, botões, placas do mapa, cartão de lugar e ficha de espécie. Serve para a Gabriela, para o Codex e para o artista das ilustrações conferirem o padrão.
 
-- **Fora do menu:** nenhum link do site leva até ela, e o `<meta name="robots" content="noindex">` pede aos buscadores para não listá-la.
+- **Fora da web:** nenhum link do site leva até ela, e ela nem é publicada (o `scripts/montar_publicacao.py` deixa `bastidores/` de fora). Abre só no computador, pelo Live Server. Ela também tem `noindex`, por garantia.
 - **Peças de verdade:** a página carrega o mesmo `css/main.css` do site. Uma mudança no CSS aparece no guia na hora.
 - **Dois modos lado a lado:** a página principal tem duas janelas (`<iframe>`, uma página dentro da outra). Cada uma abre o próprio guia com `?modo=day` ou `?modo=night`. O script de tema do `<head>` lê esse `?modo=`, mostra só as peças e esconde o cabeçalho.
 - **Paleta sempre em dia:** as amostras não são escritas à mão. O `js/paginas/guia-de-estilo.js` lê as variáveis `--cor-…` direto das folhas de estilo, então uma cor nova na paleta aparece sozinha no guia.

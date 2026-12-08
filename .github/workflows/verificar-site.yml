@@ -2,7 +2,9 @@
 # - scripts/verificar_site.py: ids repetidos, links internos, arquivos que faltam,
 #   segredos e a documentação (cada arquivo citado no ARQUITETURA.md e com cabeçalho);
 # - scripts/verificar_documentacao.py --base: nos pull requests, avisa se o site mudou
-#   e o CHANGELOG.md não. Para comparar com o main, baixa o histórico inteiro.
+#   e o CHANGELOG.md não. Para comparar com o main, baixa o histórico inteiro;
+# - scripts/montar_publicacao.py: monta a pasta publico/ como a Cloudflare vai montar
+#   e falha se alguma página pedir um arquivo que não seria publicado.
 name: Verificar o site
 
 on:
@@ -25,6 +27,8 @@ jobs:
           fetch-depth: 0
       - name: Conferir ids, links internos, segredos e documentação
         run: python3 scripts/verificar_site.py
+      - name: Montar a pasta de publicação como a Cloudflare
+        run: python3 scripts/montar_publicacao.py
       - name: Conferir se o CHANGELOG acompanhou a mudança
         if: github.event_name == 'pull_request'
         run: python3 scripts/verificar_documentacao.py --base origin/${{ github.base_ref }}
