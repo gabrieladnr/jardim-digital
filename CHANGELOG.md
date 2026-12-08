@@ -83,7 +83,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - Arquivos da publicação no GitHub Pages preparados antes (fluxo `publicar-pages.yml`, `verificar_pages.py`, cópia antiga em `docs/` e `CONFIGURACAO-GITHUB.md`). A publicação está suspensa e a história continua no Git.
 
 ### Bastidores
-- Página 404 (`404.html`), com links para o mapa e o guia dos lugares, e `robots.txt`. O `verificar_site.py` confere os dois e agora também confere os `@import` do CSS (antes só reconhecia aspas duplas, e o site usa aspas simples).
+- Página 404 (`404.html`), com links para o mapa e o guia dos lugares, e `robots.txt`, que libera os buscadores (menos os bastidores) e pede aos robôs de treino de inteligência artificial que não leiam o site. O `verificar_site.py` confere os dois e agora também confere os `@import` do CSS (antes só reconhecia aspas duplas, e o site usa aspas simples).
 - Guia de estilo interno em `bastidores/guia-de-estilo.html`, fora do menu: paleta, cores dos cantos, letras, botões, placas, cartão e ficha, de dia e de noite lado a lado. Entrou no teste de acessibilidade.
 - Paleta de cores em `css/base/paleta.css`: papel, terra, folha, água e madeira, cada cor com versão de dia e de noite. A interface (cartões, menus, textos, links e botões) passou a usar a paleta, e saíram regras de botão que não valiam mais. O visual não mudou.
 - CSS sem `!important` e sem o truque `:not(#_)`: saíram as regras antigas que brigavam com os botões de madeira, as animações das cenas só existem para quem não pediu menos movimento, e a impressão ganhou um arquivo próprio (`css/base/impressao.css`). Novos testes conferem as três coisas.

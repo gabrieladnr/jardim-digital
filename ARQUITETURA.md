@@ -433,7 +433,7 @@ Ficam fora da paleta, de propósito: as cores das ilustrações (paisagens, bich
 ## Página 404 e robots.txt
 
 - **`404.html`:** quando alguém abre um endereço que não existe, a hospedagem mostra esta página, com links para o mapa e para o guia dos lugares. Ela pode aparecer em qualquer endereço (`/textos/velho`, `/a/b/c`), então os caminhos dela começam na raiz do site (`/css/main.css`, `/#guia`). Um caminho relativo, como `css/main.css`, seria procurado na pasta errada. A página tem `noindex`, para os buscadores não guardarem o erro.
-- **`robots.txt`:** diz aos robôs dos buscadores o que podem ler. Hoje libera tudo, menos `bastidores/`. O endereço do mapa do site (`Sitemap:`) entra quando o domínio estiver definido (#17).
+- **`robots.txt`:** diz aos robôs da internet o que podem ler. Os buscadores leem tudo, menos `bastidores/`. Os robôs que coletam sites para treinar inteligência artificial (GPTBot, ClaudeBot, Google-Extended e outros listados no arquivo) não leem nada. O `robots.txt` é um pedido, não uma tranca: os robôs sérios respeitam, mas nada impede um robô de ignorar. Para incluir um robô novo, acrescente uma linha `User-agent:` no primeiro grupo. O endereço do mapa do site (`Sitemap:`) entra quando o domínio estiver definido (#17).
 - **Conferência:** o `verificar_site.py` falha se faltar algum dos dois, se um link da 404 levar a um arquivo ou âncora que não existe, ou se ela usar um caminho relativo.
 
 ## Guia de estilo interno
