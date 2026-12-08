@@ -26,12 +26,6 @@
   outline: none;
   box-shadow: 0 2px 6px #2a1a0a55;
 }
-.map .pin.em-breve {
-  border-style: dashed;
-  border-left-style: solid;
-  color: #6a5a4a;
-  font-style: italic;
-}
 :root[data-mode='night'] .map .pin {
   background: #1e2a24c7;
   color: var(--cor-terra);
@@ -40,7 +34,4 @@
 }
 :root[data-mode='night'] .map .pin:is(:hover, :focus-visible, [aria-current]) {
   background: #2b3b33;
-}
-:root[data-mode='night'] .map .pin.em-breve {
-  color: #d6ccb8;
 }

@@ -33,6 +33,7 @@
   /* Folha */
   --cor-folha: #36553b; /* links e destaques */
   --cor-folha-musgo: #4a6648; /* textos miúdos e rodapé */
+  --cor-folha-broto: #e6efd9; /* fundo do selo "em andamento" */
 
   /* Água */
   --cor-agua: #337eaa;
@@ -60,6 +61,7 @@
 
   --cor-folha: #b8d5a5;
   --cor-folha-musgo: #c9d8bf;
+  --cor-folha-broto: #2f4535;
 
   --cor-agua: #6fb3d6;
   --cor-agua-funda: #cfe8f5;

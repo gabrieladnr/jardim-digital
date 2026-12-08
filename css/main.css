@@ -41,6 +41,7 @@
 @import url('lugares/estufa.css'); /* Estufa por dentro */
 @import url('lugares/casinha-e-mural.css'); /* Casinha e Mural */
 @import url('lugares/quintal.css'); /* Quintal da Matilde */
+@import url('componentes/status.css'); /* Status dos lugares: selos, placas tracejadas e desenhos apagados */
 @import url('componentes/pontos-clicaveis.css'); /* Padrão de hover, foco e área de toque do mapa */
 @import url('temas/modo.css'); /* Modo Sistema, Diurno e Noturno */
 @import url('componentes/botoes.css'); /* Botões de madeira (quase por último: vale sobre os outros) */

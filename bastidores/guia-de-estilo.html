@@ -87,11 +87,11 @@
 
 <section aria-labelledby="t-placas">
 <h2 id="t-placas">Placas do mapa</h2>
-<p>As placas ficam sobre o desenho do mapa. A tracejada é de um lugar que abre em breve.</p>
+<p>As placas ficam sobre o desenho do mapa. A tracejada é de um lugar que abre em breve (<code>data-status="futuro"</code>); o desenho dele no mapa fica com menos cor.</p>
 <div class="map guia-mapa">
 <a class="pin" data-area="casa" href="#t-placas" style="left: 22%; top: 50%">Casinha</a>
 <a class="pin" data-area="canteiros" href="#t-placas" aria-current="page" style="left: 50%; top: 50%">Estufa (atual)</a>
-<a class="pin em-breve" data-area="cafezinho" href="#t-placas" style="left: 78%; top: 50%">Galinheiro</a>
+<a class="pin" data-area="cafezinho" data-status="futuro" href="#t-placas" style="left: 78%; top: 50%">Galinheiro</a>
 </div>
 </section>
 
@@ -101,6 +101,16 @@
 <h3>Nome do lugar</h3>
 <p class="place-subtitle">O que há neste lugar, em uma frase simples.</p>
 <p>Texto do lugar, com <a href="#t-cartao">um link</a>.</p>
+</div>
+</section>
+
+<section aria-labelledby="t-selos">
+<h2 id="t-selos">Selos de status</h2>
+<p>Três situações para lugares e projetos. O que está no ar não leva selo. O selo fica no título, e o lugar recebe o mesmo <code>data-status</code>.</p>
+<div class="card" data-area="canteiros">
+<h3>Lugar no ar</h3>
+<h3>Lugar em andamento <span class="selo" data-selo="andamento">em andamento</span></h3>
+<h3>Lugar futuro <span class="selo" data-selo="futuro">em breve</span></h3>
 </div>
 </section>
 
