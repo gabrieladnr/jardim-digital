@@ -9,7 +9,9 @@ O que confere:
   3. arquivos que o HTML pede (css, js, cenas) e que não existem;
   4. caminhos do computador (file://, C:\\Users) e chaves ou tokens colados por engano;
   5. páginas da Biblioteca da Matilde (biblioteca-da-matilde/): links para arquivos que
-     não existem e âncoras sem destino, inclusive as que voltam para o index.html.
+     não existem e âncoras sem destino, inclusive as que voltam para o index.html;
+  6. a página 404.html (links que começam na raiz do site, "/") e o robots.txt;
+  7. os @import do CSS apontam para arquivos que existem.
 """
 from collections import Counter
 from html.parser import HTMLParser
@@ -86,6 +88,34 @@ def verificar_biblioteca(ids_do_index):
     return problemas
 
 
+def verificar_404_e_robots(ids_do_index):
+    """A página 404 e o robots.txt existem, e os links da 404 levam a lugares que existem.
+
+    A 404 usa caminhos a partir da raiz ("/css/main.css", "/#guia"), porque pode
+    aparecer em qualquer endereço do site. "/" é o index.html.
+    """
+    problemas = []
+    robots = RAIZ / 'robots.txt'
+    if not robots.exists():
+        problemas.append('Falta o robots.txt na raiz')
+    elif 'User-agent:' not in robots.read_text(encoding='utf-8'):
+        problemas.append('O robots.txt não tem nenhuma linha "User-agent:"')
+    pagina = RAIZ / '404.html'
+    if not pagina.exists():
+        return problemas + ['Falta a página 404.html na raiz']
+    texto = pagina.read_text(encoding='utf-8')
+    for alvo in re.findall(r'(?:href|src)="(/[^"]*)"', texto):
+        caminho, _, ancora = alvo.partition('#')
+        arquivo = RAIZ / (caminho.lstrip('/') or 'index.html')
+        if not arquivo.exists():
+            problemas.append(f'404.html: link para arquivo que não existe: {alvo}')
+        elif ancora and arquivo.name == 'index.html' and ancora not in ids_do_index:
+            problemas.append(f'404.html: âncora sem destino no index.html: {alvo}')
+    for alvo in re.findall(r'(?:href|src)="(?!/|https?:|#|mailto:)([^"]+)"', texto):
+        problemas.append(f'404.html: caminho relativo ({alvo}) quebra em endereços como /a/b; comece com "/"')
+    return problemas
+
+
 def verificar():
     problemas = []
     leitor = Leitor()
@@ -100,7 +130,8 @@ def verificar():
         if not (RAIZ / arquivo).exists():
             problemas.append(f'Arquivo pedido pelo HTML e que não existe: {arquivo}')
     for css in (RAIZ / 'css').rglob('*.css'):
-        for alvo in re.findall(r'@import url\("([^"]+)"\)', css.read_text(encoding='utf-8')):
+        # Aceita aspas simples ou duplas: @import url('a.css') e @import url("a.css").
+        for alvo in re.findall(r'@import url\(["\']([^"\']+)["\']\)', css.read_text(encoding='utf-8')):
             if not (css.parent / alvo).exists():
                 problemas.append(f'{css.relative_to(RAIZ)} importa um arquivo que não existe: {alvo}')
     repetidos = sorted(i for i, n in leitor.ids.items() if n > 1)
@@ -113,6 +144,7 @@ def verificar():
         if not (RAIZ / pagina.split('#')[0]).exists():
             problemas.append(f'Link para página que não existe: {pagina}')
     problemas += verificar_biblioteca(set(leitor.ids))
+    problemas += verificar_404_e_robots(set(leitor.ids))
     # Documentação: cada arquivo citado no ARQUITETURA.md e com comentário de cabeçalho.
     import verificar_documentacao
 

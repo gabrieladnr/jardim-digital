@@ -21,6 +21,8 @@ Separar as camadas é uma das práticas mais antigas da web. Para mudar a cor de
 ```
 index.html                 conteúdo de todos os lugares (um <section> por lugar)
 bastidores/guia-de-estilo.html   guia de estilo interno, fora do menu
+404.html                   página para endereços que não existem
+robots.txt                 o que os buscadores podem ler
 css/
   main.css                 índice: importa os outros arquivos na ordem certa
   base/                    tags HTML (títulos, links, tabelas) e fontes
@@ -119,6 +121,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | Arquivo | O que faz |
 | --- | --- |
 | `css/paginas/livro.css` | Usado só pelas páginas de biblioteca-da-matilde/ (geradas por scripts/gerar_biblioteca.py). |
+| `css/paginas/nao-encontrada.css` | Arruma o cartão da página 404 (404.html). |
 | `css/paginas/guia-de-estilo.css` | Arruma a página do guia de estilo interno (bastidores/guia-de-estilo.html). |
 
 ### `js/`
@@ -426,6 +429,12 @@ As cores da interface ficam em `css/base/paleta.css`, como **variáveis do CSS**
 Cada variável tem um valor de dia (em `:root`) e um de noite (em `:root[data-mode='night']`). Uma regra que usa `var(--cor-papel)` troca de cor sozinha quando o modo muda, sem precisar de uma regra noturna só para ela. Por isso algumas regras noturnas foram tiradas.
 
 Ficam fora da paleta, de propósito: as cores das ilustrações (paisagens, bichos, construções do mapa), que fazem parte do desenho e vão mudar com a arte do ilustrador, e as cores de cada canto (`cores-dos-cantos.css`), que já têm sistema próprio. O `testes/test_css.py` confere que toda cor da paleta tem as duas versões.
+
+## Página 404 e robots.txt
+
+- **`404.html`:** quando alguém abre um endereço que não existe, a hospedagem mostra esta página, com links para o mapa e para o guia dos lugares. Ela pode aparecer em qualquer endereço (`/textos/velho`, `/a/b/c`), então os caminhos dela começam na raiz do site (`/css/main.css`, `/#guia`). Um caminho relativo, como `css/main.css`, seria procurado na pasta errada. A página tem `noindex`, para os buscadores não guardarem o erro.
+- **`robots.txt`:** diz aos robôs dos buscadores o que podem ler. Hoje libera tudo, menos `bastidores/`. O endereço do mapa do site (`Sitemap:`) entra quando o domínio estiver definido (#17).
+- **Conferência:** o `verificar_site.py` falha se faltar algum dos dois, se um link da 404 levar a um arquivo ou âncora que não existe, ou se ela usar um caminho relativo.
 
 ## Guia de estilo interno
 

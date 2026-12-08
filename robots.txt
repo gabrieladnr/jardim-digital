@@ -1,0 +1,13 @@
+# robots.txt do Sítio da Gabriela
+# Diz aos buscadores (Google, Bing e outros robôs) o que podem ler.
+# Só passa a valer quando o site for publicado. Revisado pela Gabriela antes disso.
+
+User-agent: *
+Allow: /
+
+# Bastidores: páginas internas, como o guia de estilo. Elas também têm
+# <meta name="robots" content="noindex">.
+Disallow: /bastidores/
+
+# O endereço do mapa do site (Sitemap: https://…/sitemap.xml) entra aqui
+# quando o domínio estiver definido (issue #17).

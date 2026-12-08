@@ -1,0 +1,49 @@
+<!doctype html>
+<!--
+  SÍTIO DA GABRIELA · 404.html
+  Página para endereços que não existem. A hospedagem (Cloudflare Pages, GitHub Pages
+  e a maioria das outras) mostra este arquivo sozinha quando alguém abre um caminho errado.
+
+  Por que os caminhos começam com "/"?
+  Esta página pode aparecer em qualquer endereço (/textos/velho, /a/b/c...). Um caminho
+  relativo como "css/main.css" seria procurado na pasta errada. Com "/css/main.css" ele
+  é sempre procurado a partir da raiz do site, que é onde o Sítio vai morar no domínio próprio.
+  Para ver no computador: abra /404.html pelo Live Server.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<!-- TEMA: o mesmo script do index.html, para a página já abrir no modo e no bioma escolhidos. -->
+<script>
+(function(){
+ var r=document.documentElement,pref='system',bioma='mata';
+ try{pref=localStorage.getItem('sitio-modo')||'system';bioma=localStorage.getItem('sitio-bioma')||'mata'}catch(e){}
+ if(pref!=='day'&&pref!=='night')pref='system';
+ if(['caatinga','cerrado','mata'].indexOf(bioma)<0)bioma='mata';
+ var escuro=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+ r.dataset.modePref=pref;
+ r.dataset.mode=pref==='system'?(escuro?'night':'day'):pref;
+ r.dataset.biome=bioma;
+})();
+</script>
+<title>Caminho não encontrado · Sítio da Gabriela</title>
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/paginas/nao-encontrada.css">
+</head>
+<body class="nao-encontrada">
+<main id="conteudo">
+<div class="card nao-encontrada-cartao">
+<p class="nao-encontrada-codigo">Erro 404</p>
+<h1>Esse caminho não existe no Sítio</h1>
+<p>Talvez o endereço tenha mudado, ou a Matilde cavou uma toca bem aqui e o caminho sumiu.</p>
+<ul class="nao-encontrada-links">
+<li><a class="btn" href="/">← Voltar ao mapa</a></li>
+<li><a class="btn" href="/#guia">Ver o guia dos lugares</a></li>
+</ul>
+</div>
+</main>
+</body>
+</html>

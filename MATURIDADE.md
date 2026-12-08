@@ -42,7 +42,7 @@ Medidas de 05/12/2026, na branch do pull request #86, com o site servido localme
 | `!important` no CSS | 0 (eram 6 em 05/12) | 0 |
 | Maior arquivo de JavaScript (sem contar os dados) | `banho-de-mangueira.js`, 617 linhas (eram 1.491 em 05/12) | até 600 linhas |
 | `<h1>` na página | 0 | 1 |
-| Situações no teste de acessibilidade | 23, sem problemas críticos ou sérios | sem problemas moderados também |
+| Situações no teste de acessibilidade | 25, sem problemas críticos ou sérios | sem problemas moderados também |
 
 ## Pendências por área
 
@@ -51,7 +51,7 @@ Medidas de 05/12/2026, na branch do pull request #86, com o site servido localme
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
 | Escolher hospedagem e domínio | #17 | P1 |
-| Criar a página 404 e o robots.txt | #94 | P1 |
+| ~~Criar a página 404 e o robots.txt~~ (feito) | #94 | P1 |
 | Proteger as contas e testar uma cópia de segurança | #1 | P1 |
 | Ver cada pull request numa prévia no navegador | #111 | P3 |
 

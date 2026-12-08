@@ -51,6 +51,9 @@ SITUACOES = [
     ('mata', 'night', 'biblioteca-da-matilde/livro-0-manuscrito-da-matilde.html'),
     ('mata', 'day', 'biblioteca-da-matilde/vocabulario/index.html'),
     ('mata', 'night', 'biblioteca-da-matilde/vocabulario/web.html'),
+    # Página 404, de dia e de noite.
+    ('mata', 'day', '404.html'),
+    ('cerrado', 'night', '404.html'),
     # Guia de estilo interno, num modo de cada vez (a página principal só junta as duas janelas).
     ('mata', 'day', 'bastidores/guia-de-estilo.html?modo=day'),
     ('mata', 'night', 'bastidores/guia-de-estilo.html?modo=night'),
