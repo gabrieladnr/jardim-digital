@@ -1,0 +1,21 @@
+# Cabeçalhos da hospedagem (Cloudflare Pages). A Cloudflare lê este arquivo na
+# pasta publicada e manda estes cabeçalhos junto com cada página.
+# O scripts/montar_publicacao.py troca {SCRIPTS_DA_PAGINA} pelas impressões
+# digitais (hashes) dos pequenos scripts escritos dentro do HTML, como o script
+# de tema do <head>. Assim só esses scripts exatos podem rodar.
+# Explicação de cada linha: ARQUITETURA.md, seção "Cabeçalhos de segurança e cache".
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' {SCRIPTS_DA_PAGINA}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' https://xeno-canto.org https://*.xeno-canto.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  X-Frame-Options: DENY
+
+# Fontes, ícones e desenhos mudam pouco: o navegador guarda por 30 dias.
+/assets/fontes/*
+  Cache-Control: public, max-age=2592000
+/assets/icones/*
+  Cache-Control: public, max-age=2592000
+/favicon.ico
+  Cache-Control: public, max-age=2592000
