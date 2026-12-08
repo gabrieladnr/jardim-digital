@@ -74,6 +74,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - `scripts/verificar_site.py` passou a conferir também as cenas SVG e os arquivos pedidos pelo HTML e pelo CSS.
 
 ### Corrigido
+- A página inicial ganhou um título principal (`<h1>` "Sítio da Gabriela") invisível na tela e lido pelos leitores de tela, e a faixa de cima passou a ser anunciada como cabeçalho. A página inicial não tem mais nenhum alerta de acessibilidade, nem os moderados. O visual não mudou.
 - A mangueira do mapa respondia ao clique só em cima da linha fina do desenho, e o contorno de pedrinhas do Quintal, por cima dela, roubava parte dos cliques. Agora toda a área da mangueira funciona.
 - As galinhas do mapa ganharam uma área de toque maior, de pelo menos 24 px, como pede a WCAG 2.2.
 - No modo Noturno, passar o mouse sobre uma planta ou um bicho do mapa (e sobre os cogumelos da toca) mostrava um quadrado verde atrás do desenho. Agora o realce é o mesmo de dia, só o brilho.
