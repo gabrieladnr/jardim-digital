@@ -33,3 +33,6 @@ node_modules/
 
 # Prints gerados por scripts/tirar_prints.py
 prints/
+
+# Pasta montada por scripts/montar_publicacao.py (a Cloudflare monta a dela no build)
+publico/

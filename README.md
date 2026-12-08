@@ -220,7 +220,7 @@ Também dá para pedir ao Claude: "sincroniza o backlog". Os detalhes estão no 
 
   | Workflow | Quando roda | O que faz |
   |---|---|---|
-  | `verificar-site.yml` | Pull request e `main` | `verificar_site.py` e, nos pull requests, o aviso de CHANGELOG esquecido |
+  | `verificar-site.yml` | Pull request e `main` | `verificar_site.py`, a montagem da pasta de publicação e, nos pull requests, o aviso de CHANGELOG esquecido |
   | `acessibilidade.yml` | Pull request e `main` | Teste de acessibilidade com o axe-core |
   | `qualidade-do-codigo.yml` | Pull request e `main` | Formatação (Prettier) e sintaxe do JavaScript |
   | `testes.yml` | Pull request e `main` | Testes de dados, de scripts e no navegador |
@@ -270,6 +270,7 @@ As issues de cada marco estão em **Issues → Milestones**.
 | `scripts/tirar_prints.py` e `scripts/comparar_prints.py` | Prints do site em várias situações e a comparação com os do `main` |
 | `scripts/gerar_biblioteca.py` e `scripts/obsidian_para_site.py` | Levam conteúdo aprovado do Obsidian para o site |
 | `scripts/versoes_do_manuscrito.py` | Guarda no Obsidian as versões do Manuscrito da Matilde |
+| `scripts/montar_publicacao.py` | Monta a pasta `publico/` só com o que vai para a web (a Cloudflare Pages publica essa pasta) |
 | `404.html` e `robots.txt` | Página para endereços que não existem e o que os buscadores podem ler |
 | `bastidores/guia-de-estilo.html` | Guia de estilo interno, fora do menu: cada peça do site de dia e de noite |
 | `testes/` | Testes automáticos: dados (`*.test.mjs`), scripts (`test_*.py`) e navegador (`navegador/`) |
