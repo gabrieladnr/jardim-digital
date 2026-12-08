@@ -547,7 +547,7 @@ def pagina(numero, titulo, conteudo, nivel, trilha_extra='', descricao='', cor=N
     livro = '../' * nivel
     cor = cor or CORES[numero]
     trilha = (
-        f'<a href="{base}index.html#toca-da-matilde">A toca da Matilde</a> › '
+        f'<a href="{base}index.html#toca-da-matilde">Toca da Matilde</a> › '
         f'<a href="{base}index.html#biblioteca-da-matilde">Biblioteca da Matilde</a>{trilha_extra}'
     )
     return f"""<!doctype html>

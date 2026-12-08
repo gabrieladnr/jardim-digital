@@ -5,6 +5,9 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 ### Adicionado
+- Três selos de status para todo o site: sem selo quando o lugar está no ar, "em andamento" quando está sendo feito agora e "em breve" quando ainda vai abrir. Eles substituem as marcas antigas ("🚧 em breve", "em preparação", "beta", "rascunho", "pouso provisório").
+- No mapa, os lugares que ainda vão abrir têm a placa tracejada e o desenho acinzentado: Horta de Bits, Pomar de Pixels, Biblioteca, Lojinha, Cesta da Estação, Galinheiro, Café Virtual e Fale comigo.
+- Na versão publicada, os lugares que ainda vão abrir mostram só o nome, o selo e uma linha que explica o que vão ter. O rascunho continua no repositório.
 - Ícone da aba (favicon): a Matilde pequena do rodapé da Biblioteca, em todas as páginas. Há uma versão em SVG, uma `favicon.ico` e um ícone para a tela inicial do celular.
 - Jardim Seco com floríferas e suculentas: duas por bioma, ao lado dos cactos, em pixel art e com ficha.
   - **Caatinga:** macambira-de-flecha e breu (*Euphorbia phosphorea*).
@@ -35,6 +38,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - `.editorconfig`, `.gitattributes` e `.prettierrc.json` para manter o estilo do código.
 
 ### Mudado
+- Nomes padronizados: Toca da Matilde, O Precioso Orquidário, Canteiro Delas, Meus perfis (antes também Rede de Conexões) e Apoie o Sítio (antes também Arte feita por gente, Clube do Sítio e apoio).
+- Textos revistos: o Jardim Seco cita as floríferas e suculentas e não fala mais do antigo Ateliê; o Pomar conta que a publicação é na Cloudflare Pages e credita o Codex e o Claude; o Escritório ficou só com links; a palavra "prévia" saiu do Mural, da Lojinha, do rodapé e da Oficina.
 - Todos os botões do site têm o mesmo jeito de placa de madeira clara, pequena e discreta. Isso vale também para os seletores de bioma e de modo, o "Voltar ao mapa" e os botões das páginas da Biblioteca. Ao apertar, o botão afunda. Um botão ligado fica afundado e mais escuro. O foco do teclado e o contraste são os mesmos em todo o site, de dia e à noite.
 - As placas do mapa voltaram para a letra do texto. O Silkscreen continua nas etiquetas pequenas.
 - A Estufa foi um pouco para a esquerda e mostra o Orquidário pelo vidro: duas prateleirinhas de orquídeas floridas e uma orquídea pendurada.
@@ -82,6 +87,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - As cenas (toca, Casinha, Mural…) não ficam mais presas numa versão antiga no cache do navegador depois de uma atualização.
 
 ### Removido
+- Diário do Sítio, Transcrições, Colheita cultural e o botão "Teste de automação" da Estufa saíram do site. Os endereços antigos levam ao Café Virtual, à Cesta da Estação e à Estufa.
 - Arquivos da publicação no GitHub Pages preparados antes (fluxo `publicar-pages.yml`, `verificar_pages.py`, cópia antiga em `docs/` e `CONFIGURACAO-GITHUB.md`). A publicação está suspensa e a história continua no Git.
 
 ### Bastidores
