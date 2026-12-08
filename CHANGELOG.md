@@ -6,7 +6,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ### Adicionado
 - Três selos de status para todo o site: sem selo quando o lugar está no ar, "em andamento" quando está sendo feito agora e "em breve" quando ainda vai abrir. Eles substituem as marcas antigas ("🚧 em breve", "em preparação", "beta", "rascunho", "pouso provisório").
-- No mapa, os lugares que ainda vão abrir têm a placa tracejada e o desenho acinzentado: Horta de Bits, Biblioteca, Lojinha, Cesta da Estação, Galinheiro, Café Virtual e Fale comigo.
+- No mapa, os lugares que ainda vão abrir têm a placa tracejada e o desenho acinzentado: Horta de Bits, Biblioteca, Lojinha, Cesta da Estação, Café Virtual e Fale comigo.
 - Na versão publicada, os lugares que ainda vão abrir mostram só o nome, o selo e uma linha que explica o que vão ter. O rascunho continua no repositório.
 - Ícone da aba (favicon): a Matilde pequena do rodapé da Biblioteca, em todas as páginas. Há uma versão em SVG, uma `favicon.ico` e um ícone para a tela inicial do celular.
 - Jardim Seco com floríferas e suculentas: duas por bioma, ao lado dos cactos, em pixel art e com ficha.
@@ -16,7 +16,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
   Nenhuma das seis está na lista oficial de flora ameaçada (Portaria MMA nº 1.783/2026).
 - Borboletas na Estufa: duas borboletas do bioma escolhido, em pixel art, batendo as asas devagar. Caatinga: borboleta-do-maracujá e borboleta-amarela. Cerrado: morfo-azul e borboleta-zebrinha. Mata Atlântica: borboleta-da-praia (Vulnerável) e morfo-branca. Cada uma abre a sua ficha, e elas mudam com o bioma.
-- Galinheiro (`#galinheiro`, em breve): uma casinha com cercado ao lado da Cesta da Estação. As três galinhas-d'angola ficaram menores, moram lá e se chamam Capote, Guiné e Tôfraco. Cada uma abre uma ficha com o seu nome e uma curiosidade diferente, e as três aparecem na lista de moradores.
+- Galinheiro (`#galinheiro`): uma casinha com cercado ao lado da Cesta da Estação, sem placa no mapa: quem se clica são as galinhas. As três galinhas-d'angola ficaram menores, moram lá e se chamam Capote, Guiné e Tôfraco. Cada uma abre uma ficha com o seu nome e uma curiosidade diferente, e as três aparecem na lista de moradores.
 - Versões do Manuscrito: a página do livro 0 mostra a versão atual e a lista das versões anteriores. Cada versão antiga tem página própria, com uma faixa tracejada no topo, o aviso "Esta é uma versão antiga" e um link para a atual. As versões são guardadas no Obsidian por `scripts/versoes_do_manuscrito.py`.
 - Teia do Manuscrito: no fim da página do livro 0, um grafo navegável como o do Obsidian, com as palavras e os lugares que o Manuscrito cita. Dá para arrastar as bolinhas, mover e aproximar a vista e clicar para abrir cada página. Ao passar o mouse ou focar com o teclado, as vizinhas se destacam. Uma caixinha mostra também o segundo passo, e a mesma teia existe em lista.
 - Vocabulário digital na Biblioteca da Matilde: 54 termos (de *web* a *sítio*) com página própria, o selo "Feito com IA" e a lista "Citado em", que mostra quem cita cada termo. Os links do Manuscrito para o Vocabulário agora abrem essas páginas.
