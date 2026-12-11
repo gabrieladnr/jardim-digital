@@ -1,5 +1,5 @@
 # Teste automático de acessibilidade (axe-core) a cada pull request e a cada
-# mudança no main. Falha se aparecer um problema crítico ou sério.
+# mudança no main. Falha se aparecer um problema crítico, sério ou moderado.
 # O script está em scripts/verificar_acessibilidade.py.
 name: Verificar a acessibilidade
 

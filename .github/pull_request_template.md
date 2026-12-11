@@ -16,7 +16,7 @@ Closes #
 ## Como foi testado
 
 - [ ] `python scripts/verificar_site.py` sem problemas
-- [ ] `python scripts/verificar_acessibilidade.py` sem problemas críticos ou sérios
+- [ ] `python scripts/verificar_acessibilidade.py` sem problemas críticos, sérios ou moderados
 - [ ] Três biomas, modos Diurno e Noturno, e celular (os prints do pull request ajudam)
 - [ ] Navegação por teclado no que mudou
 - [ ] Nenhum erro no console
