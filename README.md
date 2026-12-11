@@ -2,7 +2,7 @@
 
 Jardim digital e portfólio da Gabriela. Em vez de um feed, o site é um **sítio ilustrado em pixel art**: cada lugar do mapa guarda um tipo de conteúdo, e quem visita passeia de um lugar a outro. A ideia é voltar aos primórdios da internet: links em vez de redes, conexões e biblioteca em vez de linha do tempo.
 
-> **Estado atual:** repositório privado, em construção. A publicação no GitHub Pages está suspensa. A abertura está prevista para **21 de dezembro de 2026**, no solstício.
+> **Estado atual:** repositório privado, em construção. O site será publicado na **Cloudflare Pages** a partir da pasta montada por `scripts/montar_publicacao.py`. A abertura está prevista para **21 de dezembro de 2026**, no solstício.
 
 ## Sumário
 
@@ -31,7 +31,16 @@ O site usa módulos de JavaScript, por isso precisa ser aberto por um **servidor
 
   Depois acesse http://localhost:8000.
 
-Não há pacotes para instalar nem etapa de compilação.
+Não há pacotes para instalar nem etapa de compilação para trabalhar no site.
+
+**Ver a versão que vai para a web.** A Cloudflare publica uma cópia mais enxuta do site, montada na pasta `publico/` (fora do Git). Nela, os lugares futuros mostram só título, selo e resumo, e os comentários do HTML saem. Para ver no computador:
+
+```
+python scripts/montar_publicacao.py
+python -m http.server 8000 --directory publico
+```
+
+Depois acesse http://localhost:8000. O `_headers`, com os cabeçalhos de segurança, só vale na Cloudflare.
 
 ---
 
@@ -212,7 +221,7 @@ Também dá para pedir ao Claude: "sincroniza o backlog". Os detalhes estão no 
   - o som começa desligado.
 - **Verificações automáticas**, que rodam sozinhas no GitHub Actions a cada pull request:
   - `scripts/verificar_site.py` confere ids repetidos, links internos sem destino, arquivos que faltam, senhas ou tokens colados por engano e a documentação (`scripts/verificar_documentacao.py`: o mapa dos arquivos no ARQUITETURA, os cabeçalhos, este README e a reavaliação da maturidade a cada versão);
-  - `scripts/verificar_acessibilidade.py` roda o [axe-core](https://github.com/dequelabs/axe-core) em 25 situações (biomas, modos, lugares e páginas da Biblioteca) e falha se aparecer um problema crítico ou sério. Para rodar no computador: `npm install --no-save axe-core@4`, `pip install playwright`, `playwright install chromium` e depois o script.
+  - `scripts/verificar_acessibilidade.py` roda o [axe-core](https://github.com/dequelabs/axe-core) em 25 situações (biomas, modos, lugares e páginas da Biblioteca) e falha se aparecer um problema crítico, sério ou moderado. Para rodar no computador: `npm install --no-save axe-core@4`, `pip install playwright`, `playwright install chromium` e depois o script.
   - `scripts/tirar_prints.py` fotografa o mapa nos três biomas, de dia e de noite, e no celular, mais a Casinha e o Mural. `scripts/comparar_prints.py` compara esses prints com os do `main` e diz quais mudaram. O resultado é um comentário no pull request com o resumo e o link para baixar os prints.
   - Os testes da pasta `testes/` conferem os dados de espécies e desenhos (`node --test`), os scripts em Python (`unittest`) e o comportamento do site no navegador (Playwright).
   - Cada pull request também ganha um comentário com o título das issues que ele vai fechar.

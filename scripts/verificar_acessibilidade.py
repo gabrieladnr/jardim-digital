@@ -4,7 +4,7 @@ Uso (na pasta do repositório):
     npm install --no-save axe-core@4      # uma vez: baixa o axe-core para node_modules/
     pip install playwright && playwright install chromium
     python scripts/verificar_acessibilidade.py             # relatório
-    python scripts/verificar_acessibilidade.py --rigoroso  # falha se houver problema sério
+    python scripts/verificar_acessibilidade.py --rigoroso  # falha se houver problema crítico, sério ou moderado
 
 O que faz
 ---------
@@ -31,7 +31,9 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 AXE = RAIZ / 'node_modules' / 'axe-core' / 'axe.min.js'
 REGRAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
-GRAVES = {'critical', 'serious'}
+# Problemas que fazem o --rigoroso falhar. Os moderados entraram em 11/12/2026 (issue #99),
+# quando o site chegou a zero deles. Os menores (minor) aparecem no relatório, sem barrar.
+GRAVES = {'critical', 'serious', 'moderate'}
 
 # (bioma, modo, endereço) de cada situação testada
 SITUACOES = [
@@ -111,7 +113,7 @@ def testar(endereco_base):
 
 def main():
     parser = argparse.ArgumentParser(description='Teste de acessibilidade com o axe-core.')
-    parser.add_argument('--rigoroso', action='store_true', help='Termina com erro se houver problema crítico ou sério.')
+    parser.add_argument('--rigoroso', action='store_true', help='Termina com erro se houver problema crítico, sério ou moderado.')
     args = parser.parse_args()
     if not AXE.exists():
         raise SystemExit('Falta o axe-core. Rode: npm install --no-save axe-core@4')
@@ -132,7 +134,7 @@ def main():
         if len(item['onde']) > 8:
             print(f"   … e mais {len(item['onde']) - 8} elementos")
         print()
-    print(f'Regras com impacto crítico ou sério: {graves}')
+    print(f'Regras com impacto crítico, sério ou moderado: {graves}')
     if args.rigoroso and graves:
         return 1
     return 0

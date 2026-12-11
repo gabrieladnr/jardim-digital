@@ -36,6 +36,12 @@ class TestesDaPublicacao(unittest.TestCase):
                 self.assertFalse((self.pasta / nome).exists())
         self.assertEqual(list(self.pasta.glob('*.md')), [])
 
+    def test_comentarios_saem_mas_scripts_ficam(self):
+        exemplo = '<p>a</p>\n  <!-- nota interna -->\n<p>b<!-- outra --></p>\n<script>const x = "<!-- fica -->";</script>'
+        limpo = montar_publicacao.sem_comentarios(exemplo)
+        self.assertEqual(limpo, '<p>a</p>\n<p>b</p>\n<script>const x = "<!-- fica -->";</script>')
+        self.assertNotIn('<!--', (self.pasta / 'index.html').read_text(encoding='utf-8'))
+
     def test_nada_que_o_site_pede_ficou_de_fora(self):
         self.assertEqual(montar_publicacao.conferir(self.pasta), [])
 

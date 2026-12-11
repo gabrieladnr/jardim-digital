@@ -3,7 +3,7 @@
 Instruções para agentes de código (Codex, Claude Code e outros) que trabalham neste repositório. Escreva commits, pull requests e comentários em português do Brasil, com linguagem simples.
 
 ## O que é
-Jardim digital e portfólio de Gabriela Delamare. É um site estático em HTML, CSS e JavaScript, sem framework e sem etapa de build. O repositório é privado e a publicação no GitHub Pages está suspensa: não crie nem ative fluxos de publicação sem uma issue aprovada. A tela inicial é um mapa em pixel art (SVG) que muda conforme o bioma (Caatinga, Cerrado, Mata Atlântica) e o modo (Diurno/Noturno). O Quintal da Matilde é um jogo em Canvas (Banho de Mangueira). A migração para Astro está planejada.
+Jardim digital e portfólio de Gabriela Delamare. É um site estático em HTML, CSS e JavaScript, sem framework. O repositório é privado. A publicação será na Cloudflare Pages, que roda `python3 scripts/montar_publicacao.py` e publica a pasta `publico/`; esse é o único passo de montagem. Não crie nem ative outros fluxos de publicação sem uma issue aprovada. A tela inicial é um mapa em pixel art (SVG) que muda conforme o bioma (Caatinga, Cerrado, Mata Atlântica) e o modo (Diurno/Noturno). O Quintal da Matilde é um jogo em Canvas (Banho de Mangueira). A migração para Astro está planejada.
 
 ## Estrutura
 Leia o `ARQUITETURA.md` antes de mexer no código. Em resumo:
@@ -21,13 +21,13 @@ Leia o `ARQUITETURA.md` antes de mexer no código. Em resumo:
 - `scripts/sincronizar_backlog.py`: sincroniza o status das tarefas entre as notas do Obsidian e as issues. Não edite à mão as linhas `<!-- chave:… -->` das issues nem as propriedades `issue`, `chave` e `sincronizado` das notas.
 
 ## Rodar localmente
-Não há build, mas os módulos exigem um servidor (não funciona com `file://`):
+Para trabalhar no site não há build, mas os módulos exigem um servidor (não funciona com `file://`):
 
 ```
 python -m http.server 8000
 ```
 
-Depois abra http://localhost:8000.
+Depois abra http://localhost:8000. Para ver a versão publicada, rode antes `python scripts/montar_publicacao.py` e sirva a pasta `publico/` (`python -m http.server 8000 --directory publico`).
 
 ## Regras que não podem quebrar
 - **Âncoras:** cada lugar é uma `<section class="card" data-area="…" id="…">`. Os ids são âncoras públicas, ligadas às notas do Obsidian (propriedade `ancora`). Não renomeie nem apague um id. Se precisar mudar, deixe `<span class="ancora-antiga" id="id-antigo"></span>` no novo lugar.
@@ -66,7 +66,7 @@ Depois abra http://localhost:8000.
 2. A página abre, pelo servidor local, sem erros no console.
 3. O site foi conferido nos três biomas, nos dois modos e em telas de 360 px, 768 px e 1280 px.
 4. Navegação por teclado no mapa, no menu e no jogo.
-5. `python scripts/verificar_acessibilidade.py` sem problemas críticos ou sérios (precisa de `npm install --no-save axe-core@4` e do Playwright).
+5. `python scripts/verificar_acessibilidade.py` sem problemas críticos, sérios ou moderados (precisa de `npm install --no-save axe-core@4` e do Playwright).
 6. `node --test "testes/*.test.mjs"` (dados de espécies, desenhos e posições do mapa), `python -m unittest discover -s testes` (scripts em Python) e `python -m unittest discover -s testes/navegador` (comportamento no navegador) passam. Ao mudar um script, ajuste ou acrescente o teste dele.
 7. As verificações do GitHub Actions precisam passar no pull request.
 
