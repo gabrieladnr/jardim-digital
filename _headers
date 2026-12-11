@@ -1,6 +1,6 @@
 # Cabeçalhos da hospedagem (Cloudflare Pages). A Cloudflare lê este arquivo na
 # pasta publicada e manda estes cabeçalhos junto com cada página.
-# O scripts/montar_publicacao.py troca {SCRIPTS_DA_PAGINA} pelas impressões
+# O scripts/montar_publicacao.py troca o marcador SCRIPTS_DA_PAGINA (entre chaves) pelas impressões
 # digitais (hashes) dos pequenos scripts escritos dentro do HTML, como o script
 # de tema do <head>. Assim só esses scripts exatos podem rodar.
 # Explicação de cada linha: ARQUITETURA.md, seção "Cabeçalhos de segurança e cache".

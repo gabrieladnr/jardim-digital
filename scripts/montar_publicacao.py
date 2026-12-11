@@ -18,6 +18,9 @@ Na cópia do index.html, os lugares futuros (data-status="futuro") perdem o text
 de dentro e ficam só com o título, o selo "em breve" e uma linha de resumo
 (ver scripts/limpar_futuros.py). No repositório, o rascunho continua inteiro.
 
+Os comentários (<!-- … -->) das páginas e dos desenhos SVG também saem da cópia
+publicada: são notas para quem mexe no código, não para quem visita.
+
 Depois de copiar, o script confere a pasta montada: cada arquivo que uma página,
 um CSS ou o js/cenas.js pede precisa estar dentro dela. Se faltar algo, ele falha,
 e a publicação não acontece.
@@ -59,7 +62,21 @@ def montar(destino):
         shutil.copytree(RAIZ / pasta, destino / pasta)
     pagina = destino / 'index.html'
     pagina.write_text(limpar(pagina.read_text(encoding='utf-8')), encoding='utf-8')
+    for arquivo in [*destino.rglob('*.html'), *destino.rglob('*.svg')]:
+        arquivo.write_text(sem_comentarios(arquivo.read_text(encoding='utf-8')), encoding='utf-8')
     preencher_cabecalhos(destino)
+
+
+def sem_comentarios(texto):
+    """Tira os comentários <!-- … --> do HTML ou do SVG, menos os de dentro de <script> e <style>.
+
+    Uma linha que só tinha o comentário some inteira, para não sobrar linha em branco.
+    """
+    partes = re.split(r'(<script\b.*?</script>|<style\b.*?</style>)', texto, flags=re.S | re.I)
+    for i in range(0, len(partes), 2):  # as partes pares ficam fora de <script> e <style>
+        partes[i] = re.sub(r'^[ \t]*<!--.*?-->[ \t]*\n', '', partes[i], flags=re.S | re.M)
+        partes[i] = re.sub(r'<!--.*?-->', '', partes[i], flags=re.S)
+    return ''.join(partes)
 
 
 def hashes_dos_scripts(destino):
@@ -115,6 +132,10 @@ def conferir(destino):
     for alvo in sorted(set(re.findall(r'href="#([^"]+)"', inicio)) - ids):
         problemas.append(f'index.html tem um link para #{alvo}, que não existe na versão publicada')
     problemas += [f'index.html: {p}' for p in problemas_dos_futuros((RAIZ / 'index.html').read_text(encoding='utf-8'))]
+    for arquivo in [*destino.rglob('*.html'), *destino.rglob('*.svg')]:
+        fora_de_scripts = re.sub(r'<script\b.*?</script>|<style\b.*?</style>', '', arquivo.read_text(encoding='utf-8'), flags=re.S | re.I)
+        if '<!--' in fora_de_scripts:
+            problemas.append(f'{arquivo.relative_to(destino).as_posix()} ainda tem comentários')
     cabecalhos = destino / '_headers'
     if cabecalhos.exists() and '{SCRIPTS_DA_PAGINA}' in cabecalhos.read_text(encoding='utf-8'):
         problemas.append('_headers ainda tem {SCRIPTS_DA_PAGINA} sem preencher')
