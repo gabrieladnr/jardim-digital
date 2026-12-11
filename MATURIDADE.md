@@ -2,7 +2,7 @@
 
 Avaliação de como o site está em oito áreas, com uma nota de 1 a 5 para cada uma. Cada pendência tem uma issue e uma nota no backlog do Obsidian (tag `sitio/maturidade`). Assim, a avaliação avança junto com o trabalho.
 
-**Última avaliação:** 05/12/2026 · **Nota média:** 3,0 de 5 ("definido")
+**Última avaliação:** 05/12/2026 · **Nota média:** 3,0 de 5 ("definido") · **Medidas e pendências conferidas em:** 11/12/2026
 
 ## Escala
 
@@ -29,20 +29,20 @@ Avaliação de como o site está em oito áreas, com uma nota de 1 a 5 para cada
 
 ## Medidas
 
-Medidas de 05/12/2026, na branch do pull request #86, com o site servido localmente e o Chromium (Playwright).
+Medidas de 11/12/2026, na versão publicada (pasta `publico/`, montada por `scripts/montar_publicacao.py`), servida localmente e aberta no Chromium (Playwright). A compressão só existe na hospedagem; o peso comprimido é uma estimativa com gzip.
 
 | Medida | Valor | Meta |
 | --- | --- | --- |
-| Peso da página inicial, sem compressão | 870 KB em 69 arquivos | até 1 MB |
-| Primeira pintura, conexão rápida | 0,55 s | até 1,8 s |
-| Primeira pintura, 3G lento e processador 4× mais lento | 1,9 s | até 1,8 s |
-| Elementos na página | 9.086 (6.981 retângulos de SVG) | até 2.000 |
-| Maior arquivo | `mapa.svg`, 254 KB (31 KB comprimido) | — |
+| Peso da página inicial, sem compressão | 874 KB em 83 arquivos (cerca de 314 KB comprimido) | até 1 MB |
+| Primeira pintura, conexão rápida | 0,5 s | até 1,8 s |
+| Primeira pintura, 3G lento e processador 4× mais lento | 5,1 s sem compressão, com cache desligado (400 kbit/s e 400 ms de latência). Em 05/12, 1,9 s, medido de outro jeito. Medir de novo no ar, com compressão (#102) | até 1,8 s |
+| Elementos na página | 8.900 (6.982 retângulos de SVG) | até 2.000 |
+| Maior arquivo | `mapa.svg`, 260 KB | — |
 | Cores escritas à mão no CSS | 341 diferentes, quase todas das ilustrações (eram 389); paleta com 19 cores, cada uma de dia e de noite | interface toda na paleta |
 | `!important` no CSS | 0 (eram 6 em 05/12) | 0 |
 | Maior arquivo de JavaScript (sem contar os dados) | `banho-de-mangueira.js`, 617 linhas (eram 1.491 em 05/12) | até 600 linhas |
 | `<h1>` na página | 1 (invisível, só para leitores de tela) | 1 |
-| Situações no teste de acessibilidade | 25, sem problemas críticos ou sérios | sem problemas moderados também |
+| Situações no teste de acessibilidade | 25, sem nenhum problema; desde 11/12, o teste falha também com problemas moderados | sem problemas moderados também (atingida) |
 
 ## Pendências por área
 
@@ -52,8 +52,9 @@ Medidas de 05/12/2026, na branch do pull request #86, com o site servido localme
 | --- | --- | --- |
 | Escolher hospedagem e domínio | #17 | P1 |
 | ~~Criar a página 404 e o robots.txt~~ (feito) | #94 | P1 |
-| Proteger as contas e testar uma cópia de segurança | #1 | P1 |
+| Proteger as contas e testar uma cópia de segurança | #1 | P0 |
 | Ver cada pull request numa prévia no navegador | #111 | P3 |
+| Configurar a Cloudflare Pages (montagem da pasta `publico/` pronta; falta criar o projeto) | #17 | P1 |
 
 ### Peso e desempenho
 
@@ -69,23 +70,23 @@ Medidas de 05/12/2026, na branch do pull request #86, com o site servido localme
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
 | Configurar a CSP e os cabeçalhos de segurança (prontos no `_headers`; conferir no ar) | #93 | P1 |
-| Revisar o que fica privado e o que pode ir para a web | #2 | P1 |
+| Revisar o que fica privado e o que pode ir para a web (Escritório e lista do que é publicado feitos; faltam acessos, créditos e fontes) | #2 | P0 |
 
 ### Navegabilidade e UX
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
-| Validar a prévia no celular e no computador, observando pessoas usando o site | #4 | P1 |
+| ~~Validar a prévia no celular e no computador, observando pessoas usando o site~~ (feito) | #4 | P1 |
 | Caminho mais curto pelo teclado no mapa | #89 | P2 |
-| Decidir o que mostrar nos lugares em breve | #96 | P2 |
-| Endereço próprio para cada lugar, com o Astro | #14 | P3 |
+| ~~Decidir o que mostrar nos lugares em breve~~ (feito: selo "em breve", placa tracejada, desenho com menos cor e só o resumo na versão publicada) | #96 | P2 |
+| ~~Planejar a migração para o Astro, com endereço próprio para cada lugar~~ (plano feito) | #14 | P3 |
 
 ### Acessibilidade
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
 | ~~Devolver o título principal (`<h1>`) à página~~ (feito) | #97 | P1 |
-| Incluir as regras moderadas no teste de acessibilidade | #99 | P1 |
+| ~~Incluir as regras moderadas no teste de acessibilidade~~ (feito) | #99 | P1 |
 | Testar o site com leitor de tela | #106 | P2 |
 | Jogar o Banho de Mangueira só pelo teclado | #100 | P2 |
 

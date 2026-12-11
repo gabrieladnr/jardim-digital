@@ -38,6 +38,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - `.editorconfig`, `.gitattributes` e `.prettierrc.json` para manter o estilo do código.
 
 ### Mudado
+- Na versão publicada, as anotações internas escritas no código das páginas e dos desenhos (comentários) não vão mais para a web.
 - Nomes padronizados: Toca da Matilde, O Precioso Orquidário, Canteiro Delas, Meus perfis (antes também Rede de Conexões) e Apoie o Sítio (antes também Arte feita por gente, Clube do Sítio e apoio).
 - Textos revistos: o Jardim Seco cita as floríferas e suculentas e não fala mais do antigo Ateliê; o Pomar conta que a publicação é na Cloudflare Pages e credita o Codex e o Claude; o Escritório ficou só com links; a palavra "prévia" saiu do Mural, da Lojinha, do rodapé e da Oficina.
 - Todos os botões do site têm o mesmo jeito de placa de madeira clara, pequena e discreta. Isso vale também para os seletores de bioma e de modo, o "Voltar ao mapa" e os botões das páginas da Biblioteca. Ao apertar, o botão afunda. Um botão ligado fica afundado e mais escuro. O foco do teclado e o contraste são os mesmos em todo o site, de dia e à noite.
