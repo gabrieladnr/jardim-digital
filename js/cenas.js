@@ -1,7 +1,7 @@
 /**
  * Cenas em SVG
  * ------------
- * Os desenhos grandes (mapa, Estufa, Casinha, Toca, Mural) ficam em
+ * Os desenhos grandes (mapa, Estufa, Casinha, Toca) ficam em
  * assets/cenas/. No HTML, cada um tem um marcador vazio:
  *   <div class="cena" data-cena="mapa"></div>
  * Esta função busca o arquivo e troca o marcador pelo desenho. O SVG entra

@@ -2,7 +2,8 @@
  * Mural
  * -----
  * Preenche a folha de calendário com o mês atual (horário de Brasília), o
- * dia de hoje e as datas com evento.
+ * dia de hoje e as datas com evento, na folha pendurada na parede da
+ * Casinha (.mural-mini, em assets/cenas/casinha.svg).
  */
 
 export function iniciarMural() {
@@ -43,12 +44,13 @@ export function iniciarMural() {
     '2026-06-21',
     '2026-09-22',
   ];
-  const titulo = document.getElementById('mural-mes');
-  if (!titulo) return;
-  titulo.textContent = meses[mes] + ' ' + ano;
+  // Título do mês na folha da Casinha.
+  const titulos = document.querySelectorAll('[data-mural-mes]');
+  if (!titulos.length) return;
+  for (const titulo of titulos) titulo.textContent = meses[mes] + ' ' + ano;
   const primeiro = new Date(Date.UTC(ano, mes, 1)).getUTCDay(),
     total = new Date(Date.UTC(ano, mes + 1, 0)).getUTCDate();
-  for (const g of document.querySelectorAll('.mural-cena .dia')) {
+  for (const g of document.querySelectorAll('.mural-mini .dia')) {
     const n = +g.dataset.celula - primeiro + 1,
       t = g.querySelector('text');
     if (n < 1 || n > total) {
