@@ -306,7 +306,53 @@ th {
   height: 100%;
   background: var(--cor-livro, #894f59);
 }
-.leitura-resumo {
+/* Ábaco de sementes no topo de cada livro (gerado por abaco_do_livro, em
+   scripts/gerar_biblioteca.py): uma semente por texto. As dos textos lidos
+   correm para a direita da vareta, na cor da lombada; as dos textos que a
+   Matilde está lendo ficam meio pintadas. O desenho é enfeite (aria-hidden):
+   a frase ao lado diz os números. */
+.abaco-livro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  margin: 0.6em 0 1.1em;
+}
+.abaco-vareta {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  align-items: center;
+  max-width: 100%;
+  padding: 4px 6px;
+  border-inline: 4px solid var(--cor-madeira-veio);
+  /* A vareta é uma linha fina no meio, desenhada com um degradê de cores duras. */
+  background: linear-gradient(
+    transparent calc(50% - 1px),
+    var(--cor-madeira-veio) calc(50% - 1px) calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
+}
+.abaco-semente {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--texto-suave);
+  border-radius: 2px;
+  background: var(--papel);
+}
+.abaco-lendo {
+  background: linear-gradient(to right, var(--cor-livro, #894f59) 50%, var(--papel) 50%);
+}
+.abaco-lida {
+  background: var(--cor-livro, #894f59);
+}
+.abaco-espaco {
+  flex: none;
+  width: 28px;
+}
+.abaco-frase {
+  margin: 0;
   font:
     400 0.9rem 'Silkscreen',
     monospace;

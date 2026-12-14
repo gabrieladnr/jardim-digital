@@ -249,3 +249,19 @@
   text-underline-offset: 0.18em;
   cursor: pointer;
 }
+
+/* Ábaco da Matilde: o texto abaixo da cena diz o quanto ela já leu
+   (o desenho está em assets/cenas/toca.svg; os números, em js/lugares/abaco-da-matilde.js). */
+.abaco-texto {
+  margin: 0.4em 0 1em;
+}
+.abaco-texto p {
+  margin: 0 0 0.3em;
+}
+.abaco-texto ul {
+  margin: 0.4em 0 0;
+}
+/* À noite, o ábaco fica um pouco apagado, para não brilhar mais que a lamparina. */
+:root[data-mode='night'] .toca-cena .abaco-toca {
+  opacity: 0.85;
+}

@@ -45,6 +45,7 @@ import versoes_do_manuscrito as versoes
 
 RAIZ = Path(__file__).resolve().parent.parent
 SAIDA = RAIZ / 'biblioteca-da-matilde'
+DADOS_DA_LEITURA = RAIZ / 'js' / 'dados' / 'leitura-da-matilde.js'
 MANIFESTOS = Path('Manifestos')
 LOCAIS = Path('Sítio da Gabriela') / 'Locais do Sítio'
 PASTA_VOCABULARIO = Path('Vocabulário digital')
@@ -853,16 +854,69 @@ def ficha_html(col, ficha, props, corpo, integral, nivel_titulo, nivel_pagina):
     return leitura_html(props, ficha) + nota_da_matilde(nota, conv, props) + conv.converter(corpo) + conv.rodape()
 
 
-def resumo_de_leitura(fichas):
-    """Uma linha no topo do livro: quantas fichas a Matilde já leu (só aparece se leu alguma)."""
+def contagem_de_leitura(fichas):
+    """Quanto a Matilde leu de um livro: (lidos, lendo, total, porcentagem de 0 a 100).
+
+    A porcentagem soma os textos lidos (100% cada) e o `progresso` dos que ela está lendo.
+    """
+    estados = [estado_de_leitura(props, ficha) for ficha, props, _, _ in fichas]
+    lidos = sum(1 for leitura, _ in estados if leitura == 'lido')
+    lendo = sum(1 for leitura, _ in estados if leitura == 'lendo')
+    total = len(fichas)
+    porcentagem = round(sum(progresso for _, progresso in estados) / total) if total else 0
+    return lidos, lendo, total, porcentagem
+
+
+def frase_de_leitura(lidos, lendo, total):
+    """"A Matilde já leu 3 de 24 textos e está lendo 1." (também quando ainda não leu nenhum)."""
+    frase = f'A Matilde já leu {lidos} de {total} textos'
+    return frase + (f' e está lendo {lendo}.' if lendo else '.')
+
+
+def abaco_do_livro(fichas):
+    """Ábaco de sementes no topo do livro: uma semente por texto.
+
+    As sementes dos textos lidos vão para a direita da vareta, na cor da lombada; as dos
+    textos que ela está lendo ficam no meio do caminho. O desenho é enfeite (aria-hidden):
+    a frase ao lado diz os números. O mesmo ábaco, com uma vareta por tema, fica na parede
+    da Toca (js/lugares/abaco-da-matilde.js).
+    """
     estados = [estado_de_leitura(props, ficha)[0] for ficha, props, _, _ in fichas]
-    lidos, lendo = estados.count('lido'), estados.count('lendo')
-    if not lidos and not lendo:
-        return ''
-    partes = [f'já leu {lidos} de {len(fichas)} textos']
-    if lendo:
-        partes.append(f'está lendo {lendo}')
-    return f'<p class="leitura-resumo">A Matilde {" e ".join(partes)}.</p>'
+    lidos, lendo, total, _ = contagem_de_leitura(fichas)
+    na_fila = total - lidos - lendo
+    sementes = (
+        '<span class="abaco-semente"></span>' * na_fila
+        + '<span class="abaco-semente abaco-lendo"></span>' * lendo
+        + '<span class="abaco-espaco"></span>'
+        + '<span class="abaco-semente abaco-lida"></span>' * lidos
+    )
+    return (
+        '<div class="abaco-livro">'
+        f'<span class="abaco-vareta" aria-hidden="true">{sementes}</span>'
+        f'<p class="abaco-frase">{frase_de_leitura(lidos, lendo, total)}</p>'
+        '</div>'
+    )
+
+
+def dados_da_leitura(col):
+    """Conteúdo do js/dados/leitura-da-matilde.js: quanto ela leu de cada livro, para a Toca."""
+    linhas = []
+    for numero, _, titulo, _, fichas in col.temas:
+        lidos, lendo, total, porcentagem = contagem_de_leitura(fichas)
+        texto = titulo.replace('\\', '\\\\').replace("'", "\\'")
+        # Um campo por linha, entre aspas simples: o mesmo formato que o Prettier deixaria.
+        campos = dict(livro=numero, titulo=f"'{texto}'", cor=f"'{CORES[numero]}'", lidos=lidos,
+                      lendo=lendo, total=total, porcentagem=porcentagem)
+        linhas.append('  {\n' + ''.join(f'    {chave}: {valor},\n' for chave, valor in campos.items()) + '  },')
+    return (
+        '/**\n'
+        ' * Leitura da Matilde: quanto ela já leu de cada livro da biblioteca.\n'
+        ' * ARQUIVO GERADO por scripts/gerar_biblioteca.py a partir das propriedades `leitura`\n'
+        ' * e `progresso` das fichas no Obsidian. Não edite à mão: mude as notas e rode o script.\n'
+        ' * Usado pelo ábaco de sementes da Toca (js/lugares/abaco-da-matilde.js).\n'
+        ' */\n'
+        'export const LEITURA_DA_MATILDE = [\n' + '\n'.join(linhas) + '\n];\n'
+    )
 
 
 def titulo_da_ficha(ficha, corpo):
@@ -891,7 +945,7 @@ def livro_tema(col, numero, pasta, titulo, indice, fichas):
         )
     conteudo = (
         cabecalho_livro(numero, titulo)
-        + resumo_de_leitura(fichas)
+        + abaco_do_livro(fichas)
         + nota_da_matilde(nota, conv, props_indice)
         + conv.converter(corpo_indice)
         + conv.rodape()
@@ -1011,7 +1065,8 @@ def main():
         destino = SAIDA / caminho
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(conteudo, encoding='utf-8')
-    print(f'Escrevi {SAIDA.relative_to(RAIZ)}/.')
+    DADOS_DA_LEITURA.write_text(dados_da_leitura(col), encoding='utf-8')
+    print(f'Escrevi {SAIDA.relative_to(RAIZ)}/ e {DADOS_DA_LEITURA.relative_to(RAIZ)}.')
     return 0
 
 

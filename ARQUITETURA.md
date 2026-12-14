@@ -174,6 +174,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | --- | --- |
 | `js/dados/especies.js` | Plantas, bichos e abelhas de cada bioma. |
 | `js/dados/notas.js` | Fichas de espécies vindas do Obsidian. Arquivo gerado por `scripts/obsidian_para_site.py`. |
+| `js/dados/leitura-da-matilde.js` | Quanto a Matilde já leu de cada livro da biblioteca. Arquivo gerado por `scripts/gerar_biblioteca.py`. |
 | `js/dados/plantas-pixel.js` | Desenhos de 16 × 16 pixels das plantas e das borboletas. |
 | `js/dados/posicoes-do-mapa.js` | Posição de cada espécie no mapa e os tipos que não aparecem nele. |
 
@@ -187,6 +188,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/lugares/mural.js` | Preenche a folha de calendário com o mês atual (horário de Brasília), o dia de hoje e as datas com evento. |
 | `js/lugares/poleiro.js` | A pena no mapa leva às aves do bioma; à noite aparecem as corujas. |
 | `js/lugares/toca.js` | Botão "Chegar mais perto": a Matilde esconde o livro secreto. |
+| `js/lugares/abaco-da-matilde.js` | Ábaco de sementes na parede da Toca: move as sementes do que a Matilde já leu e escreve o resumo da leitura. |
 
 ### `js/jogo/`
 
@@ -336,6 +338,11 @@ O script converte o Markdown com um conversor próprio e pequeno, sem biblioteca
 **Selos de procedência.** Uma nota pode dizer quem escreveu o texto com a propriedade `selo` (e `autoria`, para o nome). O script procura o nome do selo na lista `SELOS`, no começo de `gerar_biblioteca.py`, e põe uma etiqueta com um caderninho em pixel art logo abaixo do título. A explicação aparece por escrito ao lado do nome, sem depender de passar o mouse, para funcionar no celular e no leitor de tela. Um selo que não está na lista gera um aviso e fica de fora, para não aparecer um nome com erro de digitação. Por enquanto, só o livro 0 lê o selo. A Nota da Matilde tem o selo dela, na propriedade `selo_nota_matilde`, porque a nota e o texto podem ter autorias diferentes (o Manuscrito é "Do meu caderno", mas a primeira nota da Matilde nele é um rascunho "Feito com IA").
 
 **Leitura da Matilde.** Cada ficha de manifesto tem três propriedades: `leitura` ("na fila", "lendo" ou "lido"), `progresso` (de 0 a 100) e `lido_em` (a data em que terminou). No Obsidian, o painel `Estante da Matilde.base`, na pasta da Biblioteca da Matilde, junta as 114 fichas em tabelas ("Lendo agora", "Na fila", "Lidos" e "Estante inteira") para marcar a leitura sem abrir nota por nota. O script lê essas propriedades e escreve uma linha na ficha, com uma barrinha decorativa (`aria-hidden`, porque o texto ao lado já diz o número). "Na fila" não aparece, para a página não se encher de avisos vazios. Valores fora da lista geram um aviso e contam como "na fila".
+
+**Ábaco de sementes.** O andamento da leitura aparece como um ábaco, um quadro de contas que combina com a toca.
+- **No topo de cada livro:** uma vareta com uma semente por texto. As sementes dos textos lidos correm para a direita, na cor da lombada, e as dos que a Matilde está lendo ficam meio pintadas. A frase ao lado diz os números ("A Matilde já leu 3 de 24 textos"), e o desenho é `aria-hidden`.
+- **Na parede da Toca:** o mesmo ábaco, com uma vareta por livro (2 a 9) e 10 sementes em cada; cada semente vale 10% dos textos daquele livro. As 80 sementes estão desenhadas em `assets/cenas/toca.svg` (classe `abaco-semente`, com `data-livro`). O `js/lugares/abaco-da-matilde.js` move para a direita as que já foram lidas, mudando o atributo `transform` de cada uma, e escreve abaixo da cena o resumo e a lista por livro.
+- **De onde vêm os números:** o `gerar_biblioteca.py` também escreve `js/dados/leitura-da-matilde.js`, com o total, os lidos, os em leitura e a porcentagem de cada livro. A porcentagem soma 100 por texto lido e o `progresso` dos que estão em leitura. Para atualizar o ábaco, basta marcar a leitura no Obsidian e rodar o script.
 
 **Vocabulário digital.** As notas da pasta `Vocabulário digital` com `publico: true` viram páginas em `biblioteca-da-matilde/vocabulario/`, e o índice vira `vocabulario/index.html`. O nome do arquivo vem do título sem acentos (`Sítio` → `sitio.html`). Cada página termina com "Citado em": a lista das notas que apontam para ela, como os *backlinks* do Obsidian. O script calcula essa lista olhando os links do Manuscrito e dos próprios termos.
 

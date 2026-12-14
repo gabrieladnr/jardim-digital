@@ -218,3 +218,13 @@ class TestesDoTituloPrincipal(SiteNoNavegador):
                 self.assertEqual(len(titulos), 1)
                 self.assertEqual(titulos[0][0], 'Sítio da Gabriela')
                 self.assertLessEqual(titulos[0][1], 1)  # invisível na tela
+
+
+class TestesDoAbacoDaMatilde(SiteNoNavegador):
+    def test_abaco_mostra_o_total_e_um_livro_por_vareta(self):
+        self.abrir('#toca-da-matilde')
+        self.pagina.wait_for_function("document.querySelectorAll('#abaco-livros li').length === 8")
+        self.assertRegex(self.pagina.locator('#abaco-resumo').text_content(), r'\d+ de \d+ textos')
+        self.assertEqual(self.pagina.locator('.toca-cena .abaco-semente').count(), 80)
+        # As sementes ficam escondidas de leitores de tela: quem conta é o texto.
+        self.assertEqual(self.pagina.get_attribute('.toca-cena .abaco-toca', 'aria-hidden'), 'true')
