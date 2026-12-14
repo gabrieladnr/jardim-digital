@@ -5,6 +5,9 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 ### Adicionado
+- Cabana Mística (`#cabana-mistica`): uma casinha de fada com toques de cigana e de bruxa, perto da lagoa, dedicada ao tarô e à astrologia. Em volta dela, florzinhas rasteiras e algumas flores maiores, no desenho das outras flores do mapa, crescem soltas na grama até a lagoa, com cores de cada bioma (violeta, branco e rosa na Mata Atlântica; amarelo, branco e lilás no Cerrado; amarelo, magenta e laranja na Caatinga),. O telhado e a porta ganharam um violeta acinzentado, mais discreto no ambiente, o contorno passou de quase preto para um marrom-ameixa suave, e as paredes foram para um lilás acinzentado. O Canteiro de Ervas ganhou madeira mais clara, sombra mais leve e verdes mais perto dos da grama.
+- Novo lugar **Canteiro de Ervas** (`#canteiro-de-ervas`, em andamento, menu Explorar): caixa de plantas medicinais à esquerda da Cabana, com hortelã, camomila, alecrim, capim-santo, babosa e arruda; vai reunir fichas das plantas, receitas de chás e links.
+- A Cesta da Estação e a Lojinha desceram para perto do caminho, com as placas em cima dele, como na Estufa e no Apiário.
 - Três selos de status para todo o site: sem selo quando o lugar está no ar, "em andamento" quando está sendo feito agora e "em breve" quando ainda vai abrir. Eles substituem as marcas antigas ("🚧 em breve", "em preparação", "beta", "rascunho", "pouso provisório").
 - No mapa, os lugares que ainda vão abrir têm a placa tracejada e o desenho acinzentado: Horta de Bits, Biblioteca, Lojinha, Cesta da Estação, Café Virtual e Fale comigo.
 - Na versão publicada, os lugares que ainda vão abrir mostram só o nome, o selo e uma linha que explica o que vão ter. O rascunho continua no repositório.
@@ -38,6 +41,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - `.editorconfig`, `.gitattributes` e `.prettierrc.json` para manter o estilo do código.
 
 ### Mudado
+- No mapa, a Oficina foi para a esquerda da Estufa, e a Rede de Descanso, para o lugar onde ficava a Oficina, entre a Estufa e a Casinha. A lagoa ficou maior.
 - No mapa, a Lojinha trocou de lugar com as árvores floridas e o Galinheiro: agora ela fica à direita da Cesta da Estação, e as árvores e o Galinheiro, no canto da esquerda.
 - Na versão publicada, as anotações internas escritas no código das páginas e dos desenhos (comentários) não vão mais para a web.
 - Nomes padronizados: Toca da Matilde, O Precioso Orquidário, Canteiro Delas, Meus perfis (antes também Rede de Conexões) e Apoie o Sítio (antes também Arte feita por gente, Clube do Sítio e apoio).
