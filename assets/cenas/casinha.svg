@@ -94,7 +94,7 @@
 <rect x="112" y="98" width="10" height="6" fill="#5f9a5a"/>
 <rect x="122" y="92" width="10" height="6" fill="#6fa070"/>
 <rect x="114" y="88" width="8" height="5" fill="#5f9a5a"/>
-<a href="#sobre" class="casa-alvo" aria-label="Quem sou eu (em breve)">
+<a href="#sobre" class="casa-alvo" aria-label="Quem sou eu">
 <g>
 <rect x="97" y="26" width="34" height="34" fill="#9a6b45"/>
 <rect x="98" y="27" width="32" height="1" fill="#b8865a"/>
