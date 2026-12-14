@@ -1,15 +1,14 @@
 /* ========================================================================
    Casinha e Mural
    ------------------------------------------------------------------------
-   Cenas internas da Casinha e do Mural, e a folha de calendário.
+   Cena interna da Casinha, com o mural da parede (post-its das tarefas e
+   folha de calendário), e os blocos das páginas Tarefas e Calendário do Sítio.
    ======================================================================== */
-/* ===== CASINHA E MURAL POR DENTRO ===== */
-.casa-figura,
-.mural-figura {
+/* ===== CASINHA POR DENTRO ===== */
+.casa-figura {
   margin: 12px 0 18px;
 }
-.casa-cena,
-.mural-cena {
+.casa-cena {
   display: block;
   width: 100%;
   max-width: 720px;
@@ -18,17 +17,16 @@
   border-radius: 10px;
   background: #f0d9b0;
 }
-.casa-cena *,
-.mural-cena * {
+.casa-cena * {
   transform-box: fill-box;
 }
-:is(.casa-cena, .mural-cena) :is(.casa-alvo, .mural-alvo):focus-visible {
+.casa-cena .casa-alvo:focus-visible {
   outline: none;
 }
-:is(.casa-cena, .mural-cena) :is(.casa-alvo, .mural-alvo):is(:hover, :focus-visible) > g,
-/* No Mural, o desenho fica fora do link (para o nome do link bater com o texto visível);
-   :has() acende o desenho que vem logo antes do link em foco. */
-.mural-cena .mural-grupo:has(+ .mural-alvo:is(:hover, :focus-visible)) {
+.casa-cena .casa-alvo:is(:hover, :focus-visible) > g,
+/* Na folha de calendário, o desenho fica fora do link (para o nome do link bater com o
+   texto visível); :has() acende o desenho que vem logo antes do link em foco. */
+.casa-cena .mural-mini:has(+ .casa-alvo:is(:hover, :focus-visible)) {
   filter: drop-shadow(0 0 3px #fff7c2) brightness(1.05);
 }
 .casa-cena .casa-rabo {
@@ -40,23 +38,23 @@
 .casa-cena .ponteiro {
   transform-origin: left center;
 }
+.casa-cena .pendulo {
+  transform-origin: center top;
+}
 .casa-cena .postal {
   transform-origin: center top;
 }
-.mural-cena .bilhete {
-  transform-origin: center top;
-}
-.mural-cena .dia.hoje rect {
+.mural-mini .dia.hoje rect {
   fill: #f8da8e;
 }
-.mural-cena .dia.hoje text {
+.mural-mini .dia.hoje text {
   font-weight: 800;
   fill: #c0453a;
 }
-.mural-cena .dia.evento rect {
+.mural-mini .dia.evento rect {
   fill: #d6ecd2;
 }
-.mural-cena .dia.vazio rect {
+.mural-mini .dia.vazio rect {
   fill: #efe6d2;
 }
 @keyframes casa-rabo {
@@ -112,6 +110,15 @@
     transform: rotate(360deg);
   }
 }
+@keyframes casa-pendulo {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
 @keyframes casa-postal {
   0%,
   100% {
@@ -119,19 +126,6 @@
   }
   50% {
     transform: rotate(4deg);
-  }
-}
-@keyframes mural-bilhete {
-  0%,
-  85%,
-  100% {
-    transform: rotate(0);
-  }
-  90% {
-    transform: rotate(-3deg);
-  }
-  95% {
-    transform: rotate(2deg);
   }
 }
 /* Os movimentos da cena só existem para quem não pediu menos movimento no sistema.
@@ -158,17 +152,17 @@
   .casa-cena .ponteiro {
     animation: casa-relogio 60s linear infinite;
   }
+  .casa-cena .pendulo {
+    animation: casa-pendulo 2s ease-in-out infinite;
+  }
   .casa-cena .postal {
     animation: casa-postal 3s ease-in-out infinite;
   }
   .casa-cena .casa-abajur {
     animation: estufa-luz 4s ease-in-out infinite;
   }
-  .mural-cena .bilhete {
-    animation: mural-bilhete 5s ease-in-out infinite;
-  }
 }
-:root[data-mode='night'] :is(.casa-cena, .mural-cena) {
+:root[data-mode='night'] .casa-cena {
   filter: brightness(0.75) saturate(0.85);
 }
 .mural-bloco {
@@ -178,4 +172,97 @@
 }
 :root[data-mode='night'] .mural-bloco {
   border-top-color: var(--cor-papel-borda);
+}
+
+/* ===== VER O SÍTIO DE VERDADE =====
+   Cartão da página Tarefas do Sítio com o botão que tira o "véu" do mapa
+   (js/mapa/lugares-futuros.js). Antes do clique, o cartão tem cara de sonho:
+   um céu de fim de tarde. Depois, fica em tons de cinza, como os lugares que
+   ainda vão abrir. */
+.veu-do-sitio {
+  margin: 18px 0 6px;
+  padding: 16px 18px;
+  border: 2px dashed #b9a0cf;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fbe9cf, #f3dcec 55%, #dfe4f6);
+  color: #3a2f28;
+}
+.veu-do-sitio p {
+  margin: 0 0 12px;
+}
+.veu-do-sitio a {
+  color: #4b3566;
+}
+.veu-do-sitio .veu-botao {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  border-color: #7d5a99;
+  background: #fff7ec;
+  color: #3e2a52;
+  font-weight: 700;
+}
+.veu-do-sitio .veu-botao:hover {
+  background: #fdf0ff;
+}
+.veu-do-sitio .veu-icone {
+  font-size: 1.2em;
+}
+.veu-do-sitio .veu-status {
+  margin: 10px 0 8px;
+  min-height: 1.4em;
+  font-size: 0.95rem;
+}
+:root[data-veu='tirado'] .veu-do-sitio {
+  border-color: #8f8f8a;
+  background: linear-gradient(135deg, #eeeeea, #dcdcd6);
+}
+:root[data-veu='tirado'] .veu-do-sitio .veu-botao {
+  border-color: #5f5f5a;
+  background: #f7f7f4;
+  color: #2f2f2c;
+}
+:root[data-mode='night'] .veu-do-sitio {
+  border-color: #8a74a3;
+  background: linear-gradient(135deg, #2e2a3d, #3a2f45 55%, #26324a);
+  color: #f2ead7;
+}
+:root[data-mode='night'] .veu-do-sitio a {
+  color: #e3d2f7;
+}
+:root[data-mode='night'] .veu-do-sitio .veu-botao {
+  background: #3e3350;
+  color: #f6eeff;
+}
+:root[data-mode='night'][data-veu='tirado'] .veu-do-sitio {
+  border-color: #8a8a85;
+  background: linear-gradient(135deg, #2f2f2d, #3a3a37);
+}
+:root[data-mode='night'][data-veu='tirado'] .veu-do-sitio .veu-botao {
+  background: #454541;
+  color: #f2f2ee;
+}
+
+/* ===== ARTE EM ASCII DO QUEM SOU EU =====
+   O desenho é feito de letras, então precisa de fonte de largura fixa e não
+   pode quebrar linha. Em telas estreitas, rola de lado em vez de desmontar. */
+.sobre-ascii {
+  margin: 16px 0;
+}
+.sobre-ascii pre {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 10px 14px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--cor-papel-claro);
+  color: var(--cor-folha);
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+.sobre-ascii figcaption {
+  margin-top: 6px;
+  font-size: 0.85rem;
 }

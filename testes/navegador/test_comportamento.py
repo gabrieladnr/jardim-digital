@@ -153,7 +153,7 @@ class TestesDasPreferencias(SiteNoNavegador):
             with self.subTest(lugar=lugar):
                 self.abrir(lugar)
                 animadas = self.pagina.evaluate(
-                    """() => [...document.querySelectorAll('.casa-cena *, .mural-cena *, .estufa-cena *, .toca-cena *')]
+                    """() => [...document.querySelectorAll('.casa-cena *, .estufa-cena *, .toca-cena *')]
                         .filter(e => getComputedStyle(e).animationName !== 'none').length"""
                 )
                 self.assertEqual(animadas, 0)
