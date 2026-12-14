@@ -100,3 +100,46 @@
 :root[data-biome='cerrado'] .map #lago-mapa [fill='#d8c08a'] {
   fill: #7e9a48;
 }
+
+/* ----- Florzinhas rasteiras do jardim da lagoa (perto da Cabana Mística) -----
+   Cada tufo tem folhinhas (.folha-rasteira) e flores de um pixel de três tipos
+   (.flor-a, .flor-b, .flor-c). As cores mudam com o bioma:
+   - Mata Atlântica: violeta, branco e rosa (violetas e maria-sem-vergonha);
+   - Cerrado: amarelo, branco e lilás, com folhas cor de oliva;
+   - Caatinga: amarelo, magenta e laranja, com folhas cinza-esverdeadas. */
+.map #jardim-da-lagoa .folha-rasteira {
+  fill: #3f6b2e;
+}
+.map #jardim-da-lagoa .flor-a {
+  fill: #8a64a8;
+}
+.map #jardim-da-lagoa .flor-b {
+  fill: #eee8d8;
+}
+.map #jardim-da-lagoa .flor-c {
+  fill: #d98aa8;
+}
+:root[data-biome='cerrado'] .map #jardim-da-lagoa .folha-rasteira {
+  fill: #5f7a35;
+}
+:root[data-biome='cerrado'] .map #jardim-da-lagoa .flor-a {
+  fill: #e0b83c;
+}
+:root[data-biome='cerrado'] .map #jardim-da-lagoa .flor-b {
+  fill: #efe9d6;
+}
+:root[data-biome='cerrado'] .map #jardim-da-lagoa .flor-c {
+  fill: #a68ac2;
+}
+:root[data-biome='caatinga'] .map #jardim-da-lagoa .folha-rasteira {
+  fill: #6f7a45;
+}
+:root[data-biome='caatinga'] .map #jardim-da-lagoa .flor-a {
+  fill: #e8c547;
+}
+:root[data-biome='caatinga'] .map #jardim-da-lagoa .flor-b {
+  fill: #c45a8e;
+}
+:root[data-biome='caatinga'] .map #jardim-da-lagoa .flor-c {
+  fill: #d9823a;
+}
