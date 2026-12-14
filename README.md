@@ -120,7 +120,7 @@ css/                visual: base, layout, componentes, lugares, temas
 js/                 comportamento em módulos; main.js é o ponto de partida
 js/dados/           dados puros (espécies, desenhos em pixel art e posições no mapa)
 assets/cenas/       mapa, Estufa, Casinha e Toca em SVG
-assets/imagens/     retrato da Gabriela em pixel art (aparece no quadro "Quem sou eu" da Casinha)
+assets/imagens/     retrato da Gabriela em pixel art, feito pelo Paulo (Kiyorox, behance.net/Kiyorox), no quadro "Quem sou eu" da Casinha
 assets/fontes/      Gelasio, Atkinson Hyperlegible e Silkscreen (licença SIL OFL)
 scripts/            ferramentas de manutenção em Python
 testes/             testes automáticos (dados, scripts e comportamento no navegador)

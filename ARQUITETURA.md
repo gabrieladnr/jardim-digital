@@ -45,7 +45,7 @@ js/
   layout/                  cabeçalho e contagem para a abertura
 assets/cenas/              mapa.svg, estufa.svg, casinha.svg, toca.svg
 assets/fontes/             Gelasio, Atkinson Hyperlegible e Silkscreen, com as licenças
-assets/imagens/            retrato-gabriela.png: retrato em pixel art de 58 × 58 pixels, no quadro "Quem sou eu" da Casinha
+assets/imagens/            retrato-gabriela.png: retrato em pixel art de 58 × 58 pixels feito pelo Paulo (Kiyorox), no quadro "Quem sou eu" da Casinha
 assets/icones/             ícone da aba: a Matilde pequena (favicon.svg) e o ícone do celular
 scripts/                   ferramentas de manutenção (verificação do site, criação de issues)
 ```

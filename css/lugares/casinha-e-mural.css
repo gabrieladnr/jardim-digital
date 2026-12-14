@@ -242,3 +242,27 @@
   background: #454541;
   color: #f2f2ee;
 }
+
+/* ===== ARTE EM ASCII DO QUEM SOU EU =====
+   O desenho é feito de letras, então precisa de fonte de largura fixa e não
+   pode quebrar linha. Em telas estreitas, rola de lado em vez de desmontar. */
+.sobre-ascii {
+  margin: 16px 0;
+}
+.sobre-ascii pre {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 10px 14px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--cor-papel-claro);
+  color: var(--cor-folha);
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+.sobre-ascii figcaption {
+  margin-top: 6px;
+  font-size: 0.85rem;
+}
