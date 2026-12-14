@@ -173,3 +173,72 @@
 :root[data-mode='night'] .mural-bloco {
   border-top-color: var(--cor-papel-borda);
 }
+
+/* ===== VER O SÍTIO DE VERDADE =====
+   Cartão da página Tarefas do Sítio com o botão que tira o "véu" do mapa
+   (js/mapa/lugares-futuros.js). Antes do clique, o cartão tem cara de sonho:
+   um céu de fim de tarde. Depois, fica em tons de cinza, como os lugares que
+   ainda vão abrir. */
+.veu-do-sitio {
+  margin: 18px 0 6px;
+  padding: 16px 18px;
+  border: 2px dashed #b9a0cf;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fbe9cf, #f3dcec 55%, #dfe4f6);
+  color: #3a2f28;
+}
+.veu-do-sitio p {
+  margin: 0 0 12px;
+}
+.veu-do-sitio a {
+  color: #4b3566;
+}
+.veu-do-sitio .veu-botao {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  border-color: #7d5a99;
+  background: #fff7ec;
+  color: #3e2a52;
+  font-weight: 700;
+}
+.veu-do-sitio .veu-botao:hover {
+  background: #fdf0ff;
+}
+.veu-do-sitio .veu-icone {
+  font-size: 1.2em;
+}
+.veu-do-sitio .veu-status {
+  margin: 10px 0 8px;
+  min-height: 1.4em;
+  font-size: 0.95rem;
+}
+:root[data-veu='tirado'] .veu-do-sitio {
+  border-color: #8f8f8a;
+  background: linear-gradient(135deg, #eeeeea, #dcdcd6);
+}
+:root[data-veu='tirado'] .veu-do-sitio .veu-botao {
+  border-color: #5f5f5a;
+  background: #f7f7f4;
+  color: #2f2f2c;
+}
+:root[data-mode='night'] .veu-do-sitio {
+  border-color: #8a74a3;
+  background: linear-gradient(135deg, #2e2a3d, #3a2f45 55%, #26324a);
+  color: #f2ead7;
+}
+:root[data-mode='night'] .veu-do-sitio a {
+  color: #e3d2f7;
+}
+:root[data-mode='night'] .veu-do-sitio .veu-botao {
+  background: #3e3350;
+  color: #f6eeff;
+}
+:root[data-mode='night'][data-veu='tirado'] .veu-do-sitio {
+  border-color: #8a8a85;
+  background: linear-gradient(135deg, #2f2f2d, #3a3a37);
+}
+:root[data-mode='night'][data-veu='tirado'] .veu-do-sitio .veu-botao {
+  background: #454541;
+  color: #f2f2ee;
+}
