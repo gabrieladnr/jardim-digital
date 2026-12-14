@@ -8,7 +8,7 @@
  *
  * Mesmas posições nos três biomas: pistas de animais e orquídeas (selvagens) na mata
  * do Quintal, cactos e suculentas dentro do canteiro do Jardim Seco, floríferas no
- * meio e frutíferas junto ao Pomar. Orquídeas e sementes têm posição guardada, mas
+ * canto de baixo à esquerda, acima do Galinheiro, e frutíferas junto ao Pomar. Orquídeas e sementes têm posição guardada, mas
  * não aparecem no mapa principal (ver `tiposForaDoMapa`).
  */
 export const posicoesNoMapa = [
@@ -18,8 +18,8 @@ export const posicoesNoMapa = [
   [91.5, 43],
   [27, 11],
   [31.5, 16],
-  [35, 60],
-  [45, 60],
+  [9, 60],
+  [18.5, 60],
   [75.5, 9],
   [75.5, 18],
   // Sementes: no lado esquerdo de cima da Estufa.
