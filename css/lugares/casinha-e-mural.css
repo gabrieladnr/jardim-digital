@@ -38,6 +38,9 @@
 .casa-cena .ponteiro {
   transform-origin: left center;
 }
+.casa-cena .pendulo {
+  transform-origin: center top;
+}
 .casa-cena .postal {
   transform-origin: center top;
 }
@@ -107,6 +110,15 @@
     transform: rotate(360deg);
   }
 }
+@keyframes casa-pendulo {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
 @keyframes casa-postal {
   0%,
   100% {
@@ -139,6 +151,9 @@
   }
   .casa-cena .ponteiro {
     animation: casa-relogio 60s linear infinite;
+  }
+  .casa-cena .pendulo {
+    animation: casa-pendulo 2s ease-in-out infinite;
   }
   .casa-cena .postal {
     animation: casa-postal 3s ease-in-out infinite;
