@@ -3,7 +3,7 @@
 Uso (na pasta do repositório):
     pip install playwright pillow && playwright install chromium
     python scripts/tirar_prints.py                 # mapa: 3 biomas × 2 modos + celular
-    python scripts/tirar_prints.py casinha mural   # também esses lugares, em cada situação
+    python scripts/tirar_prints.py casinha tarefas-do-sitio   # também esses lugares, em cada situação
 
 O que faz
 ---------

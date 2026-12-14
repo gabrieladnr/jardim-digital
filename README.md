@@ -56,8 +56,9 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 
 | Canto | Lugar (`#endereço`) | O que guarda |
 |---|---|---|
-| **Casa** | Casinha (`#casinha`) | Quem sou eu, meus perfis, quem cultiva o Sítio e o Escritório (links) |
-| | Mural (`#mural`) | Atividades e calendário |
+| **Casa** | Casinha (`#casinha`) | Quem sou eu, meus perfis, o mural (tarefas e calendário) e o Escritório (links) |
+| | Tarefas do Sítio (`#tarefas-do-sitio`; âncora antiga `#mural`) | Post-its do mural da Casinha, acima do computador: obras, mudanças e próximas atividades |
+| | Calendário do Sítio (`#calendario`) | Folha de calendário do mural da Casinha, com a Agenda do Sítio |
 | | Biblioteca (`#biblioteca`) | Textos longos e livros · em breve |
 | | Fale comigo (`#fale-comigo`) | Contato · em breve |
 | | Guia dos lugares (`#guia`) | Lista de todos os lugares, legenda do mapa e espécies |
@@ -84,7 +85,7 @@ O menu lateral organiza os mesmos lugares por **categoria**: Sobre mim, Textos, 
 
 ### Cenas, jogo e personagem
 
-- **Cenas internas:** a Casinha, a Estufa, o Mural e a toca da Matilde têm um desenho próprio, com portas que levam aos lugares de dentro.
+- **Cenas internas:** a Casinha, a Estufa e a toca da Matilde têm um desenho próprio, com portas que levam aos lugares de dentro.
 - **Banho de Mangueira:** no Quintal, tocar na mangueira abre a torneira. A água rega a semente, que brota, faz florir as árvores e chama a Matilde. São 14 descobertas por bioma. Os bichos só se observam: se a água chega perto, eles se afastam. O jogo funciona com mouse, toque e teclado, e o som começa desligado.
 - **Matilde:** uma tapiti, a coelha-do-mato, é a personagem do Sítio.
 - **Biblioteca da Matilde:** na toca, a estante tem nove livros numerados, e a Matilde segura o livro 0. Cada livro abre uma página em `biblioteca-da-matilde/`, gerada do Obsidian por `scripts/gerar_biblioteca.py`.
@@ -118,7 +119,7 @@ index.html          conteúdo (um <section class="card" id="…"> por lugar)
 css/                visual: base, layout, componentes, lugares, temas
 js/                 comportamento em módulos; main.js é o ponto de partida
 js/dados/           dados puros (espécies, desenhos em pixel art e posições no mapa)
-assets/cenas/       mapa, Estufa, Casinha, Toca e Mural em SVG
+assets/cenas/       mapa, Estufa, Casinha e Toca em SVG
 assets/fontes/      Gelasio, Atkinson Hyperlegible e Silkscreen (licença SIL OFL)
 scripts/            ferramentas de manutenção em Python
 testes/             testes automáticos (dados, scripts e comportamento no navegador)
@@ -224,7 +225,7 @@ Também dá para pedir ao Claude: "sincroniza o backlog". Os detalhes estão no 
 - **Verificações automáticas**, que rodam sozinhas no GitHub Actions a cada pull request:
   - `scripts/verificar_site.py` confere ids repetidos, links internos sem destino, arquivos que faltam, senhas ou tokens colados por engano e a documentação (`scripts/verificar_documentacao.py`: o mapa dos arquivos no ARQUITETURA, os cabeçalhos, este README e a reavaliação da maturidade a cada versão);
   - `scripts/verificar_acessibilidade.py` roda o [axe-core](https://github.com/dequelabs/axe-core) em 25 situações (biomas, modos, lugares e páginas da Biblioteca) e falha se aparecer um problema crítico, sério ou moderado. Para rodar no computador: `npm install --no-save axe-core@4`, `pip install playwright`, `playwright install chromium` e depois o script.
-  - `scripts/tirar_prints.py` fotografa o mapa nos três biomas, de dia e de noite, e no celular, mais a Casinha e o Mural. `scripts/comparar_prints.py` compara esses prints com os do `main` e diz quais mudaram. O resultado é um comentário no pull request com o resumo e o link para baixar os prints.
+  - `scripts/tirar_prints.py` fotografa o mapa nos três biomas, de dia e de noite, e no celular, mais a Casinha e as Tarefas do Sítio. `scripts/comparar_prints.py` compara esses prints com os do `main` e diz quais mudaram. O resultado é um comentário no pull request com o resumo e o link para baixar os prints.
   - Os testes da pasta `testes/` conferem os dados de espécies e desenhos (`node --test`), os scripts em Python (`unittest`) e o comportamento do site no navegador (Playwright).
   - Cada pull request também ganha um comentário com o título das issues que ele vai fechar.
 - **Workflows do GitHub Actions** (pasta `.github/workflows/`):

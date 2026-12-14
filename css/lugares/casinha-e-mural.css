@@ -1,15 +1,14 @@
 /* ========================================================================
    Casinha e Mural
    ------------------------------------------------------------------------
-   Cenas internas da Casinha e do Mural, e a folha de calendário.
+   Cena interna da Casinha, com o mural da parede (post-its das tarefas e
+   folha de calendário), e os blocos das páginas Tarefas e Calendário do Sítio.
    ======================================================================== */
-/* ===== CASINHA E MURAL POR DENTRO ===== */
-.casa-figura,
-.mural-figura {
+/* ===== CASINHA POR DENTRO ===== */
+.casa-figura {
   margin: 12px 0 18px;
 }
-.casa-cena,
-.mural-cena {
+.casa-cena {
   display: block;
   width: 100%;
   max-width: 720px;
@@ -18,17 +17,16 @@
   border-radius: 10px;
   background: #f0d9b0;
 }
-.casa-cena *,
-.mural-cena * {
+.casa-cena * {
   transform-box: fill-box;
 }
-:is(.casa-cena, .mural-cena) :is(.casa-alvo, .mural-alvo):focus-visible {
+.casa-cena .casa-alvo:focus-visible {
   outline: none;
 }
-:is(.casa-cena, .mural-cena) :is(.casa-alvo, .mural-alvo):is(:hover, :focus-visible) > g,
-/* No Mural, o desenho fica fora do link (para o nome do link bater com o texto visível);
-   :has() acende o desenho que vem logo antes do link em foco. */
-.mural-cena .mural-grupo:has(+ .mural-alvo:is(:hover, :focus-visible)) {
+.casa-cena .casa-alvo:is(:hover, :focus-visible) > g,
+/* Na folha de calendário, o desenho fica fora do link (para o nome do link bater com o
+   texto visível); :has() acende o desenho que vem logo antes do link em foco. */
+.casa-cena .mural-mini:has(+ .casa-alvo:is(:hover, :focus-visible)) {
   filter: drop-shadow(0 0 3px #fff7c2) brightness(1.05);
 }
 .casa-cena .casa-rabo {
@@ -43,20 +41,17 @@
 .casa-cena .postal {
   transform-origin: center top;
 }
-.mural-cena .bilhete {
-  transform-origin: center top;
-}
-.mural-cena .dia.hoje rect {
+.mural-mini .dia.hoje rect {
   fill: #f8da8e;
 }
-.mural-cena .dia.hoje text {
+.mural-mini .dia.hoje text {
   font-weight: 800;
   fill: #c0453a;
 }
-.mural-cena .dia.evento rect {
+.mural-mini .dia.evento rect {
   fill: #d6ecd2;
 }
-.mural-cena .dia.vazio rect {
+.mural-mini .dia.vazio rect {
   fill: #efe6d2;
 }
 @keyframes casa-rabo {
@@ -121,19 +116,6 @@
     transform: rotate(4deg);
   }
 }
-@keyframes mural-bilhete {
-  0%,
-  85%,
-  100% {
-    transform: rotate(0);
-  }
-  90% {
-    transform: rotate(-3deg);
-  }
-  95% {
-    transform: rotate(2deg);
-  }
-}
 /* Os movimentos da cena só existem para quem não pediu menos movimento no sistema.
    Quem pediu vê a cena parada, sem precisar desligar nada com !important. */
 @media (prefers-reduced-motion: no-preference) {
@@ -164,11 +146,8 @@
   .casa-cena .casa-abajur {
     animation: estufa-luz 4s ease-in-out infinite;
   }
-  .mural-cena .bilhete {
-    animation: mural-bilhete 5s ease-in-out infinite;
-  }
 }
-:root[data-mode='night'] :is(.casa-cena, .mural-cena) {
+:root[data-mode='night'] .casa-cena {
   filter: brightness(0.75) saturate(0.85);
 }
 .mural-bloco {

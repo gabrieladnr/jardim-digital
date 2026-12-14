@@ -101,10 +101,6 @@
   --place-color: #856191;
   --place-bg: #f8f0fa;
 }
-.map .pin[href='#trabalhadores'] {
-  --place-color: #39765e;
-  --place-bg: #ecf7ef;
-}
 .map .pin[href='#fale-comigo'] {
   --place-color: #a36142;
   --place-bg: #fff2ea;

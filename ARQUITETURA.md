@@ -41,9 +41,9 @@ js/
   especies/especies.js     marcadores e fichas de espécies
   dados/especies.js        a lista de espécies de cada bioma
   jogo/banho-de-mangueira.js   o jogo do Quintal da Matilde
-  lugares/                 comportamento de cada lugar (Toca, Mural, Poleiro, Agenda...)
+  lugares/                 comportamento de cada lugar (Toca, Tarefas e Calendário, Poleiro, Agenda...)
   layout/                  cabeçalho e contagem para a abertura
-assets/cenas/              mapa.svg, estufa.svg, casinha.svg, toca.svg, mural.svg
+assets/cenas/              mapa.svg, estufa.svg, casinha.svg, toca.svg
 assets/fontes/             Gelasio, Atkinson Hyperlegible e Silkscreen, com as licenças
 assets/icones/             ícone da aba: a Matilde pequena (favicon.svg) e o ícone do celular
 scripts/                   ferramentas de manutenção (verificação do site, criação de issues)
@@ -103,7 +103,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/lugares/agenda.css` | Grade do calendário público. |
 | `css/lugares/apiario.css` | Botões de bioma e fichas das abelhas nativas. |
 | `css/lugares/banho-de-mangueira.css` | Painel do jogo, descobertas e avisos. |
-| `css/lugares/casinha-e-mural.css` | Cenas internas da Casinha e do Mural, e a folha de calendário. |
+| `css/lugares/casinha-e-mural.css` | Cena interna da Casinha, com o mural da parede (post-its e folha de calendário), e os blocos das páginas Tarefas e Calendário do Sítio. |
 | `css/lugares/estufa.css` | Cena da Estufa e as portas para o Orquidário e o Banco de Sementes. |
 | `css/lugares/poleiro-corujas.css` | À noite, a coruja do bioma aparece no tronco do Poleiro. |
 | `css/lugares/poleiro-no-mapa.css` | Pena que leva ao Poleiro e cartões das aves. |
@@ -183,8 +183,8 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | --- | --- |
 | `js/lugares/agenda.js` | Datas públicas e a navegação por mês do calendário. |
 | `js/lugares/biblioteca-da-matilde.js` | Os dez livros da toca são links para as páginas de biblioteca-da-matilde/. |
-| `js/lugares/mural-obras.js` | Lista de tarefas marcáveis do bloco "Obras no Sítio" (#progresso), dentro do Mural. |
-| `js/lugares/mural.js` | Preenche a folha de calendário com o mês atual (horário de Brasília), o dia de hoje e as datas com evento. |
+| `js/lugares/mural-obras.js` | Lista de tarefas marcáveis do bloco "Obras no Sítio" (#progresso), na página Tarefas do Sítio. |
+| `js/lugares/mural.js` | Preenche a folha de calendário do mural da Casinha com o mês atual (horário de Brasília), o dia de hoje e as datas com evento. |
 | `js/lugares/poleiro.js` | A pena no mapa leva às aves do bioma; à noite aparecem as corujas. |
 | `js/lugares/toca.js` | Botão "Chegar mais perto": a Matilde esconde o livro secreto. |
 
@@ -240,7 +240,7 @@ Por segurança, os navegadores não deixam uma página aberta com dois cliques (
 
 ### SVG dentro da página
 
-As cenas poderiam entrar como imagem (`<img src="mapa.svg">`). Mas assim o CSS e o JavaScript não alcançariam o que está dentro delas: o modo noturno não escureceria o desenho, os links da mangueira e da toca não funcionariam e o Mural não mostraria o mês. Por isso `js/cenas.js` busca o arquivo e coloca o SVG dentro do HTML, como se ele estivesse escrito lá.
+As cenas poderiam entrar como imagem (`<img src="mapa.svg">`). Mas assim o CSS e o JavaScript não alcançariam o que está dentro delas: o modo noturno não escureceria o desenho, os links da mangueira e da toca não funcionariam e a folha de calendário da Casinha não mostraria o mês. Por isso `js/cenas.js` busca o arquivo e coloca o SVG dentro do HTML, como se ele estivesse escrito lá.
 
 ### Cache das cenas
 
@@ -282,7 +282,7 @@ As letras do conjunto "web antiga" (Gelasio nos títulos, Atkinson Hyperlegible 
 - Animações conferem `prefers-reduced-motion` e param quando a pessoa pede menos movimento.
 - O som do jogo começa desligado.
 - Tudo o que o jogo faz com mouse também funciona por teclado e pelos botões de Brincadeiras.
-- As cenas SVG têm `<title>` ou `aria-label`, que leitores de tela leem. Quando um link fica sobre um desenho com textos (como no Mural), o desenho fica fora do link e o nome do link começa pelo texto que aparece na tela, para quem usa comando de voz conseguir dizer o que vê.
+- As cenas SVG têm `<title>` ou `aria-label`, que leitores de tela leem. Quando um link fica sobre um desenho com textos (como a folha de calendário da Casinha), o desenho fica fora do link e o nome do link começa pelo texto que aparece na tela, para quem usa comando de voz conseguir dizer o que vê.
 - O `scripts/verificar_acessibilidade.py` roda o axe-core, uma ferramenta que confere regras da WCAG, em 12 situações do site. Ele pega boa parte dos problemas, mas não substitui navegar por teclado e ouvir o site num leitor de tela.
 - O `scripts/tirar_prints.py` reaproveita o servidor temporário do teste de acessibilidade (`from verificar_acessibilidade import servidor`) e liga "reduzir movimento" no navegador de teste, para as animações não deixarem cada print diferente. Ele é usado para revisar pull requests, não para aprovar ou reprovar: quem compara as imagens é uma pessoa.
 
@@ -504,7 +504,7 @@ Ficam de fora os marcadores transparentes do mapa (`.especie-marca`) e os botõe
 
 O site não usa `!important` (o teste `testes/test_css.py` confere). Os dois lugares que usavam agora resolvem de outro jeito:
 
-- **Menos movimento:** nas cenas da Casinha, do Mural, da Estufa e da toca, as animações ficam dentro de `@media (prefers-reduced-motion: no-preference)`. Ou seja, elas só existem para quem *não* pediu menos movimento ao sistema; quem pediu vê a cena parada desde o começo, sem nenhuma regra precisar desligar as animações à força.
+- **Menos movimento:** nas cenas da Casinha, da Estufa e da toca, as animações ficam dentro de `@media (prefers-reduced-motion: no-preference)`. Ou seja, elas só existem para quem *não* pediu menos movimento ao sistema; quem pediu vê a cena parada desde o começo, sem nenhuma regra precisar desligar as animações à força.
 - **Impressão:** as regras de impressão ficam em `css/base/impressao.css`, o último arquivo do `main.css`, e repetem os seletores fortes das regras de tela (o menu aberto, o "Voltar ao mapa" dentro de um cartão). Vindo por último, ganham delas.
 
 Os testes de navegador "reduzir movimento para as cenas" e "impressão esconde a navegação" conferem as duas coisas.
