@@ -39,6 +39,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - `.editorconfig`, `.gitattributes` e `.prettierrc.json` para manter o estilo do código.
 
 ### Mudado
+- As notas da Matilde no Manuscrito e nos livros 2 a 9 da biblioteca foram reescritas pela Gabriela, no caderno da própria Matilde.
 - Na versão publicada, as anotações internas escritas no código das páginas e dos desenhos (comentários) não vão mais para a web.
 - Nomes padronizados: Toca da Matilde, O Precioso Orquidário, Canteiro Delas, Meus perfis (antes também Rede de Conexões) e Apoie o Sítio (antes também Arte feita por gente, Clube do Sítio e apoio).
 - Textos revistos: o Jardim Seco cita as floríferas e suculentas e não fala mais do antigo Ateliê; o Pomar conta que a publicação é na Cloudflare Pages e credita o Codex e o Claude; o Escritório ficou só com links; a palavra "prévia" saiu do Mural, da Lojinha, do rodapé e da Oficina.

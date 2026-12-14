@@ -193,6 +193,25 @@ python scripts/sincronizar_backlog.py --cofre "C:/Users/Home/Desktop/obsidian co
 
 Também dá para pedir ao Claude: "sincroniza o backlog". Os detalhes estão no [`BACKLOG.md`](BACKLOG.md).
 
+### Atualizar a Biblioteca da Matilde
+
+As páginas da Biblioteca da Matilde (`biblioteca-da-matilde/`) e o ábaco de leitura da Toca (`js/dados/leitura-da-matilde.js`) são **gerados** a partir do Obsidian. Não edite esses arquivos à mão: mude as notas e rode os scripts. Use uma branch própria, como em qualquer tarefa.
+
+1. **No Obsidian:** escreva ou revise o Manuscrito, os índices e as fichas da pasta `Manifestos`. Para marcar a leitura da Matilde, use o painel `Estante da Matilde.base` (propriedades `leitura`, `progresso` e `lido_em`).
+2. **Guarde a versão do Manuscrito**, se o texto dele mudou. Sem `--aplicar`, o script só conta; com `--aplicar`, ele guarda uma cópia nova em `Versões do Manuscrito`. Se avisar que o número da versão não mudou, vale subir o "MANIFESTO EM CULTIVO v0.0.x" no texto antes.
+   ```
+   python scripts/versoes_do_manuscrito.py --cofre "C:/Users/Home/Desktop/obsidian cofre" --aplicar
+   ```
+3. **Gere as páginas**, primeiro em simulação, para ver os números, e depois com `--aplicar`:
+   ```
+   python scripts/gerar_biblioteca.py --cofre "C:/Users/Home/Desktop/obsidian cofre"
+   python scripts/gerar_biblioteca.py --cofre "C:/Users/Home/Desktop/obsidian cofre" --aplicar
+   ```
+4. **Se mudou alguma ficha de espécie** com `publico: true`, rode também `python scripts/obsidian_para_site.py --cofre "…" --aplicar`.
+5. **Confira e publique:** rode `python scripts/verificar_site.py`, abra uma página da biblioteca no Live Server e veja o ábaco na Toca. Depois faça o commit e abra o pull request.
+
+Também dá para pedir ao Claude: "atualiza a biblioteca".
+
 ---
 
 ## Versionamento
