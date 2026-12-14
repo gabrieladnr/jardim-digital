@@ -5,7 +5,6 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 ### Adicionado
-
 - Cabana Mística (`#cabana-mistica`): uma casinha de fada com toques de cigana e de bruxa, perto da lagoa, dedicada ao tarô e à astrologia. Em volta dela, touceiras de violetas crescem soltas na grama até a lagoa,. O telhado e a porta ganharam um violeta acinzentado, mais discreto no ambiente.
 - Novo lugar **Canteiro de Ervas** (`#canteiro-de-ervas`, em andamento, menu Explorar): caixa de plantas medicinais à esquerda da Cabana, com hortelã, camomila, alecrim, capim-santo, babosa e arruda; vai reunir fichas das plantas, receitas de chás e links.
 - A Cesta da Estação e a Lojinha desceram para perto do caminho, com as placas em cima dele, como na Estufa e no Apiário.
@@ -14,23 +13,22 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - Na versão publicada, os lugares que ainda vão abrir mostram só o nome, o selo e uma linha que explica o que vão ter. O rascunho continua no repositório.
 - Ícone da aba (favicon): a Matilde pequena do rodapé da Biblioteca, em todas as páginas. Há uma versão em SVG, uma `favicon.ico` e um ícone para a tela inicial do celular.
 - Jardim Seco com floríferas e suculentas: duas por bioma, ao lado dos cactos, em pixel art e com ficha.
-  - **Caatinga:** macambira-de-flecha e breu (_Euphorbia phosphorea_).
+  - **Caatinga:** macambira-de-flecha e breu (*Euphorbia phosphorea*).
   - **Cerrado:** canela-de-ema e sinningia-do-cerrado.
   - **Mata Atlântica:** rainha-do-abismo e dyckia-dos-costões.
 
   Nenhuma das seis está na lista oficial de flora ameaçada (Portaria MMA nº 1.783/2026).
-
 - Borboletas na Estufa: duas borboletas do bioma escolhido, em pixel art, batendo as asas devagar. Caatinga: borboleta-do-maracujá e borboleta-amarela. Cerrado: morfo-azul e borboleta-zebrinha. Mata Atlântica: borboleta-da-praia (Vulnerável) e morfo-branca. Cada uma abre a sua ficha, e elas mudam com o bioma.
 - Galinheiro (`#galinheiro`): uma casinha com cercado ao lado da Cesta da Estação, sem placa no mapa: quem se clica são as galinhas. As três galinhas-d'angola ficaram menores, moram lá e se chamam Capote, Guiné e Tôfraco. Cada uma abre uma ficha com o seu nome e uma curiosidade diferente, e as três aparecem na lista de moradores.
 - Versões do Manuscrito: a página do livro 0 mostra a versão atual e a lista das versões anteriores. Cada versão antiga tem página própria, com uma faixa tracejada no topo, o aviso "Esta é uma versão antiga" e um link para a atual. As versões são guardadas no Obsidian por `scripts/versoes_do_manuscrito.py`.
 - Teia do Manuscrito: no fim da página do livro 0, um grafo navegável como o do Obsidian, com as palavras e os lugares que o Manuscrito cita. Dá para arrastar as bolinhas, mover e aproximar a vista e clicar para abrir cada página. Ao passar o mouse ou focar com o teclado, as vizinhas se destacam. Uma caixinha mostra também o segundo passo, e a mesma teia existe em lista.
-- Vocabulário digital na Biblioteca da Matilde: 54 termos (de _web_ a _sítio_) com página própria, o selo "Feito com IA" e a lista "Citado em", que mostra quem cita cada termo. Os links do Manuscrito para o Vocabulário agora abrem essas páginas.
+- Vocabulário digital na Biblioteca da Matilde: 54 termos (de *web* a *sítio*) com página própria, o selo "Feito com IA" e a lista "Citado em", que mostra quem cita cada termo. Os links do Manuscrito para o Vocabulário agora abrem essas páginas.
 - Leitura da Matilde: as fichas dos manifestos mostram, de forma discreta, quanto a Matilde já leu de cada texto (uma barrinha e "A Matilde está lendo: 40%" ou "terminou de ler em…"). No topo de cada livro aparece quantos textos ela já leu. A Gabriela marca a leitura no Obsidian, no painel "Estante da Matilde"; textos "na fila" não aparecem.
 - Primeiros rascunhos das Notas da Matilde nos dez livros, com o selo "Feito com IA" ao lado de "Nota da Matilde" até a Gabriela reescrever.
 - Selo de procedência "Do meu caderno" no Manuscrito da Matilde (livro 0): mostra, logo abaixo do título, que o texto foi escrito pela Gabriela no Obsidian, sem IA. O selo vem da propriedade `selo` da nota. É o primeiro passo da marcação de autoria em todo o site.
-- Cogumelos da toca: um tronco caído no chão da toca com três cogumelos comestíveis nativos, um de cada bioma. São o cogumelo-salmão (_Pleurotus djamor_, Caatinga), a orelha-de-pau do Cerrado (_Auricularia nigricans_) e a orelha-de-pau da Mata Atlântica (_Auricularia cornea_). Cada um abre a ficha, que vem do Obsidian, com o aviso de que o site não serve para identificar cogumelos.
+- Cogumelos da toca: um tronco caído no chão da toca com três cogumelos comestíveis nativos, um de cada bioma. São o cogumelo-salmão (*Pleurotus djamor*, Caatinga), a orelha-de-pau do Cerrado (*Auricularia nigricans*) e a orelha-de-pau da Mata Atlântica (*Auricularia cornea*). Cada um abre a ficha, que vem do Obsidian, com o aviso de que o site não serve para identificar cogumelos.
 - Biblioteca da Matilde, dentro da toca. A estante ganhou uma segunda prateleira, e os livros de 1 a 9 têm número na lombada. O livro que a Matilde segura é o 0. Cada um abre uma página com papel de livro antigo: o Manuscrito da Matilde, "Como a coleção foi feita" e oito temas de manifestos, com 114 fichas e 25 textos integrais. Ao passar o mouse, o livro brilha e mostra o nome.
-- O gato da Casinha virou um gato-do-mato-pequeno (_Leopardus tigrinus_), cinza-amarronzado com pintas escuras, orelhas com mancha clara e rabo anelado. Ao clicar nele (ou em "Moradores do Sítio"), abre a ficha, que agora vem de uma nota do Obsidian.
+- O gato da Casinha virou um gato-do-mato-pequeno (*Leopardus tigrinus*), cinza-amarronzado com pintas escuras, orelhas com mancha clara e rabo anelado. Ao clicar nele (ou em "Moradores do Sítio"), abre a ficha, que agora vem de uma nota do Obsidian.
 - Link "Saiba mais na Wikipédia" nas fichas de espécies, como fonte complementar à fonte principal: 38 em português e 3 em inglês (avisado no link). Quatro espécies ainda não têm verbete.
 - Links para os Moradores do Sítio na Casinha e no Mural. O gato da Casinha entra na lista, em Personagens. Links para dentro de um bloco recolhível (como `#moradores`) agora abrem o bloco.
 - Correção: nos Moradores, o bicho ainda escondido não mostra mais o apelido nem a observação do Quintal, que entregavam quem ele era.
@@ -43,7 +41,6 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - `.editorconfig`, `.gitattributes` e `.prettierrc.json` para manter o estilo do código.
 
 ### Mudado
-
 - No mapa, a Oficina foi para a esquerda da Estufa, e a Rede de Descanso, para o lugar onde ficava a Oficina, entre a Estufa e a Casinha. A lagoa ficou maior.
 - No mapa, a Lojinha trocou de lugar com as árvores floridas e o Galinheiro: agora ela fica à direita da Cesta da Estação, e as árvores e o Galinheiro, no canto da esquerda.
 - Na versão publicada, as anotações internas escritas no código das páginas e dos desenhos (comentários) não vão mais para a web.
@@ -88,7 +85,6 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - `scripts/verificar_site.py` passou a conferir também as cenas SVG e os arquivos pedidos pelo HTML e pelo CSS.
 
 ### Corrigido
-
 - A página inicial ganhou um título principal (`<h1>` "Sítio da Gabriela") invisível na tela e lido pelos leitores de tela, e a faixa de cima passou a ser anunciada como cabeçalho. A página inicial não tem mais nenhum alerta de acessibilidade, nem os moderados. O visual não mudou.
 - A mangueira do mapa respondia ao clique só em cima da linha fina do desenho, e o contorno de pedrinhas do Quintal, por cima dela, roubava parte dos cliques. Agora toda a área da mangueira funciona.
 - As galinhas do mapa ganharam uma área de toque maior, de pelo menos 24 px, como pede a WCAG 2.2.
@@ -97,12 +93,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 - As cenas (toca, Casinha, Mural…) não ficam mais presas numa versão antiga no cache do navegador depois de uma atualização.
 
 ### Removido
-
 - Diário do Sítio, Transcrições, Colheita cultural e o botão "Teste de automação" da Estufa saíram do site. Os endereços antigos levam ao Café Virtual, à Cesta da Estação e à Estufa.
 - Arquivos da publicação no GitHub Pages preparados antes (fluxo `publicar-pages.yml`, `verificar_pages.py`, cópia antiga em `docs/` e `CONFIGURACAO-GITHUB.md`). A publicação está suspensa e a história continua no Git.
 
 ### Bastidores
-
 - Cabeçalhos de segurança e cache para a Cloudflare Pages (`_headers`): política de segurança de conteúdo (CSP) com as impressões digitais dos scripts calculadas na publicação, `nosniff`, `Referrer-Policy`, `Permissions-Policy` e 30 dias de cache para fontes e ícones. Um teste de navegador abre as páginas com a CSP ligada.
 - `scripts/montar_publicacao.py` monta a pasta `publico/` só com o que vai para a web e confere que nada do que o site pede ficou de fora. O guia de estilo, os scripts, os testes, o backlog e os documentos `.md` ficam fora da publicação. O `robots.txt` deixou de citar os bastidores, que nem vão para a web.
 - Página 404 (`404.html`), com links para o mapa e o guia dos lugares, e `robots.txt`, que libera os buscadores (menos os bastidores) e pede aos robôs de treino de inteligência artificial que não leiam o site. O `verificar_site.py` confere os dois e agora também confere os `@import` do CSS (antes só reconhecia aspas duplas, e o site usa aspas simples).
@@ -128,5 +122,4 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## 0.1.0 · 2026-12-03
 
 ### Adicionado
-
 - Primeira versão do site no repositório: mapa com cinco cantos e três biomas, modos Diurno e Noturno, cenas internas (Casinha, Estufa, Mural, toca da Matilde), corujas noturnas no Poleiro e o Quintal da Matilde como jogo Banho de Mangueira.
