@@ -54,30 +54,31 @@ A tela inicial é só o mapa. Ele tem três versões, uma por bioma (**Caatinga*
 
 Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` escolhe qual delas aparece. Por exemplo, `#estufa` abre a Estufa.
 
-| Canto | Lugar (`#endereço`) | O que guarda |
-|---|---|---|
-| **Casa** | Casinha (`#casinha`) | Quem sou eu, meus perfis, quem cultiva o Sítio e o Escritório (links) |
-| | Mural (`#mural`) | Atividades e calendário |
-| | Biblioteca (`#biblioteca`) | Textos longos e livros · em breve |
-| | Fale comigo (`#fale-comigo`) | Contato · em breve |
-| | Guia dos lugares (`#guia`) | Lista de todos os lugares, legenda do mapa e espécies |
-| **Canteiros** | Horta de Bits (`#horta-de-bits`) | Notas em crescimento, com o Canteiro de Cultura Pop e o Canteiro Delas |
-| | Estufa de Protótipos (`#estufa`) | Projetos em andamento, com O Precioso Orquidário (imagens) e o Banco de Sementes (referências) |
-| | Oficina (`#oficina`; âncora antiga `#atelie`) | Ferramentas gratuitas |
-| **Colheitas** | Pomar de Pixels (`#pomar-de-pixels`) | Portfólio |
-| | Jardim Seco (`#jardim-seco`; âncora antiga `#cactos`) | Cactos, floríferas e suculentas nativas de cada bioma |
-| | Lojinha (`#lojinha`) | Comprar e apoiar · em breve |
-| **Ao ar livre** | Quintal da Matilde (`#quintal-da-matilde`) | O jogo Banho de Mangueira |
-| | Toca da Matilde (`#toca-da-matilde`) | A coelha e seu livro secreto |
-| | Biblioteca da Matilde (`#biblioteca-da-matilde`, dentro da toca) | Dez livros: o Manuscrito, a coleção e oito temas de manifestos, em páginas próprias |
-| | Rede de Descanso (`#rede-de-descanso`) | Pausa e playlists |
-| | Apiário (`#apiario`) | Abelhas nativas sem ferrão |
-| | Poleiro (`#poleiro`) | Aves de rapina de dia, corujas à noite |
-| | Cabana Mística (`#cabana-mistica`; âncora antiga `#tenda-mistica`) | Casinha de fada com toques de cigana e de bruxa: tarô e astrologia |
-| **Cafezinho** | Café Virtual (`#cafe-virtual`) | Podcast · em breve |
-| | Cesta da Estação (`#cesta-da-estacao`) | Newsletter, uma carta por estação (nome em definição) |
-| | Varanda (`#varanda`) | Sites que recomendo |
-| | Galinheiro (`#galinheiro`) | A casa das galinhas-d'angola Capote, Guiné e Tôfraco |
+| Canto           | Lugar (`#endereço`)                                                | O que guarda                                                                                   |
+| --------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| **Casa**        | Casinha (`#casinha`)                                               | Quem sou eu, meus perfis, quem cultiva o Sítio e o Escritório (links)                          |
+|                 | Mural (`#mural`)                                                   | Atividades e calendário                                                                        |
+|                 | Biblioteca (`#biblioteca`)                                         | Textos longos e livros · em breve                                                              |
+|                 | Fale comigo (`#fale-comigo`)                                       | Contato · em breve                                                                             |
+|                 | Guia dos lugares (`#guia`)                                         | Lista de todos os lugares, legenda do mapa e espécies                                          |
+| **Canteiros**   | Horta de Bits (`#horta-de-bits`)                                   | Notas em crescimento, com o Canteiro de Cultura Pop e o Canteiro Delas                         |
+|                 | Estufa de Protótipos (`#estufa`)                                   | Projetos em andamento, com O Precioso Orquidário (imagens) e o Banco de Sementes (referências) |
+|                 | Oficina (`#oficina`; âncora antiga `#atelie`)                      | Ferramentas gratuitas                                                                          |
+| **Colheitas**   | Pomar de Pixels (`#pomar-de-pixels`)                               | Portfólio                                                                                      |
+|                 | Jardim Seco (`#jardim-seco`; âncora antiga `#cactos`)              | Cactos, floríferas e suculentas nativas de cada bioma                                          |
+|                 | Lojinha (`#lojinha`)                                               | Comprar e apoiar · em breve                                                                    |
+| **Ao ar livre** | Quintal da Matilde (`#quintal-da-matilde`)                         | O jogo Banho de Mangueira                                                                      |
+|                 | Toca da Matilde (`#toca-da-matilde`)                               | A coelha e seu livro secreto                                                                   |
+|                 | Biblioteca da Matilde (`#biblioteca-da-matilde`, dentro da toca)   | Dez livros: o Manuscrito, a coleção e oito temas de manifestos, em páginas próprias            |
+|                 | Rede de Descanso (`#rede-de-descanso`)                             | Pausa e playlists                                                                              |
+|                 | Apiário (`#apiario`)                                               | Abelhas nativas sem ferrão                                                                     |
+|                 | Poleiro (`#poleiro`)                                               | Aves de rapina de dia, corujas à noite                                                         |
+|                 | Cabana Mística (`#cabana-mistica`; âncora antiga `#tenda-mistica`) | Casinha de fada com toques de cigana e de bruxa: tarô e astrologia                             |
+|                 | Canteiro de Ervas (`#canteiro-de-ervas`)                           | Plantas medicinais: fichas, receitas de chás e links (em andamento)                            |
+| **Cafezinho**   | Café Virtual (`#cafe-virtual`)                                     | Podcast · em breve                                                                             |
+|                 | Cesta da Estação (`#cesta-da-estacao`)                             | Newsletter, uma carta por estação (nome em definição)                                          |
+|                 | Varanda (`#varanda`)                                               | Sites que recomendo                                                                            |
+|                 | Galinheiro (`#galinheiro`)                                         | A casa das galinhas-d'angola Capote, Guiné e Tôfraco                                           |
 
 O menu lateral organiza os mesmos lugares por **categoria**: Sobre mim, Textos, Projetos meus, Recomendações, Newsletter, Explorar, Redes, Dinheiro e Bastidores.
 
@@ -143,14 +144,14 @@ flowchart LR
   PR --> SITE
 ```
 
-| Peça | Papel |
-|---|---|
-| **Obsidian** (cofre privado, sincronizado com o Google Drive) | Onde os textos são escritos e as ideias guardadas. Cada lugar do site tem uma nota cuja propriedade `ancora` é o `id` da seção no HTML. Nada do cofre vai para o repositório sem aprovação. |
-| **Planilha "Nomes do Sítio da Gabriela"** | Liga cada lugar ao nome, à âncora do site e à nota do Obsidian. |
-| **GitHub Issues** | As tarefas que vão ser feitas: 19 entregas (JD-01 a JD-19), com checklist, e tarefas soltas, organizadas por marco e rótulo. |
-| **Quadro "jardim digital"** (GitHub Projects) | Visão em colunas e roteiro das issues. |
-| **`scripts/gerar_biblioteca.py`** e **`scripts/obsidian_para_site.py`** | Levam conteúdo aprovado do Obsidian para o site: as páginas da Biblioteca da Matilde e as fichas de espécies marcadas com `publico: true`. Rodam em simulação e depois com `--aplicar`. |
-| **`scripts/sincronizar_backlog.py`** | Mantém o status das tarefas igual nas notas e nas issues. Roda manualmente, quando pedido. |
+| Peça                                                                    | Papel                                                                                                                                                                                       |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Obsidian** (cofre privado, sincronizado com o Google Drive)           | Onde os textos são escritos e as ideias guardadas. Cada lugar do site tem uma nota cuja propriedade `ancora` é o `id` da seção no HTML. Nada do cofre vai para o repositório sem aprovação. |
+| **Planilha "Nomes do Sítio da Gabriela"**                               | Liga cada lugar ao nome, à âncora do site e à nota do Obsidian.                                                                                                                             |
+| **GitHub Issues**                                                       | As tarefas que vão ser feitas: 19 entregas (JD-01 a JD-19), com checklist, e tarefas soltas, organizadas por marco e rótulo.                                                                |
+| **Quadro "jardim digital"** (GitHub Projects)                           | Visão em colunas e roteiro das issues.                                                                                                                                                      |
+| **`scripts/gerar_biblioteca.py`** e **`scripts/obsidian_para_site.py`** | Levam conteúdo aprovado do Obsidian para o site: as páginas da Biblioteca da Matilde e as fichas de espécies marcadas com `publico: true`. Rodam em simulação e depois com `--aplicar`.     |
+| **`scripts/sincronizar_backlog.py`**                                    | Mantém o status das tarefas igual nas notas e nas issues. Roda manualmente, quando pedido.                                                                                                  |
 
 ---
 
@@ -158,10 +159,10 @@ flowchart LR
 
 ### Quem faz o quê
 
-| Quem | Papel |
-|---|---|
-| **Gabriela** | Decide direções, nomes e o que publicar. Revisa e junta os pull requests ao `main`. |
-| **Codex** (no GitHub) | Tarefas de código bem delimitadas, abertas a partir de issues. |
+| Quem                                 | Papel                                                                                                                    |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| **Gabriela**                         | Decide direções, nomes e o que publicar. Revisa e junta os pull requests ao `main`.                                      |
+| **Codex** (no GitHub)                | Tarefas de código bem delimitadas, abertas a partir de issues.                                                           |
 | **Claude** (no projeto do claude.ai) | Planejamento, textos, Obsidian, pixel art, revisão de acessibilidade, documentação e revisão dos pull requests do Codex. |
 
 As duas IAs leem as mesmas regras no [`AGENTS.md`](AGENTS.md). Cada tarefa tem a sua branch, e as duas nunca mexem na mesma branch ao mesmo tempo.
@@ -179,12 +180,12 @@ As duas IAs leem as mesmas regras no [`AGENTS.md`](AGENTS.md). Cada tarefa tem a
 
 ### Backlog e sincronização
 
-| Na nota do Obsidian | No GitHub |
-|---|---|
-| A fazer | issue aberta (ou item desmarcado na checklist da entrega) |
-| Fazendo | issue aberta com o rótulo `fazendo` |
-| Feito | issue fechada (ou item marcado) |
-| Engavetado | issue fechada como "não planejada", com o rótulo `engavetado` |
+| Na nota do Obsidian | No GitHub                                                     |
+| ------------------- | ------------------------------------------------------------- |
+| A fazer             | issue aberta (ou item desmarcado na checklist da entrega)     |
+| Fazendo             | issue aberta com o rótulo `fazendo`                           |
+| Feito               | issue fechada (ou item marcado)                               |
+| Engavetado          | issue fechada como "não planejada", com o rótulo `engavetado` |
 
 Para sincronizar, rode o comando abaixo. Sem `--aplicar`, ele só mostra o que mudaria. Com `--aplicar`, grava as mudanças.
 
@@ -201,7 +202,7 @@ Também dá para pedir ao Claude: "sincroniza o backlog". Os detalhes estão no 
 - **Git** guarda o histórico de cada arquivo. A pasta antiga `versoes-anteriores`, fora do repositório, ficou só como arquivo.
 - **`main`** é sempre a versão aprovada.
 - **[`CHANGELOG.md`](CHANGELOG.md)** registra o que muda para quem visita. As mudanças entram em "Não lançado" e, a cada versão, ganham um número.
-- **Versões** seguem o [versionamento semântico](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORREÇÃO`. Hoje o site está na série `0.x`, de construção. A abertura deve virar a `1.0.0`, marcada com uma *tag* (um marcador fixo no histórico) e uma *release* no GitHub.
+- **Versões** seguem o [versionamento semântico](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORREÇÃO`. Hoje o site está na série `0.x`, de construção. A abertura deve virar a `1.0.0`, marcada com uma _tag_ (um marcador fixo no histórico) e uma _release_ no GitHub.
 - **Marcos e versões:** a Prévia pública vira a `0.1.0` e a Abertura editorial, a `1.0.0`. Como marcar:
   1. No `CHANGELOG.md`, troque "Não lançado" por `0.1.0 · AAAA-MM-DD` (o título fica `## 0.1.0 · 2026-12-03`, por exemplo) e abra um "Não lançado" vazio acima.
   2. Reavalie a maturidade: reveja as notas e as medidas do `MATURIDADE.md` e acrescente uma linha no histórico com o número da versão. Sem ela, o `verificar_site.py` falha.
@@ -228,16 +229,16 @@ Também dá para pedir ao Claude: "sincroniza o backlog". Os detalhes estão no 
   - Cada pull request também ganha um comentário com o título das issues que ele vai fechar.
 - **Workflows do GitHub Actions** (pasta `.github/workflows/`):
 
-  | Workflow | Quando roda | O que faz |
-  |---|---|---|
-  | `verificar-site.yml` | Pull request e `main` | `verificar_site.py`, a montagem da pasta de publicação e, nos pull requests, o aviso de CHANGELOG esquecido |
-  | `acessibilidade.yml` | Pull request e `main` | Teste de acessibilidade com o axe-core |
-  | `qualidade-do-codigo.yml` | Pull request e `main` | Formatação (Prettier) e sintaxe do JavaScript |
-  | `testes.yml` | Pull request e `main` | Testes de dados, de scripts e no navegador |
-  | `prints.yml` | Pull request | Prints do site, comparados com os do `main` |
-  | `issues-citadas.yml` | Pull request | Comenta o título das issues citadas em `Closes #…` |
-  | `links.yml` | Toda segunda-feira | Confere os links externos |
-  | `preparar-issues.yml` | À mão | Cria as issues das entregas a partir do catálogo |
+  | Workflow                  | Quando roda           | O que faz                                                                                                   |
+  | ------------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------- |
+  | `verificar-site.yml`      | Pull request e `main` | `verificar_site.py`, a montagem da pasta de publicação e, nos pull requests, o aviso de CHANGELOG esquecido |
+  | `acessibilidade.yml`      | Pull request e `main` | Teste de acessibilidade com o axe-core                                                                      |
+  | `qualidade-do-codigo.yml` | Pull request e `main` | Formatação (Prettier) e sintaxe do JavaScript                                                               |
+  | `testes.yml`              | Pull request e `main` | Testes de dados, de scripts e no navegador                                                                  |
+  | `prints.yml`              | Pull request          | Prints do site, comparados com os do `main`                                                                 |
+  | `issues-citadas.yml`      | Pull request          | Comenta o título das issues citadas em `Closes #…`                                                          |
+  | `links.yml`               | Toda segunda-feira    | Confere os links externos                                                                                   |
+  | `preparar-issues.yml`     | À mão                 | Cria as issues das entregas a partir do catálogo                                                            |
 
 - **Conferência semanal dos links externos:** toda segunda-feira, o workflow `links.yml` usa o [lychee](https://lychee.cli.rs/) (configurado em `lychee.toml`) para abrir cada link externo do site. Se algum quebrar, ele abre a issue "Links externos quebrados" com a lista.
 - **Modelo de pull request:** `.github/pull_request_template.md` traz as partes que todo pull request preenche (o que mudou, por quê, como foi testado, o que falta) e a lista de verificações.
@@ -249,12 +250,12 @@ Também dá para pedir ao Claude: "sincroniza o backlog". Os detalhes estão no 
 
 ## Roteiro
 
-| Marco | Data | O que entrega |
-|---|---|---|
-| Prévia pública | 18/12/2026 | Contas protegidas, cópias de segurança, revisão do que é privado e teste completo no computador e no celular |
-| Abertura editorial | 21/12/2026 | Primeiros textos, contato, projetos e a primeira carta da newsletter |
-| Acervo conectado | 20/03/2027 | Notas aprovadas do Obsidian viram páginas, com teste do Quartz e planejamento do Astro |
-| Depois da abertura | 21/06/2027 | Melhorias do mapa e do jogo, domínio, hospedagem, redes e loja |
+| Marco              | Data       | O que entrega                                                                                                |
+| ------------------ | ---------- | ------------------------------------------------------------------------------------------------------------ |
+| Prévia pública     | 18/12/2026 | Contas protegidas, cópias de segurança, revisão do que é privado e teste completo no computador e no celular |
+| Abertura editorial | 21/12/2026 | Primeiros textos, contato, projetos e a primeira carta da newsletter                                         |
+| Acervo conectado   | 20/03/2027 | Notas aprovadas do Obsidian viram páginas, com teste do Quartz e planejamento do Astro                       |
+| Depois da abertura | 21/06/2027 | Melhorias do mapa e do jogo, domínio, hospedagem, redes e loja                                               |
 
 As issues de cada marco estão em **Issues → Milestones**.
 
@@ -264,25 +265,25 @@ As issues de cada marco estão em **Issues → Milestones**.
 
 ## Documentos do repositório
 
-| Arquivo | Para quê |
-|---|---|
-| [`ARQUITETURA.md`](ARQUITETURA.md) | Guia do código: pastas, conceitos, tarefas comuns e ponte para o Astro |
-| [`MATURIDADE.md`](MATURIDADE.md) | Avaliação de maturidade do site: notas por área, medidas e pendências com issue |
-| [`AGENTS.md`](AGENTS.md) | Regras para as IAs (Codex e Claude): o que não pode quebrar, verificações e convenções |
-| [`BACKLOG.md`](BACKLOG.md) | Como o backlog se divide entre Obsidian e issues, e como sincronizar |
-| [`CHANGELOG.md`](CHANGELOG.md) | O que mudou em cada versão |
-| `backlog/entregas.json` e `backlog/INVENTARIO.md` | Catálogo das 19 entregas e a origem de cada item na planilha antiga |
-| `scripts/verificar_site.py` | Verificação automática do site |
-| `scripts/verificar_acessibilidade.py` | Teste de acessibilidade com o axe-core, nos três biomas e nos dois modos |
-| `scripts/sincronizar_backlog.py` | Sincronização entre o Obsidian e as issues |
-| `scripts/preparar_issues.py` | Cria as issues das entregas a partir do catálogo (usado pela automação "Preparar Issues do Jardim") |
-| `scripts/verificar_documentacao.py` | Confere se a documentação acompanha o código: mapa dos arquivos, cabeçalhos, este README, maturidade por versão e CHANGELOG |
-| `scripts/tirar_prints.py` e `scripts/comparar_prints.py` | Prints do site em várias situações e a comparação com os do `main` |
-| `scripts/gerar_biblioteca.py` e `scripts/obsidian_para_site.py` | Levam conteúdo aprovado do Obsidian para o site |
-| `scripts/versoes_do_manuscrito.py` | Guarda no Obsidian as versões do Manuscrito da Matilde |
-| `scripts/montar_publicacao.py` | Monta a pasta `publico/` só com o que vai para a web (a Cloudflare Pages publica essa pasta) |
-| `scripts/limpar_futuros.py` | Na versão publicada, deixa os lugares futuros só com título, selo e resumo |
-| `_headers` | Cabeçalhos de segurança (CSP) e de cache que a Cloudflare Pages manda com cada página |
-| `404.html` e `robots.txt` | Página para endereços que não existem e o que os buscadores podem ler |
-| `bastidores/guia-de-estilo.html` | Guia de estilo interno, fora do menu: cada peça do site de dia e de noite |
-| `testes/` | Testes automáticos: dados (`*.test.mjs`), scripts (`test_*.py`) e navegador (`navegador/`) |
+| Arquivo                                                         | Para quê                                                                                                                    |
+| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| [`ARQUITETURA.md`](ARQUITETURA.md)                              | Guia do código: pastas, conceitos, tarefas comuns e ponte para o Astro                                                      |
+| [`MATURIDADE.md`](MATURIDADE.md)                                | Avaliação de maturidade do site: notas por área, medidas e pendências com issue                                             |
+| [`AGENTS.md`](AGENTS.md)                                        | Regras para as IAs (Codex e Claude): o que não pode quebrar, verificações e convenções                                      |
+| [`BACKLOG.md`](BACKLOG.md)                                      | Como o backlog se divide entre Obsidian e issues, e como sincronizar                                                        |
+| [`CHANGELOG.md`](CHANGELOG.md)                                  | O que mudou em cada versão                                                                                                  |
+| `backlog/entregas.json` e `backlog/INVENTARIO.md`               | Catálogo das 19 entregas e a origem de cada item na planilha antiga                                                         |
+| `scripts/verificar_site.py`                                     | Verificação automática do site                                                                                              |
+| `scripts/verificar_acessibilidade.py`                           | Teste de acessibilidade com o axe-core, nos três biomas e nos dois modos                                                    |
+| `scripts/sincronizar_backlog.py`                                | Sincronização entre o Obsidian e as issues                                                                                  |
+| `scripts/preparar_issues.py`                                    | Cria as issues das entregas a partir do catálogo (usado pela automação "Preparar Issues do Jardim")                         |
+| `scripts/verificar_documentacao.py`                             | Confere se a documentação acompanha o código: mapa dos arquivos, cabeçalhos, este README, maturidade por versão e CHANGELOG |
+| `scripts/tirar_prints.py` e `scripts/comparar_prints.py`        | Prints do site em várias situações e a comparação com os do `main`                                                          |
+| `scripts/gerar_biblioteca.py` e `scripts/obsidian_para_site.py` | Levam conteúdo aprovado do Obsidian para o site                                                                             |
+| `scripts/versoes_do_manuscrito.py`                              | Guarda no Obsidian as versões do Manuscrito da Matilde                                                                      |
+| `scripts/montar_publicacao.py`                                  | Monta a pasta `publico/` só com o que vai para a web (a Cloudflare Pages publica essa pasta)                                |
+| `scripts/limpar_futuros.py`                                     | Na versão publicada, deixa os lugares futuros só com título, selo e resumo                                                  |
+| `_headers`                                                      | Cabeçalhos de segurança (CSP) e de cache que a Cloudflare Pages manda com cada página                                       |
+| `404.html` e `robots.txt`                                       | Página para endereços que não existem e o que os buscadores podem ler                                                       |
+| `bastidores/guia-de-estilo.html`                                | Guia de estilo interno, fora do menu: cada peça do site de dia e de noite                                                   |
+| `testes/`                                                       | Testes automáticos: dados (`*.test.mjs`), scripts (`test_*.py`) e navegador (`navegador/`)                                  |
