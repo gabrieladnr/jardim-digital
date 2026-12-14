@@ -5,7 +5,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 ### Adicionado
-- Cabana Mística (`#cabana-mistica`): uma casinha de fada com toques de cigana e de bruxa, perto da lagoa, dedicada ao tarô e à astrologia. Em volta dela, canteiros de flores levam até a lagoa.
+- Cabana Mística (`#cabana-mistica`): uma casinha de fada com toques de cigana e de bruxa, perto da lagoa, dedicada ao tarô e à astrologia. Em volta dela, touceiras de violetas crescem soltas na grama até a lagoa, e à esquerda fica um canteiro de plantas medicinais (hortelã, camomila, alecrim e babosa).
 - Três selos de status para todo o site: sem selo quando o lugar está no ar, "em andamento" quando está sendo feito agora e "em breve" quando ainda vai abrir. Eles substituem as marcas antigas ("🚧 em breve", "em preparação", "beta", "rascunho", "pouso provisório").
 - No mapa, os lugares que ainda vão abrir têm a placa tracejada e o desenho acinzentado: Horta de Bits, Biblioteca, Lojinha, Cesta da Estação, Café Virtual e Fale comigo.
 - Na versão publicada, os lugares que ainda vão abrir mostram só o nome, o selo e uma linha que explica o que vão ter. O rascunho continua no repositório.
