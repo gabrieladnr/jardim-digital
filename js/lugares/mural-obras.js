@@ -1,8 +1,8 @@
 /**
  * Mural: Obras no Sítio
  * ---------------------
- * Lista de tarefas marcáveis do bloco "Obras no Sítio" (#progresso), dentro
- * do Mural. As marcações ficam só neste navegador (localStorage): cada
+ * Lista de tarefas marcáveis do bloco "Obras no Sítio" (#progresso), na
+ * página Tarefas do Sítio. As marcações ficam só neste navegador (localStorage): cada
  * pessoa vê as suas, e nada vai para servidor nenhum.
  */
 

@@ -1,7 +1,7 @@
-<!-- Casinha por dentro: Sala, retrato, postais e o canto do Escritório.
+<!-- Casinha por dentro: Sala, retrato, relógio cuco, estante, o mural (tarefas e calendário) e o canto do Escritório.
      Pixel art provisória: cada <rect> é um bloco de cor. x e y são a posição; width e height, o tamanho.
      Este arquivo é inserido na página por js/cenas.js. -->
-<svg xmlns="http://www.w3.org/2000/svg" class="casa-cena" viewBox="0 0 320 180" aria-labelledby="casa-cena-titulo" shape-rendering="crispEdges"><title id="casa-cena-titulo">Dentro da Casinha: uma sala com janela, sofá e um gato-do-mato-pequeno dormindo; na parede, o retrato de Quem sou eu, as fotos de Quem cultiva o Sítio e cartões postais com meus perfis; no canto, o Escritório, com mesa, computador, abajur e uma xícara de café.</title>
+<svg xmlns="http://www.w3.org/2000/svg" class="casa-cena" viewBox="0 0 320 180" aria-labelledby="casa-cena-titulo" shape-rendering="crispEdges"><title id="casa-cena-titulo">Dentro da Casinha: uma sala com janela, sofá e um gato-do-mato-pequeno dormindo; na parede, meu retrato em pixel art feito pelo Paulo (Kiyorox) (Quem sou eu) e um relógio cuco, com uma estantezinha de livros embaixo; acima do computador, bilhetes das tarefas e uma folha de calendário; no canto, o Escritório, com mesa, computador, abajur e uma xícara de café.</title>
 <rect x="0" y="0" width="320" height="140" fill="#f0d9b0"/>
 <rect x="0" y="0" width="8" height="140" fill="#ecd3a6"/>
 <rect x="16" y="0" width="8" height="140" fill="#ecd3a6"/>
@@ -89,78 +89,152 @@
 </g>
 </g>
 </a>
-<rect x="30" y="146" width="96" height="10" fill="#4f8fa8"/>
-<rect x="34" y="148" width="4" height="6" fill="#e8c289"/>
-<rect x="44" y="148" width="4" height="6" fill="#e8c289"/>
-<rect x="54" y="148" width="4" height="6" fill="#e8c289"/>
-<rect x="64" y="148" width="4" height="6" fill="#e8c289"/>
-<rect x="74" y="148" width="4" height="6" fill="#e8c289"/>
-<rect x="84" y="148" width="4" height="6" fill="#e8c289"/>
-<rect x="94" y="148" width="4" height="6" fill="#e8c289"/>
-<rect x="104" y="148" width="4" height="6" fill="#e8c289"/>
-<rect x="114" y="148" width="4" height="6" fill="#e8c289"/>
 <rect x="116" y="114" width="14" height="18" fill="#b96f64"/>
 <rect x="118" y="92" width="4" height="22" fill="#4f8a4c"/>
 <rect x="112" y="98" width="10" height="6" fill="#5f9a5a"/>
 <rect x="122" y="92" width="10" height="6" fill="#6fa070"/>
 <rect x="114" y="88" width="8" height="5" fill="#5f9a5a"/>
-<a href="#sobre" class="casa-alvo" aria-label="Quem sou eu (em breve)">
+<a href="#sobre" class="casa-alvo" aria-label="Quem sou eu">
 <g>
-<rect x="98" y="26" width="32" height="38" fill="#9a6b45"/>
-<rect x="101" y="29" width="26" height="32" fill="#e8d6b0"/>
-<rect x="108" y="34" width="12" height="12" fill="#a87a52"/>
-<rect x="106" y="32" width="16" height="6" fill="#3a2e28"/>
-<rect x="105" y="46" width="18" height="13" fill="#5f9f76"/>
-<rect x="90" y="66" width="48" height="9" fill="#6c5139"/>
-<text x="114" y="73" text-anchor="middle" font-size="6" font-family="sans-serif" font-weight="700" fill="#fff4d6">Quem sou eu</text>
+<rect x="97" y="26" width="34" height="34" fill="#9a6b45"/>
+<rect x="98" y="27" width="32" height="1" fill="#b8865a"/>
+<image href="assets/imagens/retrato-gabriela.png" x="100" y="29" width="28" height="28" preserveAspectRatio="xMidYMid slice" style="image-rendering:pixelated"/>
+<rect x="90" y="63" width="48" height="9" fill="#6c5139"/>
+<text x="114" y="70" text-anchor="middle" font-size="6" font-family="sans-serif" font-weight="700" fill="#fff4d6">Quem sou eu</text>
 </g>
 </a>
-<a href="#trabalhadores" class="casa-alvo" aria-label="Quem cultiva o Sítio (em breve)">
+<!-- Mural da parede, acima do computador: post-its das tarefas (link para Tarefas do Sítio) e folha de calendário
+     (link para o Calendário do Sítio). js/lugares/mural.js preenche o mês e os dias da folha. -->
+<a href="#tarefas-do-sitio" class="casa-alvo" aria-label="Tarefas do Sítio">
 <g>
-<rect x="140" y="30" width="13" height="13" fill="#fffaf0"/>
-<rect x="142" y="32" width="9" height="9" fill="#e0705f"/>
-<rect x="145" y="34" width="3" height="3" fill="#f0d9b0"/>
-<rect x="156" y="26" width="13" height="13" fill="#fffaf0"/>
-<rect x="158" y="28" width="9" height="9" fill="#86a63b"/>
-<rect x="161" y="30" width="3" height="3" fill="#f0d9b0"/>
-<rect x="172" y="32" width="13" height="13" fill="#fffaf0"/>
-<rect x="174" y="34" width="9" height="9" fill="#4f8fa8"/>
-<rect x="177" y="36" width="3" height="3" fill="#f0d9b0"/>
-<rect x="148" y="46" width="13" height="13" fill="#fffaf0"/>
-<rect x="150" y="48" width="9" height="9" fill="#e8c289"/>
-<rect x="153" y="50" width="3" height="3" fill="#f0d9b0"/>
-<rect x="164" y="44" width="13" height="13" fill="#fffaf0"/>
-<rect x="166" y="46" width="9" height="9" fill="#b664cd"/>
-<rect x="169" y="48" width="3" height="3" fill="#f0d9b0"/>
-<rect x="138" y="62" width="50" height="9" fill="#6c5139"/>
-<text x="163" y="69" text-anchor="middle" font-size="6" font-family="sans-serif" font-weight="700" fill="#fff4d6">Quem cultiva</text>
+<rect x="228" y="12" width="12" height="12" fill="#fffaf0"/>
+<rect x="230" y="14" width="8" height="8" fill="#e0705f"/>
+<rect x="231" y="16" width="6" height="1" fill="#fffaf0" opacity=".7"/><rect x="231" y="18" width="4" height="1" fill="#fffaf0" opacity=".7"/>
+<rect x="243" y="10" width="12" height="12" fill="#fffaf0"/>
+<rect x="245" y="12" width="8" height="8" fill="#86a63b"/>
+<rect x="246" y="14" width="6" height="1" fill="#fffaf0" opacity=".7"/><rect x="246" y="16" width="4" height="1" fill="#fffaf0" opacity=".7"/>
+<rect x="236" y="25" width="12" height="12" fill="#fffaf0"/>
+<rect x="238" y="27" width="8" height="8" fill="#4f8fa8"/>
+<rect x="239" y="29" width="6" height="1" fill="#fffaf0" opacity=".7"/><rect x="239" y="31" width="4" height="1" fill="#fffaf0" opacity=".7"/>
+<rect x="251" y="24" width="12" height="12" fill="#fffaf0"/>
+<rect x="253" y="26" width="8" height="8" fill="#e8c289"/>
+<rect x="254" y="28" width="6" height="1" fill="#fffaf0" opacity=".7"/><rect x="254" y="30" width="4" height="1" fill="#fffaf0" opacity=".7"/>
+<rect x="225" y="30" width="12" height="12" fill="#fffaf0"/>
+<rect x="227" y="32" width="8" height="8" fill="#b664cd"/>
+<rect x="228" y="34" width="6" height="1" fill="#fffaf0" opacity=".7"/><rect x="228" y="36" width="4" height="1" fill="#fffaf0" opacity=".7"/>
+<rect x="227" y="44" width="32" height="8" fill="#6c5139"/>
+<text x="243" y="50.2" text-anchor="middle" font-size="5" font-family="sans-serif" font-weight="700" fill="#fff4d6">Tarefas</text>
 </g>
 </a>
-<a href="#conexoes" class="casa-alvo" aria-label="Meus perfis (em breve)">
+<g class="mural-mini" aria-hidden="true">
+<rect x="269" y="11" width="32" height="32" fill="#0000001a"/>
+<rect x="268" y="10" width="32" height="32" fill="#fffaf0"/>
+<rect x="268" y="10" width="32" height="6" fill="#c0453a"/>
+<rect x="283" y="8" width="2" height="3" fill="#6c5139"/>
+<text data-mural-mes="" x="284" y="14.5" text-anchor="middle" font-size="3.3" font-family="sans-serif" font-weight="800" fill="#fff4d6">MÊS</text>
+<text x="271.10" y="18.6" text-anchor="middle" font-size="2.1" font-family="sans-serif" font-weight="700" fill="#8a7458">D</text>
+<text x="275.40" y="18.6" text-anchor="middle" font-size="2.1" font-family="sans-serif" font-weight="700" fill="#8a7458">S</text>
+<text x="279.70" y="18.6" text-anchor="middle" font-size="2.1" font-family="sans-serif" font-weight="700" fill="#8a7458">T</text>
+<text x="284.00" y="18.6" text-anchor="middle" font-size="2.1" font-family="sans-serif" font-weight="700" fill="#8a7458">Q</text>
+<text x="288.30" y="18.6" text-anchor="middle" font-size="2.1" font-family="sans-serif" font-weight="700" fill="#8a7458">Q</text>
+<text x="292.60" y="18.6" text-anchor="middle" font-size="2.1" font-family="sans-serif" font-weight="700" fill="#8a7458">S</text>
+<text x="296.90" y="18.6" text-anchor="middle" font-size="2.1" font-family="sans-serif" font-weight="700" fill="#8a7458">S</text>
+<g class="dia" data-celula="0"><rect x="269.20" y="19.60" width="3.80" height="3.30" fill="#f3ead6"/><text x="271.10" y="22.20" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="1"><rect x="273.50" y="19.60" width="3.80" height="3.30" fill="#f3ead6"/><text x="275.40" y="22.20" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="2"><rect x="277.80" y="19.60" width="3.80" height="3.30" fill="#f3ead6"/><text x="279.70" y="22.20" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="3"><rect x="282.10" y="19.60" width="3.80" height="3.30" fill="#f3ead6"/><text x="284.00" y="22.20" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="4"><rect x="286.40" y="19.60" width="3.80" height="3.30" fill="#f3ead6"/><text x="288.30" y="22.20" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="5"><rect x="290.70" y="19.60" width="3.80" height="3.30" fill="#f3ead6"/><text x="292.60" y="22.20" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="6"><rect x="295.00" y="19.60" width="3.80" height="3.30" fill="#f3ead6"/><text x="296.90" y="22.20" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="7"><rect x="269.20" y="23.30" width="3.80" height="3.30" fill="#f3ead6"/><text x="271.10" y="25.90" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="8"><rect x="273.50" y="23.30" width="3.80" height="3.30" fill="#f3ead6"/><text x="275.40" y="25.90" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="9"><rect x="277.80" y="23.30" width="3.80" height="3.30" fill="#f3ead6"/><text x="279.70" y="25.90" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="10"><rect x="282.10" y="23.30" width="3.80" height="3.30" fill="#f3ead6"/><text x="284.00" y="25.90" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="11"><rect x="286.40" y="23.30" width="3.80" height="3.30" fill="#f3ead6"/><text x="288.30" y="25.90" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="12"><rect x="290.70" y="23.30" width="3.80" height="3.30" fill="#f3ead6"/><text x="292.60" y="25.90" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="13"><rect x="295.00" y="23.30" width="3.80" height="3.30" fill="#f3ead6"/><text x="296.90" y="25.90" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="14"><rect x="269.20" y="27.00" width="3.80" height="3.30" fill="#f3ead6"/><text x="271.10" y="29.60" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="15"><rect x="273.50" y="27.00" width="3.80" height="3.30" fill="#f3ead6"/><text x="275.40" y="29.60" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="16"><rect x="277.80" y="27.00" width="3.80" height="3.30" fill="#f3ead6"/><text x="279.70" y="29.60" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="17"><rect x="282.10" y="27.00" width="3.80" height="3.30" fill="#f3ead6"/><text x="284.00" y="29.60" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="18"><rect x="286.40" y="27.00" width="3.80" height="3.30" fill="#f3ead6"/><text x="288.30" y="29.60" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="19"><rect x="290.70" y="27.00" width="3.80" height="3.30" fill="#f3ead6"/><text x="292.60" y="29.60" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="20"><rect x="295.00" y="27.00" width="3.80" height="3.30" fill="#f3ead6"/><text x="296.90" y="29.60" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="21"><rect x="269.20" y="30.70" width="3.80" height="3.30" fill="#f3ead6"/><text x="271.10" y="33.30" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="22"><rect x="273.50" y="30.70" width="3.80" height="3.30" fill="#f3ead6"/><text x="275.40" y="33.30" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="23"><rect x="277.80" y="30.70" width="3.80" height="3.30" fill="#f3ead6"/><text x="279.70" y="33.30" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="24"><rect x="282.10" y="30.70" width="3.80" height="3.30" fill="#f3ead6"/><text x="284.00" y="33.30" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="25"><rect x="286.40" y="30.70" width="3.80" height="3.30" fill="#f3ead6"/><text x="288.30" y="33.30" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="26"><rect x="290.70" y="30.70" width="3.80" height="3.30" fill="#f3ead6"/><text x="292.60" y="33.30" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="27"><rect x="295.00" y="30.70" width="3.80" height="3.30" fill="#f3ead6"/><text x="296.90" y="33.30" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="28"><rect x="269.20" y="34.40" width="3.80" height="3.30" fill="#f3ead6"/><text x="271.10" y="37.00" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="29"><rect x="273.50" y="34.40" width="3.80" height="3.30" fill="#f3ead6"/><text x="275.40" y="37.00" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="30"><rect x="277.80" y="34.40" width="3.80" height="3.30" fill="#f3ead6"/><text x="279.70" y="37.00" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="31"><rect x="282.10" y="34.40" width="3.80" height="3.30" fill="#f3ead6"/><text x="284.00" y="37.00" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="32"><rect x="286.40" y="34.40" width="3.80" height="3.30" fill="#f3ead6"/><text x="288.30" y="37.00" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="33"><rect x="290.70" y="34.40" width="3.80" height="3.30" fill="#f3ead6"/><text x="292.60" y="37.00" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="34"><rect x="295.00" y="34.40" width="3.80" height="3.30" fill="#f3ead6"/><text x="296.90" y="37.00" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="35"><rect x="269.20" y="38.10" width="3.80" height="3.30" fill="#f3ead6"/><text x="271.10" y="40.70" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="36"><rect x="273.50" y="38.10" width="3.80" height="3.30" fill="#f3ead6"/><text x="275.40" y="40.70" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="37"><rect x="277.80" y="38.10" width="3.80" height="3.30" fill="#f3ead6"/><text x="279.70" y="40.70" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="38"><rect x="282.10" y="38.10" width="3.80" height="3.30" fill="#f3ead6"/><text x="284.00" y="40.70" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="39"><rect x="286.40" y="38.10" width="3.80" height="3.30" fill="#f3ead6"/><text x="288.30" y="40.70" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="40"><rect x="290.70" y="38.10" width="3.80" height="3.30" fill="#f3ead6"/><text x="292.60" y="40.70" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+<g class="dia" data-celula="41"><rect x="295.00" y="38.10" width="3.80" height="3.30" fill="#f3ead6"/><text x="296.90" y="40.70" text-anchor="middle" font-size="2.3" font-family="sans-serif" fill="#5a4a3c"></text></g>
+</g>
+<a href="#calendario" class="casa-alvo" aria-label="Calendário do Sítio">
 <g>
-<rect x="140" y="82" width="52" height="1" fill="#7a5236"/>
-<g class="postal" style="animation-delay:0.0s">
-<rect x="142" y="83" width="10" height="8" fill="#fffaf0"/>
-<rect x="143" y="84" width="8" height="3" fill="#c0453a"/>
-<rect x="146" y="81" width="2" height="3" fill="#c9a06a"/>
+<rect x="268" y="10" width="32" height="32" fill="transparent"/>
+<rect x="264" y="44" width="40" height="8" fill="#6c5139"/>
+<text x="284" y="50.2" text-anchor="middle" font-size="5" font-family="sans-serif" font-weight="700" fill="#fff4d6">Calendário</text>
 </g>
-<g class="postal" style="animation-delay:0.5s">
-<rect x="154" y="83" width="10" height="8" fill="#fffaf0"/>
-<rect x="155" y="84" width="8" height="3" fill="#4f8fa8"/>
-<rect x="158" y="81" width="2" height="3" fill="#c9a06a"/>
-</g>
-<g class="postal" style="animation-delay:1.0s">
-<rect x="166" y="83" width="10" height="8" fill="#fffaf0"/>
-<rect x="167" y="84" width="8" height="3" fill="#e8c289"/>
-<rect x="170" y="81" width="2" height="3" fill="#c9a06a"/>
-</g>
-<g class="postal" style="animation-delay:1.5s">
-<rect x="178" y="83" width="10" height="8" fill="#fffaf0"/>
-<rect x="179" y="84" width="8" height="3" fill="#6f9e55"/>
-<rect x="182" y="81" width="2" height="3" fill="#c9a06a"/>
-</g>
-<rect x="140" y="94" width="52" height="9" fill="#6c5139"/>
-<text x="166" y="101" text-anchor="middle" font-size="6" font-family="sans-serif" font-weight="700" fill="#fff4d6">Meus perfis</text>
+</a>
+<!-- Estantezinha de chão embaixo do relógio cuco: leva à Biblioteca. -->
+<a href="#biblioteca" class="casa-alvo" aria-label="Biblioteca (em breve)">
+<g>
+<rect x="152" y="132" width="40" height="2" fill="#0000001f"/>
+<rect x="150" y="98" width="40" height="34" fill="#7a5236"/>
+<rect x="149" y="96" width="42" height="3" fill="#9a6b45"/>
+<rect x="152" y="101" width="36" height="28" fill="#4e3422"/>
+<rect x="152" y="114" width="36" height="2" fill="#7a5236"/>
+<rect x="150" y="131" width="40" height="1" fill="#5a3a2a"/>
+<rect x="153" y="105" width="3" height="9" fill="#4f8fa8"/>
+<rect x="153" y="107" width="3" height="1" fill="#fff4d6" opacity=".45"/>
+<rect x="157" y="104" width="2" height="10" fill="#6f9e55"/>
+<rect x="157" y="106" width="2" height="1" fill="#fff4d6" opacity=".45"/>
+<rect x="160" y="111" width="6" height="3" fill="#c0453a"/>
+<rect x="167" y="106" width="4" height="8" fill="#c0453a"/>
+<rect x="167" y="108" width="4" height="1" fill="#fff4d6" opacity=".45"/>
+<rect x="171" y="102" width="2" height="12" fill="#4f8fa8"/>
+<rect x="171" y="104" width="2" height="1" fill="#fff4d6" opacity=".45"/>
+<rect x="173" y="102" width="2" height="12" fill="#b664cd"/>
+<rect x="173" y="104" width="2" height="1" fill="#fff4d6" opacity=".45"/>
+<rect x="175" y="102" width="2" height="12" fill="#e0a03a"/>
+<rect x="175" y="104" width="2" height="1" fill="#fff4d6" opacity=".45"/>
+<rect x="178" y="111" width="6" height="3" fill="#c0453a"/>
+<rect x="185" y="102" width="2" height="12" fill="#3f6b6e"/>
+<rect x="185" y="104" width="2" height="1" fill="#fff4d6" opacity=".45"/>
+<rect x="153" y="117" width="4" height="12" fill="#e8c289"/>
+<rect x="153" y="119" width="4" height="1" fill="#fff4d6" opacity=".45"/>
+<rect x="158" y="116" width="3" height="13" fill="#c0453a"/>
+<rect x="158" y="118" width="3" height="1" fill="#fff4d6" opacity=".45"/>
+<rect x="161" y="119" width="4" height="10" fill="#b664cd"/>
+<rect x="161" y="121" width="4" height="1" fill="#fff4d6" opacity=".45"/>
+<rect x="165" y="121" width="2" height="8" fill="#e0a03a"/>
+<rect x="165" y="123" width="2" height="1" fill="#fff4d6" opacity=".45"/>
+<rect x="167" y="118" width="3" height="11" fill="#c0453a"/>
+<rect x="167" y="120" width="3" height="1" fill="#fff4d6" opacity=".45"/>
+<rect x="170" y="119" width="3" height="10" fill="#a8352e"/>
+<rect x="170" y="121" width="3" height="1" fill="#fff4d6" opacity=".45"/>
+<rect x="173" y="121" width="4" height="8" fill="#b664cd"/>
+<rect x="173" y="123" width="4" height="1" fill="#fff4d6" opacity=".45"/>
+<rect x="177" y="121" width="2" height="8" fill="#b664cd"/>
+<rect x="177" y="123" width="2" height="1" fill="#fff4d6" opacity=".45"/>
+<rect x="179" y="119" width="4" height="10" fill="#e8c289"/>
+<rect x="179" y="121" width="4" height="1" fill="#fff4d6" opacity=".45"/>
+<rect x="181" y="92" width="5" height="4" fill="#b96f64"/><rect x="182" y="88" width="3" height="4" fill="#5f9a5a"/>
+<rect x="150" y="142" width="40" height="8" fill="#6c5139"/>
+<text x="170" y="148.2" text-anchor="middle" font-size="5" font-family="sans-serif" font-weight="700" fill="#fff4d6">Biblioteca</text>
 </g>
 </a>
 <a href="#escritorio" class="casa-alvo" aria-label="Entrar no Escritório (em breve)">
@@ -205,11 +279,34 @@
 <text x="254" y="157.5" text-anchor="middle" font-size="7" font-family="sans-serif" font-weight="700" fill="#fff4d6">Escritório</text>
 </g>
 </a>
-<rect x="196" y="20" width="22" height="22" fill="#fffaf0"/>
-<rect x="194" y="18" width="26" height="2" fill="#6c5139"/>
-<rect x="194" y="42" width="26" height="2" fill="#6c5139"/>
-<rect x="194" y="18" width="2" height="26" fill="#6c5139"/>
-<rect x="218" y="18" width="2" height="26" fill="#6c5139"/>
-<rect x="206" y="22" width="2" height="10" fill="#3a2f28"/>
-<rect class="ponteiro" x="206" y="30" width="8" height="2" fill="#c0453a"/>
+<!-- Relógio cuco: casinha de madeira com telhado, passarinho na portinha, mostrador, pêndulo e pesos de pinha. -->
+<g transform="translate(10 0)">
+<g class="relogio-cuco" aria-hidden="true">
+<rect x="158" y="12" width="4" height="2" fill="#6c4428"/>
+<rect x="156" y="14" width="8" height="2" fill="#5b3a22"/>
+<rect x="154" y="16" width="12" height="2" fill="#6c4428"/>
+<rect x="152" y="18" width="16" height="2" fill="#5b3a22"/>
+<rect x="150" y="20" width="20" height="2" fill="#6c4428"/>
+<rect x="148" y="22" width="24" height="2" fill="#5b3a22"/>
+<rect x="146" y="24" width="28" height="2" fill="#6c4428"/>
+<rect x="144" y="26" width="32" height="2" fill="#5b3a22"/>
+<rect x="143" y="28" width="34" height="2" fill="#3e2716"/>
+<rect x="152" y="10" width="4" height="3" fill="#6f9e55"/><rect x="164" y="10" width="4" height="3" fill="#6f9e55"/><rect x="157" y="8" width="6" height="3" fill="#86b24f"/>
+<rect x="148" y="30" width="24" height="24" fill="#8a5a34"/>
+<rect x="148" y="30" width="2" height="24" fill="#6c4428"/><rect x="170" y="30" width="2" height="24" fill="#6c4428"/>
+<rect x="146" y="54" width="28" height="2" fill="#5b3a22"/>
+<rect x="157" y="31" width="6" height="5" fill="#3e2716"/><rect x="158" y="32" width="3" height="3" fill="#e0a03a"/><rect x="161" y="33" width="2" height="1" fill="#c0453a"/>
+<rect x="152" y="37" width="16" height="16" fill="#fffaf0"/>
+<rect x="151" y="38" width="1" height="14" fill="#fffaf0"/><rect x="168" y="38" width="1" height="14" fill="#fffaf0"/>
+<rect x="159.5" y="38" width="1" height="1" fill="#6c5139"/>
+<rect x="159.5" y="51" width="1" height="1" fill="#6c5139"/>
+<rect x="153" y="44.5" width="1" height="1" fill="#6c5139"/>
+<rect x="166" y="44.5" width="1" height="1" fill="#6c5139"/>
+<rect x="159.5" y="40" width="1" height="5" fill="#3a2f28"/>
+<rect class="ponteiro" x="160" y="44.5" width="6" height="1" fill="#c0453a"/>
+<rect x="159" y="44" width="2" height="2" fill="#3a2f28"/>
+</g>
+<g class="pendulo" aria-hidden="true"><rect x="159.5" y="56" width="1" height="14" fill="#c9a06a"/><rect x="157" y="69" width="6" height="5" fill="#e0a03a"/><rect x="158" y="70" width="2" height="2" fill="#f8da8e"/></g>
+<g aria-hidden="true"><rect x="153" y="56" width="1" height="10" fill="#9a8a6a"/><rect x="152" y="66" width="3" height="6" fill="#6c4428"/><rect x="152" y="67" width="3" height="1" fill="#8a5a34"/><rect x="152" y="69" width="3" height="1" fill="#8a5a34"/><rect x="166" y="56" width="1" height="6" fill="#9a8a6a"/><rect x="165" y="62" width="3" height="6" fill="#6c4428"/><rect x="165" y="63" width="3" height="1" fill="#8a5a34"/><rect x="165" y="65" width="3" height="1" fill="#8a5a34"/></g>
+</g>
 </svg>

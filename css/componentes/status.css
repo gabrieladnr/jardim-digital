@@ -10,7 +10,8 @@
    o sublugar, a placa do mapa e o link do menu). Este arquivo desenha:
      .selo            a etiqueta "em breve" / "em andamento" ao lado do título;
      .pin[data-status='futuro']   a placa tracejada no mapa;
-     .apagado         o desenho do lugar futuro, com menos cor no mapa.
+     .apagado         o desenho do lugar futuro, com menos cor no mapa, só
+                      depois do botão "Ver o Sítio de verdade".
 
    Na versão publicada, scripts/montar_publicacao.py também tira o texto de
    dentro dos lugares futuros (ver ARQUITETURA.md, "Status dos lugares").
@@ -61,8 +62,10 @@
    (data-lugar no assets/cenas/mapa.svg) de cada lugar cuja placa é futura.
    O filtro #filtro-lugar-futuro, definido no próprio mapa.svg, tira boa parte
    da cor; a opacidade deixa o desenho um pouco mais leve. O chão em volta não
-   muda. */
-.map .apagado {
+   muda. Por padrão o Sítio fica todo colorido: o cinza só aparece quando o
+   botão "Ver o Sítio de verdade" (página Tarefas do Sítio) põe
+   data-veu="tirado" no <html>. */
+:root[data-veu='tirado'] .map .apagado {
   filter: url(#filtro-lugar-futuro);
   opacity: 0.85;
 }
