@@ -56,7 +56,7 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 
 | Canto | Lugar (`#endereço`) | O que guarda |
 |---|---|---|
-| **Casa** | Casinha (`#casinha`) | Quem sou eu, meus perfis, o mural (tarefas e calendário) e o Escritório (links) |
+| **Casa** | Casinha (`#casinha`) | Quem sou eu (com Meus perfis), o mural (tarefas e calendário), a estante que leva à Biblioteca e o Escritório (links) |
 | | Tarefas do Sítio (`#tarefas-do-sitio`; âncora antiga `#mural`) | Post-its do mural da Casinha, acima do computador: obras, mudanças e próximas atividades |
 | | Calendário do Sítio (`#calendario`) | Folha de calendário do mural da Casinha, com a Agenda do Sítio |
 | | Biblioteca (`#biblioteca`) | Textos longos e livros · em breve |
