@@ -26,6 +26,7 @@ import { iniciarEspecies } from './especies/especies.js';
 import { iniciarMapaCelular } from './mapa/mapa-celular.js';
 import { iniciarLugaresFuturos } from './mapa/lugares-futuros.js';
 import { iniciarToca } from './lugares/toca.js';
+import { iniciarAbacoDaMatilde } from './lugares/abaco-da-matilde.js';
 import { iniciarBibliotecaDaMatilde } from './lugares/biblioteca-da-matilde.js';
 import { iniciarMural } from './lugares/mural.js';
 
@@ -54,5 +55,6 @@ iniciar('especies/especies.js', iniciarEspecies);
 iniciar('mapa/mapa-celular.js', iniciarMapaCelular);
 iniciar('mapa/lugares-futuros.js', iniciarLugaresFuturos);
 iniciar('lugares/toca.js', iniciarToca);
+iniciar('lugares/abaco-da-matilde.js', iniciarAbacoDaMatilde);
 iniciar('lugares/biblioteca-da-matilde.js', iniciarBibliotecaDaMatilde);
 iniciar('lugares/mural.js', iniciarMural);

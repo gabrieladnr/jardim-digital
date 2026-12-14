@@ -1,7 +1,7 @@
 <!-- A toca da Matilde: Matilde lendo seu livro secreto. A classe .perto muda a cena (veja js/lugares/toca.js).
      Pixel art provisória: cada <rect> é um bloco de cor. x e y são a posição; width e height, o tamanho.
      Este arquivo é inserido na página por js/cenas.js. -->
-<svg xmlns="http://www.w3.org/2000/svg" class="toca-cena" viewBox="0 0 320 180" aria-labelledby="toca-cena-titulo" shape-rendering="crispEdges"><title id="toca-cena-titulo">Matilde, uma coelha tapiti, lê seu livro secreto à luz de uma lamparina, sentada numa almofada dentro da toca, debaixo da terra. Ao lado, duas prateleiras com nove livros numerados: é a Biblioteca da Matilde. No chão, um tronco caído com três cogumelos comestíveis, um de cada bioma.</title>
+<svg xmlns="http://www.w3.org/2000/svg" class="toca-cena" viewBox="0 0 320 180" aria-labelledby="toca-cena-titulo" shape-rendering="crispEdges"><title id="toca-cena-titulo">Matilde, uma coelha tapiti, lê seu livro secreto à luz de uma lamparina, sentada numa almofada dentro da toca, debaixo da terra. Ao lado, duas prateleiras com nove livros numerados: é a Biblioteca da Matilde. Na parede, um ábaco de sementes conta o quanto ela já leu. No chão, um tronco caído com três cogumelos comestíveis, um de cada bioma.</title>
 <rect x="0" y="0" width="320" height="18" fill="#cfe8e0"/>
 <rect x="0" y="0" width="320" height="8" fill="#bfe0db"/>
 <g class="toca-nuvens">
@@ -256,6 +256,109 @@
 <rect x="88" y="14" width="1" height="1" fill="#fff6d8"/>
 <rect x="282" y="2" width="8" height="8" fill="#f3ecc8"/>
 <rect x="285" y="2" width="5" height="6" fill="#1b2340" opacity=".55"/>
+</g>
+<!-- ÁBACO DA MATILDE: na parede da toca, à esquerda dela. Uma vareta por livro (2 a 9, de cima para baixo)
+     e 10 sementes em cada uma; cada semente vale 10% dos textos daquele livro. As sementes começam à esquerda;
+     js/lugares/abaco-da-matilde.js leva para a direita, na cor da lombada, as que a Matilde já leu
+     (dados em js/dados/leitura-da-matilde.js, gerado a partir do Obsidian). Fica depois do véu da noite,
+     para continuar visível no escuro. -->
+<g class="abaco-toca" aria-hidden="true">
+<rect x="110" y="86" width="1" height="9" fill="#6b4a2f"/>
+<rect x="138" y="84" width="1" height="11" fill="#6b4a2f"/>
+<rect x="99" y="95" width="50" height="3" fill="#7a5236"/>
+<rect x="99" y="95" width="50" height="1" fill="#9a6b45"/>
+<rect x="99" y="133" width="50" height="3" fill="#7a5236"/>
+<rect x="99" y="133" width="50" height="1" fill="#9a6b45"/>
+<rect x="99" y="95" width="3" height="41" fill="#7a5236"/>
+<rect x="146" y="95" width="3" height="41" fill="#7a5236"/>
+<rect x="102" y="100" width="44" height="1" fill="#b59a72"/>
+<rect class="abaco-semente" data-livro="2" x="103" y="99" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="2" x="106" y="99" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="2" x="109" y="99" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="2" x="112" y="99" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="2" x="115" y="99" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="2" x="118" y="99" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="2" x="121" y="99" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="2" x="124" y="99" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="2" x="127" y="99" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="2" x="130" y="99" width="2" height="3" fill="#d8c6a2"/>
+<rect x="102" y="104" width="44" height="1" fill="#b59a72"/>
+<rect class="abaco-semente" data-livro="3" x="103" y="103" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="3" x="106" y="103" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="3" x="109" y="103" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="3" x="112" y="103" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="3" x="115" y="103" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="3" x="118" y="103" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="3" x="121" y="103" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="3" x="124" y="103" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="3" x="127" y="103" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="3" x="130" y="103" width="2" height="3" fill="#d8c6a2"/>
+<rect x="102" y="108" width="44" height="1" fill="#b59a72"/>
+<rect class="abaco-semente" data-livro="4" x="103" y="107" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="4" x="106" y="107" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="4" x="109" y="107" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="4" x="112" y="107" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="4" x="115" y="107" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="4" x="118" y="107" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="4" x="121" y="107" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="4" x="124" y="107" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="4" x="127" y="107" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="4" x="130" y="107" width="2" height="3" fill="#d8c6a2"/>
+<rect x="102" y="112" width="44" height="1" fill="#b59a72"/>
+<rect class="abaco-semente" data-livro="5" x="103" y="111" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="5" x="106" y="111" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="5" x="109" y="111" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="5" x="112" y="111" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="5" x="115" y="111" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="5" x="118" y="111" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="5" x="121" y="111" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="5" x="124" y="111" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="5" x="127" y="111" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="5" x="130" y="111" width="2" height="3" fill="#d8c6a2"/>
+<rect x="102" y="116" width="44" height="1" fill="#b59a72"/>
+<rect class="abaco-semente" data-livro="6" x="103" y="115" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="6" x="106" y="115" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="6" x="109" y="115" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="6" x="112" y="115" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="6" x="115" y="115" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="6" x="118" y="115" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="6" x="121" y="115" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="6" x="124" y="115" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="6" x="127" y="115" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="6" x="130" y="115" width="2" height="3" fill="#d8c6a2"/>
+<rect x="102" y="120" width="44" height="1" fill="#b59a72"/>
+<rect class="abaco-semente" data-livro="7" x="103" y="119" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="7" x="106" y="119" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="7" x="109" y="119" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="7" x="112" y="119" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="7" x="115" y="119" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="7" x="118" y="119" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="7" x="121" y="119" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="7" x="124" y="119" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="7" x="127" y="119" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="7" x="130" y="119" width="2" height="3" fill="#d8c6a2"/>
+<rect x="102" y="124" width="44" height="1" fill="#b59a72"/>
+<rect class="abaco-semente" data-livro="8" x="103" y="123" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="8" x="106" y="123" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="8" x="109" y="123" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="8" x="112" y="123" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="8" x="115" y="123" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="8" x="118" y="123" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="8" x="121" y="123" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="8" x="124" y="123" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="8" x="127" y="123" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="8" x="130" y="123" width="2" height="3" fill="#d8c6a2"/>
+<rect x="102" y="128" width="44" height="1" fill="#b59a72"/>
+<rect class="abaco-semente" data-livro="9" x="103" y="127" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="9" x="106" y="127" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="9" x="109" y="127" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="9" x="112" y="127" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="9" x="115" y="127" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="9" x="118" y="127" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="9" x="121" y="127" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="9" x="124" y="127" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="9" x="127" y="127" width="2" height="3" fill="#d8c6a2"/>
+<rect class="abaco-semente" data-livro="9" x="130" y="127" width="2" height="3" fill="#d8c6a2"/>
 </g>
 <defs><clipPath id="toca-camara"><ellipse cx="190" cy="118" rx="98" ry="56"/>
 </clipPath></defs><g class="toca-luz" clip-path="url(#toca-camara)">
