@@ -5,7 +5,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 ### Adicionado
-- Cabana Mística (`#cabana-mistica`): uma casinha de fada com toques de cigana e de bruxa, perto da lagoa, dedicada ao tarô e à astrologia. Em volta dela, touceiras de violetas crescem soltas na grama até a lagoa,. O telhado e a porta ganharam um violeta acinzentado, mais discreto no ambiente.
+- Cabana Mística (`#cabana-mistica`): uma casinha de fada com toques de cigana e de bruxa, perto da lagoa, dedicada ao tarô e à astrologia. Em volta dela, touceiras de violetas crescem soltas na grama até a lagoa,. O telhado e a porta ganharam um violeta acinzentado, mais discreto no ambiente, e o contorno passou de quase preto para um marrom-ameixa suave.
 - Novo lugar **Canteiro de Ervas** (`#canteiro-de-ervas`, em andamento, menu Explorar): caixa de plantas medicinais à esquerda da Cabana, com hortelã, camomila, alecrim, capim-santo, babosa e arruda; vai reunir fichas das plantas, receitas de chás e links.
 - A Cesta da Estação e a Lojinha desceram para perto do caminho, com as placas em cima dele, como na Estufa e no Apiário.
 - Três selos de status para todo o site: sem selo quando o lugar está no ar, "em andamento" quando está sendo feito agora e "em breve" quando ainda vai abrir. Eles substituem as marcas antigas ("🚧 em breve", "em preparação", "beta", "rascunho", "pouso provisório").
