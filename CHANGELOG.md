@@ -5,6 +5,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 ### Adicionado
+- Ábaco de sementes da Matilde: na parede da Toca, uma vareta por livro mostra o quanto ela já leu da biblioteca, com um resumo em texto logo abaixo da cena. No topo de cada livro, uma vareta com uma semente por texto faz o mesmo.
 - Três selos de status para todo o site: sem selo quando o lugar está no ar, "em andamento" quando está sendo feito agora e "em breve" quando ainda vai abrir. Eles substituem as marcas antigas ("🚧 em breve", "em preparação", "beta", "rascunho", "pouso provisório").
 - No mapa, os lugares que ainda vão abrir têm a placa tracejada e o desenho acinzentado: Horta de Bits, Biblioteca, Lojinha, Cesta da Estação, Café Virtual e Fale comigo.
 - Na versão publicada, os lugares que ainda vão abrir mostram só o nome, o selo e uma linha que explica o que vão ter. O rascunho continua no repositório.
