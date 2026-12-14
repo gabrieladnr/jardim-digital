@@ -1,7 +1,7 @@
 <!-- Casinha por dentro: Sala, retrato, postais, o mural (tarefas e calendário) e o canto do Escritório.
      Pixel art provisória: cada <rect> é um bloco de cor. x e y são a posição; width e height, o tamanho.
      Este arquivo é inserido na página por js/cenas.js. -->
-<svg xmlns="http://www.w3.org/2000/svg" class="casa-cena" viewBox="0 0 320 180" aria-labelledby="casa-cena-titulo" shape-rendering="crispEdges"><title id="casa-cena-titulo">Dentro da Casinha: uma sala com janela, sofá e um gato-do-mato-pequeno dormindo; na parede, meu retrato em pixel art (Quem sou eu), um relógio cuco e cartões postais com meus perfis; acima do computador, bilhetes das tarefas e uma folha de calendário; no canto, o Escritório, com mesa, computador, abajur e uma xícara de café.</title>
+<svg xmlns="http://www.w3.org/2000/svg" class="casa-cena" viewBox="0 0 320 180" aria-labelledby="casa-cena-titulo" shape-rendering="crispEdges"><title id="casa-cena-titulo">Dentro da Casinha: uma sala com janela, sofá, um gato-do-mato-pequeno dormindo e uma pilha de livros no chão; na parede, meu retrato em pixel art (Quem sou eu), um relógio cuco e cartões postais com meus perfis; acima do computador, bilhetes das tarefas e uma folha de calendário; no canto, o Escritório, com mesa, computador, abajur e uma xícara de café.</title>
 <rect x="0" y="0" width="320" height="140" fill="#f0d9b0"/>
 <rect x="0" y="0" width="8" height="140" fill="#ecd3a6"/>
 <rect x="16" y="0" width="8" height="140" fill="#ecd3a6"/>
@@ -53,6 +53,34 @@
 <rect x="76" y="100" width="22" height="12" fill="#e8c289"/>
 <rect x="18" y="132" width="6" height="6" fill="#5a3a2a"/>
 <rect x="96" y="132" width="6" height="6" fill="#5a3a2a"/>
+<!-- Pilha de livros no chão, no canto esquerdo do sofá: leva à Biblioteca. -->
+<a href="#biblioteca" class="casa-alvo" aria-label="Biblioteca (em breve)">
+<g>
+<rect x="1" y="140" width="24" height="2" fill="#0000001f"/>
+<rect x="3" y="136" width="20" height="4" fill="#4f8fa8"/>
+<rect x="3" y="136" width="20" height="1" fill="#ffffff" opacity=".25"/>
+<rect x="20" y="136" width="3" height="4" fill="#f3ead6"/>
+<rect x="5" y="138" width="13" height="1" fill="#3c6f86"/>
+<rect x="5" y="132" width="17" height="4" fill="#c0453a"/>
+<rect x="5" y="132" width="17" height="1" fill="#ffffff" opacity=".25"/>
+<rect x="19" y="132" width="3" height="4" fill="#f3ead6"/>
+<rect x="7" y="134" width="10" height="1" fill="#9a332b"/>
+<rect x="2" y="128" width="19" height="4" fill="#e0a03a"/>
+<rect x="2" y="128" width="19" height="1" fill="#ffffff" opacity=".25"/>
+<rect x="18" y="128" width="3" height="4" fill="#f3ead6"/>
+<rect x="4" y="130" width="12" height="1" fill="#b37d26"/>
+<rect x="6" y="124" width="15" height="4" fill="#6f9e55"/>
+<rect x="6" y="124" width="15" height="1" fill="#ffffff" opacity=".25"/>
+<rect x="18" y="124" width="3" height="4" fill="#f3ead6"/>
+<rect x="8" y="126" width="8" height="1" fill="#557d40"/>
+<rect x="4" y="120" width="16" height="4" fill="#b664cd"/>
+<rect x="4" y="120" width="16" height="1" fill="#ffffff" opacity=".25"/>
+<rect x="17" y="120" width="3" height="4" fill="#f3ead6"/>
+<rect x="6" y="122" width="9" height="1" fill="#8f4aa3"/>
+<rect x="1" y="146" width="34" height="8" fill="#6c5139"/>
+<text x="18" y="152.2" text-anchor="middle" font-size="5" font-family="sans-serif" font-weight="700" fill="#fff4d6">Biblioteca</text>
+</g>
+</a>
 <!-- Gato-do-mato-pequeno (Leopardus tigrinus) cochilando no sofá. Clicar abre a ficha, que vem da nota do Obsidian (js/dados/notas.js). -->
 <a href="#moradores" class="casa-alvo" role="button" data-ficha-nota="Leopardus tigrinus" aria-label="Gato-do-mato-pequeno, cochilando no sofá: abrir a ficha">
 <g>
@@ -269,6 +297,7 @@
 </g>
 </a>
 <!-- Relógio cuco: casinha de madeira com telhado, passarinho na portinha, mostrador, pêndulo e pesos de pinha. -->
+<g transform="translate(10 0)">
 <g class="relogio-cuco" aria-hidden="true">
 <rect x="158" y="12" width="4" height="2" fill="#6c4428"/>
 <rect x="156" y="14" width="8" height="2" fill="#5b3a22"/>
@@ -296,4 +325,5 @@
 </g>
 <g class="pendulo" aria-hidden="true"><rect x="159.5" y="56" width="1" height="14" fill="#c9a06a"/><rect x="157" y="69" width="6" height="5" fill="#e0a03a"/><rect x="158" y="70" width="2" height="2" fill="#f8da8e"/></g>
 <g aria-hidden="true"><rect x="153" y="56" width="1" height="10" fill="#9a8a6a"/><rect x="152" y="66" width="3" height="6" fill="#6c4428"/><rect x="152" y="67" width="3" height="1" fill="#8a5a34"/><rect x="152" y="69" width="3" height="1" fill="#8a5a34"/><rect x="166" y="56" width="1" height="6" fill="#9a8a6a"/><rect x="165" y="62" width="3" height="6" fill="#6c4428"/><rect x="165" y="63" width="3" height="1" fill="#8a5a34"/><rect x="165" y="65" width="3" height="1" fill="#8a5a34"/></g>
+</g>
 </svg>
