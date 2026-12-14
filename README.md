@@ -59,24 +59,25 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | **Casa** | Casinha (`#casinha`) | Quem sou eu, meus perfis, quem cultiva o Sítio e o Escritório (links) |
 | | Mural (`#mural`) | Atividades e calendário |
 | | Biblioteca (`#biblioteca`) | Textos longos e livros · em breve |
-| | Fale comigo (`#fale-comigo`) | Contato |
+| | Fale comigo (`#fale-comigo`) | Contato · em breve |
 | | Guia dos lugares (`#guia`) | Lista de todos os lugares, legenda do mapa e espécies |
 | **Canteiros** | Horta de Bits (`#horta-de-bits`) | Notas em crescimento, com o Canteiro de Cultura Pop e o Canteiro Delas |
-| | Estufa de Protótipos (`#estufa`) | Projetos em andamento, com o Orquidário (imagens) e o Banco de Sementes (referências) |
+| | Estufa de Protótipos (`#estufa`) | Projetos em andamento, com O Precioso Orquidário (imagens) e o Banco de Sementes (referências) |
 | | Oficina (`#oficina`; âncora antiga `#atelie`) | Ferramentas gratuitas |
 | **Colheitas** | Pomar de Pixels (`#pomar-de-pixels`) | Portfólio |
 | | Jardim Seco (`#jardim-seco`; âncora antiga `#cactos`) | Cactos, floríferas e suculentas nativas de cada bioma |
 | | Lojinha (`#lojinha`) | Comprar e apoiar · em breve |
 | **Ao ar livre** | Quintal da Matilde (`#quintal-da-matilde`) | O jogo Banho de Mangueira |
-| | A toca da Matilde (`#toca-da-matilde`) | A coelha e seu livro secreto |
+| | Toca da Matilde (`#toca-da-matilde`) | A coelha e seu livro secreto |
 | | Biblioteca da Matilde (`#biblioteca-da-matilde`, dentro da toca) | Dez livros: o Manuscrito, a coleção e oito temas de manifestos, em páginas próprias |
 | | Rede de Descanso (`#rede-de-descanso`) | Pausa e playlists |
 | | Apiário (`#apiario`) | Abelhas nativas sem ferrão |
 | | Poleiro (`#poleiro`) | Aves de rapina de dia, corujas à noite |
-| **Cafezinho** | Café Virtual (`#cafe-virtual`) | Podcast e transcrições · em breve |
+| | Cabana Mística (`#cabana-mistica`; âncora antiga `#tenda-mistica`) | Casinha de fada com toques de cigana e de bruxa: tarô e astrologia |
+| **Cafezinho** | Café Virtual (`#cafe-virtual`) | Podcast · em breve |
 | | Cesta da Estação (`#cesta-da-estacao`) | Newsletter, uma carta por estação (nome em definição) |
 | | Varanda (`#varanda`) | Sites que recomendo |
-| | Galinheiro (`#galinheiro`) | A casa das galinhas-d'angola Capote, Guiné e Tôfraco · em breve |
+| | Galinheiro (`#galinheiro`) | A casa das galinhas-d'angola Capote, Guiné e Tôfraco |
 
 O menu lateral organiza os mesmos lugares por **categoria**: Sobre mim, Textos, Projetos meus, Recomendações, Newsletter, Explorar, Redes, Dinheiro e Bastidores.
 
