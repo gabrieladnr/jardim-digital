@@ -4,9 +4,10 @@
    Os desenhos ficam em assets/cenas/mapa.svg (grupos #detalhes-casinha,
    #detalhes-horta e os detalhes dentro da Estufa, da Lojinha e do Pomar).
    Aqui ficam três coisas:
-   1. cores do bioma: telhados, terra e folhas da Horta, folhas e frutas do Pomar;
+   1. cores do bioma: telhados, terra das fileiras da Horta, copas das árvores e frutas caídas do
+      Pomar (as fileiras e as árvores vêm de js/especies/desenho-pomar-horta.js);
    2. noite: janelas da Casinha e da Lojinha acesas e um brilho leve na Estufa;
-   3. pequenos movimentos (fumaça na chaminé e folhas da Horta balançando),
+   3. pequenos movimentos (fumaça na chaminé),
       parados quando a pessoa pede para reduzir o movimento.
    ======================================================================== */
 
@@ -18,22 +19,16 @@
 :root[data-biome='caatinga'] .map [fill='#9d684b'] {
   fill: #b07a52;
 }
-:root[data-biome='caatinga'] .map #horta-mapa [fill='#77503a'] {
+:root[data-biome='caatinga'] .fileira-terra {
   fill: #a37a4e;
 }
-:root[data-biome='caatinga'] .map #horta-ramas [fill='#4b7b42'] {
-  fill: #7f8a44;
-}
-:root[data-biome='caatinga'] .map #horta-mapa [fill='#3c7944'] {
-  fill: #7d8a46;
-}
-:root[data-biome='caatinga'] .map #pomar-mapa [fill='#416d43'] {
+:root[data-biome='caatinga'] .copa-1 {
   fill: #6d7650;
 }
-:root[data-biome='caatinga'] .map #pomar-mapa [fill='#598749'] {
+:root[data-biome='caatinga'] .copa-2 {
   fill: #879060;
 }
-:root[data-biome='caatinga'] .map #pomar-mapa [fill='#719954'] {
+:root[data-biome='caatinga'] .copa-3 {
   fill: #a3a874;
 }
 :root[data-biome='caatinga'] .map #pomar-mapa [fill='#d5774e'] {
@@ -46,22 +41,16 @@
 :root[data-biome='cerrado'] .map [fill='#a85e4d'] {
   fill: #93493a;
 }
-:root[data-biome='cerrado'] .map #horta-mapa [fill='#77503a'] {
+:root[data-biome='cerrado'] .fileira-terra {
   fill: #974229;
 }
-:root[data-biome='cerrado'] .map #horta-ramas [fill='#4b7b42'] {
-  fill: #5e7a34;
-}
-:root[data-biome='cerrado'] .map #horta-mapa [fill='#3c7944'] {
-  fill: #5c7a36;
-}
-:root[data-biome='cerrado'] .map #pomar-mapa [fill='#416d43'] {
+:root[data-biome='cerrado'] .copa-1 {
   fill: #4f6a34;
 }
-:root[data-biome='cerrado'] .map #pomar-mapa [fill='#598749'] {
+:root[data-biome='cerrado'] .copa-2 {
   fill: #6a8440;
 }
-:root[data-biome='cerrado'] .map #pomar-mapa [fill='#719954'] {
+:root[data-biome='cerrado'] .copa-3 {
   fill: #86a050;
 }
 :root[data-biome='cerrado'] .map #pomar-mapa [fill='#d5774e'] {
@@ -109,19 +98,8 @@
     transform: translateY(-10px);
   }
 }
-.map .folha-balanca {
-  transform-box: fill-box;
-  transform-origin: bottom center;
-  animation: folha-balanca 3.2s ease-in-out infinite;
-}
-@keyframes folha-balanca {
-  50% {
-    transform: rotate(6deg);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .map .fumaca,
-  .map .folha-balanca {
+  .map .fumaca {
     animation: none;
   }
   /* Sem movimento, a fumaça fica parada e um pouco transparente. */

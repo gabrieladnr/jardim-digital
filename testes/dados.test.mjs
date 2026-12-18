@@ -24,10 +24,20 @@ import {
   borboletasDaEstufa,
 } from '../js/dados/especies.js';
 import { desenhosDePlantas, desenhosDeBorboletas } from '../js/dados/plantas-pixel.js';
+import { formasDasFrutas, miniaturasDaHorta } from '../js/dados/pomar-e-horta.js';
 import { posicoesNoMapa, tiposForaDoMapa } from '../js/dados/posicoes-do-mapa.js';
 
 const BIOMAS = ['caatinga', 'cerrado', 'mata'];
-const TIPOS = ['animal', 'orquidea', 'cacto', 'florifera', 'frutifera', 'semente', 'suculenta'];
+const TIPOS = [
+  'animal',
+  'orquidea',
+  'cacto',
+  'florifera',
+  'frutifera',
+  'semente',
+  'suculenta',
+  'hortalica',
+];
 // Gênero com maiúscula e epíteto em minúsculas; aceita subespécie e hífen (ex.: Paubrasilia echinata).
 const NOME_CIENTIFICO = /^[A-Z][a-z]+ [a-z-]+( [a-z-]+)?$/;
 const COR = /^#[0-9a-f]{6}$/i;
@@ -83,9 +93,11 @@ test('cada bioma tem espécies com todos os campos', () => {
   }
 });
 
-test('nenhuma espécie aparece duas vezes no mesmo bioma', () => {
+test('nenhuma espécie aparece duas vezes no mesmo bioma com o mesmo tipo', () => {
+  // A mesma espécie pode morar em dois lugares com tipos diferentes: o baru e o jatobá
+  // são sementes no Banco de Sementes e árvores no Pomar.
   for (const bioma of BIOMAS) {
-    const nomes = speciesByBiome[bioma].map(([, , cientifico]) => cientifico);
+    const nomes = speciesByBiome[bioma].map(([tipo, , cientifico]) => `${tipo} ${cientifico}`);
     const repetidos = nomes.filter((nome, i) => nomes.indexOf(nome) !== i);
     assert.deepEqual(repetidos, [], `${bioma}: espécies repetidas`);
   }
@@ -130,14 +142,38 @@ test('nenhuma planta clicável do mapa fica em cima de outra', () => {
 });
 
 test('toda planta (do mapa e do Orquidário) tem um desenho em pixel art', () => {
+  // Frutíferas e hortaliças têm desenhos próprios (árvore do Pomar e fileira da Horta),
+  // conferidos no teste seguinte.
   const plantas = [
     ...BIOMAS.flatMap((bioma) => speciesByBiome[bioma]),
     ...especiesDoOrquidario,
-  ].filter(([tipo]) => tipo !== 'animal');
+  ].filter(([tipo]) => !['animal', 'frutifera', 'hortalica'].includes(tipo));
   const semDesenho = plantas
     .map(([, , cientifico]) => cientifico)
     .filter((nome) => !desenhosDePlantas[nome]);
   assert.deepEqual(semDesenho, [], 'plantas sem desenho em js/dados/plantas-pixel.js');
+});
+
+test('o Pomar e a Horta têm 7 frutíferas e 6 hortaliças por bioma, com desenho', () => {
+  const FORMAS = ['redonda', 'cacho', 'tronco', 'vagem', 'pendente'];
+  for (const [nome, forma] of Object.entries(formasDasFrutas))
+    assert.ok(FORMAS.includes(forma), `${nome}: forma de fruta desconhecida "${forma}"`);
+  for (const bioma of BIOMAS) {
+    const doTipo = (tipo) => speciesByBiome[bioma].filter(([t]) => t === tipo);
+    assert.equal(doTipo('frutifera').length, 7, `${bioma}: o Pomar tem 7 frutíferas`);
+    assert.equal(doTipo('hortalica').length, 6, `${bioma}: a Horta tem 6 hortaliças`);
+    for (const [, , cientifico] of doTipo('hortalica')) {
+      const mini = miniaturasDaHorta[cientifico];
+      assert.ok(mini, `${cientifico}: falta a miniatura em js/dados/pomar-e-horta.js`);
+      assert.equal(mini.linhas.length, 12, `${cientifico}: a miniatura tem 12 linhas`);
+      mini.linhas.forEach((linha, i) => {
+        assert.equal(linha.length, 8, `${cientifico}: a linha ${i + 1} deve ter 8 letras`);
+        for (const letra of linha)
+          assert.ok(letra === '.' || letra in mini.cores, `${cientifico}: "${letra}" sem cor`);
+      });
+      for (const cor of Object.values(mini.cores)) assert.match(cor, COR);
+    }
+  }
 });
 
 test('todos os desenhos de plantas e borboletas têm 16 × 16 pixels e cores válidas', () => {
