@@ -30,6 +30,7 @@
 @import url('temas/detalhes-do-mapa.css'); /* Detalhes das construções do mapa */
 @import url('lugares/agenda.css'); /* Agenda do Sítio */
 @import url('componentes/especies-e-fichas.css'); /* Espécies e fichas */
+@import url('lugares/pomar-e-horta.css'); /* Árvores do Pomar, fileiras da Horta e cartões das espécies */
 @import url('lugares/apiario.css'); /* Apiário */
 @import url('lugares/poleiro-no-mapa.css'); /* Poleiro no mapa */
 @import url('layout/cantos-trilha-menu.css'); /* Cantos, trilha e menu */

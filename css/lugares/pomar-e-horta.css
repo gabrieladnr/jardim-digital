@@ -1,0 +1,75 @@
+/* ========================================================================
+   Pomar e Horta
+   ------------------------------------------------------------------------
+   As árvores do Pomar e as fileiras da Horta no mapa (desenhadas por
+   js/especies/desenho-pomar-horta.js) e os cartões das espécies nas
+   páginas dos dois lugares (js/especies/pomar-e-horta.js).
+   ======================================================================== */
+
+/* Desenhos próprios: sem as formas de CSS das outras plantas. */
+.especie-marca:is([data-desenho='arvore'], [data-desenho='fileira']) .especie-figura {
+  background: none;
+}
+.especie-marca:is([data-desenho='arvore'], [data-desenho='fileira']) .especie-figura::before,
+.especie-marca:is([data-desenho='arvore'], [data-desenho='fileira']) .especie-figura::after {
+  content: none;
+}
+
+/* Árvore do Pomar: o desenho tem 60 × 88, e a base fica no ponto marcado no mapa.
+   5,2% da largura do mapa (nunca menos de 42px, a área mínima de toque). */
+.map .especie-marca[data-desenho='arvore'] {
+  width: max(42px, 5.2%);
+  height: auto;
+  aspect-ratio: 60 / 88;
+  padding: 0;
+  transform: translate(-50%, -85%);
+}
+/* Fileira da Horta: 22 × 80, centrada no ponto marcado. 2,44% da largura do mapa,
+   nunca menos de 24px; as fileiras ficam a 3,62% uma da outra, sem encostar. */
+.map .especie-marca[data-desenho='fileira'] {
+  width: max(24px, 2.44%);
+  height: auto;
+  aspect-ratio: 22 / 80;
+  padding: 0;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  filter: none;
+}
+.map .especie-marca:is([data-desenho='arvore'], [data-desenho='fileira']) .especie-figura,
+.map .especie-marca:is([data-desenho='arvore'], [data-desenho='fileira']) .especie-figura svg {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+/* Cartões das páginas do Pomar e da Horta: uma grade de botões com desenho e nome. */
+.fichario {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 10px;
+  margin: 8px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.cartao-especie {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding: 8px 6px 10px;
+  text-align: center;
+}
+.cartao-especie-desenho svg {
+  display: block;
+  width: auto;
+  height: 72px;
+  image-rendering: pixelated;
+}
+.cartao-especie[data-tipo='hortalica'] .cartao-especie-desenho svg {
+  height: 54px;
+}
+.cartao-especie i {
+  font-size: 0.82em;
+  font-weight: 400;
+}
