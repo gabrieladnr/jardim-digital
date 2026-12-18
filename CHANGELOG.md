@@ -5,6 +5,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 ### Mudado
+- Na versão dev, a faixa de revisão mostra o caminho da nota no cofre, com um botão para copiar, no lugar do link `obsidian://`, que não abria em todo navegador.
 - Cabeçalhos de segurança e cache conferidos no site publicado: a política de segurança (CSP) vale em todas as páginas sem bloquear nada, e os arquivos chegam comprimidos em Brotli.
 - **Pomar de Pixels** deixou de ser o portfólio e virou um fichário de árvores frutíferas de cada bioma, como o Jardim Seco (umbu, pequi, jabuticaba e outras). Ele e a **Horta de Bits** mudaram para a categoria Explorar e estão em andamento: as fichas estão sendo preparadas.
 - **Horta de Bits** agora reúne legumes, verduras e hortaliças típicos de cada bioma, nativos e tradicionais.

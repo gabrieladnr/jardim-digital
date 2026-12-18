@@ -226,7 +226,7 @@ Na versão dev (Live Server e prévias da Cloudflare), cada lugar, ficha de esp�
    ```
    python scripts/gerar_revisao.py --cofre "C:/Users/Home/Desktop/obsidian cofre" --vigiar
    ```
-2. **Abra o site no Live Server** e o Obsidian lado a lado. Clique em "abrir nota no Obsidian" na faixa.
+2. **Abra o site no Live Server** e o Obsidian lado a lado. A faixa mostra o caminho da nota no cofre, com um botão **copiar**: no Obsidian, abra a busca de arquivos (**Ctrl+O**) e cole o nome.
 3. **Na nota, mude a propriedade `revisao`** para `em revisão` ou `revisado`, e preencha `revisado_em` com a data. Ao salvar, a faixa muda sozinha no site.
 4. **Para a prévia da Cloudflare** mostrar o status novo, faça o commit do `dev/revisao.json` na branch.
 

@@ -25,12 +25,29 @@
     sans-serif;
 }
 
-.revisao-faixa a {
-  color: var(--cor-folha);
-  text-underline-offset: 0.15em;
+.revisao-caminho {
+  font:
+    400 0.8rem/1.4 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
 }
 
-.revisao-faixa a:focus-visible {
+/* Botão só da versão dev (não é um botão do site): por isso fica aqui, e não em botoes.css. */
+.revisao-copiar {
+  min-height: 24px;
+  padding: 0 8px;
+  font:
+    600 0.75rem/1 system-ui,
+    sans-serif;
+  color: var(--cor-terra-tinta);
+  background: var(--cor-papel);
+  border: 1px solid var(--cor-papel-borda);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.revisao-copiar:focus-visible {
   outline: 3px solid var(--cor-folha);
   outline-offset: 2px;
 }

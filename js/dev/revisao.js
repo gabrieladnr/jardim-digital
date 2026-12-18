@@ -22,13 +22,23 @@ function dataLegivel(iso) {
   return dia && mes ? `${dia}/${mes}/${ano}` : iso;
 }
 
-/** Link obsidian:// que abre a nota certa no cofre. */
-function linkDoObsidian(cofre, nota) {
-  return `obsidian://open?vault=${encodeURIComponent(cofre)}&file=${encodeURIComponent(nota)}`;
+/** Copia o caminho da nota; o botão diz "copiado" por um instante. */
+async function copiar(botao, texto) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    botao.textContent = 'copiado ✓';
+  } catch {
+    botao.textContent = 'selecione e copie';
+  }
+  setTimeout(() => (botao.textContent = 'copiar'), 1500);
 }
 
-/** Cria a faixa de um conteúdo: símbolo, status, nome da nota e link. */
-function faixa(item, cofre) {
+/**
+ * Cria a faixa de um conteúdo: símbolo, status, nome e o caminho da nota no cofre.
+ * O caminho aparece como texto (com botão de copiar) em vez de um link obsidian://,
+ * que nem todo navegador abre.
+ */
+function faixa(item) {
   const p = document.createElement('p');
   p.className = 'revisao-faixa';
   p.dataset.revisao = item.revisao;
@@ -48,11 +58,18 @@ function faixa(item, cofre) {
     className: 'revisao-nome',
     textContent: `· ${item.nome} ·`,
   });
-  const link = Object.assign(document.createElement('a'), {
-    href: linkDoObsidian(cofre, item.nota),
-    textContent: 'abrir nota no Obsidian ↗',
+  const caminho = Object.assign(document.createElement('code'), {
+    className: 'revisao-caminho',
+    textContent: `${item.nota}.md`,
   });
-  p.append(simbolo, forte, nome, link);
+  const botao = Object.assign(document.createElement('button'), {
+    type: 'button',
+    className: 'revisao-copiar',
+    textContent: 'copiar',
+  });
+  botao.setAttribute('aria-label', `Copiar o caminho da nota ${item.nome}`);
+  botao.addEventListener('click', () => copiar(botao, `${item.nota}.md`));
+  p.append(simbolo, forte, nome, caminho, botao);
   return p;
 }
 
@@ -72,26 +89,26 @@ function paginaAtual() {
 }
 
 /** Fichas de espécie: a mesma janela serve a todas, então a faixa muda a cada abertura. */
-function vigiarFicha(porNome, cofre) {
+function vigiarFicha(porNome) {
   const janela = document.getElementById('ficha-especie');
   if (!janela) return;
   const atualizar = () => {
     janela.querySelector('.revisao-faixa')?.remove();
     if (!janela.open) return;
     const item = porNome.get(document.getElementById('ficha-cientifico')?.textContent.trim());
-    if (item) document.getElementById('ficha-categoria')?.before(faixa(item, cofre));
+    if (item) document.getElementById('ficha-categoria')?.before(faixa(item));
   };
   new MutationObserver(atualizar).observe(janela, { attributes: true, attributeFilter: ['open'] });
 }
 
 /** Biomas: a faixa acompanha o bioma escolhido, junto da descrição do Guia. */
-function vigiarBioma(porBioma, cofre) {
+function vigiarBioma(porBioma) {
   const descricao = document.getElementById('ambiente-descricao');
   if (!descricao) return;
   const atualizar = () => {
     descricao.parentElement.querySelector('.revisao-faixa')?.remove();
     const item = porBioma.get(document.documentElement.dataset.biome || 'mata');
-    if (item) descricao.before(faixa(item, cofre));
+    if (item) descricao.before(faixa(item));
   };
   atualizar();
   new MutationObserver(atualizar).observe(document.documentElement, {
@@ -124,17 +141,17 @@ export async function iniciarRevisao() {
     else if (item.alvo.startsWith('bioma:')) biomas.set(item.alvo.slice(6), item);
     else if (item.alvo === 'main') {
       const principal = document.querySelector('main');
-      if (principal) colocar(principal, faixa(item, dados.cofre));
+      if (principal) colocar(principal, faixa(item));
     } else {
       let elemento = document.getElementById(item.alvo.slice(1));
       // Âncora antiga (um <span> vazio que só guarda o endereço): a faixa vai no lugar que a contém.
       if (elemento?.classList.contains('ancora-antiga'))
         elemento = elemento.closest('.subplace, section');
-      if (elemento) colocar(elemento, faixa(item, dados.cofre));
+      if (elemento) colocar(elemento, faixa(item));
     }
   }
-  vigiarFicha(especies, dados.cofre);
-  vigiarBioma(biomas, dados.cofre);
+  vigiarFicha(especies);
+  vigiarBioma(biomas);
 }
 
 iniciarRevisao();
