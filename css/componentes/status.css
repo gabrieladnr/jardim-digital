@@ -63,7 +63,7 @@
    O filtro #filtro-lugar-futuro, definido no próprio mapa.svg, tira boa parte
    da cor; a opacidade deixa o desenho um pouco mais leve. O chão em volta não
    muda. Por padrão o Sítio fica todo colorido: o cinza só aparece quando o
-   botão "Ver o Sítio de verdade" (página Tarefas do Sítio) põe
+   botão "Ver o Sítio de verdade" (página Sobre o Sítio) põe
    data-veu="tirado" no <html>. */
 :root[data-veu='tirado'] .map .apagado {
   filter: url(#filtro-lugar-futuro);

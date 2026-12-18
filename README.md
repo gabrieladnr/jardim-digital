@@ -62,6 +62,8 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | | Biblioteca (`#biblioteca`) | Textos longos e livros · em breve |
 | | Fale comigo (`#fale-comigo`) | Contato · em breve |
 | | Guia dos lugares (`#guia`) | Lista de todos os lugares, legenda do mapa e espécies |
+| | Sobre o Sítio (`#sobre-o-sitio`) | O que é o projeto, como passear e os direitos autorais (©, até a licença da #171) |
+| | Termos de uso (`#termos`) e Política de privacidade (`#privacidade`) | Combinados do site e o que ele guarda (só preferências no navegador); ligados pelo rodapé |
 | **Canteiros** | Horta de Bits (`#horta-de-bits`) | Notas em crescimento, com o Canteiro de Cultura Pop e o Canteiro Delas |
 | | Estufa de Protótipos (`#estufa`) | Projetos em andamento, com O Precioso Orquidário (imagens) e o Banco de Sementes (referências) |
 | | Oficina (`#oficina`; âncora antiga `#atelie`) | Ferramentas gratuitas |
@@ -108,7 +110,7 @@ flowchart LR
 **Como a página carrega:**
 
 1. Um script pequeno no `<head>` aplica o bioma e o modo salvos antes de a página aparecer, para as cores não piscarem.
-2. O `css/main.css` importa 33 arquivos de estilo, na ordem da cascata.
+2. O `css/main.css` importa 34 arquivos de estilo, na ordem da cascata.
 3. O `js/main.js` busca os desenhos grandes em `assets/cenas/` e os coloca na página.
 4. Em seguida, ele inicia cada parte do site em ordem: navegação, jogo, busca, Poleiro, tema, espécies, e assim por diante. Se uma parte falhar, as outras continuam.
 

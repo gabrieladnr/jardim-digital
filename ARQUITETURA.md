@@ -94,6 +94,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/componentes/mapa-moldura.css` | Borda, sombra e legibilidade das placas sobre o desenho. |
 | `css/componentes/placas-discretas.css` | Plaquinhas de madeira, menores e integradas ao desenho. |
 | `css/componentes/placas.css` | As placas clicáveis usam a cor do canto. |
+| `css/componentes/rodape.css` | Rodapé do site: nome com o © e os links Sobre, Termos de uso, Privacidade e Contato. Aparece também na tela do mapa. |
 | `css/componentes/status.css` | Status dos lugares: selos "em breve" e "em andamento", placas tracejadas e desenhos apagados no mapa. |
 | `css/componentes/pontos-clicaveis.css` | Padrão único dos pontos clicáveis do mapa: brilho ao passar o mouse, contorno no foco e área de toque. |
 
@@ -502,7 +503,7 @@ Cada lugar e projeto do Sítio está numa de três situações:
 
 O atributo `data-status` vai no lugar (`<section>`, sublugar ou cartão), na placa do mapa (`.pin`) e no link do menu. O visual fica no `css/componentes/status.css`.
 
-**Desenho com menos cor.** No `assets/cenas/mapa.svg`, cada parte do desenho de um lugar (a construção, as árvores do Pomar, a caixa de correio) tem o atributo `data-lugar` com o id dele. O `js/mapa/lugares-futuros.js` procura as placas com `data-status="futuro"` e põe a classe `apagado` nas partes do desenho daquele lugar. O CSS aplica um filtro SVG (`feColorMatrix`, que mexe na saturação das cores), definido no próprio mapa, e um pouco de transparência, mas só quando o `<html>` tem `data-veu="tirado"`. Por padrão o Sítio aparece todo colorido. O botão "Ver o Sítio de verdade", na página Tarefas do Sítio, liga e desliga esse atributo e guarda a escolha no navegador (`localStorage`, chave `sitio-veu`). Só o desenho do lugar muda; o chão em volta continua igual. Desenho novo de um lugar ganha `data-lugar` também.
+**Desenho com menos cor.** No `assets/cenas/mapa.svg`, cada parte do desenho de um lugar (a construção, as árvores do Pomar, a caixa de correio) tem o atributo `data-lugar` com o id dele. O `js/mapa/lugares-futuros.js` procura as placas com `data-status="futuro"` e põe a classe `apagado` nas partes do desenho daquele lugar. O CSS aplica um filtro SVG (`feColorMatrix`, que mexe na saturação das cores), definido no próprio mapa, e um pouco de transparência, mas só quando o `<html>` tem `data-veu="tirado"`. Por padrão o Sítio aparece todo colorido. O botão "Ver o Sítio de verdade", na página Sobre o Sítio, liga e desliga esse atributo e guarda a escolha no navegador (`localStorage`, chave `sitio-veu`). Só o desenho do lugar muda; o chão em volta continua igual. Desenho novo de um lugar ganha `data-lugar` também.
 
 **Rascunho no repositório, resumo na web.** O texto de dentro de um lugar futuro é rascunho: ajuda a planejar, mas não vai ao ar. O `scripts/limpar_futuros.py`, chamado pelo `montar_publicacao.py`, mantém só a trilha, as âncoras antigas, o título com o selo, o que tem `data-resumo` e os sublugares futuros (limpos do mesmo jeito). Cada id que estava no texto retirado vira uma âncora vazia, para nenhum link quebrar. Todo lugar futuro precisa de um título com selo e de uma linha com `data-resumo`; a montagem falha se faltar.
 
