@@ -21,9 +21,12 @@ A planilha "Backlog do Jardim" foi a origem dos itens. O [inventário](backlog/I
 | Rótulo | Uso |
 |---|---|
 | `P0` a `P4` | Prioridade: P0 segurança e privacidade · P1 operação · P2 estrutura · P3 conteúdo e melhorias · P4 ideias futuras |
-| `tema: …` | Os mesmos temas (grupos) das notas do Obsidian: mapa, conteúdo, tecnologia, manutenção do site… |
+| `área: …` | A área da [avaliação de maturidade](MATURIDADE.md) (acessibilidade, código, desempenho, design, infra, navegação, segurança, testes) ou `área: conteúdo`. Cada issue tem uma só, igual ao prefixo do título (`[Design] …` ↔ `área: design`). Vem da propriedade `area_maturidade` da nota. |
+| `tema: …` | Os mesmos temas (grupos) da nota no Obsidian, um rótulo por grupo: bastidores, comunidades, conteúdo, divulgação e dinheiro, estética e bem-estar, manutenção do site, mapa, newsletter, organização do site, projetos dos outros, projetos meus, redes, tecnologia, visão. Numa entrega, entram os temas de todas as notas dela. |
 | `fazendo` | Em andamento agora (status "Fazendo" no Obsidian) |
 | `engavetado` | Pausado por decisão. A issue fica fechada como "não planejada" |
+
+Toda issue tem exatamente um `P`, uma `área` e pelo menos um `tema`. Os rótulos padrão do GitHub (`bug`, `enhancement` etc.) saíram em 18/12/2026, porque não eram usados. A única issue aberta por automação, `[Navegação] Links externos quebrados` (de `.github/workflows/links.yml`), não tem nota no Obsidian: o corpo dela é reescrito a cada conferência semanal.
 
 | Marco | Data | O que significa |
 |---|---|---|

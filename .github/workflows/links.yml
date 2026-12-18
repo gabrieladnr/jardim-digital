@@ -47,12 +47,13 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const titulo = 'Links externos quebrados';
+            // O título segue a regra das issues: área entre colchetes. O título antigo também vale, para achar a issue já aberta.
+            const titulo = '[Navegação] Links externos quebrados';
             const corpo = 'A conferência semanal achou links externos que não abrem. ' +
               'Troque cada um pelo endereço novo, ou por uma cópia no Internet Archive (web.archive.org).\n\n' +
               fs.readFileSync('./links-quebrados.md', 'utf8');
             const { owner, repo } = context.repo;
             const abertas = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open' });
-            const existente = abertas.find((i) => i.title === titulo && !i.pull_request);
-            if (existente) await github.rest.issues.update({ owner, repo, issue_number: existente.number, body: corpo });
-            else await github.rest.issues.create({ owner, repo, title: titulo, body: corpo, labels: ['P2', 'tema: manutenção do site'] });
+            const existente = abertas.find((i) => [titulo, 'Links externos quebrados'].includes(i.title) && !i.pull_request);
+            if (existente) await github.rest.issues.update({ owner, repo, issue_number: existente.number, title: titulo, body: corpo });
+            else await github.rest.issues.create({ owner, repo, title: titulo, body: corpo, labels: ['P2', 'tema: manutenção do site', 'área: navegação'] });
