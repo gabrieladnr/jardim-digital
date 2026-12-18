@@ -75,7 +75,7 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | | Biblioteca da Matilde (`#biblioteca-da-matilde`, dentro da toca) | Dez livros: o Manuscrito, a coleção e oito temas de manifestos, em páginas próprias |
 | | Rede de Descanso (`#rede-de-descanso`) | Pausa e playlists |
 | | Apiário (`#apiario`) | Abelhas nativas sem ferrão |
-| | Poleiro (`#poleiro`) | Aves de rapina de dia, corujas à noite |
+| | Poleiro (`#poleiro`) | Aves de rapina de dia, corujas à noite; as seis aves listadas e, na base, a carta que leva ao Carta Animada |
 | | Cabana Mística (`#cabana-mistica`; âncora antiga `#tenda-mistica`) | Casinha de fada com toques de cigana e de bruxa: tarô e astrologia |
 | | Canteiro de Ervas (`#canteiro-de-ervas`) | Plantas medicinais: fichas, receitas de chás e links (em andamento) |
 | **Cafezinho** | Café Virtual (`#cafe-virtual`) | Podcast · em breve |

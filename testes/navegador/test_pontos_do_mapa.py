@@ -1,6 +1,6 @@
 """Testes dos pontos clicáveis do mapa: tamanho, teclado e toque.
 
-Cada ponto do mapa (placas, plantas e bichos, a pena do Poleiro, a toca, a
+Cada ponto do mapa (placas, plantas e bichos, a ave, a pena e a carta do Poleiro, a toca, a
 mangueira e as galinhas) precisa:
 - ter pelo menos 24 x 24 px de área de clique (WCAG 2.2, critério 2.5.8),
   contando a área invisível das placas;
@@ -16,7 +16,7 @@ import unittest
 from test_comportamento import SiteNoNavegador
 
 PONTOS = (
-    '.map .pin, .map .especie-marca, #poleiro-mapa, .map svg a.mangueira-link, '
+    '.map .pin, .map .especie-marca, #poleiro-mapa, #poleiro-ave-mapa, #poleiro-carta, .map svg a.mangueira-link, '
     '.map svg a.galinha-link, #matilde-burrow'
 )
 # Placas: a área de toque invisível (::after em pontos-clicaveis.css) passa 2 px de cada lado e 4 px em cima e embaixo.
@@ -63,7 +63,9 @@ class TestesDosPontosDoMapa(SiteNoNavegador):
 
     def test_foco_pelo_teclado_mostra_contorno(self):
         self.abrir()
-        for seletor in ('.map .pin', '.map .especie-marca', '#poleiro-mapa', '.map svg a.galinha-link'):
+        for seletor in (
+            '.map .pin', '.map .especie-marca', '#poleiro-mapa', '#poleiro-ave-mapa', '#poleiro-carta', '.map svg a.galinha-link'
+        ):
             with self.subTest(ponto=seletor):
                 self.pagina.locator(seletor).first.focus()
                 self.pagina.keyboard.press('Shift')  # o navegador passa a tratar o foco como vindo do teclado

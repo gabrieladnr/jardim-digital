@@ -1,15 +1,20 @@
 /**
  * Poleiro
  * -------
- * A pena no mapa leva às aves do bioma; à noite aparecem as corujas.
+ * No mapa, a ave do bioma fica sempre pousada no galho de cima (à noite, a coruja)
+ * e abre a mesma ficha das plantas. A pena, no galho de baixo, leva à página do
+ * Poleiro, que lista as seis aves; a carta, na base, leva ao Carta Animada.
+ *
+ * As fichas das aves são lidas dos cartões do próprio HTML (#poleiro), para o
+ * texto ficar num lugar só.
  */
 
 import { apelidos } from '../dados/especies.js';
+import { abrirFicha } from '../especies/ficha.js';
 
 export function iniciarPoleiro() {
-  const marker = document.getElementById('poleiro-mapa');
+  const ave = document.getElementById('poleiro-ave-mapa');
   const cards = [...document.querySelectorAll('[data-ave-bioma]')];
-  const discovered = new Set();
   const audio = document.getElementById('harpia-audio');
   const recording = document.getElementById('poleiro-gravacao-extra');
   const feedback = document.getElementById('harpia-status');
@@ -26,33 +31,45 @@ export function iniciarPoleiro() {
     );
     card.querySelector('h3 + p').after(linha);
   }
-  const isPoleiro = () => ['#poleiro', '#harpia'].includes(location.hash);
 
-  function updatePerch() {
+  /** O cartão da ave que está pousada agora: a do bioma e do turno (dia ou noite) da tela. */
+  function cartaoDaVez() {
     const biome = document.documentElement.dataset.biome || 'mata';
     const turno = document.documentElement.dataset.mode === 'night' ? 'noite' : 'dia';
-    const card = cards.find(
-      (item) => item.dataset.aveBioma === biome && item.dataset.aveTurno === turno
+    return cards.find((item) => item.dataset.aveBioma === biome && item.dataset.aveTurno === turno);
+  }
+
+  /** Lê do cartão o que a ficha mostra: nome, nome científico, curiosidade e links. */
+  function fichaDoCartao(card) {
+    const links = [...card.querySelectorAll(':scope > p a')];
+    const [ouvir, fonte = ouvir] = links;
+    const curiosidade = [...card.querySelectorAll('p')].find((p) =>
+      p.textContent.startsWith('Curiosidade:')
     );
-    if (isPoleiro()) discovered.add(biome + turno);
-    for (const item of cards) item.hidden = item !== card;
-    document.getElementById('poleiro-turno').textContent =
-      turno === 'noite'
-        ? 'À noite, quem pousa no Poleiro é uma coruja do bioma. Troque para o modo Diurno para ver a ave de rapina do dia.'
-        : 'De dia, o Poleiro recebe uma ave de rapina do bioma. No modo Noturno, ela dá lugar a uma coruja.';
-    const revealed = discovered.has(biome + turno);
-    const label = revealed
-      ? card.querySelector('h3').textContent + ' · abrir a ficha'
-      : 'Investigar a pena no poleiro';
-    marker.classList.toggle('encontrada', revealed);
-    marker.setAttribute('aria-label', label);
-    marker.title = label;
-    if (biome !== 'mata' || turno === 'noite' || !isPoleiro()) {
+    return {
+      name: card.querySelector('h3').textContent,
+      scientific: card.querySelector('i').textContent,
+      fact: curiosidade ? curiosidade.textContent.replace('Curiosidade:', '').trim() : '',
+      source: fonte.textContent,
+      url: fonte.href,
+      extra: fonte === ouvir ? undefined : [ouvir.textContent, ouvir.href],
+      category:
+        card.dataset.aveTurno === 'noite' ? 'Coruja do Poleiro' : 'Ave de rapina do Poleiro',
+    };
+  }
+
+  /** Atualiza o nome da ave pousada (para leitores de tela) e pausa o áudio fora do Poleiro. */
+  function updatePerch() {
+    const label = cartaoDaVez().querySelector('h3').textContent + ' · abrir a ficha';
+    ave.setAttribute('aria-label', label);
+    ave.title = label;
+    if (!['#poleiro', '#harpia'].includes(location.hash)) {
       audio.pause();
       recording.open = false;
     }
   }
 
+  ave.addEventListener('click', () => abrirFicha({ ...fichaDoCartao(cartaoDaVez()), button: ave }));
   audio.addEventListener('playing', () => {
     feedback.textContent = '';
   });

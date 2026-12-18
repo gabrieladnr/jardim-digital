@@ -32,7 +32,11 @@
   --botao-foco: #f5d46a;
 }
 
-:is(button, .btn, .back-link, select):not(.especie-marca, .cogumelos-da-toca button) {
+:is(button, .btn, .back-link, select):not(
+  .especie-marca,
+  .cogumelos-da-toca button,
+  #poleiro-ave-mapa
+) {
   min-height: 34px;
   padding: 3px 11px;
   background: var(--botao-madeira);
@@ -51,42 +55,58 @@
     box-shadow 0.1s;
 }
 /* O espaço da sombra fica reservado embaixo, para o botão não encostar no que vem depois. */
-:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button) {
+:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button, #poleiro-ave-mapa) {
   margin-bottom: 2px;
 }
-:is(button, .btn, .back-link, select):not(.especie-marca, .cogumelos-da-toca button):hover {
+:is(button, .btn, .back-link, select):not(
+    .especie-marca,
+    .cogumelos-da-toca button,
+    #poleiro-ave-mapa
+  ):hover {
   background: var(--botao-madeira-hover);
   color: var(--botao-tinta);
   transform: none;
 }
-:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button):active,
-:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button):is(
+:is(button, .btn, .back-link):not(
+    .especie-marca,
+    .cogumelos-da-toca button,
+    #poleiro-ave-mapa
+  ):active,
+:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button, #poleiro-ave-mapa):is(
     [aria-pressed='true'],
     [aria-expanded='true']
   ) {
   transform: translateY(2px);
   box-shadow: 0 0 0 var(--botao-sombra);
 }
-:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button):is(
+:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button, #poleiro-ave-mapa):is(
     [aria-pressed='true'],
     [aria-expanded='true']
   ) {
   background: var(--botao-madeira-ligado);
 }
-:is(button, .btn, .back-link, select):not(.especie-marca, .cogumelos-da-toca button):focus-visible {
+:is(button, .btn, .back-link, select):not(
+    .especie-marca,
+    .cogumelos-da-toca button,
+    #poleiro-ave-mapa
+  ):focus-visible {
   outline: 3px solid var(--botao-foco);
   outline-offset: 3px;
 }
 /* Sem animação para quem pede menos movimento: o botão só muda de cor. */
 @media (prefers-reduced-motion: reduce) {
-  :is(button, .btn, .back-link, select):not(.especie-marca, .cogumelos-da-toca button) {
+  :is(button, .btn, .back-link, select):not(
+    .especie-marca,
+    .cogumelos-da-toca button,
+    #poleiro-ave-mapa
+  ) {
     transition: background 0.15s;
   }
-  :is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button):is(
-      :active,
-      [aria-pressed='true'],
-      [aria-expanded='true']
-    ) {
+  :is(button, .btn, .back-link):not(
+      .especie-marca,
+      .cogumelos-da-toca button,
+      #poleiro-ave-mapa
+    ):is(:active, [aria-pressed='true'], [aria-expanded='true']) {
     transform: none;
   }
 }

@@ -3,7 +3,9 @@
    ------------------------------------------------------------------------
    Pena que leva ao Poleiro e cartões das aves.
    ======================================================================== */
-#poleiro-mapa {
+/* A ave pousada no galho de cima: um botão que abre a ficha.
+   O desenho é o mesmo nos três biomas; só as cores mudam (variáveis abaixo). */
+#poleiro-ave-mapa {
   position: absolute;
   z-index: 3;
   left: 84%;
@@ -12,22 +14,26 @@
   height: 46px;
   display: grid;
   place-items: center;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+/* A pena, no galho de baixo à direita: leva à lista de todas as aves. */
+#poleiro-mapa {
+  position: absolute;
+  z-index: 3;
+  left: 88.4%;
+  top: 36.9%;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
   transform: translate(-50%, -50%);
   border-radius: 8px;
   text-decoration: none;
-}
-:root[data-biome='cerrado'] #poleiro-mapa {
-  left: 84%;
-  top: 33%;
-}
-:root[data-biome='mata'] #poleiro-mapa {
-  left: 84%;
-  top: 33%;
-}
-#poleiro-mapa:is(:hover, :focus-visible) {
-  outline: 2px solid #ffe5a3;
-  outline-offset: 2px;
-  background: #1f332955;
 }
 .poleiro-pena {
   position: relative;
@@ -47,10 +53,6 @@
   bottom: -5px;
   border-left: 1.5px solid #806342;
   transform: rotate(6deg);
-}
-#poleiro-mapa.encontrada .poleiro-pena,
-#poleiro-mapa:not(.encontrada) .poleiro-ave {
-  display: none;
 }
 .poleiro-ave {
   position: relative;
@@ -140,15 +142,65 @@
   background: var(--ave-cera);
   box-shadow: 8px 0 var(--ave-cera);
 }
-:root[data-biome='mata'] #poleiro-mapa.encontrada .poleiro-ave {
+/* Na Mata Atlântica, de dia, quem pousa é a harpia desenhada no próprio mapa
+   (#harpia-mapa, em assets/cenas/mapa.svg); o botão fica transparente por cima dela. */
+:root[data-biome='mata'] .poleiro-ave {
   display: none;
 }
-:root[data-biome='mata'] .map:has(#poleiro-mapa.encontrada) #harpia-mapa {
-  visibility: visible;
-}
 #harpia-mapa {
-  visibility: hidden;
   pointer-events: none;
+}
+
+/* A carta na base do Poleiro: um envelope em pixel art com a legenda embaixo.
+   Leva ao Carta Animada, que abre em outra aba. */
+#poleiro-carta {
+  position: absolute;
+  z-index: 3;
+  left: 87.4%;
+  top: 46.2%;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 3px 2px 0;
+  transform: translate(-50%, -50%);
+  border-radius: 6px;
+  color: var(--cor-terra);
+  text-decoration: none;
+}
+.carta-envelope {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 12px;
+  background: #fbf3dd;
+  box-shadow:
+    0 0 0 1px #6b4c36,
+    1px 2px 0 1px #2a1a0a40;
+}
+/* A aba do envelope: dois triângulos que se encontram no meio. */
+.carta-envelope::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 4px;
+  background:
+    linear-gradient(to bottom right, transparent 49%, #d9c79e 50%) left / 50% 100% no-repeat,
+    linear-gradient(to bottom left, transparent 49%, #d9c79e 50%) right / 50% 100% no-repeat;
+  transform: scaleY(-1);
+}
+.carta-legenda {
+  padding: 0 4px;
+  background: #fffaecc7;
+  border-radius: 3px;
+  font-size: clamp(8px, 0.72vw, 11px);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+:root[data-mode='night'] .carta-legenda {
+  background: #1e2a24c7;
+  color: #f4ead2;
 }
 #poleiro .poleiro-audio {
   margin: 12px 0 16px;
