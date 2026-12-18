@@ -84,9 +84,19 @@ button:active {
   gap: 12px;
 }
 .site-header > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 1.15rem;
   color: var(--cor-terra-tinta);
   white-space: nowrap;
+}
+/* A Matilde pequena (o mesmo desenho do ícone da aba) no lugar da folha. É decorativa:
+   o nome "Sítio Tapiti" vem logo depois, por isso alt="". */
+.marca-matilde {
+  width: 1.5em;
+  height: 1.5em;
+  image-rendering: pixelated;
 }
 .site-search input {
   min-height: 42px;
