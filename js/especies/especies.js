@@ -9,7 +9,9 @@
  * - desenho-pixel.js: o desenho das plantas em pixel art;
  * - estufa-especies.js: Orquidário, borboletas e Banco de Sementes;
  * - apiario.js: as abelhas do Apiário;
- * - outras-fichas.js: fichas do Obsidian (gato, cogumelos) e as galinhas.
+ * - outras-fichas.js: fichas do Obsidian (gato, cogumelos) e as galinhas;
+ * - desenho-pomar-horta.js: as árvores do Pomar e as fileiras da Horta;
+ * - pomar-e-horta.js: os cartões das frutíferas e das hortaliças nas páginas do Pomar e da Horta.
  *
  * Avisos que este módulo escuta: "sitio-ambiente" (troca de bioma) e
  * "sitio-ficha" (o jogo pede para abrir uma ficha).
@@ -23,6 +25,9 @@ import {
   galinhasDoGalinheiro,
 } from '../dados/especies.js';
 import { desenhosDePlantas } from '../dados/plantas-pixel.js';
+import { formasDasFrutas, miniaturasDaHorta } from '../dados/pomar-e-horta.js';
+import { desenharArvore, desenharFileira } from './desenho-pomar-horta.js';
+import { iniciarPomarEHorta } from './pomar-e-horta.js';
 import { posicoesNoMapa, tiposForaDoMapa } from '../dados/posicoes-do-mapa.js';
 import { abrirFicha, biomaAtual, nomesDosBiomas, iniciarFicha } from './ficha.js';
 import { desenharPlanta } from './desenho-pixel.js';
@@ -39,6 +44,7 @@ export function iniciarEspecies() {
     frutifera: 'Árvores frutíferas',
     semente: 'Sementes',
     suculenta: 'Floríferas e suculentas',
+    hortalica: 'Legumes, verduras e hortaliças',
   };
   const map = document.querySelector('.map');
   const layer = document.createElement('div');
@@ -136,7 +142,15 @@ export function iniciarEspecies() {
       art.setAttribute('aria-hidden', 'true');
       // Plantas com desenho próprio em pixel art; as outras (e as pegadas) seguem com o CSS.
       const desenho = kind !== 'animal' && desenhosDePlantas[scientific];
-      if (desenho) {
+      if (kind === 'frutifera') {
+        // Pomar: todas as árvores têm o mesmo desenho; mudam a cor e a forma da fruta.
+        marker.dataset.desenho = 'arvore';
+        art.append(desenharArvore(detail, formasDasFrutas[scientific]));
+      } else if (kind === 'hortalica') {
+        // Horta: cada hortaliça é uma fileira do canteiro, com quatro miniaturas.
+        marker.dataset.desenho = 'fileira';
+        art.append(desenharFileira(miniaturasDaHorta[scientific], detail));
+      } else if (desenho) {
         marker.dataset.desenho = 'pixel';
         art.append(desenharPlanta(desenho));
       }
@@ -246,6 +260,7 @@ export function iniciarEspecies() {
   iniciarApiario();
   iniciarOutrasFichas();
   iniciarEstufaEspecies();
+  iniciarPomarEHorta();
   document.addEventListener('sitio-ambiente', showSpecies);
   showSpecies();
 }

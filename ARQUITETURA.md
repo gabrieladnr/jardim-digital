@@ -107,6 +107,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/lugares/banho-de-mangueira.css` | Painel do jogo, descobertas e avisos. |
 | `css/lugares/casinha-e-mural.css` | Cena interna da Casinha, com o mural da parede (post-its e folha de calendário), e os blocos das páginas Tarefas e Calendário do Sítio. |
 | `css/lugares/estufa.css` | Cena da Estufa e as portas para o Orquidário e o Banco de Sementes. |
+| `css/lugares/pomar-e-horta.css` | Árvores do Pomar e fileiras da Horta no mapa, e os cartões das espécies nas páginas dos dois lugares. |
 | `css/lugares/poleiro-corujas.css` | À noite, a coruja do bioma aparece no tronco do Poleiro. |
 | `css/lugares/poleiro-no-mapa.css` | A ave pousada, a pena que leva ao Poleiro e a carta do Carta Animada no mapa. |
 | `css/lugares/quintal.css` | Botão que começa o jogo e destaque da mangueira no mapa. |
@@ -173,6 +174,8 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/especies/especies.js` | Põe no mapa as plantas e os bichos do bioma escolhido, monta a lista de moradores do Guia e conta as pistas. Inicia os módulos vizinhos abaixo. |
 | `js/especies/ficha.js` | A janela da ficha (`abrirFicha()`), usada por todas as partes que mostram espécies. |
 | `js/especies/desenho-pixel.js` | Funções de desenho em pixel art (`desenharPlanta()`, `botaoSvg()`). Só funções auxiliares, sem `iniciar…()`. |
+| `js/especies/desenho-pomar-horta.js` | Desenha em SVG a árvore do Pomar (`desenharArvore()`) e a fileira da Horta (`desenharFileira()`). Só funções auxiliares, sem `iniciar…()`. |
+| `js/especies/pomar-e-horta.js` | Cartões das frutíferas e das hortaliças do bioma nas páginas do Pomar e da Horta. |
 | `js/especies/estufa-especies.js` | Orquidário, borboletas e Banco de Sementes dentro da cena da Estufa. |
 | `js/especies/apiario.js` | As abelhas nativas do Apiário e os botões de bioma de lá. |
 | `js/especies/outras-fichas.js` | Fichas do Obsidian (gato da Casinha, cogumelos) e das galinhas do Galinheiro. |
@@ -185,6 +188,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/dados/notas.js` | Fichas de espécies vindas do Obsidian. Arquivo gerado por `scripts/obsidian_para_site.py`. |
 | `js/dados/leitura-da-matilde.js` | Quanto a Matilde já leu de cada livro da biblioteca. Arquivo gerado por `scripts/gerar_biblioteca.py`. |
 | `js/dados/plantas-pixel.js` | Desenhos de 16 × 16 pixels das plantas e das borboletas. |
+| `js/dados/pomar-e-horta.js` | Formas das frutas do Pomar e miniaturas de 8 × 12 pixels das hortaliças. |
 | `js/dados/posicoes-do-mapa.js` | Posição de cada espécie no mapa e os tipos que não aparecem nele. |
 
 ### `js/lugares/`
@@ -423,6 +427,14 @@ npx prettier --write "js/**/*.js" "css/**/*.css"
 Cada planta clicável do mapa tem um desenho de 16 × 16 pixels em `js/dados/plantas-pixel.js`, guardado como texto. Cada desenho tem 16 linhas de 16 letras. Cada letra é uma cor (definida em `cores`), e o ponto é transparente. O `js/especies/especies.js` transforma cada sequência de letras iguais numa linha em um retângulo (`<rect>`) de um SVG. Assim, um desenho inteiro cabe em poucas linhas e pode ser corrigido trocando letras, sem programa de desenho. Os retângulos ficam dentro de um `<g>`, porque o CSS do mapa pinta o primeiro `<rect>` solto de cada SVG com a cor do chão. No modo Noturno, os botões do site ganham fundo escuro. Os marcadores do mapa são uma exceção: ficam sem fundo, e o desenho escurece um pouco, como o resto do mapa.
 
 O Orquidário usa os mesmos desenhos. Em `js/dados/especies.js`, a lista `orquidario` diz qual orquídea fica em cada vaso. As orquídeas extras do Orquidário ficam em `especiesDoOrquidario`. As orquídeas e as sementes de `speciesByBiome` não aparecem no mapa principal (só no Orquidário, no Banco de Sementes, no jogo e na lista do Guia); as posições delas continuam guardadas em `posicoesComuns`. A função `montarOrquidario()` (em `js/especies/especies.js`) desenha cada uma num `<g role="button">` dentro da cena da Estufa, fora do link da prateleira, para não ficar um botão dentro de um link. O canteiro do Jardim Seco (antigo Ateliê) não tem desenho fixo de cactos: os quatro cactos de cada bioma são marcadores de espécie, como as outras plantas do mapa, posicionados dentro do canteiro.
+
+## Pomar e Horta: um desenho para muitas espécies
+
+O Pomar de Pixels e a Horta de Bits não guardam um desenho para cada espécie. As frutíferas (tipo `frutifera`) e as hortaliças (tipo `hortalica`) ficam em `speciesByBiome`, com as outras plantas, e o desenho sai de um molde:
+- **Árvore do Pomar:** `desenharArvore(cor, forma)`, em `js/especies/desenho-pomar-horta.js`, refaz em pequeno as árvores antigas do Pomar (chão, tronco, copa em três verdes). Muda só a fruta: a cor vem do último campo da ficha, e a forma (`redonda`, `cacho`, `tronco`, `vagem` ou `pendente`) vem de `formasDasFrutas`, em `js/dados/pomar-e-horta.js`. Assim, as palmeiras ganham cachos e a jabuticaba dá fruta no tronco.
+- **Fileira da Horta:** `desenharFileira(miniatura, cor)` desenha a plaquinha, a terra e quatro cópias da miniatura de 8 × 12 pixels da hortaliça (`miniaturasDaHorta`, no mesmo formato de letras dos desenhos de 16 × 16).
+
+As folhas da copa e a terra das fileiras têm classes (`copa-1`, `copa-2`, `copa-3`, `fileira-terra`), e o `css/temas/detalhes-do-mapa.css` troca as cores delas conforme o bioma. Nas páginas dos dois lugares, `js/especies/pomar-e-horta.js` monta um cartão para cada espécie do bioma, com o mesmo desenho, e o cartão abre a mesma ficha do mapa.
 
 ## Paisagem por bioma
 

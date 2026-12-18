@@ -1,0 +1,179 @@
+/**
+ * Desenhos do Pomar e da Horta
+ * ----------------------------
+ * Funções auxiliares que desenham, em SVG, a árvore do Pomar e a fileira da Horta.
+ * São usadas pelos marcadores do mapa (js/especies/especies.js) e pelos cartões das
+ * páginas do Pomar e da Horta (js/especies/pomar-e-horta.js).
+ *
+ * - A árvore é o mesmo desenho das árvores antigas do Pomar, para todas as frutíferas:
+ *   muda a cor da fruta (o último campo da ficha) e, em algumas espécies, a forma
+ *   (`formasDasFrutas`, em js/dados/pomar-e-horta.js).
+ * - A fileira é um canteiro de terra com uma plaquinha e quatro miniaturas da hortaliça
+ *   (`miniaturasDaHorta`, no mesmo arquivo de dados).
+ * As folhas e a terra têm classes (copa-1, copa-2, copa-3, fileira-terra) para o CSS
+ * trocar as cores conforme o bioma (css/temas/detalhes-do-mapa.css).
+ * Este arquivo só exporta funções: não tem `iniciar…()`, porque não age sozinho na página.
+ */
+
+const SVG = 'http://www.w3.org/2000/svg';
+
+/** Cria um elemento SVG com os atributos dados. */
+function elemento(nome, atributos) {
+  const el = document.createElementNS(SVG, nome);
+  for (const [chave, valor] of Object.entries(atributos)) el.setAttribute(chave, valor);
+  return el;
+}
+
+/** Um <svg> vazio, decorativo e com pixels nítidos, com um <g> para os desenhos dentro. */
+function svgVazio(largura, altura) {
+  const svg = elemento('svg', {
+    viewBox: `0 0 ${largura} ${altura}`,
+    'shape-rendering': 'crispEdges',
+    'aria-hidden': 'true',
+    focusable: 'false',
+  });
+  // Os blocos ficam dentro de um <g>: o CSS do mapa pinta o primeiro <rect> solto de cada SVG com a cor do chão.
+  const grupo = elemento('g', {});
+  svg.append(grupo);
+  return [svg, grupo];
+}
+
+/** Mistura a cor com branco, para o brilho da fruta. `quanto` vai de 0 a 1. */
+function clarear(cor, quanto = 0.45) {
+  const n = parseInt(cor.slice(1), 16);
+  const canal = (deslocamento) => {
+    const valor = (n >> deslocamento) & 255;
+    return Math.round(valor + (255 - valor) * quanto);
+  };
+  return `rgb(${canal(16)} ${canal(8)} ${canal(0)})`;
+}
+
+/** Retângulo de um pixel ou mais: atalho para os desenhos abaixo. */
+const bloco = (x, y, width, height, fill, classe) =>
+  elemento('rect', { x, y, width, height, fill, ...(classe ? { class: classe } : {}) });
+
+/** As frutas de cada forma, em cima da copa (ou do tronco, na jabuticaba). */
+function frutas(forma, cor) {
+  const brilho = clarear(cor);
+  const cabinho = '#5a5030';
+  if (forma === 'cacho') {
+    // Palmeiras: dois cachos de frutinhas pendurados debaixo da copa.
+    return [
+      [11, 38],
+      [35, 36],
+    ].flatMap(([x, y]) => [
+      bloco(x + 4, y - 4, 2, 4, cabinho),
+      ...[0, 4, 8].flatMap((dx) => [0, 4, 8].map((dy) => bloco(x + dx, y + dy, 3, 3, cor))),
+      bloco(x + 1, y + 1, 1, 1, brilho),
+    ]);
+  }
+  if (forma === 'tronco') {
+    // Jabuticaba: as frutas nascem grudadas no tronco e nos galhos grossos.
+    return [
+      [21, 50],
+      [29, 55],
+      [22, 61],
+      [30, 66],
+      [23, 72],
+      [14, 42],
+      [38, 40],
+    ].flatMap(([x, y]) => [bloco(x, y, 5, 5, cor), bloco(x + 1, y + 1, 2, 2, brilho)]);
+  }
+  if (forma === 'vagem') {
+    // Jatobá: vagens compridas e duras penduradas na copa.
+    return [
+      [11, 36],
+      [36, 33],
+      [47, 42],
+    ].flatMap(([x, y]) => [
+      bloco(x + 2, y - 3, 2, 3, cabinho),
+      bloco(x, y, 6, 13, cor),
+      bloco(x + 1, y + 1, 2, 10, brilho),
+    ]);
+  }
+  if (forma === 'pendente') {
+    // Caju: o pseudofruto carnudo com a castanha pendurada embaixo.
+    return [
+      [10, 31],
+      [37, 27],
+      [46, 43],
+    ].flatMap(([x, y]) => [
+      bloco(x + 3, y - 3, 2, 3, cabinho),
+      bloco(x, y, 8, 9, cor),
+      bloco(x + 1, y + 1, 3, 3, brilho),
+      bloco(x + 2, y + 9, 4, 3, '#8a7a5a'),
+    ]);
+  }
+  // Redonda: as quatro frutas das árvores antigas do Pomar.
+  return [
+    [10, 31],
+    [37, 27],
+    [23, 46],
+    [46, 43],
+  ].flatMap(([x, y]) => [
+    bloco(x, y, 8, 8, cor),
+    bloco(x + 1, y + 1, 3, 3, brilho),
+    bloco(x + 3, y - 3, 2, 3, cabinho),
+  ]);
+}
+
+/**
+ * Desenha a árvore do Pomar (60 × 88): chão, tronco com brilho, copa em três verdes e as
+ * frutas na cor da espécie. É o desenho das árvores antigas do Pomar, só que pequeno.
+ */
+export function desenharArvore(cor, forma = 'redonda') {
+  const [svg, g] = svgVazio(60, 88);
+  g.append(
+    bloco(4, 81, 48, 6, '#819c58'),
+    bloco(22, 46, 11, 34, '#80593d'),
+    bloco(25, 51, 3, 25, '#ad7a4e'),
+    elemento('path', {
+      d: 'M0 48v-28h10v-12h35v7h13v28h-7v10h-39v-5z',
+      fill: '#416d43',
+      class: 'copa-1',
+    }),
+    bloco(6, 22, 39, 21, '#598749', 'copa-2'),
+    bloco(15, 14, 22, 10, '#719954', 'copa-3'),
+    ...frutas(forma, cor)
+  );
+  return svg;
+}
+
+/** Desenha uma miniatura de 8 × 12 (js/dados/pomar-e-horta.js) dentro de um grupo, na posição dada. */
+function miniatura({ cores, linhas }, x0, y0) {
+  const grupo = elemento('g', { transform: `translate(${x0} ${y0})` });
+  linhas.forEach((linha, y) => {
+    for (let x = 0; x < linha.length;) {
+      const letra = linha[x];
+      let fim = x + 1;
+      while (linha[fim] === letra) fim++;
+      if (letra !== '.') grupo.append(bloco(x, y, fim - x, 1, cores[letra]));
+      x = fim;
+    }
+  });
+  return grupo;
+}
+
+/**
+ * Desenha uma fileira da Horta (22 × 80): plaquinha com a cor da hortaliça, estaca,
+ * canteiro de terra e quatro miniaturas da hortaliça, uma embaixo da outra.
+ */
+export function desenharFileira(desenho, cor) {
+  const [svg, g] = svgVazio(22, 80);
+  g.append(
+    bloco(10, 5, 2, 6, '#8a6a45'),
+    bloco(3, 0, 16, 6, '#e9d4a6'),
+    bloco(5, 2, 12, 2, cor),
+    bloco(0, 10, 22, 70, '#77503a', 'fileira-terra'),
+    bloco(0, 78, 22, 2, '#5a3c2a'),
+    ...[12, 29, 46, 63].map((y) => miniatura(desenho, 7, y))
+  );
+  return svg;
+}
+
+/** Só a miniatura da hortaliça, maior, para o cartão da página da Horta. */
+export function desenharHortalica(desenho) {
+  const [svg, g] = svgVazio(8, 12);
+  g.append(miniatura(desenho, 0, 0));
+  return svg;
+}
