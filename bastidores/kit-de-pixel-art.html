@@ -1,0 +1,200 @@
+<!doctype html>
+<!-- KIT DE PIXEL ART: as regras para os desenhos do Sítio, com exemplos e moldes em grade.
+     Página interna, fora do menu e fora da publicação (montar_publicacao.py não leva bastidores/).
+     Também serve de briefing para quem for desenhar as ilustrações definitivas (#16).
+     As imagens de exemplo ficam em bastidores/kit/exemplos/ e os moldes em bastidores/kit/moldes/. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<!-- TEMA: aplica bioma e modo antes da pintura, como no index.html. -->
+<script>
+(function(){
+ var r=document.documentElement,pref='system',bioma='mata';
+ try{pref=localStorage.getItem('sitio-modo')||'system';bioma=localStorage.getItem('sitio-bioma')||'mata'}catch(e){}
+ if(pref!=='day'&&pref!=='night')pref='system';
+ if(['caatinga','cerrado','mata'].indexOf(bioma)<0)bioma='mata';
+ var escuro=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+ r.dataset.modePref=pref;
+ r.dataset.mode=pref==='system'?(escuro?'night':'day'):pref;
+ r.dataset.biome=bioma;
+})();
+</script>
+<title>Kit de pixel art · Bastidores · Sítio Tapiti</title>
+<link rel="icon" href="../assets/icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../assets/icones/apple-touch-icon.png">
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/paginas/kit-de-pixel-art.css">
+</head>
+<body class="kit-pixel">
+<a class="skip" href="#conteudo">Pular para o kit</a>
+<main id="conteudo" tabindex="-1">
+<p><a class="back-link" href="../index.html">← Voltar ao mapa</a></p>
+<h1>Kit de pixel art do Sítio</h1>
+<p>Regras, exemplos e moldes para que os desenhos do Sítio conversem entre si. Vale para os desenhos provisórios e é o briefing das ilustrações definitivas. Combinado com a Gabriela em 18/12/2026 (issue #165).</p>
+<nav aria-label="Partes do kit"><ul class="kit-sumario">
+<li><a href="#regras">Regras gerais</a></li>
+<li><a href="#tamanhos">Tamanho do pixel por tipo</a></li>
+<li><a href="#canteiros">Canteiros</a></li>
+<li><a href="#mapa-interacao">No mapa: hover, placas, legendas e noite</a></li>
+<li><a href="#personagens">Personagens: Matilde e o gato</a></li>
+<li><a href="#paleta">Paleta</a></li>
+<li><a href="#moldes">Moldes para baixar</a></li>
+<li><a href="#no-site">Como levar um desenho ao site</a></li>
+<li><a href="#revisar">O que falta acertar</a></li>
+</ul></nav>
+
+<section aria-labelledby="regras">
+<h2 id="regras">Regras gerais</h2>
+<ul>
+<li><strong>Vista de cima, a três quartos</strong>, como em Stardew Valley: aparecem o telhado e a frente das construções, o topo das copas e um pouco do tronco.</li>
+<li><strong>Sem contorno.</strong> As formas se separam pela cor e pela sombra, não por uma linha em volta.</li>
+<li><strong>Luz do alto à esquerda.</strong> O brilho fica em cima e à esquerda; a sombra, embaixo e à direita, e no chão vai para a direita.</li>
+<li><strong>Cada peça tem um tamanho de pixel só.</strong> Uma casa não mistura telhado grosso com janela fina.</li>
+<li><strong>Tipos diferentes podem ter tamanhos diferentes.</strong> O que fica ao fundo é mais grosso; o que se clica ou onde se entra tem mais detalhe.</li>
+<li><strong>Pixel nítido:</strong> nada de borrado, degradê ou antisserrilhado. Quadradinhos inteiros, de uma cor só.</li>
+</ul>
+</section>
+
+<section aria-labelledby="tamanhos">
+<h2 id="tamanhos">Tamanho do pixel por tipo</h2>
+<p>O mapa tem 900 × 650 unidades. "Pixel de 2" quer dizer que cada quadradinho do desenho ocupa 2 × 2 unidades do mapa.</p>
+<div class="kit-tabela">
+<table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Pixel</th><th scope="col">Referência</th></tr></thead>
+<tbody>
+<tr><th scope="row">Construções</th><td>2 a 2,5 unidades, igual dentro de cada construção</td><td>Casinha, Oficina e Cesta da Estação, como estão</td></tr>
+<tr><th scope="row">Plantas e bichos clicáveis</th><td>desenho de 16 × 16 pixels</td><td>os cactos e as suculentas do Jardim Seco</td></tr>
+<tr><th scope="row">Pomar</th><td>árvore de 60 × 88</td><td>as árvores antigas do Pomar</td></tr>
+<tr><th scope="row">Canteiros (Horta e, em breve, Canteiro de Ervas)</th><td>canteiro desenhado no mapa (pixel de 1 a 3 unidades) e fileiras de 22 × 80 com miniaturas de 8 × 12</td><td>a Horta de Bits; veja <a href="#canteiros">Canteiros</a></td></tr>
+<tr><th scope="row">Objetos pequenos do mapa</th><td>desenho de 16 × 16 pixels, com sombra no chão</td><td>a carta do Poleiro</td></tr>
+<tr><th scope="row">Paisagem de fundo</th><td>3 a 4 unidades</td><td>a mata do Quintal e o lago</td></tr>
+<tr><th scope="row">Aves do Poleiro e galinhas</th><td>desenho de 14 × 18 pixels, que cresce com o mapa</td><td>o caburé e a coruja-buraqueira</td></tr>
+<tr><th scope="row">Matilde</th><td>três tamanhos, mesma paleta</td><td>veja <a href="#personagens">Personagens</a></td></tr>
+<tr><th scope="row">Gato</th><td>dois tamanhos, mesma paleta</td><td>veja <a href="#personagens">Personagens</a></td></tr>
+<tr><th scope="row">Cenas por dentro</th><td>1 unidade da cena (320 × 180)</td><td>Casinha, Estufa e Toca</td></tr>
+</tbody>
+</table>
+</div>
+<div class="kit-galeria">
+<figure class="kit-exemplo "><img src="kit/exemplos/construcao-casinha.png" alt="Construção: a Casinha no mapa" loading="lazy"><figcaption>Construção: a Casinha no mapa</figcaption></figure>
+<figure class="kit-exemplo "><img src="kit/exemplos/construcao-oficina.png" alt="Construção: a Oficina" loading="lazy"><figcaption>Construção: a Oficina</figcaption></figure>
+<figure class="kit-exemplo "><img src="kit/exemplos/construcao-cesta.png" alt="Construção: a Cesta da Estação" loading="lazy"><figcaption>Construção: a Cesta da Estação</figcaption></figure>
+<figure class="kit-exemplo "><img src="kit/exemplos/plantas-jardim-seco.png" alt="Plantas clicáveis: o Jardim Seco" loading="lazy"><figcaption>Plantas clicáveis: o Jardim Seco</figcaption></figure>
+<figure class="kit-exemplo "><img src="kit/exemplos/pomar-arvores.png" alt="Pomar: sete árvores, uma fruta para cada" loading="lazy"><figcaption>Pomar: sete árvores, uma fruta para cada</figcaption></figure>
+<figure class="kit-exemplo"><img src="kit/exemplos/carta-envelope.png" alt="Objeto pequeno: o envelope da carta, com sombra" loading="lazy"><figcaption>Objeto pequeno: o envelope da carta, com sombra</figcaption></figure>
+<figure class="kit-exemplo "><img src="kit/exemplos/paisagem-mata.png" alt="Paisagem de fundo: a mata do Quintal" loading="lazy"><figcaption>Paisagem de fundo: a mata do Quintal</figcaption></figure>
+<figure class="kit-exemplo "><img src="kit/exemplos/paisagem-lago.png" alt="Paisagem de fundo: o lago" loading="lazy"><figcaption>Paisagem de fundo: o lago</figcaption></figure>
+<figure class="kit-exemplo "><img src="kit/exemplos/aves-galinhas.png" alt="Galinhas do Galinheiro (a redesenhar em 14 × 18)" loading="lazy"><figcaption>Galinhas do Galinheiro (a redesenhar em 14 × 18)</figcaption></figure>
+<figure class="kit-exemplo kit-largo"><img src="kit/exemplos/cena-casinha.png" alt="Cena por dentro: a Casinha" loading="lazy"><figcaption>Cena por dentro: a Casinha</figcaption></figure>
+</div>
+</section>
+
+<section aria-labelledby="canteiros">
+<h2 id="canteiros">Canteiros</h2>
+<p>Vale para a Horta de Bits e, quando for definido, para o Canteiro de Ervas da Cabana Mística (#204).</p>
+<figure class="kit-exemplo kit-largo"><img src="kit/exemplos/horta-fileiras.png" alt="A Horta de Bits: canteiro com borda de madeira e seis fileiras com miniaturas" loading="lazy"><figcaption>A Horta de Bits na Mata Atlântica</figcaption></figure>
+<ul>
+<li><strong>O canteiro é desenhado no mapa</strong>, e não uma caixa transparente: assim ele faz parte do chão e não parece colado.</li>
+<li><strong>Terra com textura:</strong> uma cor de fundo e pontinhos de 2 × 2 em dois tons, um mais claro e um mais escuro. A cor da terra muda com o bioma (classe <code>canteiro-terra</code>): marrom na Mata Atlântica, mais clara na Caatinga, avermelhada no Cerrado.</li>
+<li><strong>Borda de madeira em vista a três quartos:</strong> tábua de cima com 3 unidades e uma linha de brilho em cima; lateral esquerda mais clara e direita mais escura (luz do alto à esquerda); embaixo aparece a frente da tábua, mais alta (6 unidades). Um prego em cada quina.</li>
+<li><strong>Sombra</strong> no chão, à direita e embaixo do canteiro.</li>
+<li><strong>Fileiras um pouco mais altas que o canteiro:</strong> borda clara em cima e sombra à direita e embaixo. Cada fileira tem uma plaquinha com a cor da planta e quatro miniaturas de 8 × 12, uma embaixo da outra.</li>
+<li>A terra das fileiras também muda com o bioma (classe <code>fileira-terra</code>).</li>
+</ul>
+</section>
+
+<section aria-labelledby="mapa-interacao">
+<h2 id="mapa-interacao">No mapa: hover, placas, legendas e noite</h2>
+<p>Regras de comportamento que todo desenho novo do mapa segue. O código fica em <code>js/mapa/legendas.js</code>, <code>css/componentes/pontos-clicaveis.css</code> e <code>css/temas/biomas-e-modo-noturno.css</code>.</p>
+<h3>Lugares (Casinha, Oficina, Horta…)</h3>
+<ul>
+<li><strong>Placa escondida:</strong> em telas com mouse, a placa com o nome do lugar só aparece quando o mouse passa pelo desenho do lugar (ou pela placa) e no foco do teclado. No celular, as placas ficam sempre à vista.</li>
+<li><strong>Hover em contorno:</strong> o lugar ganha uma linha clara à esquerda, em cima e à direita do conjunto, sem a de baixo (onde fica a placa). A linha recua onde encostaria em outro clique.</li>
+<li><strong>Clique no desenho</strong> leva ao lugar, como a placa.</li>
+<li><strong>Posição da placa:</strong> centralizada embaixo do desenho, sempre à mesma distância (4 px). Exceções em <code>js/dados/areas-dos-lugares.js</code>: <code>placa: 'dentro'</code> (Casinha, na varanda) e <code>placa: 'acima'</code> (Quintal e Canteiro de Ervas).</li>
+<li><strong>Aparência da placa:</strong> maior que a legenda das espécies, com mais sombra e a faixa na cor do canto.</li>
+<li>Lugar novo no mapa ganha uma linha em <code>areas-dos-lugares.js</code>: o seletor do grupo do desenho (<code>desenho</code>) ou a área em unidades do mapa (<code>area</code>).</li>
+</ul>
+<h3>Pontos clicáveis (plantas, bichos, aves, carta, galinhas, mangueira, toca)</h3>
+<ul>
+<li><strong>Hover em brilho</strong> suave em volta do desenho; no foco do teclado, contorno bem visível.</li>
+<li><strong>Legenda:</strong> plaquinha clara, pequena e de sombra leve, centralizada embaixo do ponto, à mesma distância das placas (4 px). Aparece no hover e no foco; o texto vem do <code>data-legenda</code>, do <code>title</code> ou do <code>aria-label</code>.</li>
+<li>Área de toque de pelo menos 24 × 24 px.</li>
+</ul>
+<h3>Noite</h3>
+<ul>
+<li>O desenho do mapa e tudo o que fica por cima dele escurecem do mesmo jeito, com a variável <code>--filtro-noite</code>. Desenho novo não ganha filtro próprio, para não ficar mais claro ou mais escuro que o resto.</li>
+<li>Só as luzes brilham de propósito: janelas acesas, lamparinas e o brilho da Estufa.</li>
+</ul>
+</section>
+
+<section aria-labelledby="personagens">
+<h2 id="personagens">Personagens: Matilde e o gato</h2>
+<p>Os personagens aparecem em mais de um tamanho. Em todos eles é o mesmo bicho, com a mesma paleta. Cada tamanho guarda só os traços que cabem nele: a miniatura pode perder o livro, mas não as orelhas nem a cor.</p>
+<h3>Matilde, a tapiti</h3>
+<div class="kit-galeria">
+<figure class="kit-exemplo "><img src="kit/exemplos/matilde-miniatura.png" alt="Miniatura: sai da toca no mapa (pixel de 3)" loading="lazy"><figcaption>Miniatura: sai da toca no mapa (pixel de 3)</figcaption></figure>
+<figure class="kit-exemplo"><img class="kit-icone" src="../assets/icones/favicon.svg" alt="Matilde em ícone, segurando um livro" width="132" height="132"><figcaption>Ícone: 20 × 22 pixels (aba, cabeçalho e Biblioteca)</figcaption></figure>
+<figure class="kit-exemplo kit-largo"><img src="kit/exemplos/cena-toca.png" alt="Grande: dentro da toca, lendo o livro secreto" loading="lazy"><figcaption>Grande: dentro da toca, lendo o livro secreto</figcaption></figure>
+</div>
+<p>Paleta da Matilde (do ícone):</p>
+<ul class="kit-paleta"><li><span class="kit-cor" style="background:#ad906b"></span><code>#ad906b</code></li><li><span class="kit-cor" style="background:#987653"></span><code>#987653</code></li><li><span class="kit-cor" style="background:#c98f78"></span><code>#c98f78</code></li><li><span class="kit-cor" style="background:#c48d8a"></span><code>#c48d8a</code></li><li><span class="kit-cor" style="background:#894f59"></span><code>#894f59</code></li><li><span class="kit-cor" style="background:#2f2823"></span><code>#2f2823</code></li><li><span class="kit-cor" style="background:#eed6a5"></span><code>#eed6a5</code></li><li><span class="kit-cor" style="background:#f3e2b8"></span><code>#f3e2b8</code></li></ul>
+<h3>O gato-do-mato-pequeno</h3>
+<div class="kit-galeria">
+<figure class="kit-exemplo "><img src="kit/exemplos/gato-miniatura.png" alt="Miniatura: embaixo da Casinha, no mapa" loading="lazy"><figcaption>Miniatura: embaixo da Casinha, no mapa</figcaption></figure>
+<figure class="kit-exemplo"><img src="kit/exemplos/cena-casinha.png" alt="O gato cochilando no sofá da Casinha" loading="lazy"><figcaption>Grande: cochilando no sofá da Casinha</figcaption></figure>
+</div>
+<p>Hoje as duas versões não têm a mesma paleta: no mapa, o gato é cinza liso; na Casinha, é pintado como um gato-do-mato. A versão do mapa deve ganhar as cores da Casinha.</p>
+<p>No mapa:</p><ul class="kit-paleta"><li><span class="kit-cor" style="background:#7a6a5c"></span><code>#7a6a5c</code></li><li><span class="kit-cor" style="background:#8f7f70"></span><code>#8f7f70</code></li><li><span class="kit-cor" style="background:#f4d47f"></span><code>#f4d47f</code></li></ul>
+<p>Na Casinha:</p><ul class="kit-paleta"><li><span class="kit-cor" style="background:#1c1611"></span><code>#1c1611</code></li><li><span class="kit-cor" style="background:#e8e2d4"></span><code>#e8e2d4</code></li><li><span class="kit-cor" style="background:#a8997e"></span><code>#a8997e</code></li><li><span class="kit-cor" style="background:#9a5a45"></span><code>#9a5a45</code></li></ul>
+</section>
+
+<section aria-labelledby="paleta">
+<h2 id="paleta">Paleta</h2>
+<p>As 40 cores mais usadas no desenho do mapa (<code>assets/cenas/mapa.svg</code>). Desenho novo deve partir delas. Algumas mudam com o bioma: o CSS troca cada cor por outra na Caatinga e no Cerrado (<code>css/temas/paisagem-por-bioma.css</code> e <code>css/temas/detalhes-do-mapa.css</code>). Por isso, se possível, use uma cor que já existe em vez de uma quase igual.</p>
+<ul class="kit-paleta"><li><span class="kit-cor" style="background:#7a9a56"></span><code>#7a9a56</code></li><li><span class="kit-cor" style="background:#6f8f4e"></span><code>#6f8f4e</code></li><li><span class="kit-cor" style="background:#a6bf78"></span><code>#a6bf78</code></li><li><span class="kit-cor" style="background:#789955"></span><code>#789955</code></li><li><span class="kit-cor" style="background:#c5cc85"></span><code>#c5cc85</code></li><li><span class="kit-cor" style="background:#3f7a46"></span><code>#3f7a46</code></li><li><span class="kit-cor" style="background:#3c6a3e"></span><code>#3c6a3e</code></li><li><span class="kit-cor" style="background:#a9c47a"></span><code>#a9c47a</code></li><li><span class="kit-cor" style="background:#4f7d42"></span><code>#4f7d42</code></li><li><span class="kit-cor" style="background:#f4d47f"></span><code>#f4d47f</code></li><li><span class="kit-cor" style="background:#8a64a8"></span><code>#8a64a8</code></li><li><span class="kit-cor" style="background:#5a4a52"></span><code>#5a4a52</code></li><li><span class="kit-cor" style="background:#6aa04a"></span><code>#6aa04a</code></li><li><span class="kit-cor" style="background:#5b3d24"></span><code>#5b3d24</code></li><li><span class="kit-cor" style="background:#6a9149"></span><code>#6a9149</code></li><li><span class="kit-cor" style="background:#9aa3a8"></span><code>#9aa3a8</code></li><li><span class="kit-cor" style="background:#7d868c"></span><code>#7d868c</code></li><li><span class="kit-cor" style="background:#eee8d8"></span><code>#eee8d8</code></li><li><span class="kit-cor" style="background:#5f9a5a"></span><code>#5f9a5a</code></li><li><span class="kit-cor" style="background:#584a63"></span><code>#584a63</code></li><li><span class="kit-cor" style="background:#d3c6d2"></span><code>#d3c6d2</code></li><li><span class="kit-cor" style="background:#7a5230"></span><code>#7a5230</code></li><li><span class="kit-cor" style="background:#86b67a"></span><code>#86b67a</code></li><li><span class="kit-cor" style="background:#d8c08a"></span><code>#d8c08a</code></li><li><span class="kit-cor" style="background:#e8b84a"></span><code>#e8b84a</code></li><li><span class="kit-cor" style="background:#4f8a4c"></span><code>#4f8a4c</code></li><li><span class="kit-cor" style="background:#6f9e58"></span><code>#6f9e58</code></li><li><span class="kit-cor" style="background:#4a9cbc"></span><code>#4a9cbc</code></li><li><span class="kit-cor" style="background:#5e8f5a"></span><code>#5e8f5a</code></li><li><span class="kit-cor" style="background:#3f6a42"></span><code>#3f6a42</code></li><li><span class="kit-cor" style="background:#b664cd"></span><code>#b664cd</code></li><li><span class="kit-cor" style="background:#8a7a62"></span><code>#8a7a62</code></li><li><span class="kit-cor" style="background:#cbb385"></span><code>#cbb385</code></li><li><span class="kit-cor" style="background:#d98aa8"></span><code>#d98aa8</code></li><li><span class="kit-cor" style="background:#7a5a3a"></span><code>#7a5a3a</code></li><li><span class="kit-cor" style="background:#b8743e"></span><code>#b8743e</code></li><li><span class="kit-cor" style="background:#b48a56"></span><code>#b48a56</code></li><li><span class="kit-cor" style="background:#6d5d78"></span><code>#6d5d78</code></li><li><span class="kit-cor" style="background:#d9c08f"></span><code>#d9c08f</code></li><li><span class="kit-cor" style="background:#fff3c9"></span><code>#fff3c9</code></li></ul>
+</section>
+
+<section aria-labelledby="moldes">
+<h2 id="moldes">Moldes para baixar</h2>
+<p>Grades vazias em PNG, com uma linha mais forte a cada 4, 5 ou 10 quadradinhos. Abra no Aseprite, no Piskel ou em qualquer programa de desenho e pinte por cima.</p>
+<ul class="kit-moldes">
+<li><a href="kit/moldes/planta-16x16.png" download>Planta ou bicho clicável · 16 × 16</a></li>
+<li><a href="kit/moldes/miniatura-horta-8x12.png" download>Miniatura de hortaliça · 8 × 12</a></li>
+<li><a href="kit/moldes/arvore-pomar-60x88.png" download>Árvore do Pomar · 60 × 88</a></li>
+<li><a href="kit/moldes/fileira-horta-22x80.png" download>Fileira da Horta · 22 × 80 (com o lugar da plaquinha e das miniaturas)</a></li>
+<li><a href="kit/moldes/ave-14x18.png" download>Ave do Poleiro e galinha · 14 × 18</a></li>
+<li><a href="kit/moldes/matilde-icone-20x22.png" download>Matilde em ícone · 20 × 22</a></li>
+<li><a href="kit/moldes/construcao-50x45.png" download>Construção no mapa · 50 × 45 (pixel de 2)</a></li>
+<li><a href="kit/moldes/cena-interna-160x90.png" download>Cena por dentro · 160 × 90 (pixel de 2 da cena)</a></li>
+</ul>
+</section>
+
+<section aria-labelledby="no-site">
+<h2 id="no-site">Como levar um desenho ao site</h2>
+<ul>
+<li><strong>Plantas e bichos de 16 × 16:</strong> viram texto em <code>js/dados/plantas-pixel.js</code>, uma letra por cor e um ponto para o transparente. O teste <code>testes/dados.test.mjs</code> confere o tamanho e as cores.</li>
+<li><strong>Miniaturas da Horta e frutas do Pomar:</strong> ficam em <code>js/dados/pomar-e-horta.js</code>.</li>
+<li><strong>Construções e paisagem:</strong> entram no <code>assets/cenas/mapa.svg</code> como retângulos (<code>&lt;rect&gt;</code>) com <code>shape-rendering="crispEdges"</code>. Um desenho novo dentro do mapa começa com um <code>&lt;g&gt;</code>, e não com um <code>&lt;rect&gt;</code>: o CSS pinta o primeiro retângulo solto com a cor do chão.</li>
+<li><strong>Escala:</strong> prefira desenhar já no tamanho do pixel e não usar <code>scale()</code>. A escala é o que cria os tamanhos quebrados (2,3; 2,8) que este kit quer evitar.</li>
+<li><strong>Créditos:</strong> desenhos de outra pessoa entram com o nome dela nos créditos do Sobre o Sítio.</li>
+</ul>
+</section>
+
+<section aria-labelledby="revisar">
+<h2 id="revisar">O que falta acertar</h2>
+<ul>
+<li>Peças que misturam tamanhos de pixel: a mangueira (de 0,7 a 2,8), as galinhas (de 0,6 a 3,6) e a Lojinha (de 1,1 a 2,2).</li>
+<li>Aves do Poleiro: o carcará, o gavião-caboclo, a harpia e o murucututu vão para a grade de 14 × 18 do caburé e da buraqueira, e as seis passam a crescer com o mapa.</li>
+<li>O gato do mapa vai ganhar a paleta do gato da Casinha.</li>
+<li>O Canteiro de Ervas da Cabana Mística vai seguir o padrão dos <a href="#canteiros">canteiros</a> (#204).</li>
+<li>Textos dentro das cenas (Orquidário, Escritório, Banco de Sementes) na letra Silkscreen, como as placas do mapa.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

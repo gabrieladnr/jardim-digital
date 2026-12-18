@@ -4,6 +4,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Bastidores: kit de pixel art (fora do menu), com as regras dos desenhos, o tamanho do pixel por tipo, as fichas da Matilde e do gato, a paleta e moldes em grade para baixar.
 - Mapa: a placa da Biblioteca foi para baixo da estante, e o gato embaixo da Casinha voltou a aparecer.
 - Horta de Bits: o canteiro ganhou terra com textura, borda de madeira e sombra, e cada fileira ficou um pouco mais alta que o canteiro. A enxada saiu e o espantalho foi um pouco para a esquerda.
 - Poleiro: a carta virou um envelope em pixel art, com sombra.
