@@ -12,7 +12,9 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   X-Frame-Options: DENY
 
-# Fontes, ícones e desenhos mudam pouco: o navegador guarda por 30 dias.
+# Fontes e ícones mudam pouco: o navegador guarda por 30 dias.
+# O resto (HTML, CSS, JS e os desenhos de assets/cenas) usa o padrão da Cloudflare:
+# o navegador guarda e reconfere a cada visita, porque esses arquivos mudam com frequência.
 /assets/fontes/*
   Cache-Control: public, max-age=2592000
 /assets/icones/*
