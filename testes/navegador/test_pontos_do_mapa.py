@@ -76,6 +76,21 @@ class TestesDosPontosDoMapa(SiteNoNavegador):
                 self.assertEqual(estilo[0], 'solid')
                 self.assertNotEqual(estilo[1], '0px')
 
+    def test_foco_mostra_a_legenda_com_o_nome(self):
+        """No foco, a legenda (js/mapa/legendas.js) aparece com o nome do ponto, sem o title do navegador."""
+        self.abrir()
+        for seletor in ('.map .especie-marca', '#poleiro-ave-mapa', '#poleiro-carta'):
+            with self.subTest(ponto=seletor):
+                self.pagina.locator(seletor).first.focus()
+                legenda = self.pagina.evaluate(
+                    "(s) => { const l = document.querySelector('.mapa-legenda'); const p = document.querySelector(s);"
+                    " return [l.hidden, l.textContent, p.hasAttribute('title')]; }",
+                    seletor,
+                )
+                self.assertFalse(legenda[0], 'a legenda devia aparecer')
+                self.assertTrue(legenda[1].strip())
+                self.assertFalse(legenda[2], 'o title do navegador devia sair')
+
 
 if __name__ == '__main__':
     unittest.main()

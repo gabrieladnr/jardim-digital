@@ -4,6 +4,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Mapa: todos os pontos clicáveis (plantas, bichos, aves, a pena, a carta, as galinhas e a toca) mostram o nome numa plaquinha ao passar o mouse ou focar com o teclado, no mesmo estilo. A carta do Poleiro deixa de ter a legenda sempre visível.
+
 - Ficha do baru: agora mostra que a espécie é vulnerável (VU) na Lista Nacional Oficial da flora de 2026.
 
 - Poleiro: a ave (ou a coruja, à noite) fica sempre pousada no mapa e abre a ficha, como as plantas; a pena foi para o galho de baixo e leva à página do Poleiro, que agora lista as seis aves dos três biomas.
