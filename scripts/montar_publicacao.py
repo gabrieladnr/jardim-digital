@@ -10,7 +10,7 @@ internos (.md) e o guia de estilo (bastidores/). Se a hospedagem publicasse a pa
 inteira, tudo isso ficaria aberto na web. Este script copia só a LISTA abaixo para
 `publico/`, e a hospedagem (Cloudflare Pages) publica só essa pasta.
 
-Na Cloudflare Pages (projeto sitiotapiti):
+Na Cloudflare Pages (projeto sitio-tapiti):
     Comando de build:   python3 scripts/montar_publicacao.py
     Pasta de saída:     publico
 
@@ -29,7 +29,7 @@ Versão publicada e versão dev
 -----------------------------
 A branch de produção (main) monta a versão publicada: as tags marcadas com
 `data-so-dev` saem das páginas, e js/dev/, css/dev/ e dev/ não vão junto.
-As outras branches viram prévias na Cloudflare (endereço <branch>.sitiotapiti.pages.dev)
+As outras branches viram prévias na Cloudflare (endereço <branch>.sitio-tapiti.pages.dev)
 e montam a versão dev: com as faixas de revisão (scripts/gerar_revisao.py), um
 robots.txt que pede para nenhum robô ler e o cabeçalho X-Robots-Tag: noindex.
 A Cloudflare diz a branch na variável WORKERS_CI_BRANCH (nos Workers) ou
