@@ -5,6 +5,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 ### Mudado
+- Cabeçalhos de segurança e cache conferidos no site publicado: a política de segurança (CSP) vale em todas as páginas sem bloquear nada, e os arquivos chegam comprimidos em Brotli.
 - **Pomar de Pixels** deixou de ser o portfólio e virou um fichário de árvores frutíferas de cada bioma, como o Jardim Seco (umbu, pequi, jabuticaba e outras). Ele e a **Horta de Bits** mudaram para a categoria Explorar e estão em andamento: as fichas estão sendo preparadas.
 - **Horta de Bits** agora reúne legumes, verduras e hortaliças típicos de cada bioma, nativos e tradicionais.
 - Os textos que estavam na Horta (canteiros Corpo e cotidiano, Cultura Pop, Internet ativa, Mãos na terra e o Canteiro Delas) foram para a **Cesta da Estação**, que agora junta as cartas e os textos por tema. As âncoras `#cultura-pop` e `#flores` continuam valendo.

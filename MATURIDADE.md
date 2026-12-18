@@ -35,7 +35,7 @@ Medidas de 11/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 | --- | --- | --- |
 | Peso da página inicial, sem compressão | 874 KB em 83 arquivos (cerca de 314 KB comprimido) | até 1 MB |
 | Primeira pintura, conexão rápida | 0,5 s | até 1,8 s |
-| Primeira pintura, 3G lento e processador 4× mais lento | 5,1 s sem compressão, com cache desligado (400 kbit/s e 400 ms de latência). Em 05/12, 1,9 s, medido de outro jeito. Medir de novo no ar, com compressão (#102) | até 1,8 s |
+| Primeira pintura, 3G lento e processador 4× mais lento | 5,1 s sem compressão, com cache desligado (400 kbit/s e 400 ms de latência). Em 05/12, 1,9 s, medido de outro jeito. Medir de novo no ar, agora com compressão Brotli | até 1,8 s |
 | Elementos na página | 8.900 (6.982 retângulos de SVG) | até 2.000 |
 | Maior arquivo | `mapa.svg`, 260 KB | — |
 | Cores escritas à mão no CSS | 341 diferentes, quase todas das ilustrações (eram 389); paleta com 19 cores, cada uma de dia e de noite | interface toda na paleta |
@@ -50,17 +50,18 @@ Medidas de 11/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
-| Escolher hospedagem e domínio | #17 | P1 |
+| Escolher hospedagem e domínio (hospedagem feita: Cloudflare Pages; o registro do domínio virou a #191) | #17 | P1 |
+| Registrar o domínio do Sítio | #191 | P1 |
 | ~~Criar a página 404 e o robots.txt~~ (feito) | #94 | P1 |
-| Proteger as contas e testar uma cópia de segurança | #1 | P0 |
+| ~~Proteger as contas e testar uma cópia de segurança~~ (feito em 18/12/2026) | #1 | P0 |
 | Ver cada pull request numa prévia no navegador | #111 | P3 |
-| Configurar a Cloudflare Pages (montagem da pasta `publico/` pronta; falta criar o projeto) | #17 | P1 |
+| ~~Configurar a Cloudflare Pages~~ (feito: projeto `sitio-tapiti`, no ar desde 18/12/2026) | #17 | P1 |
 
 ### Peso e desempenho
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
-| Ligar compressão e cache na hospedagem (cache pronto no `_headers`; conferir no ar) | #102 | P1 |
+| ~~Ligar compressão e cache na hospedagem~~ (conferido no ar em 18/12/2026: HTML, CSS, JS e SVG chegam em Brotli; fontes e ícones ficam 30 dias no navegador; HTML, CSS, JS e desenhos são guardados e reconferidos a cada visita) | #102 | P1 |
 | Aliviar o mapa juntando os retângulos de cada cor | #88 | P2 |
 | Carregar o jogo só quando o Quintal for aberto | #90 | P2 |
 | Meta de desempenho na verificação automática | #103 | P3 |
@@ -69,7 +70,7 @@ Medidas de 11/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
-| Configurar a CSP e os cabeçalhos de segurança (prontos no `_headers`; conferir no ar) | #93 | P1 |
+| ~~Configurar a CSP e os cabeçalhos de segurança~~ (conferido no ar em 18/12/2026: CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy e Permissions-Policy em todas as páginas, sem bloqueios no console; a gravação do xeno-canto toca) | #93 | P1 |
 | Revisar o que fica privado e o que pode ir para a web (Escritório e lista do que é publicado feitos; faltam acessos, créditos e fontes) | #2 | P0 |
 
 ### Navegabilidade e UX
