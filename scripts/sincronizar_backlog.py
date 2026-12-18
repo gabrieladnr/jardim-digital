@@ -76,7 +76,7 @@ class GitHub:
                 'Authorization': f'Bearer {self.token}',
                 'Accept': 'application/vnd.github+json',
                 'X-GitHub-Api-Version': '2022-11-28',
-                'User-Agent': 'sitio-da-gabriela-backlog',
+                'User-Agent': 'sitio-tapiti-backlog',
                 # Sem isto, o Python manda os dados como formulário e o GitHub responde 415.
                 'Content-Type': 'application/json',
             },

@@ -216,7 +216,7 @@ class TestesDoTituloPrincipal(SiteNoNavegador):
                     "[...document.querySelectorAll('h1')].filter(h => getComputedStyle(h).display !== 'none').map(h => [h.textContent, h.getBoundingClientRect().width])"
                 )
                 self.assertEqual(len(titulos), 1)
-                self.assertEqual(titulos[0][0], 'Sítio da Gabriela')
+                self.assertEqual(titulos[0][0], 'Sítio Tapiti')
                 self.assertLessEqual(titulos[0][1], 1)  # invisível na tela
 
 

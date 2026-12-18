@@ -1,4 +1,4 @@
-# AGENTS.md — Sítio da Gabriela
+# AGENTS.md — Sítio Tapiti
 
 Instruções para agentes de código (Codex, Claude Code e outros) que trabalham neste repositório. Escreva commits, pull requests e comentários em português do Brasil, com linguagem simples.
 

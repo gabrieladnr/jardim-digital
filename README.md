@@ -1,4 +1,4 @@
-# Sítio da Gabriela
+# Sítio Tapiti · Jardim Digital
 
 Jardim digital e portfólio da Gabriela. Em vez de um feed, o site é um **sítio ilustrado em pixel art**: cada lugar do mapa guarda um tipo de conteúdo, e quem visita passeia de um lugar a outro. A ideia é voltar aos primórdios da internet: links em vez de redes, conexões e biblioteca em vez de linha do tempo.
 
@@ -149,7 +149,7 @@ flowchart LR
 | Peça | Papel |
 |---|---|
 | **Obsidian** (cofre privado, sincronizado com o Google Drive) | Onde os textos são escritos e as ideias guardadas. Cada lugar do site tem uma nota cuja propriedade `ancora` é o `id` da seção no HTML. Nada do cofre vai para o repositório sem aprovação. |
-| **Planilha "Nomes do Sítio da Gabriela"** | Liga cada lugar ao nome, à âncora do site e à nota do Obsidian. |
+| **Planilha "Nomes do Sítio da Gabriela"** (nome antigo do site; o oficial agora é Sítio Tapiti) | Liga cada lugar ao nome, à âncora do site e à nota do Obsidian. |
 | **GitHub Issues** | As tarefas que vão ser feitas: 19 entregas (JD-01 a JD-19), com checklist, e tarefas soltas, organizadas por marco e rótulo. |
 | **Quadro "jardim digital"** (GitHub Projects) | Visão em colunas e roteiro das issues. |
 | **`scripts/gerar_biblioteca.py`** e **`scripts/obsidian_para_site.py`** | Levam conteúdo aprovado do Obsidian para o site: as páginas da Biblioteca da Matilde e as fichas de espécies marcadas com `publico: true`. Rodam em simulação e depois com `--aplicar`. |

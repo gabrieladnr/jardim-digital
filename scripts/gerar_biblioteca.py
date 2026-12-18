@@ -559,7 +559,7 @@ def pagina(numero, titulo, conteudo, nivel, trilha_extra='', descricao='', cor=N
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 {TEMA}
-<title>{html.escape(titulo)} · Biblioteca da Matilde · Sítio da Gabriela</title>
+<title>{html.escape(titulo)} · Biblioteca da Matilde · Sítio Tapiti</title>
 <meta name="description" content="{html.escape(descricao or titulo, quote=True)}">
 <link rel="icon" href="{base}assets/icones/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{base}favicon.ico" sizes="48x48">
@@ -577,7 +577,7 @@ def pagina(numero, titulo, conteudo, nivel, trilha_extra='', descricao='', cor=N
 <footer class="livro-rodape">
 {MATILDE}
 <p><a href="{base}index.html#biblioteca-da-matilde">Voltar para a estante</a> · <a href="{livro}{LIVRO_1}">Como a coleção foi feita</a></p>
-<p class="livro-credito">Sítio da Gabriela · Biblioteca da Matilde · desenhos provisórios em pixel art</p>
+<p class="livro-credito">Sítio Tapiti · Biblioteca da Matilde · desenhos provisórios em pixel art</p>
 </footer>
 </body>
 </html>
@@ -818,7 +818,7 @@ def livro_0(col):
         + versoes_antigas_html(col)
         + teia_html(col)
     )
-    return pagina(0, 'Manuscrito da Matilde', conteudo, 0, descricao='O manifesto em cultivo do Sítio da Gabriela.')
+    return pagina(0, 'Manuscrito da Matilde', conteudo, 0, descricao='O manifesto em cultivo do Sítio Tapiti.')
 
 
 def livro_1(col):
@@ -1018,7 +1018,7 @@ def verbete(col, nota, props, corpo, arquivo, citados):
     conteudo = cabecalho + selo_html(props, nota) + conv.converter(corpo) + conv.rodape() + citacao
     return pagina(
         0, nome, conteudo, 1, trilha_extra=trilha, cor=COR_VOCABULARIO,
-        descricao=f'{nome}: termo do Vocabulário digital do Sítio da Gabriela.',
+        descricao=f'{nome}: termo do Vocabulário digital do Sítio Tapiti.',
     )
 
 

@@ -1,4 +1,4 @@
-"""Verificações básicas do Sítio da Gabriela.
+"""Verificações básicas do Sítio Tapiti.
 
 Uso: python scripts/verificar_site.py
 
