@@ -216,6 +216,20 @@ As páginas da Biblioteca da Matilde (`biblioteca-da-matilde/`) e o ábaco de le
 
 Também dá para pedir ao Claude: "atualiza a biblioteca".
 
+### Revisar o conteúdo (versão dev)
+
+Na versão dev (Live Server e prévias da Cloudflare), cada lugar, ficha de espécie, bioma e página da Biblioteca mostra no topo uma faixa com o status de revisão e um link que abre a nota no Obsidian. A versão publicada não mostra nada disso.
+
+1. **Deixe o script de olho nas notas**, num terminal aberto na pasta do repositório:
+   ```
+   python scripts/gerar_revisao.py --cofre "C:/Users/Home/Desktop/obsidian cofre" --vigiar
+   ```
+2. **Abra o site no Live Server** e o Obsidian lado a lado. Clique em "abrir nota no Obsidian" na faixa.
+3. **Na nota, mude a propriedade `revisao`** para `em revisão` ou `revisado`, e preencha `revisado_em` com a data. Ao salvar, a faixa muda sozinha no site.
+4. **Para a prévia da Cloudflare** mostrar o status novo, faça o commit do `dev/revisao.json` na branch.
+
+Detalhes em [`ARQUITETURA.md`](ARQUITETURA.md), "Versão dev e status de revisão".
+
 ---
 
 ## Versionamento
@@ -302,6 +316,7 @@ As issues de cada marco estão em **Issues → Milestones**.
 | `scripts/tirar_prints.py` e `scripts/comparar_prints.py` | Prints do site em várias situações e a comparação com os do `main` |
 | `scripts/gerar_biblioteca.py` e `scripts/obsidian_para_site.py` | Levam conteúdo aprovado do Obsidian para o site |
 | `scripts/versoes_do_manuscrito.py` | Guarda no Obsidian as versões do Manuscrito da Matilde |
+| `scripts/gerar_revisao.py` e `dev/revisao.json` | Status de revisão das notas (não visto, em revisão, revisado em…), mostrado só na versão dev |
 | `scripts/montar_publicacao.py` | Monta a pasta `publico/` só com o que vai para a web (a Cloudflare Pages publica essa pasta) |
 | `scripts/limpar_futuros.py` | Na versão publicada, deixa os lugares futuros só com título, selo e resumo |
 | `_headers` | Cabeçalhos de segurança (CSP) e de cache que a Cloudflare Pages manda com cada página |

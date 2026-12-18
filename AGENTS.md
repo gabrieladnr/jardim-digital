@@ -57,6 +57,7 @@ Depois abra http://localhost:8000. Para ver a versão publicada, rode antes `pyt
 - Cores da interface vêm da paleta (`css/base/paleta.css`, `var(--cor-…)`), com versão de dia e de noite. Cor nova escrita à mão só nas ilustrações.
 - Recurso de outro endereço (imagem, áudio, vídeo, script) precisa entrar na CSP do `_headers`; o `testes/navegador/test_cabecalhos.py` falha se algo for bloqueado.
 - Só vai para a web o que está nas listas de `scripts/montar_publicacao.py` (o guia de estilo e os documentos `.md` ficam de fora). Arquivo novo na raiz que deve ser publicado entra nessas listas.
+- **Versão dev:** tags marcadas com `data-so-dev`, `js/dev/`, `css/dev/` e `dev/` só existem na versão dev (Live Server e prévias da Cloudflare); `scripts/montar_publicacao.py` os tira da versão publicada. As propriedades `revisao` e `revisado_em` das notas são da Gabriela: não marque revisões. `dev/revisao.json` é gerado por `scripts/gerar_revisao.py`: não edite à mão.
 - A `404.html` usa caminhos que começam com `/`, porque aparece em qualquer endereço do site.
 - Peça nova que se repete (botão, placa, cartão) ganha um exemplo no guia de estilo interno, `bastidores/guia-de-estilo.html`, que fica fora do menu.
 - Um único `<h1>`, sem pular níveis de título. Use `lang="pt-BR"`.
