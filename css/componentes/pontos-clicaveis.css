@@ -70,3 +70,26 @@
   position: absolute;
   inset: -4px -2px;
 }
+
+/* Legenda dos pontos do mapa (js/mapa/legendas.js): uma plaquinha clara com o nome,
+   embaixo do ponto, quando o mouse passa ou o teclado foca. Igual para todos os pontos. */
+.mapa-legenda {
+  position: absolute;
+  z-index: 6;
+  padding: 1px 5px;
+  background: #fffaecdd;
+  border: 1px solid #5a3f2d55;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px #2a1a0a40;
+  color: var(--cor-terra);
+  font-size: clamp(9px, 0.8vw, 12px);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+:root[data-mode='night'] .mapa-legenda {
+  background: #1e2a24dd;
+  border-color: #f4ead255;
+  color: #f4ead2;
+}
