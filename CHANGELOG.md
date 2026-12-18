@@ -5,6 +5,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 - Mapa: todos os pontos clicáveis (plantas, bichos, aves, a pena, a carta, as galinhas e a toca) mostram o nome numa plaquinha ao passar o mouse ou focar com o teclado, no mesmo estilo. A carta do Poleiro deixa de ter a legenda sempre visível.
+- Mapa: com mouse, as placas dos lugares ficam escondidas e aparecem ao passar pelo desenho do lugar, que brilha e leva ao lugar no clique. A placa do lugar é maior e tem mais sombra que a legenda das espécies. No celular, as placas continuam à vista.
 - Pomar de Pixels: sete árvores frutíferas por bioma no mapa, todas com o mesmo desenho e frutas diferentes, e uma ficha para cada uma. A página do Pomar mostra os cartões das árvores do bioma escolhido.
 - Horta de Bits: seis fileiras no mapa, uma por hortaliça do bioma, com miniaturas e ficha (nome científico, origem, curiosidade e fonte). A página da Horta mostra os cartões. O Jardim Seco foi um pouco para a direita para caber a Horta maior.
 - Juçara marcada como vulnerável (VU) na Lista Nacional Oficial da flora de 2026.

@@ -93,3 +93,34 @@
   border-color: #f4ead255;
   color: #f4ead2;
 }
+
+/* Placas dos lugares: em telas com mouse, ficam escondidas e aparecem quando o mouse
+   passa pelo desenho do lugar (classe .pin-ativa, posta por js/mapa/legendas.js), pela
+   própria placa ou no foco do teclado. Em telas de toque, continuam sempre à vista. */
+@media (hover: hover) and (pointer: fine) {
+  .map .pin {
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .map .pin:is(.pin-ativa, :hover, :focus-visible) {
+    opacity: 1;
+  }
+  /* A placa do lugar é maior e tem mais sombra que a legenda das espécies (.mapa-legenda),
+     para ficar claro que ali é um lugar inteiro, e não uma planta ou um bicho. */
+  .map .pin {
+    padding: 3px 10px;
+    font-size: clamp(11px, 1.05vw, 16px);
+    box-shadow: 0 3px 8px #2a1a0a66;
+  }
+  .map.sobre-lugar {
+    cursor: pointer;
+  }
+  .map svg .lugar-iluminado {
+    filter: var(--brilho-hover);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .map .pin {
+    transition: none;
+  }
+}
