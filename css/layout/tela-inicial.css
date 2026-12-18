@@ -107,9 +107,6 @@ body:not(.in-place) main {
 .map-tela {
   justify-content: flex-start;
 }
-body:not(.in-place) footer {
-  display: none;
-}
 #guia .legenda-mapa {
   justify-content: flex-start;
 }

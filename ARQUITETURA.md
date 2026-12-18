@@ -94,6 +94,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/componentes/mapa-moldura.css` | Borda, sombra e legibilidade das placas sobre o desenho. |
 | `css/componentes/placas-discretas.css` | Plaquinhas de madeira, menores e integradas ao desenho. |
 | `css/componentes/placas.css` | As placas clicáveis usam a cor do canto. |
+| `css/componentes/rodape.css` | Rodapé do site: nome com o © e os links Sobre, Termos de uso, Privacidade e Contato. Aparece também na tela do mapa. |
 | `css/componentes/status.css` | Status dos lugares: selos "em breve" e "em andamento", placas tracejadas e desenhos apagados no mapa. |
 | `css/componentes/pontos-clicaveis.css` | Padrão único dos pontos clicáveis do mapa: brilho ao passar o mouse, contorno no foco e área de toque. |
 

@@ -577,7 +577,8 @@ def pagina(numero, titulo, conteudo, nivel, trilha_extra='', descricao='', cor=N
 <footer class="livro-rodape">
 {MATILDE}
 <p><a href="{base}index.html#biblioteca-da-matilde">Voltar para a estante</a> · <a href="{livro}{LIVRO_1}">Como a coleção foi feita</a></p>
-<p class="livro-credito">Sítio Tapiti · Biblioteca da Matilde · desenhos provisórios em pixel art</p>
+<p class="livro-links"><a href="{base}index.html#sobre-o-sitio">Sobre</a> · <a href="{base}index.html#termos">Termos de uso</a> · <a href="{base}index.html#privacidade">Privacidade</a> · <a href="{base}index.html#fale-comigo">Contato</a></p>
+<p class="livro-credito">© 2026 Sítio Tapiti · Biblioteca da Matilde · desenhos provisórios em pixel art</p>
 </footer>
 <script type="module" src="{base}js/dev/revisao.js" data-so-dev></script>
 </body>

@@ -1,0 +1,49 @@
+/* ========================================================================
+   Rodapé do site
+   ------------------------------------------------------------------------
+   Nome do Sítio com o © e os links Sobre, Termos de uso, Privacidade e
+   Contato. Aparece também na tela do mapa, discreto, embaixo de tudo.
+   O © vira o selo Creative Commons quando a licença for decidida (#171).
+   ======================================================================== */
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 16px;
+  margin: 24px auto 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--cor-papel-borda);
+  color: var(--cor-folha-musgo);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.rodape-nome {
+  margin: 0;
+}
+
+.rodape-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Área de toque de 24 px ou mais em cada link (WCAG 2.2, critério 2.5.8). */
+.rodape-links a {
+  display: inline-block;
+  min-height: 24px;
+  padding: 4px 6px;
+  color: var(--cor-folha-musgo);
+  text-underline-offset: 0.15em;
+}
+
+.rodape-links a:focus-visible {
+  outline: 3px solid var(--cor-folha);
+  outline-offset: 2px;
+}
