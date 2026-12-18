@@ -485,6 +485,7 @@ export const conservacao = {
   'Parides ascanius': ['VU', 'fauna'],
   'Paubrasilia echinata': ['CR', 'flora'],
   'Cariniana legalis': ['EN', 'flora'],
+  'Dipteryx alata': ['VU', 'flora'],
 };
 export const categorias = { VU: 'Vulnerável', EN: 'Em Perigo', CR: 'Criticamente em Perigo' };
 

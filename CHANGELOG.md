@@ -4,6 +4,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Ficha do baru: agora mostra que a espécie é vulnerável (VU) na Lista Nacional Oficial da flora de 2026.
+
 - Poleiro: a ave (ou a coruja, à noite) fica sempre pousada no mapa e abre a ficha, como as plantas; a pena foi para o galho de baixo e leva à página do Poleiro, que agora lista as seis aves dos três biomas.
 - Poleiro: na base, uma cartinha leva ao Carta Animada, projeto de cartas animadas da Gabriela.
 
