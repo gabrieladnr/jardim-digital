@@ -5,6 +5,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 ### Mudado
+- No cabeçalho, a folha (🌿) antes de "Sítio Tapiti" deu lugar à Matilde pequena, o mesmo desenho do ícone da aba.
 - O site está no ar na Cloudflare Pages, no projeto `sitio-tapiti` (`https://sitio-tapiti.pages.dev`). O Worker de teste, que publicava o repositório inteiro, foi substituído.
 - A montagem da publicação também reconhece a branch quando o site roda num Worker da Cloudflare (`WORKERS_CI_BRANCH`), além do Pages (`CF_PAGES_BRANCH`). A documentação explica por que o projeto deve ser criado como Pages, com o comando de build e a pasta `publico`.
 - O site tem nome oficial: **Sítio Tapiti · Jardim Digital** (issue #8). O nome aparece no título da aba, na descrição para buscadores, na faixa de cima, no título invisível da página, no rodapé, no mapa, na página 404, no Guia de estilo e em todas as páginas da Biblioteca da Matilde. A pasta do Obsidian continua se chamando `Sítio da Gabriela`, por isso os scripts que leem o cofre não mudaram. O projeto na Cloudflare Pages se chamará `sitio-tapiti` (endereço `sitio-tapiti.pages.dev`).
