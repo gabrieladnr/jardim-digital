@@ -4,6 +4,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Mapa: a placa da Biblioteca foi para baixo da estante, e o gato embaixo da Casinha voltou a aparecer.
+
 - Pomar de Pixels: sete árvores frutíferas por bioma no mapa, todas com o mesmo desenho e frutas diferentes, e uma ficha para cada uma. A página do Pomar mostra os cartões das árvores do bioma escolhido.
 - Horta de Bits: seis fileiras no mapa, uma por hortaliça do bioma, com miniaturas e ficha (nome científico, origem, curiosidade e fonte). A página da Horta mostra os cartões. O Jardim Seco foi um pouco para a direita para caber a Horta maior.
 - Juçara marcada como vulnerável (VU) na Lista Nacional Oficial da flora de 2026.
