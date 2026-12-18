@@ -38,6 +38,7 @@
 <li><a href="#regras">Regras gerais</a></li>
 <li><a href="#tamanhos">Tamanho do pixel por tipo</a></li>
 <li><a href="#canteiros">Canteiros</a></li>
+<li><a href="#mapa-interacao">No mapa: hover, placas, legendas e noite</a></li>
 <li><a href="#personagens">Personagens: Matilde e o gato</a></li>
 <li><a href="#paleta">Paleta</a></li>
 <li><a href="#moldes">Moldes para baixar</a></li>
@@ -102,6 +103,31 @@
 <li><strong>Sombra</strong> no chão, à direita e embaixo do canteiro.</li>
 <li><strong>Fileiras um pouco mais altas que o canteiro:</strong> borda clara em cima e sombra à direita e embaixo. Cada fileira tem uma plaquinha com a cor da planta e quatro miniaturas de 8 × 12, uma embaixo da outra.</li>
 <li>A terra das fileiras também muda com o bioma (classe <code>fileira-terra</code>).</li>
+</ul>
+</section>
+
+<section aria-labelledby="mapa-interacao">
+<h2 id="mapa-interacao">No mapa: hover, placas, legendas e noite</h2>
+<p>Regras de comportamento que todo desenho novo do mapa segue. O código fica em <code>js/mapa/legendas.js</code>, <code>css/componentes/pontos-clicaveis.css</code> e <code>css/temas/biomas-e-modo-noturno.css</code>.</p>
+<h3>Lugares (Casinha, Oficina, Horta…)</h3>
+<ul>
+<li><strong>Placa escondida:</strong> em telas com mouse, a placa com o nome do lugar só aparece quando o mouse passa pelo desenho do lugar (ou pela placa) e no foco do teclado. No celular, as placas ficam sempre à vista.</li>
+<li><strong>Hover em contorno:</strong> o lugar ganha uma linha clara à esquerda, em cima e à direita do conjunto, sem a de baixo (onde fica a placa). A linha recua onde encostaria em outro clique.</li>
+<li><strong>Clique no desenho</strong> leva ao lugar, como a placa.</li>
+<li><strong>Posição da placa:</strong> centralizada embaixo do desenho, sempre à mesma distância (4 px). Exceções em <code>js/dados/areas-dos-lugares.js</code>: <code>placa: 'dentro'</code> (Casinha, na varanda) e <code>placa: 'acima'</code> (Quintal e Canteiro de Ervas).</li>
+<li><strong>Aparência da placa:</strong> maior que a legenda das espécies, com mais sombra e a faixa na cor do canto.</li>
+<li>Lugar novo no mapa ganha uma linha em <code>areas-dos-lugares.js</code>: o seletor do grupo do desenho (<code>desenho</code>) ou a área em unidades do mapa (<code>area</code>).</li>
+</ul>
+<h3>Pontos clicáveis (plantas, bichos, aves, carta, galinhas, mangueira, toca)</h3>
+<ul>
+<li><strong>Hover em brilho</strong> suave em volta do desenho; no foco do teclado, contorno bem visível.</li>
+<li><strong>Legenda:</strong> plaquinha clara, pequena e de sombra leve, centralizada embaixo do ponto, à mesma distância das placas (4 px). Aparece no hover e no foco; o texto vem do <code>data-legenda</code>, do <code>title</code> ou do <code>aria-label</code>.</li>
+<li>Área de toque de pelo menos 24 × 24 px.</li>
+</ul>
+<h3>Noite</h3>
+<ul>
+<li>O desenho do mapa e tudo o que fica por cima dele escurecem do mesmo jeito, com a variável <code>--filtro-noite</code>. Desenho novo não ganha filtro próprio, para não ficar mais claro ou mais escuro que o resto.</li>
+<li>Só as luzes brilham de propósito: janelas acesas, lamparinas e o brilho da Estufa.</li>
 </ul>
 </section>
 
