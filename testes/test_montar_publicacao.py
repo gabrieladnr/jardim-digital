@@ -89,4 +89,7 @@ class TestesDaVersaoDev(unittest.TestCase):
         for branch, esperado in casos.items():
             with self.subTest(branch=branch), mock.patch.dict(os.environ, {'CF_PAGES_BRANCH': branch}):
                 self.assertEqual(montar_publicacao.eh_dev(False), esperado)
+        for branch, esperado in casos.items():
+            with self.subTest(workers=branch), mock.patch.dict(os.environ, {'WORKERS_CI_BRANCH': branch, 'CF_PAGES_BRANCH': ''}):
+                self.assertEqual(montar_publicacao.eh_dev(False), esperado)
         self.assertTrue(montar_publicacao.eh_dev(True))
