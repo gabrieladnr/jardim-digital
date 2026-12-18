@@ -460,25 +460,6 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <h3>Sítio Tapiti</h3>
 <p>Criei o Sítio para reunir minha apresentação, meus textos e meu trabalho em um só endereço. A versão atual tem um mapa interativo, busca interna e o jogo Banho de Mangueira no Quintal da Matilde.</p>
 <p><a href="#mapa">Explorar o mapa →</a> · <a href="#banho-de-mangueira">Jogar Banho de Mangueira →</a> · <a href="#como-foi-feito">Como o Sítio foi feito →</a></p>
-<div id="como-foi-feito" tabindex="-1">
-<h4>Como o Sítio foi feito</h4>
-<p>Organizei o site como um mapa porque queria dar a cada tipo de conteúdo um lugar reconhecível. A lista de links oferece outro caminho para chegar aos mesmos espaços.</p>
-<dl>
-<dt><strong>HTML · lugares e caminhos</strong></dt>
-<dd>Organiza textos, imagens e links. Cada lugar tem um endereço próprio dentro da página. Por exemplo, <code>#horta-de-bits</code> abre a Horta de Bits.</dd>
-<dt><strong>CSS e SVG · aparência e mapa</strong></dt>
-<dd>O CSS organiza cores, tamanhos e disposição. O mapa é um desenho SVG feito de formas vetoriais, com placas que levam aos lugares.</dd>
-<dt><strong>JavaScript · movimento e interação</strong></dt>
-<dd>Mostra o lugar escolhido, faz a busca e controla a água, as plantas e os bichos do Banho de Mangueira. O jogo desenha a cena em um Canvas no navegador.</dd>
-<dt><strong>GitHub e Cloudflare Pages · arquivo e publicação</strong></dt>
-<dd>O código fica num repositório privado no GitHub, que guarda o histórico de cada mudança. A publicação é feita na Cloudflare Pages.</dd>
-<dt><strong>Obsidian, Markdown e Astro</strong> <span class="selo" data-selo="futuro">em breve</span></dt>
-<dd>O Obsidian pode ser a mesa de escrita. Cada nota pronta vira um arquivo Markdown. Quando o site ganhar Astro, ele poderá transformar essas notas em páginas com endereços próprios.</dd>
-<dt><strong>Codex e Claude · assistência nas mudanças</strong></dt>
-<dd>Ajudam a editar, testar e explicar o código. O histórico no GitHub mostra quais mudanças entraram na versão publicada.</dd>
-</dl>
-<p><a href="#faca-seu-jardim">Faça seu próprio jardim →</a></p>
-</div>
 </article>
 <span id="clube" class="ancora-antiga" aria-hidden="true"></span>
 <p>Quer ajudar o Sítio a crescer? Conheça o <a href="#apoie">Apoie o Sítio</a>.</p>
@@ -901,12 +882,6 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <small>POST-ITS DO MURAL</small>
 <h2>Tarefas do Sítio</h2>
 <p>Na parede da Casinha, acima do computador, os post-its contam o que está em obra, o que mudou e o que vem pela frente.</p>
-<div class="veu-do-sitio">
-<p><strong>O Sítio que você vê está meio sonhado.</strong> No mapa, tudo aparece colorido, mas alguns lugares ainda vão abrir. Tire o véu para ver o Sítio como ele está hoje: os lugares em breve ficam em cinza.</p>
-<button type="button" id="veu-do-sitio" class="veu-botao"><span class="veu-icone" aria-hidden="true">👁️</span><span class="veu-rotulo">Ver o Sítio de verdade</span></button>
-<p id="veu-status" class="veu-status" role="status"></p>
-<a href="#mapa">Ver no mapa →</a>
-</div>
 <div class="mural-bloco" id="progresso">
 <small>DO PRIMEIRO CANTEIRO ÀS COLHEITAS</small>
 <h3>Obras no Sítio</h3>
@@ -1090,7 +1065,32 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <p>Aqui ficam textos, projetos, ferramentas gratuitas e recomendações. A ideia é voltar aos primórdios da internet: links em vez de redes, conexões e biblioteca em vez de feed. Em vez de rolar uma linha do tempo, você passeia de um lugar a outro.</p>
 <p>O mapa muda com o bioma escolhido (Caatinga, Cerrado ou Mata Atlântica) e com a hora do dia. Quem mora no quintal é a Matilde, uma tapiti, a coelha-do-mato brasileira.</p>
 <h3>Como passear</h3>
-<p>Toque nas placas do mapa ou abra o <a href="#guia">Guia dos lugares</a>, que lista tudo. Placas tracejadas são de lugares que ainda vão abrir. Os bastidores estão em <a href="#como-foi-feito">Como o Sítio foi feito</a>.</p>
+<p>Toque nas placas do mapa ou abra o <a href="#guia">Guia dos lugares</a>, que lista tudo. Placas tracejadas são de lugares que ainda vão abrir.</p>
+<div class="veu-do-sitio">
+<p><strong>O Sítio que você vê está meio sonhado.</strong> No mapa, tudo aparece colorido, mas alguns lugares ainda vão abrir. Tire o véu para ver o Sítio como ele está hoje: os lugares em breve ficam em cinza.</p>
+<button type="button" id="veu-do-sitio" class="veu-botao"><span class="veu-icone" aria-hidden="true">👁️</span><span class="veu-rotulo">Ver o Sítio de verdade</span></button>
+<p id="veu-status" class="veu-status" role="status"></p>
+<a href="#mapa">Ver no mapa →</a>
+</div>
+<div id="como-foi-feito" tabindex="-1">
+<h3>Como o Sítio foi feito</h3>
+<p>Organizei o site como um mapa porque queria dar a cada tipo de conteúdo um lugar reconhecível. A lista de links oferece outro caminho para chegar aos mesmos espaços.</p>
+<dl>
+<dt><strong>HTML · lugares e caminhos</strong></dt>
+<dd>Organiza textos, imagens e links. Cada lugar tem um endereço próprio dentro da página. Por exemplo, <code>#horta-de-bits</code> abre a Horta de Bits.</dd>
+<dt><strong>CSS e SVG · aparência e mapa</strong></dt>
+<dd>O CSS organiza cores, tamanhos e disposição. O mapa é um desenho SVG feito de formas vetoriais, com placas que levam aos lugares.</dd>
+<dt><strong>JavaScript · movimento e interação</strong></dt>
+<dd>Mostra o lugar escolhido, faz a busca e controla a água, as plantas e os bichos do Banho de Mangueira. O jogo desenha a cena em um Canvas no navegador.</dd>
+<dt><strong>GitHub e Cloudflare Pages · arquivo e publicação</strong></dt>
+<dd>O código fica num repositório privado no GitHub, que guarda o histórico de cada mudança. A publicação é feita na Cloudflare Pages.</dd>
+<dt><strong>Obsidian, Markdown e Astro</strong> <span class="selo" data-selo="futuro">em breve</span></dt>
+<dd>O Obsidian pode ser a mesa de escrita. Cada nota pronta vira um arquivo Markdown. Quando o site ganhar Astro, ele poderá transformar essas notas em páginas com endereços próprios.</dd>
+<dt><strong>Codex e Claude · assistência nas mudanças</strong></dt>
+<dd>Ajudam a editar, testar e explicar o código. O histórico no GitHub mostra quais mudanças entraram na versão publicada.</dd>
+</dl>
+<p><a href="#faca-seu-jardim">Faça seu próprio jardim →</a></p>
+</div>
 <h3>Direitos autorais</h3>
 <p class="direitos">© 2026 Gabriela · Sítio Tapiti. Todos os direitos reservados.</p>
 <p>Enquanto a licença do Sítio não é definida, textos, desenhos e código são da Gabriela. Para usar algo além de um link ou de uma citação curta com crédito, peça antes pelo <a href="#fale-comigo">Fale comigo</a>.</p>
