@@ -19,6 +19,9 @@
 :root[data-biome='caatinga'] .map [fill='#9d684b'] {
   fill: #b07a52;
 }
+:root[data-biome='caatinga'] .canteiro-terra {
+  fill: #7e5e3c;
+}
 :root[data-biome='caatinga'] .fileira-terra {
   fill: #a37a4e;
 }
@@ -40,6 +43,9 @@
 /* Cerrado: telha mais escura, terra vermelha (latossolo), folhas oliva e pequi amarelo. */
 :root[data-biome='cerrado'] .map [fill='#a85e4d'] {
   fill: #93493a;
+}
+:root[data-biome='cerrado'] .canteiro-terra {
+  fill: #6e3320;
 }
 :root[data-biome='cerrado'] .fileira-terra {
   fill: #974229;
