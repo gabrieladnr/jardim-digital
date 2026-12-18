@@ -462,14 +462,14 @@ O repositório guarda o site e também os bastidores: scripts, testes, backlog, 
 
 Na cópia do `index.html`, os lugares futuros perdem o texto de dentro (ver "Status dos lugares", abaixo). Depois de copiar, ele confere se cada arquivo que uma página, um CSS ou o `js/cenas.js` pede está dentro de `publico/`. Se faltar algo, ele falha e a publicação não acontece.
 
-Na Cloudflare, o site é um **Worker com arquivos estáticos** chamado `jardim-digital` (endereço `jardim-digital.gabrieladnr.workers.dev`). A branch de produção é `main`, o comando de build é `python3 scripts/montar_publicacao.py` e o de deploy é `npx wrangler deploy`. O `wrangler.jsonc`, na raiz, diz ao deploy que só a pasta `publico` vai para a web e que endereços inexistentes mostram a `404.html`. Sem ele, a Cloudflare publicaria o repositório inteiro. Para publicar um arquivo ou pasta novos na raiz, acrescente o nome nas listas `ARQUIVOS` ou `PASTAS` do script. A pasta `publico/` não entra no Git.
+Na Cloudflare Pages, o projeto se chama `sitiotapiti` (endereço `sitiotapiti.pages.dev`), a branch de produção é `main`, o comando de build é `python3 scripts/montar_publicacao.py` e a pasta de saída é `publico`. O nome do projeto vira o endereço e não pode ser trocado depois. Crie o projeto como **Pages** (Connect to Git), não como Worker: um Worker sem configuração publica a pasta inteira do repositório, com os bastidores. Sem o comando de build e a pasta de saída `publico`, o Pages faz o mesmo. Para publicar um arquivo ou pasta novos na raiz, acrescente o nome nas listas `ARQUIVOS` ou `PASTAS` do script. A pasta `publico/` não entra no Git.
 
 ## Versão dev e status de revisão
 
 O site tem duas versões montadas do mesmo código:
 
-- **Publicada:** a da branch `main`, que vai para `jardim-digital.gabrieladnr.workers.dev`.
-- **Dev:** a do computador (Live Server) e a das prévias da Cloudflare. Com as "non-production branch builds" ligadas no Worker, cada branch que não é a `main` ganha um endereço de prévia próprio, que a Cloudflare mostra no painel e no pull request. Quem tem o link consegue ver, mas a prévia pede aos buscadores que não guardem nada (`robots.txt` fechado e cabeçalho `X-Robots-Tag: noindex`).
+- **Publicada:** a da branch `main`, que vai para `sitiotapiti.pages.dev`.
+- **Dev:** a do computador (Live Server) e a das prévias da Cloudflare. Cada branch que não é a `main` ganha um endereço próprio, `<branch>.sitiotapiti.pages.dev`. Quem tem o link consegue ver, mas a prévia pede aos buscadores que não guardem nada (`robots.txt` fechado e cabeçalho `X-Robots-Tag: noindex`).
 
 Na versão dev, cada conteúdo mostra no topo uma **faixa de revisão**: "Não visto", "Em revisão" ou "Revisado em 18/12/2026", o nome da nota e um link `obsidian://` que abre a nota no Obsidian. Valem os lugares do `index.html` (inclusive os internos e os que não estão no mapa), as fichas de espécies, os três biomas (no Guia, conforme o bioma escolhido) e as páginas da Biblioteca da Matilde (livros e fichas dos manifestos). O Vocabulário digital fica de fora.
 
@@ -478,7 +478,7 @@ Como funciona:
 1. No Obsidian, cada nota tem as propriedades `revisao` (`não visto`, `em revisão` ou `revisado`) e `revisado_em` (a data). Quem marca é a Gabriela.
 2. O `scripts/gerar_revisao.py` lê essas propriedades e grava `dev/revisao.json`: só o nome, o caminho da nota, o status e a data. Nenhum texto sai do Obsidian.
 3. O `js/dev/revisao.js` lê esse arquivo e coloca as faixas. As páginas carregam o módulo com uma tag marcada com `data-so-dev`.
-4. O `scripts/montar_publicacao.py` sabe a branch pela variável `WORKERS_CI_BRANCH` (ou `CF_PAGES_BRANCH`, no Pages), que a Cloudflare define. Na `main`, ele tira das páginas as tags com `data-so-dev` e deixa de fora `js/dev/`, `css/dev/` e `dev/`. Nas outras branches, monta a versão dev. No computador, sem a variável, monta a publicada; `--dev` monta a dev.
+4. O `scripts/montar_publicacao.py` sabe a branch pela variável `CF_PAGES_BRANCH`, que a Cloudflare Pages define (num Worker, seria `WORKERS_CI_BRANCH`; o script entende as duas). Na `main`, ele tira das páginas as tags com `data-so-dev` e deixa de fora `js/dev/`, `css/dev/` e `dev/`. Nas outras branches, monta a versão dev. No computador, sem a variável, monta a publicada; `--dev` monta a dev.
 
 Para revisar no computador, deixe rodando num terminal:
 
@@ -510,7 +510,7 @@ O atributo `data-status` vai no lugar (`<section>`, sublugar ou cartão), na pla
 
 ## Cabeçalhos de segurança e cache
 
-O arquivo `_headers`, na raiz, diz à Cloudflare que cabeçalhos mandar junto com cada página. Ele vai para a web pela pasta de publicação.
+O arquivo `_headers`, na raiz, diz à Cloudflare Pages que cabeçalhos mandar junto com cada página. Ele vai para a web pela pasta de publicação.
 
 - **CSP (política de segurança de conteúdo):** uma lista que diz ao navegador de onde o site pode carregar cada coisa.
   - Scripts: só os arquivos do próprio site e os scripts escritos dentro do HTML cuja impressão digital (hash `sha256`) estiver na lista. O `scripts/montar_publicacao.py` calcula essas impressões a cada publicação e troca `{SCRIPTS_DA_PAGINA}` por elas. Assim, mudar o script de tema não quebra o site.

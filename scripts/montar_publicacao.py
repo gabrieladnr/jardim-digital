@@ -8,11 +8,11 @@ Por que existe?
 O repositório guarda também bastidores: scripts, testes, o backlog, os documentos
 internos (.md) e o guia de estilo (bastidores/). Se a hospedagem publicasse a pasta
 inteira, tudo isso ficaria aberto na web. Este script copia só a LISTA abaixo para
-`publico/`, e a hospedagem (Cloudflare, com o wrangler.jsonc) publica só essa pasta.
+`publico/`, e a hospedagem (Cloudflare Pages) publica só essa pasta.
 
-Na Cloudflare (Worker jardim-digital):
+Na Cloudflare Pages (projeto sitiotapiti):
     Comando de build:   python3 scripts/montar_publicacao.py
-    Comando de deploy:  npx wrangler deploy   (publica a pasta publico, ver wrangler.jsonc)
+    Pasta de saída:     publico
 
 Na cópia do index.html, os lugares futuros (data-status="futuro") perdem o texto
 de dentro e ficam só com o título, o selo "em breve" e uma linha de resumo
@@ -29,7 +29,7 @@ Versão publicada e versão dev
 -----------------------------
 A branch de produção (main) monta a versão publicada: as tags marcadas com
 `data-so-dev` saem das páginas, e js/dev/, css/dev/ e dev/ não vão junto.
-As outras branches viram prévias na Cloudflare (com as "non-production branch builds" ligadas)
+As outras branches viram prévias na Cloudflare (endereço <branch>.sitiotapiti.pages.dev)
 e montam a versão dev: com as faixas de revisão (scripts/gerar_revisao.py), um
 robots.txt que pede para nenhum robô ler e o cabeçalho X-Robots-Tag: noindex.
 A Cloudflare diz a branch na variável WORKERS_CI_BRANCH (nos Workers) ou

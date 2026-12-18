@@ -2,7 +2,7 @@
 
 Jardim digital e portfólio da Gabriela. Em vez de um feed, o site é um **sítio ilustrado em pixel art**: cada lugar do mapa guarda um tipo de conteúdo, e quem visita passeia de um lugar a outro. A ideia é voltar aos primórdios da internet: links em vez de redes, conexões e biblioteca em vez de linha do tempo.
 
-> **Estado atual:** repositório privado, em construção. O site é publicado na **Cloudflare** (Worker `jardim-digital`) a partir da pasta montada por `scripts/montar_publicacao.py`; o `wrangler.jsonc` diz que só essa pasta vai para a web. A abertura está prevista para **21 de dezembro de 2026**, no solstício.
+> **Estado atual:** repositório privado, em construção. O site será publicado na **Cloudflare Pages** a partir da pasta montada por `scripts/montar_publicacao.py`. A abertura está prevista para **21 de dezembro de 2026**, no solstício.
 
 ## Sumário
 
@@ -317,10 +317,9 @@ As issues de cada marco estão em **Issues → Milestones**.
 | `scripts/gerar_biblioteca.py` e `scripts/obsidian_para_site.py` | Levam conteúdo aprovado do Obsidian para o site |
 | `scripts/versoes_do_manuscrito.py` | Guarda no Obsidian as versões do Manuscrito da Matilde |
 | `scripts/gerar_revisao.py` e `dev/revisao.json` | Status de revisão das notas (não visto, em revisão, revisado em…), mostrado só na versão dev |
-| `scripts/montar_publicacao.py` | Monta a pasta `publico/` só com o que vai para a web (a Cloudflare publica essa pasta) |
-| `wrangler.jsonc` | Configuração da Cloudflare: publica só a pasta `publico/` e usa a `404.html` |
+| `scripts/montar_publicacao.py` | Monta a pasta `publico/` só com o que vai para a web (a Cloudflare Pages publica essa pasta) |
 | `scripts/limpar_futuros.py` | Na versão publicada, deixa os lugares futuros só com título, selo e resumo |
-| `_headers` | Cabeçalhos de segurança (CSP) e de cache que a Cloudflare manda com cada página |
+| `_headers` | Cabeçalhos de segurança (CSP) e de cache que a Cloudflare Pages manda com cada página |
 | `404.html` e `robots.txt` | Página para endereços que não existem e o que os buscadores podem ler |
 | `bastidores/guia-de-estilo.html` | Guia de estilo interno, fora do menu: cada peça do site de dia e de noite |
 | `testes/` | Testes automáticos: dados (`*.test.mjs`), scripts (`test_*.py`) e navegador (`navegador/`) |

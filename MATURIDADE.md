@@ -54,7 +54,7 @@ Medidas de 11/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 | ~~Criar a página 404 e o robots.txt~~ (feito) | #94 | P1 |
 | Proteger as contas e testar uma cópia de segurança | #1 | P0 |
 | Ver cada pull request numa prévia no navegador | #111 | P3 |
-| Configurar a Cloudflare (Worker `jardim-digital` criado; `wrangler.jsonc` publica só a pasta `publico/`; falta o domínio) | #17 | P1 |
+| Configurar a Cloudflare Pages (montagem da pasta `publico/` pronta; falta criar o projeto) | #17 | P1 |
 
 ### Peso e desempenho
 
