@@ -783,6 +783,7 @@ export const conservacao = {
   'Paubrasilia echinata': ['CR', 'flora'],
   'Euterpe edulis': ['VU', 'flora'],
   'Cariniana legalis': ['EN', 'flora'],
+  'Dipteryx alata': ['VU', 'flora'],
 };
 export const categorias = { VU: 'Vulnerável', EN: 'Em Perigo', CR: 'Criticamente em Perigo' };
 
