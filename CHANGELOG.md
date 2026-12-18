@@ -4,6 +4,9 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+### Mudado
+- O site tem nome oficial: **Sítio Tapiti · Jardim Digital** (issue #8). O nome aparece no título da aba, na descrição para buscadores, na faixa de cima, no título invisível da página, no rodapé, no mapa, na página 404, no Guia de estilo e em todas as páginas da Biblioteca da Matilde. A pasta do Obsidian continua se chamando `Sítio da Gabriela`, por isso os scripts que leem o cofre não mudaram. O projeto na Cloudflare Pages se chamará `sitiotapiti` (endereço `sitiotapiti.pages.dev`).
+
 ### Adicionado
 - Cabana Mística (`#cabana-mistica`): uma casinha de fada com toques de cigana e de bruxa, perto da lagoa, dedicada ao tarô e à astrologia. Em volta dela, florzinhas rasteiras e algumas flores maiores, no desenho das outras flores do mapa, crescem soltas na grama até a lagoa, com cores de cada bioma (violeta, branco e rosa na Mata Atlântica; amarelo, branco e lilás no Cerrado; amarelo, magenta e laranja na Caatinga),. O telhado e a porta ganharam um violeta acinzentado, mais discreto no ambiente, o contorno passou de quase preto para um marrom-ameixa suave, e as paredes foram para um lilás acinzentado. O Canteiro de Ervas ganhou madeira mais clara, sombra mais leve e verdes mais perto dos da grama.
 - Novo lugar **Canteiro de Ervas** (`#canteiro-de-ervas`, em andamento, menu Explorar): caixa de plantas medicinais à esquerda da Cabana, com hortelã, camomila, alecrim, capim-santo, babosa e arruda; vai reunir fichas das plantas, receitas de chás e links.

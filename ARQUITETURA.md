@@ -450,7 +450,7 @@ O repositório guarda o site e também os bastidores: scripts, testes, backlog, 
 
 Na cópia do `index.html`, os lugares futuros perdem o texto de dentro (ver "Status dos lugares", abaixo). Depois de copiar, ele confere se cada arquivo que uma página, um CSS ou o `js/cenas.js` pede está dentro de `publico/`. Se faltar algo, ele falha e a publicação não acontece.
 
-Na Cloudflare Pages, o comando de build é `python3 scripts/montar_publicacao.py` e a pasta de saída é `publico`. Para publicar um arquivo ou pasta novos na raiz, acrescente o nome nas listas `ARQUIVOS` ou `PASTAS` do script. A pasta `publico/` não entra no Git.
+Na Cloudflare Pages, o projeto se chama `sitiotapiti` (endereço `sitiotapiti.pages.dev`), a branch de produção é `main`, o comando de build é `python3 scripts/montar_publicacao.py` e a pasta de saída é `publico`. O nome do projeto vira o endereço e não pode ser trocado depois. Para publicar um arquivo ou pasta novos na raiz, acrescente o nome nas listas `ARQUIVOS` ou `PASTAS` do script. A pasta `publico/` não entra no Git.
 
 ## Status dos lugares
 

@@ -1,4 +1,4 @@
-# robots.txt do Sítio da Gabriela
+# robots.txt do Sítio Tapiti
 # Diz aos robôs da internet o que podem ler. Só passa a valer quando o site for publicado.
 # É um pedido, não uma tranca: os robôs sérios respeitam, mas nada impede um robô de ignorar.
 # Decidido com a Gabriela em 08/12/2026.

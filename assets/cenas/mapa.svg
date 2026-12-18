@@ -1,7 +1,7 @@
 <!-- Mapa do Sítio: O desenho do mapa: chão, caminhos, lago, mata e lugares. As placas clicáveis ficam no HTML, por cima.
      Pixel art provisória: cada <rect> é um bloco de cor. x e y são a posição; width e height, o tamanho.
      Este arquivo é inserido na página por js/cenas.js. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="group" aria-label="Mapa ilustrado do Sítio da Gabriela">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="group" aria-label="Mapa ilustrado do Sítio Tapiti">
 <rect x="0" y="0" width="900" height="650" fill="#8fae66"/>
 <defs>
 <!-- LUGARES FUTUROS: tira boa parte da cor do desenho de um lugar que ainda vai abrir (js/mapa/lugares-futuros.js). -->
