@@ -472,7 +472,7 @@ O site tem duas versões montadas do mesmo código:
 - **Publicada:** a da branch `main`, que vai para `sitio-tapiti.pages.dev`.
 - **Dev:** a do computador (Live Server) e a das prévias da Cloudflare. Cada branch que não é a `main` ganha um endereço próprio, `<branch>.sitio-tapiti.pages.dev`. Quem tem o link consegue ver, mas a prévia pede aos buscadores que não guardem nada (`robots.txt` fechado e cabeçalho `X-Robots-Tag: noindex`).
 
-Na versão dev, cada conteúdo mostra no topo uma **faixa de revisão**: "Não visto", "Em revisão" ou "Revisado em 18/12/2026", o nome da nota e um link `obsidian://` que abre a nota no Obsidian. Valem os lugares do `index.html` (inclusive os internos e os que não estão no mapa), as fichas de espécies, os três biomas (no Guia, conforme o bioma escolhido) e as páginas da Biblioteca da Matilde (livros e fichas dos manifestos). O Vocabulário digital fica de fora.
+Na versão dev, cada conteúdo mostra no topo uma **faixa de revisão**: "Não visto", "Em revisão" ou "Revisado em 18/12/2026", o nome da nota e o caminho dela no cofre, com um botão para copiar. Valem os lugares do `index.html` (inclusive os internos e os que não estão no mapa), as fichas de espécies, os três biomas (no Guia, conforme o bioma escolhido) e as páginas da Biblioteca da Matilde (livros e fichas dos manifestos). O Vocabulário digital fica de fora.
 
 Como funciona:
 
@@ -489,7 +489,7 @@ python scripts/gerar_revisao.py --cofre "C:/Users/Home/Desktop/obsidian cofre" -
 
 A cada nota salva no Obsidian, o arquivo é regravado, e o Live Server recarrega a página. Para a prévia da Cloudflare mostrar o status novo, o `dev/revisao.json` precisa ir num commit da branch.
 
-**Link `obsidian://`.** O Obsidian registra esse "endereço" no sistema. Um link `obsidian://open?vault=…&file=…` abre o cofre e a nota indicados, como um link `mailto:` abre o programa de e-mail.
+**Por que o caminho, e não um link.** A primeira versão tinha um link `obsidian://`, que abre a nota direto no Obsidian, mas ele não funciona em todo navegador (por exemplo, no do VS Code). O caminho com o botão copiar (API `navigator.clipboard`) funciona em qualquer um: no Obsidian, a busca de arquivos (Ctrl+O) acha a nota pelo nome.
 
 ## Status dos lugares
 
