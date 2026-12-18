@@ -5,6 +5,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 ### Mudado
+- A Cloudflare publica o site como Worker (`jardim-digital.gabrieladnr.workers.dev`). O novo `wrangler.jsonc` faz o deploy levar só a pasta `publico/`, montada por `scripts/montar_publicacao.py`, e mostrar a `404.html` nos endereços que não existem. As prévias de branch dos Workers também montam a versão dev (variável `WORKERS_CI_BRANCH`).
 - O site tem nome oficial: **Sítio Tapiti · Jardim Digital** (issue #8). O nome aparece no título da aba, na descrição para buscadores, na faixa de cima, no título invisível da página, no rodapé, no mapa, na página 404, no Guia de estilo e em todas as páginas da Biblioteca da Matilde. A pasta do Obsidian continua se chamando `Sítio da Gabriela`, por isso os scripts que leem o cofre não mudaram. O projeto na Cloudflare Pages se chamará `sitiotapiti` (endereço `sitiotapiti.pages.dev`).
 
 ### Adicionado

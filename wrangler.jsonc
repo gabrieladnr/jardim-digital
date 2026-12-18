@@ -1,0 +1,22 @@
+// Configuração da hospedagem na Cloudflare (Workers com arquivos estáticos).
+//
+// A Cloudflare roda, a cada envio ao GitHub:
+//   1. o comando de build, python3 scripts/montar_publicacao.py, que monta a pasta publico/
+//      só com o que vai para a web;
+//   2. o comando de deploy, npx wrangler deploy, que lê ESTE arquivo e publica só a pasta
+//      indicada em "assets.directory".
+// Sem este arquivo, a Cloudflare publicaria a pasta inteira do repositório, com os
+// bastidores (scripts, documentos, rascunhos). Explicação: ARQUITETURA.md, "O que vai para a web".
+{
+  // Nome do Worker no painel da Cloudflare. Também vira o endereço gratuito:
+  // jardim-digital.gabrieladnr.workers.dev
+  "name": "jardim-digital",
+  // Data da versão das regras da Cloudflare que o projeto segue.
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // Só esta pasta vai para a web.
+    "directory": "./publico",
+    // Endereço que não existe mostra a 404.html, com o status 404.
+    "not_found_handling": "404-page"
+  }
+}

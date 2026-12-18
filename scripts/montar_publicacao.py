@@ -8,11 +8,11 @@ Por que existe?
 O repositório guarda também bastidores: scripts, testes, o backlog, os documentos
 internos (.md) e o guia de estilo (bastidores/). Se a hospedagem publicasse a pasta
 inteira, tudo isso ficaria aberto na web. Este script copia só a LISTA abaixo para
-`publico/`, e a hospedagem (Cloudflare Pages) publica só essa pasta.
+`publico/`, e a hospedagem (Cloudflare, com o wrangler.jsonc) publica só essa pasta.
 
-Na Cloudflare Pages:
+Na Cloudflare (Worker jardim-digital):
     Comando de build:   python3 scripts/montar_publicacao.py
-    Pasta de saída:     publico
+    Comando de deploy:  npx wrangler deploy   (publica a pasta publico, ver wrangler.jsonc)
 
 Na cópia do index.html, os lugares futuros (data-status="futuro") perdem o texto
 de dentro e ficam só com o título, o selo "em breve" e uma linha de resumo
@@ -29,11 +29,11 @@ Versão publicada e versão dev
 -----------------------------
 A branch de produção (main) monta a versão publicada: as tags marcadas com
 `data-so-dev` saem das páginas, e js/dev/, css/dev/ e dev/ não vão junto.
-As outras branches viram prévias na Cloudflare (endereço <branch>.<projeto>.pages.dev)
+As outras branches viram prévias na Cloudflare (com as "non-production branch builds" ligadas)
 e montam a versão dev: com as faixas de revisão (scripts/gerar_revisao.py), um
 robots.txt que pede para nenhum robô ler e o cabeçalho X-Robots-Tag: noindex.
-A Cloudflare diz a branch na variável CF_PAGES_BRANCH. No computador, sem essa
-variável, o script monta a versão publicada; use --dev para montar a dev.
+A Cloudflare diz a branch na variável WORKERS_CI_BRANCH (nos Workers) ou
+CF_PAGES_BRANCH (no Pages). No computador, sem essas variáveis, o script monta a versão publicada; use --dev para montar a dev.
 
 Usa só a biblioteca padrão do Python: nada para instalar.
 """
@@ -65,7 +65,7 @@ Disallow: /
 
 def eh_dev(pedido):
     """Monta a versão dev? Sim com --dev, ou numa prévia da Cloudflare (branch que não é main)."""
-    branch = os.environ.get('CF_PAGES_BRANCH', '')
+    branch = os.environ.get('WORKERS_CI_BRANCH') or os.environ.get('CF_PAGES_BRANCH', '')
     return pedido or (branch != '' and branch != 'main')
 
 
