@@ -16,10 +16,10 @@
   --cor-sob: #f4ead2;
   filter: drop-shadow(1px 2px 0 #0006);
 }
-:root[data-mode='night'] #poleiro-mapa.encontrada .poleiro-ave {
+:root[data-mode='night'] .poleiro-ave {
   display: none;
 }
-:root[data-mode='night'] #poleiro-mapa.encontrada .poleiro-coruja {
+:root[data-mode='night'] .poleiro-coruja {
   display: block;
 }
 :root[data-mode='night'] #harpia-mapa {

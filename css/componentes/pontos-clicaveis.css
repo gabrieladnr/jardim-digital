@@ -28,6 +28,8 @@
 .map .pin:hover,
 .map .especie-marca:hover,
 #poleiro-mapa:hover,
+#poleiro-ave-mapa:hover,
+#poleiro-carta:hover,
 .map svg a.mangueira-link:hover > g,
 .map svg a.galinha-link:hover > g,
 #matilde-burrow:hover {
@@ -35,7 +37,9 @@
   filter: var(--brilho-hover);
 }
 .map .especie-marca:hover,
-#poleiro-mapa:hover {
+#poleiro-mapa:hover,
+#poleiro-ave-mapa:hover,
+#poleiro-carta:hover {
   background: transparent;
 }
 
@@ -43,6 +47,8 @@
 .map .pin:focus-visible,
 .map .especie-marca:focus-visible,
 #poleiro-mapa:focus-visible,
+#poleiro-ave-mapa:focus-visible,
+#poleiro-carta:focus-visible,
 .map svg a.mangueira-link:focus-visible,
 .map svg a.galinha-link:focus-visible,
 #matilde-burrow:focus-visible,

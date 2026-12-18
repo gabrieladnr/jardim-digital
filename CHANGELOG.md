@@ -4,6 +4,9 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Poleiro: a ave (ou a coruja, à noite) fica sempre pousada no mapa e abre a ficha, como as plantas; a pena foi para o galho de baixo e leva à página do Poleiro, que agora lista as seis aves dos três biomas.
+- Poleiro: na base, uma cartinha leva ao Carta Animada, projeto de cartas animadas da Gabriela.
+
 ### Mudado
 - Na versão dev, a faixa de revisão mostra o caminho da nota no cofre, com um botão para copiar, no lugar do link `obsidian://`, que não abria em todo navegador.
 - Cabeçalhos de segurança e cache conferidos no site publicado: a política de segurança (CSP) vale em todas as páginas sem bloquear nada, e os arquivos chegam comprimidos em Brotli.

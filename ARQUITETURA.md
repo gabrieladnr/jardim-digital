@@ -108,7 +108,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/lugares/casinha-e-mural.css` | Cena interna da Casinha, com o mural da parede (post-its e folha de calendário), e os blocos das páginas Tarefas e Calendário do Sítio. |
 | `css/lugares/estufa.css` | Cena da Estufa e as portas para o Orquidário e o Banco de Sementes. |
 | `css/lugares/poleiro-corujas.css` | À noite, a coruja do bioma aparece no tronco do Poleiro. |
-| `css/lugares/poleiro-no-mapa.css` | Pena que leva ao Poleiro e cartões das aves. |
+| `css/lugares/poleiro-no-mapa.css` | A ave pousada, a pena que leva ao Poleiro e a carta do Carta Animada no mapa. |
 | `css/lugares/quintal.css` | Botão que começa o jogo e destaque da mangueira no mapa. |
 | `css/lugares/toca-da-matilde.css` | Animações da cena da toca. |
 
@@ -194,7 +194,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/lugares/biblioteca-da-matilde.js` | Os dez livros da toca são links para as páginas de biblioteca-da-matilde/. |
 | `js/lugares/mural-obras.js` | Lista de tarefas marcáveis do bloco "Obras no Sítio" (#progresso), na página Tarefas do Sítio. |
 | `js/lugares/mural.js` | Preenche a folha de calendário do mural da Casinha com o mês atual (horário de Brasília), o dia de hoje e as datas com evento. |
-| `js/lugares/poleiro.js` | A pena no mapa leva às aves do bioma; à noite aparecem as corujas. |
+| `js/lugares/poleiro.js` | A ave pousada no mapa abre a ficha (lida do cartão do Poleiro); à noite, a coruja. |
 | `js/lugares/toca.js` | Botão "Chegar mais perto": a Matilde esconde o livro secreto. |
 | `js/lugares/abaco-da-matilde.js` | Ábaco de sementes na parede da Toca: move as sementes do que a Matilde já leu e escreve o resumo da leitura. |
 
@@ -279,7 +279,7 @@ O bioma, o modo e as marcações de tarefas ficam no `localStorage`, uma pequena
 
 ### Pontos clicáveis do mapa
 
-Placas, espécies, a pena do Poleiro, a toca e a mangueira seguem um padrão só, em `css/componentes/pontos-clicaveis.css`: com o mouse por cima aparece um brilho suave, sem caixa; com o foco do teclado aparece um contorno bem visível. As placas ganham uma área de toque invisível (`::after`) para chegar aos 24 px que a WCAG 2.2 pede. A mangueira e as galinhas, que são desenhos finos ou pequenos, ganham um retângulo transparente dentro do próprio desenho (`assets/cenas/mapa.svg`), e o contorno de pedrinhas do Quintal deixa os cliques passarem (`pointer-events: none`).
+Placas, espécies, a ave, a pena e a carta do Poleiro, a toca e a mangueira seguem um padrão só, em `css/componentes/pontos-clicaveis.css`: com o mouse por cima aparece um brilho suave, sem caixa; com o foco do teclado aparece um contorno bem visível. As placas ganham uma área de toque invisível (`::after`) para chegar aos 24 px que a WCAG 2.2 pede. A mangueira e as galinhas, que são desenhos finos ou pequenos, ganham um retângulo transparente dentro do próprio desenho (`assets/cenas/mapa.svg`), e o contorno de pedrinhas do Quintal deixa os cliques passarem (`pointer-events: none`).
 
 O teste `testes/navegador/test_pontos_do_mapa.py` confere, no computador e no celular, que cada ponto tem pelo menos 24 x 24 px, entra no Tab, mostra contorno no foco e recebe o toque no meio, sem outro desenho por cima.
 
