@@ -165,6 +165,9 @@ export function desenharFileira(desenho, cor) {
     bloco(3, 0, 16, 6, '#e9d4a6'),
     bloco(5, 2, 12, 2, cor),
     bloco(0, 10, 22, 70, '#77503a', 'fileira-terra'),
+    // Leira um pouco mais alta que o canteiro: borda clara em cima e sombra à direita e embaixo.
+    bloco(0, 10, 22, 1, '#9a6e4e'),
+    bloco(20, 11, 2, 69, '#5a3c2a'),
     bloco(0, 78, 22, 2, '#5a3c2a'),
     ...[12, 29, 46, 63].map((y) => miniatura(desenho, 7, y))
   );

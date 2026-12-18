@@ -165,7 +165,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | --- | --- |
 | `js/mapa/lugares-futuros.js` | Marca o desenho dos lugares futuros no mapa, conforme o `data-status` da placa, e liga o botão "Ver o Sítio de verdade", que deixa esses desenhos em cinza. |
 | `js/mapa/mapa-celular.js` | No celular em pé, o mapa começa centralizado e mostra a dica de arrastar. |
-| `js/mapa/legendas.js` | Legenda com o nome de cada ponto clicável do mapa, no hover e no foco. |
+| `js/mapa/legendas.js` | Legenda com o nome de cada ponto clicável do mapa, no hover e no foco; placas dos lugares escondidas até o mouse passar pelo desenho. |
 | `js/mapa/toca-no-mapa.js` | Chama a Matilde para fora da toca sem sair do mapa. |
 
 ### `js/especies/`
@@ -185,6 +185,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 
 | Arquivo | O que faz |
 | --- | --- |
+| `js/dados/areas-dos-lugares.js` | Área do desenho de cada lugar no mapa, para mostrar a placa ao passar o mouse e levar ao lugar no clique. |
 | `js/dados/especies.js` | Plantas, bichos e abelhas de cada bioma. |
 | `js/dados/notas.js` | Fichas de espécies vindas do Obsidian. Arquivo gerado por `scripts/obsidian_para_site.py`. |
 | `js/dados/leitura-da-matilde.js` | Quanto a Matilde já leu de cada livro da biblioteca. Arquivo gerado por `scripts/gerar_biblioteca.py`. |
@@ -288,6 +289,8 @@ O bioma, o modo e as marcações de tarefas ficam no `localStorage`, uma pequena
 Placas, espécies, a ave, a pena e a carta do Poleiro, a toca e a mangueira seguem um padrão só, em `css/componentes/pontos-clicaveis.css`: com o mouse por cima aparece um brilho suave, sem caixa; com o foco do teclado aparece um contorno bem visível. As placas ganham uma área de toque invisível (`::after`) para chegar aos 24 px que a WCAG 2.2 pede. A mangueira e as galinhas, que são desenhos finos ou pequenos, ganham um retângulo transparente dentro do próprio desenho (`assets/cenas/mapa.svg`), e o contorno de pedrinhas do Quintal deixa os cliques passarem (`pointer-events: none`).
 
 Os pontos que não são placas (plantas, bichos, aves, a pena, a carta, as galinhas e a toca) também ganham uma **legenda**: ao passar o mouse ou focar com o teclado, aparece embaixo deles uma plaquinha com o nome, desenhada por `js/mapa/legendas.js`. É um único elemento, reposicionado a cada ponto. Ela substitui a dica do navegador (`title`), que demora a aparecer e não aparece no foco; o texto passa do `title` para `data-legenda`. A legenda é só visual (`aria-hidden`): o leitor de tela continua usando o `aria-label`.
+
+As placas dos lugares seguem a mesma ideia. Em telas com mouse, ficam escondidas (`opacity: 0`, mas continuam no Tab e aparecem no foco) e surgem quando o mouse passa pelo desenho do lugar, que ganha o mesmo brilho dos outros pontos; o clique no desenho leva ao lugar. Para não pôr nada por cima do mapa (o que bloquearia a mangueira, as galinhas e a toca), `js/mapa/legendas.js` não cria áreas clicáveis: ele compara a posição do mouse com a área de cada desenho, calculada a partir de `js/dados/areas-dos-lugares.js`. Em telas de toque, sem mouse, as placas continuam sempre à vista, porque ali não existe "passar o mouse".
 
 O teste `testes/navegador/test_pontos_do_mapa.py` confere, no computador e no celular, que cada ponto tem pelo menos 24 x 24 px, entra no Tab, mostra contorno no foco e recebe o toque no meio, sem outro desenho por cima.
 
