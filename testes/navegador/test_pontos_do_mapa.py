@@ -91,6 +91,18 @@ class TestesDosPontosDoMapa(SiteNoNavegador):
                 self.assertTrue(legenda[1].strip())
                 self.assertFalse(legenda[2], 'o title do navegador devia sair')
 
+    def test_desenho_do_lugar_mostra_a_placa_e_leva_ao_lugar(self):
+        """Com mouse, passar pelo desenho da Oficina mostra a placa; o clique leva ao lugar."""
+        self.abrir()
+        caixa = self.pagina.locator('svg[viewBox="0 0 900 650"]').bounding_box()
+        escala = caixa['width'] / 900
+        x, y = caixa['x'] + 330 * escala, caixa['y'] + 250 * escala
+        self.pagina.mouse.move(x, y)
+        ativas = self.pagina.evaluate("() => [...document.querySelectorAll('.pin-ativa')].map((p) => p.textContent)")
+        self.assertEqual(ativas, ['Oficina'])
+        self.pagina.mouse.click(x, y)
+        self.assertEqual(self.pagina.evaluate('() => location.hash'), '#oficina')
+
 
 if __name__ == '__main__':
     unittest.main()
