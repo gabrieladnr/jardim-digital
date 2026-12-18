@@ -64,10 +64,10 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | | Guia dos lugares (`#guia`) | Lista de todos os lugares, legenda do mapa e espécies |
 | | Sobre o Sítio (`#sobre-o-sitio`) | O que é o projeto, como passear e os direitos autorais (©, até a licença da #171) |
 | | Termos de uso (`#termos`) e Política de privacidade (`#privacidade`) | Combinados do site e o que ele guarda (só preferências no navegador); ligados pelo rodapé |
-| **Canteiros** | Horta de Bits (`#horta-de-bits`) | Notas em crescimento, com o Canteiro de Cultura Pop e o Canteiro Delas |
+| **Canteiros** | Horta de Bits (`#horta-de-bits`) | Legumes, verduras e hortaliças típicos de cada bioma (nativos e tradicionais) |
 | | Estufa de Protótipos (`#estufa`) | Projetos em andamento, com O Precioso Orquidário (imagens) e o Banco de Sementes (referências) |
 | | Oficina (`#oficina`; âncora antiga `#atelie`) | Ferramentas gratuitas |
-| **Colheitas** | Pomar de Pixels (`#pomar-de-pixels`) | Portfólio |
+| **Colheitas** | Pomar de Pixels (`#pomar-de-pixels`) | Árvores frutíferas de cada bioma, como o Jardim Seco |
 | | Jardim Seco (`#jardim-seco`; âncora antiga `#cactos`) | Cactos, floríferas e suculentas nativas de cada bioma |
 | | Lojinha (`#lojinha`) | Comprar e apoiar · em breve |
 | **Ao ar livre** | Quintal da Matilde (`#quintal-da-matilde`) | O jogo Banho de Mangueira |
@@ -79,7 +79,7 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | | Cabana Mística (`#cabana-mistica`; âncora antiga `#tenda-mistica`) | Casinha de fada com toques de cigana e de bruxa: tarô e astrologia |
 | | Canteiro de Ervas (`#canteiro-de-ervas`) | Plantas medicinais: fichas, receitas de chás e links (em andamento) |
 | **Cafezinho** | Café Virtual (`#cafe-virtual`) | Podcast · em breve |
-| | Cesta da Estação (`#cesta-da-estacao`) | Newsletter, uma carta por estação (nome em definição) |
+| | Cesta da Estação (`#cesta-da-estacao`) | Newsletter, uma carta por estação (nome em definição), e os textos por tema, com o Canteiro de Cultura Pop e o Canteiro Delas |
 | | Varanda (`#varanda`) | Sites que recomendo |
 | | Galinheiro (`#galinheiro`) | A casa das galinhas-d'angola Capote, Guiné e Tôfraco |
 

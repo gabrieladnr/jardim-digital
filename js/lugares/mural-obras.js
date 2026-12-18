@@ -15,7 +15,7 @@ export function iniciarMuralObras() {
       ['privacy', 'Revisar os dados visíveis e fazer backup'],
       ['launch', 'Abrir o Sítio no solstício'],
     ],
-    'Horta de Bits e Estufa de Protótipos': [
+    'Estufa de Protótipos e Oficina': [
       ['html', 'Colocar um HTML no ar'],
       ['project', 'Apresentar um projeto na Estufa de Protótipos'],
       ['material', 'Publicar um material da Oficina no outono'],

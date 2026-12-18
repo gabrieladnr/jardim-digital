@@ -5,6 +5,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 ### Mudado
+- **Pomar de Pixels** deixou de ser o portfólio e virou um fichário de árvores frutíferas de cada bioma, como o Jardim Seco (umbu, pequi, jabuticaba e outras). Ele e a **Horta de Bits** mudaram para a categoria Explorar e estão em andamento: as fichas estão sendo preparadas.
+- **Horta de Bits** agora reúne legumes, verduras e hortaliças típicos de cada bioma, nativos e tradicionais.
+- Os textos que estavam na Horta (canteiros Corpo e cotidiano, Cultura Pop, Internet ativa, Mãos na terra e o Canteiro Delas) foram para a **Cesta da Estação**, que agora junta as cartas e os textos por tema. As âncoras `#cultura-pop` e `#flores` continuam valendo.
+- A ficha do projeto Sítio Tapiti (`#projeto-meu-sitio`) foi para o Sobre o Sítio, e "Do projeto ao resultado" foi para a Estufa de Protótipos. Os links que levavam ao portfólio agora levam à Estufa.
 - No cabeçalho, a folha (🌿) antes de "Sítio Tapiti" deu lugar à Matilde pequena, o mesmo desenho do ícone da aba.
 - O site está no ar na Cloudflare Pages, no projeto `sitio-tapiti` (`https://sitio-tapiti.pages.dev`). O Worker de teste, que publicava o repositório inteiro, foi substituído.
 - A montagem da publicação também reconhece a branch quando o site roda num Worker da Cloudflare (`WORKERS_CI_BRANCH`), além do Pages (`CF_PAGES_BRANCH`). A documentação explica por que o projeto deve ser criado como Pages, com o comando de build e a pasta `publico`.
