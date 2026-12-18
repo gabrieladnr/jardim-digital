@@ -29,6 +29,7 @@ import { iniciarToca } from './lugares/toca.js';
 import { iniciarAbacoDaMatilde } from './lugares/abaco-da-matilde.js';
 import { iniciarBibliotecaDaMatilde } from './lugares/biblioteca-da-matilde.js';
 import { iniciarMural } from './lugares/mural.js';
+import { iniciarLegendasDoMapa } from './mapa/legendas.js';
 
 /** Roda uma parte do site; se der erro, mostra no console e segue. */
 function iniciar(parte, funcao) {
@@ -59,3 +60,4 @@ iniciar('lugares/toca.js', iniciarToca);
 iniciar('lugares/abaco-da-matilde.js', iniciarAbacoDaMatilde);
 iniciar('lugares/biblioteca-da-matilde.js', iniciarBibliotecaDaMatilde);
 iniciar('lugares/mural.js', iniciarMural);
+iniciar('mapa/legendas.js', iniciarLegendasDoMapa);
