@@ -1,0 +1,85 @@
+/* ========================================================================
+   Kit de pixel art (bastidores/kit-de-pixel-art.html)
+   ------------------------------------------------------------------------
+   Só arruma a página do kit: largura, grade de exemplos, amostras de cor e
+   lista de moldes. O resto vem do CSS do site (css/main.css).
+   ======================================================================== */
+.kit-pixel main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.kit-sumario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 0;
+  list-style: none;
+}
+.kit-pixel section {
+  margin-top: 28px;
+}
+.kit-tabela {
+  overflow-x: auto;
+}
+.kit-tabela table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.kit-tabela :is(th, td) {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--cor-papel-borda);
+  text-align: left;
+  vertical-align: top;
+}
+.kit-galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.kit-exemplo {
+  margin: 0;
+}
+.kit-exemplo.kit-largo {
+  grid-column: 1 / -1;
+}
+.kit-exemplo img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  image-rendering: pixelated;
+}
+.kit-exemplo figcaption {
+  margin-top: 4px;
+  font-size: 0.9em;
+}
+.kit-icone {
+  width: 132px;
+  height: 132px;
+  background: var(--cor-papel-claro);
+}
+.kit-paleta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+.kit-paleta li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font-size: 0.78em;
+}
+.kit-cor {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #0003;
+  border-radius: 3px;
+}
+.kit-moldes li {
+  margin: 4px 0;
+}

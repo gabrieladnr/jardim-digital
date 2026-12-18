@@ -129,6 +129,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/paginas/livro.css` | Usado só pelas páginas de biblioteca-da-matilde/ (geradas por scripts/gerar_biblioteca.py). |
 | `css/paginas/nao-encontrada.css` | Arruma o cartão da página 404 (404.html). |
 | `css/paginas/guia-de-estilo.css` | Arruma a página do guia de estilo interno (bastidores/guia-de-estilo.html). |
+| `css/paginas/kit-de-pixel-art.css` | Página do kit de pixel art (bastidores/kit-de-pixel-art.html): exemplos, amostras de cor e moldes. |
 
 ### `css/dev/`
 
@@ -424,6 +425,10 @@ npx prettier --write "js/**/*.js" "css/**/*.css"
 Cada planta clicável do mapa tem um desenho de 16 × 16 pixels em `js/dados/plantas-pixel.js`, guardado como texto. Cada desenho tem 16 linhas de 16 letras. Cada letra é uma cor (definida em `cores`), e o ponto é transparente. O `js/especies/especies.js` transforma cada sequência de letras iguais numa linha em um retângulo (`<rect>`) de um SVG. Assim, um desenho inteiro cabe em poucas linhas e pode ser corrigido trocando letras, sem programa de desenho. Os retângulos ficam dentro de um `<g>`, porque o CSS do mapa pinta o primeiro `<rect>` solto de cada SVG com a cor do chão. No modo Noturno, os botões do site ganham fundo escuro. Os marcadores do mapa são uma exceção: ficam sem fundo, e o desenho escurece um pouco, como o resto do mapa.
 
 O Orquidário usa os mesmos desenhos. Em `js/dados/especies.js`, a lista `orquidario` diz qual orquídea fica em cada vaso. As orquídeas extras do Orquidário ficam em `especiesDoOrquidario`. As orquídeas e as sementes de `speciesByBiome` não aparecem no mapa principal (só no Orquidário, no Banco de Sementes, no jogo e na lista do Guia); as posições delas continuam guardadas em `posicoesComuns`. A função `montarOrquidario()` (em `js/especies/especies.js`) desenha cada uma num `<g role="button">` dentro da cena da Estufa, fora do link da prateleira, para não ficar um botão dentro de um link. O canteiro do Jardim Seco (antigo Ateliê) não tem desenho fixo de cactos: os quatro cactos de cada bioma são marcadores de espécie, como as outras plantas do mapa, posicionados dentro do canteiro.
+
+## Kit de pixel art
+
+As regras dos desenhos ficam em `bastidores/kit-de-pixel-art.html`: vista de cima a três quartos, sem contorno, luz do alto à esquerda e um tamanho de pixel por tipo de desenho (construções, plantas clicáveis, paisagem, aves, personagens e cenas por dentro). Os moldes em grade ficam em `bastidores/kit/moldes/` e as imagens de exemplo em `bastidores/kit/exemplos/`. Como `bastidores/` não vai para a publicação, o kit é só para quem desenha.
 
 ## Pomar e Horta: um desenho para muitas espécies
 
