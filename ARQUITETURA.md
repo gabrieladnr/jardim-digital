@@ -462,14 +462,14 @@ O repositório guarda o site e também os bastidores: scripts, testes, backlog, 
 
 Na cópia do `index.html`, os lugares futuros perdem o texto de dentro (ver "Status dos lugares", abaixo). Depois de copiar, ele confere se cada arquivo que uma página, um CSS ou o `js/cenas.js` pede está dentro de `publico/`. Se faltar algo, ele falha e a publicação não acontece.
 
-Na Cloudflare Pages, o projeto se chama `sitiotapiti` (endereço `sitiotapiti.pages.dev`), a branch de produção é `main`, o comando de build é `python3 scripts/montar_publicacao.py` e a pasta de saída é `publico`. O nome do projeto vira o endereço e não pode ser trocado depois. Crie o projeto como **Pages** (Connect to Git), não como Worker: um Worker sem configuração publica a pasta inteira do repositório, com os bastidores. Sem o comando de build e a pasta de saída `publico`, o Pages faz o mesmo. Para publicar um arquivo ou pasta novos na raiz, acrescente o nome nas listas `ARQUIVOS` ou `PASTAS` do script. A pasta `publico/` não entra no Git.
+Na Cloudflare Pages, o projeto se chama `sitio-tapiti` (endereço `sitio-tapiti.pages.dev`), a branch de produção é `main`, o comando de build é `python3 scripts/montar_publicacao.py` e a pasta de saída é `publico`. O nome do projeto vira o endereço e não pode ser trocado depois. Crie o projeto como **Pages** (Connect to Git), não como Worker: um Worker sem configuração publica a pasta inteira do repositório, com os bastidores. Sem o comando de build e a pasta de saída `publico`, o Pages faz o mesmo. Para publicar um arquivo ou pasta novos na raiz, acrescente o nome nas listas `ARQUIVOS` ou `PASTAS` do script. A pasta `publico/` não entra no Git.
 
 ## Versão dev e status de revisão
 
 O site tem duas versões montadas do mesmo código:
 
-- **Publicada:** a da branch `main`, que vai para `sitiotapiti.pages.dev`.
-- **Dev:** a do computador (Live Server) e a das prévias da Cloudflare. Cada branch que não é a `main` ganha um endereço próprio, `<branch>.sitiotapiti.pages.dev`. Quem tem o link consegue ver, mas a prévia pede aos buscadores que não guardem nada (`robots.txt` fechado e cabeçalho `X-Robots-Tag: noindex`).
+- **Publicada:** a da branch `main`, que vai para `sitio-tapiti.pages.dev`.
+- **Dev:** a do computador (Live Server) e a das prévias da Cloudflare. Cada branch que não é a `main` ganha um endereço próprio, `<branch>.sitio-tapiti.pages.dev`. Quem tem o link consegue ver, mas a prévia pede aos buscadores que não guardem nada (`robots.txt` fechado e cabeçalho `X-Robots-Tag: noindex`).
 
 Na versão dev, cada conteúdo mostra no topo uma **faixa de revisão**: "Não visto", "Em revisão" ou "Revisado em 18/12/2026", o nome da nota e um link `obsidian://` que abre a nota no Obsidian. Valem os lugares do `index.html` (inclusive os internos e os que não estão no mapa), as fichas de espécies, os três biomas (no Guia, conforme o bioma escolhido) e as páginas da Biblioteca da Matilde (livros e fichas dos manifestos). O Vocabulário digital fica de fora.
 
