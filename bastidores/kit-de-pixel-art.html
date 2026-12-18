@@ -37,6 +37,7 @@
 <nav aria-label="Partes do kit"><ul class="kit-sumario">
 <li><a href="#regras">Regras gerais</a></li>
 <li><a href="#tamanhos">Tamanho do pixel por tipo</a></li>
+<li><a href="#canteiros">Canteiros</a></li>
 <li><a href="#personagens">Personagens: Matilde e o gato</a></li>
 <li><a href="#paleta">Paleta</a></li>
 <li><a href="#moldes">Moldes para baixar</a></li>
@@ -65,7 +66,9 @@
 <tbody>
 <tr><th scope="row">Construções</th><td>2 a 2,5 unidades, igual dentro de cada construção</td><td>Casinha, Oficina e Cesta da Estação, como estão</td></tr>
 <tr><th scope="row">Plantas e bichos clicáveis</th><td>desenho de 16 × 16 pixels</td><td>os cactos e as suculentas do Jardim Seco</td></tr>
-<tr><th scope="row">Pomar e Horta</th><td>árvore de 60 × 88 e miniatura de 8 × 12</td><td>as árvores antigas do Pomar e as fileiras da Horta</td></tr>
+<tr><th scope="row">Pomar</th><td>árvore de 60 × 88</td><td>as árvores antigas do Pomar</td></tr>
+<tr><th scope="row">Canteiros (Horta e, em breve, Canteiro de Ervas)</th><td>canteiro desenhado no mapa (pixel de 1 a 3 unidades) e fileiras de 22 × 80 com miniaturas de 8 × 12</td><td>a Horta de Bits; veja <a href="#canteiros">Canteiros</a></td></tr>
+<tr><th scope="row">Objetos pequenos do mapa</th><td>desenho de 16 × 16 pixels, com sombra no chão</td><td>a carta do Poleiro</td></tr>
 <tr><th scope="row">Paisagem de fundo</th><td>3 a 4 unidades</td><td>a mata do Quintal e o lago</td></tr>
 <tr><th scope="row">Aves do Poleiro e galinhas</th><td>desenho de 14 × 18 pixels, que cresce com o mapa</td><td>o caburé e a coruja-buraqueira</td></tr>
 <tr><th scope="row">Matilde</th><td>três tamanhos, mesma paleta</td><td>veja <a href="#personagens">Personagens</a></td></tr>
@@ -80,12 +83,26 @@
 <figure class="kit-exemplo "><img src="kit/exemplos/construcao-cesta.png" alt="Construção: a Cesta da Estação" loading="lazy"><figcaption>Construção: a Cesta da Estação</figcaption></figure>
 <figure class="kit-exemplo "><img src="kit/exemplos/plantas-jardim-seco.png" alt="Plantas clicáveis: o Jardim Seco" loading="lazy"><figcaption>Plantas clicáveis: o Jardim Seco</figcaption></figure>
 <figure class="kit-exemplo "><img src="kit/exemplos/pomar-arvores.png" alt="Pomar: sete árvores, uma fruta para cada" loading="lazy"><figcaption>Pomar: sete árvores, uma fruta para cada</figcaption></figure>
-<figure class="kit-exemplo "><img src="kit/exemplos/horta-fileiras.png" alt="Horta: seis fileiras com miniaturas" loading="lazy"><figcaption>Horta: seis fileiras com miniaturas</figcaption></figure>
+<figure class="kit-exemplo"><img src="kit/exemplos/carta-envelope.png" alt="Objeto pequeno: o envelope da carta, com sombra" loading="lazy"><figcaption>Objeto pequeno: o envelope da carta, com sombra</figcaption></figure>
 <figure class="kit-exemplo "><img src="kit/exemplos/paisagem-mata.png" alt="Paisagem de fundo: a mata do Quintal" loading="lazy"><figcaption>Paisagem de fundo: a mata do Quintal</figcaption></figure>
 <figure class="kit-exemplo "><img src="kit/exemplos/paisagem-lago.png" alt="Paisagem de fundo: o lago" loading="lazy"><figcaption>Paisagem de fundo: o lago</figcaption></figure>
 <figure class="kit-exemplo "><img src="kit/exemplos/aves-galinhas.png" alt="Galinhas do Galinheiro (a redesenhar em 14 × 18)" loading="lazy"><figcaption>Galinhas do Galinheiro (a redesenhar em 14 × 18)</figcaption></figure>
 <figure class="kit-exemplo kit-largo"><img src="kit/exemplos/cena-casinha.png" alt="Cena por dentro: a Casinha" loading="lazy"><figcaption>Cena por dentro: a Casinha</figcaption></figure>
 </div>
+</section>
+
+<section aria-labelledby="canteiros">
+<h2 id="canteiros">Canteiros</h2>
+<p>Vale para a Horta de Bits e, quando for definido, para o Canteiro de Ervas da Cabana Mística (#204).</p>
+<figure class="kit-exemplo kit-largo"><img src="kit/exemplos/horta-fileiras.png" alt="A Horta de Bits: canteiro com borda de madeira e seis fileiras com miniaturas" loading="lazy"><figcaption>A Horta de Bits na Mata Atlântica</figcaption></figure>
+<ul>
+<li><strong>O canteiro é desenhado no mapa</strong>, e não uma caixa transparente: assim ele faz parte do chão e não parece colado.</li>
+<li><strong>Terra com textura:</strong> uma cor de fundo e pontinhos de 2 × 2 em dois tons, um mais claro e um mais escuro. A cor da terra muda com o bioma (classe <code>canteiro-terra</code>): marrom na Mata Atlântica, mais clara na Caatinga, avermelhada no Cerrado.</li>
+<li><strong>Borda de madeira em vista a três quartos:</strong> tábua de cima com 3 unidades e uma linha de brilho em cima; lateral esquerda mais clara e direita mais escura (luz do alto à esquerda); embaixo aparece a frente da tábua, mais alta (6 unidades). Um prego em cada quina.</li>
+<li><strong>Sombra</strong> no chão, à direita e embaixo do canteiro.</li>
+<li><strong>Fileiras um pouco mais altas que o canteiro:</strong> borda clara em cima e sombra à direita e embaixo. Cada fileira tem uma plaquinha com a cor da planta e quatro miniaturas de 8 × 12, uma embaixo da outra.</li>
+<li>A terra das fileiras também muda com o bioma (classe <code>fileira-terra</code>).</li>
+</ul>
 </section>
 
 <section aria-labelledby="personagens">
@@ -122,6 +139,7 @@
 <li><a href="kit/moldes/planta-16x16.png" download>Planta ou bicho clicável · 16 × 16</a></li>
 <li><a href="kit/moldes/miniatura-horta-8x12.png" download>Miniatura de hortaliça · 8 × 12</a></li>
 <li><a href="kit/moldes/arvore-pomar-60x88.png" download>Árvore do Pomar · 60 × 88</a></li>
+<li><a href="kit/moldes/fileira-horta-22x80.png" download>Fileira da Horta · 22 × 80 (com o lugar da plaquinha e das miniaturas)</a></li>
 <li><a href="kit/moldes/ave-14x18.png" download>Ave do Poleiro e galinha · 14 × 18</a></li>
 <li><a href="kit/moldes/matilde-icone-20x22.png" download>Matilde em ícone · 20 × 22</a></li>
 <li><a href="kit/moldes/construcao-50x45.png" download>Construção no mapa · 50 × 45 (pixel de 2)</a></li>
@@ -146,6 +164,7 @@
 <li>Peças que misturam tamanhos de pixel: a mangueira (de 0,7 a 2,8), as galinhas (de 0,6 a 3,6) e a Lojinha (de 1,1 a 2,2).</li>
 <li>Aves do Poleiro: o carcará, o gavião-caboclo, a harpia e o murucututu vão para a grade de 14 × 18 do caburé e da buraqueira, e as seis passam a crescer com o mapa.</li>
 <li>O gato do mapa vai ganhar a paleta do gato da Casinha.</li>
+<li>O Canteiro de Ervas da Cabana Mística vai seguir o padrão dos <a href="#canteiros">canteiros</a> (#204).</li>
 <li>Textos dentro das cenas (Orquidário, Escritório, Banco de Sementes) na letra Silkscreen, como as placas do mapa.</li>
 </ul>
 </section>
