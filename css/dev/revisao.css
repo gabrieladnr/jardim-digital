@@ -1,0 +1,74 @@
+/* ========================================================================
+   Faixa de revisão (só na versão dev)
+   ------------------------------------------------------------------------
+   Carregado por js/dev/revisao.js, que coloca no topo de cada conteúdo uma
+   faixa com o status de revisão da nota no Obsidian e um link para abri-la.
+   A versão publicada não tem este arquivo (scripts/montar_publicacao.py).
+
+   Cada status tem uma bolinha diferente (vazia, meio cheia, cheia), além da
+   cor e da palavra, para não depender só da cor para ser entendido.
+   ======================================================================== */
+
+.revisao-faixa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25em 0.5em;
+  margin: 0 0 0.75rem;
+  padding: 0.35rem 0.7rem;
+  border: 2px dashed var(--cor-papel-borda);
+  border-radius: 6px;
+  background: var(--cor-papel-claro);
+  color: var(--cor-terra-tinta);
+  font:
+    600 0.85rem/1.4 system-ui,
+    sans-serif;
+}
+
+.revisao-faixa a {
+  color: var(--cor-folha);
+  text-underline-offset: 0.15em;
+}
+
+.revisao-faixa a:focus-visible {
+  outline: 3px solid var(--cor-folha);
+  outline-offset: 2px;
+}
+
+.revisao-simbolo {
+  flex: none;
+  align-self: center;
+  width: 0.8em;
+  height: 0.8em;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.revisao-faixa[data-revisao='em revisão'] .revisao-simbolo {
+  background: linear-gradient(to right, currentColor 50%, transparent 50%);
+}
+
+.revisao-faixa[data-revisao='revisado'] .revisao-simbolo {
+  background: currentColor;
+}
+
+.revisao-nome {
+  font-weight: 400;
+}
+
+.revisao-faixa[data-revisao='em revisão'] {
+  border-style: solid;
+  border-color: var(--cor-madeira-veio);
+  background: var(--cor-madeira);
+}
+
+.revisao-faixa[data-revisao='revisado'] {
+  border-style: solid;
+  border-color: var(--cor-folha-musgo);
+  background: var(--cor-folha-broto);
+}
+
+/* Dentro da janela da ficha de espécie, a faixa fica colada no topo. */
+#ficha-especie .revisao-faixa {
+  clear: both;
+}

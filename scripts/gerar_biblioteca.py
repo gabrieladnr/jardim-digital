@@ -579,6 +579,7 @@ def pagina(numero, titulo, conteudo, nivel, trilha_extra='', descricao='', cor=N
 <p><a href="{base}index.html#biblioteca-da-matilde">Voltar para a estante</a> · <a href="{livro}{LIVRO_1}">Como a coleção foi feita</a></p>
 <p class="livro-credito">Sítio Tapiti · Biblioteca da Matilde · desenhos provisórios em pixel art</p>
 </footer>
+<script type="module" src="{base}js/dev/revisao.js" data-so-dev></script>
 </body>
 </html>
 """

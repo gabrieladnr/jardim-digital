@@ -25,11 +25,22 @@ Depois de copiar, o script confere a pasta montada: cada arquivo que uma página
 um CSS ou o js/cenas.js pede precisa estar dentro dela. Se faltar algo, ele falha,
 e a publicação não acontece.
 
+Versão publicada e versão dev
+-----------------------------
+A branch de produção (main) monta a versão publicada: as tags marcadas com
+`data-so-dev` saem das páginas, e js/dev/, css/dev/ e dev/ não vão junto.
+As outras branches viram prévias na Cloudflare (endereço <branch>.<projeto>.pages.dev)
+e montam a versão dev: com as faixas de revisão (scripts/gerar_revisao.py), um
+robots.txt que pede para nenhum robô ler e o cabeçalho X-Robots-Tag: noindex.
+A Cloudflare diz a branch na variável CF_PAGES_BRANCH. No computador, sem essa
+variável, o script monta a versão publicada; use --dev para montar a dev.
+
 Usa só a biblioteca padrão do Python: nada para instalar.
 """
 import argparse
 import base64
 import hashlib
+import os
 import re
 import shutil
 import sys
@@ -44,9 +55,27 @@ ARQUIVOS = ['index.html', '404.html', 'robots.txt', 'favicon.ico', '_headers']
 PASTAS = ['css', 'js', 'assets', 'biblioteca-da-matilde']
 # Arquivos opcionais: entram se existirem (alguns chegam em pull requests separados).
 OPCIONAIS = {'favicon.ico', '_headers'}
+# Só na versão dev: o módulo e o estilo das faixas de revisão e os dados delas.
+SO_DEV = ['js/dev', 'css/dev', 'dev']
+ROBOTS_DEV = """# Versão dev (prévia) do Sítio Tapiti: nenhum robô deve ler nem guardar.
+User-agent: *
+Disallow: /
+"""
 
 
-def montar(destino):
+def eh_dev(pedido):
+    """Monta a versão dev? Sim com --dev, ou numa prévia da Cloudflare (branch que não é main)."""
+    branch = os.environ.get('CF_PAGES_BRANCH', '')
+    return pedido or (branch != '' and branch != 'main')
+
+
+def sem_tags_de_dev(texto):
+    """Tira das páginas as tags marcadas com data-so-dev (e o comentário logo acima, se houver)."""
+    texto = re.sub(r'<script\b[^>]*\bdata-so-dev\b[^>]*></script>\n?', '', texto)
+    return re.sub(r'<link\b[^>]*\bdata-so-dev\b[^>]*>\n?', '', texto)
+
+
+def montar(destino, dev=False):
     """Apaga a pasta de destino e copia para ela só o que está nas listas."""
     if destino.exists():
         shutil.rmtree(destino)
@@ -60,6 +89,20 @@ def montar(destino):
         shutil.copy2(origem, destino / nome)
     for pasta in PASTAS:
         shutil.copytree(RAIZ / pasta, destino / pasta)
+    if dev:
+        if (RAIZ / 'dev').exists():
+            shutil.copytree(RAIZ / 'dev', destino / 'dev')
+        (destino / 'robots.txt').write_text(ROBOTS_DEV, encoding='utf-8')
+        cabecalhos = destino / '_headers'
+        if cabecalhos.exists():
+            texto = cabecalhos.read_text(encoding='utf-8')
+            cabecalhos.write_text(texto.replace('  X-Frame-Options: DENY', '  X-Frame-Options: DENY\n  X-Robots-Tag: noindex', 1), encoding='utf-8')
+    else:
+        for pasta in SO_DEV:
+            if (destino / pasta).exists():
+                shutil.rmtree(destino / pasta)
+        for arquivo in destino.rglob('*.html'):
+            arquivo.write_text(sem_tags_de_dev(arquivo.read_text(encoding='utf-8')), encoding='utf-8')
     pagina = destino / 'index.html'
     pagina.write_text(limpar(pagina.read_text(encoding='utf-8')), encoding='utf-8')
     for arquivo in [*destino.rglob('*.html'), *destino.rglob('*.svg')]:
@@ -103,9 +146,16 @@ def preencher_cabecalhos(destino):
         cabecalhos.write_text(texto.replace('{SCRIPTS_DA_PAGINA}', ' '.join(hashes_dos_scripts(destino))), encoding='utf-8')
 
 
-def conferir(destino):
+def conferir(destino, dev=False):
     """Procura, na pasta montada, arquivos pedidos que não foram copiados."""
     problemas = []
+    if not dev:
+        for pasta in SO_DEV:
+            if (destino / pasta).exists():
+                problemas.append(f'{pasta}/ é só da versão dev e foi para a publicada')
+        for pagina in destino.rglob('*.html'):
+            if 'data-so-dev' in pagina.read_text(encoding='utf-8'):
+                problemas.append(f'{pagina.relative_to(destino).as_posix()} ainda tem uma tag só da versão dev')
     for pagina in destino.rglob('*.html'):
         texto = pagina.read_text(encoding='utf-8')
         for alvo in re.findall(r'(?:href|src)="([^"#?]+)', texto):
@@ -145,9 +195,12 @@ def conferir(destino):
 def principal():
     leitor = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     leitor.add_argument('--pasta', default='publico', help='onde montar (padrão: publico)')
-    pasta = RAIZ / leitor.parse_args().pasta
-    montar(pasta)
-    problemas = conferir(pasta)
+    leitor.add_argument('--dev', action='store_true', help='monta a versão dev, com as faixas de revisão')
+    args = leitor.parse_args()
+    pasta = RAIZ / args.pasta
+    dev = eh_dev(args.dev)
+    montar(pasta, dev)
+    problemas = conferir(pasta, dev)
     arquivos = [a for a in pasta.rglob('*') if a.is_file()]
     tamanho = sum(a.stat().st_size for a in arquivos) / 1024 / 1024
     if problemas:
@@ -155,7 +208,8 @@ def principal():
         for p in problemas:
             print(' -', p)
         return 1
-    print(f'Pasta {pasta.relative_to(RAIZ)}/ pronta: {len(arquivos)} arquivos, {tamanho:.1f} MB.')
+    versao = 'dev (com as faixas de revisão)' if dev else 'publicada'
+    print(f'Pasta {pasta.relative_to(RAIZ)}/ pronta, versão {versao}: {len(arquivos)} arquivos, {tamanho:.1f} MB.')
     return 0
 
 

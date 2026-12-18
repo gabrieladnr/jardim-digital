@@ -1,0 +1,1805 @@
+{
+ "cofre": "obsidian cofre",
+ "itens": [
+  {
+   "pagina": "index.html",
+   "alvo": "#apiario",
+   "nome": "Apiário",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Ao ar livre/Apiário"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#cabana-mistica",
+   "nome": "Cabana Mística",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Ao ar livre/Cabana Mística"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#canteiro-de-ervas",
+   "nome": "Canteiro de Ervas",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Ao ar livre/Canteiro de Ervas"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#poleiro",
+   "nome": "Poleiro",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Ao ar livre/Poleiro"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#toca-da-matilde",
+   "nome": "A toca da Matilde",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Ao ar livre/Quintal da Matilde/A toca da Matilde"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#banho-de-mangueira",
+   "nome": "Banho de Mangueira",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Ao ar livre/Quintal da Matilde/Banho de Mangueira"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#biblioteca-da-matilde",
+   "nome": "Biblioteca da Matilde",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Ao ar livre/Quintal da Matilde/Biblioteca da Matilde/Biblioteca da Matilde"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#manifesto",
+   "nome": "Manuscrito da Matilde",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Ao ar livre/Quintal da Matilde/Biblioteca da Matilde/Manuscrito da Matilde"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#quintal-da-matilde",
+   "nome": "Quintal da Matilde",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Ao ar livre/Quintal da Matilde/Quintal da Matilde"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#rede-de-descanso",
+   "nome": "Rede de Descanso",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Ao ar livre/Rede de Descanso"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#cafe-virtual",
+   "nome": "Café Virtual",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Cafezinho/Café Virtual/Café Virtual"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#cesta-da-estacao",
+   "nome": "Cesta da Estação",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Cafezinho/Cesta da Estação/Cesta da Estação"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#colheita-cultural",
+   "nome": "Colheita cultural",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Cafezinho/Cesta da Estação/Colheita cultural"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#galinheiro",
+   "nome": "Galinheiro",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Cafezinho/Galinheiro"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#quintais-vizinhos",
+   "nome": "Quintais vizinhos",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Cafezinho/Varanda/Quintais vizinhos"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#varanda",
+   "nome": "Varanda",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Cafezinho/Varanda/Varanda"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#banco-de-sementes",
+   "nome": "Banco de Sementes",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Canteiros/Estufa de Protótipos/Banco de Sementes"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#estufa",
+   "nome": "Estufa de Protótipos",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Canteiros/Estufa de Protótipos/Estufa de Protótipos"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#orquidario",
+   "nome": "O Precioso Orquidário",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Canteiros/Estufa de Protótipos/O Precioso Orquidário"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#cultura-pop",
+   "nome": "Canteiro de Cultura Pop",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Canteiros/Horta de Bits/Canteiro de Cultura Pop"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#flores",
+   "nome": "Floricultura Delas",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Canteiros/Horta de Bits/Floricultura Delas"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#horta-de-bits",
+   "nome": "Horta de Bits",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Canteiros/Horta de Bits/Horta de Bits"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#oficina",
+   "nome": "Oficina",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Canteiros/Oficina"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#biblioteca",
+   "nome": "Biblioteca",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Casa/Biblioteca/Biblioteca"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#genealogias",
+   "nome": "Genealogias",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Casa/Biblioteca/Genealogias"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#casinha",
+   "nome": "Casinha",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Casa/Casinha/Casinha"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#escritorio",
+   "nome": "Escritório",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Casa/Casinha/Escritório"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#agenda-do-sitio",
+   "nome": "Agenda do Sítio",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Casa/Casinha/Mural/Agenda do Sítio"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#calendario",
+   "nome": "Calendário do Sítio",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Casa/Casinha/Mural/Calendário do Sítio"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#mural",
+   "nome": "Mural",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Casa/Casinha/Mural/Mural"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#tarefas-do-sitio",
+   "nome": "Tarefas do Sítio",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Casa/Casinha/Mural/Tarefas do Sítio"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#sobre",
+   "nome": "Quem sou eu",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Casa/Casinha/Quem sou eu"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#conexoes",
+   "nome": "Rede de Conexões",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Casa/Casinha/Rede de Conexões"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#fale-comigo",
+   "nome": "Fale comigo",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Casa/Fale comigo"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#guia",
+   "nome": "Guia dos lugares",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Casa/Guia dos lugares"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#jardim-seco",
+   "nome": "Jardim Seco",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Colheitas/Jardim Seco"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#apoie",
+   "nome": "Apoie o Sítio",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Colheitas/Lojinha/Apoie o Sítio"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#lojinha",
+   "nome": "Lojinha",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Colheitas/Lojinha/Lojinha"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#vizinhanca",
+   "nome": "Vizinhança do Sítio",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Colheitas/Lojinha/Vizinhança do Sítio"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "#pomar-de-pixels",
+   "nome": "Pomar de Pixels",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Colheitas/Pomar de Pixels"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Anodorhynchus leari",
+   "nome": "Arara-azul-de-lear",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Arara-azul-de-lear"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Dipteryx alata",
+   "nome": "Baru",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Baru"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Melipona mondury",
+   "nome": "Bugia",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Bugia"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Glaucidium brasilianum",
+   "nome": "Caburé",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Caburé"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Discocactus horstii",
+   "nome": "Cacto-do-campo-rupestre",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Cacto-do-campo-rupestre"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Eugenia dysenterica",
+   "nome": "Cagaiteira",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Cagaiteira"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Campomanesia phaea",
+   "nome": "Cambucizeiro",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Cambucizeiro"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Caracara plancus",
+   "nome": "Carcará",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Carcará"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Cenostigma pyramidale",
+   "nome": "Catingueira",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Catingueira"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Cattleya tenuis",
+   "nome": "Catleia da Bahia",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Catleia da Bahia"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Cattleya intermedia",
+   "nome": "Catleia intermedia",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Catleia intermedia"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Cattleya nobilior",
+   "nome": "Catleia nobilior",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Catleia nobilior"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Cattleya walkeriana",
+   "nome": "Catleia walkeriana",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Catleia walkeriana"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Cattleya labiata",
+   "nome": "Catleia-roxa",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Catleia-roxa"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Pleurotus djamor",
+   "nome": "Cogumelo-salmão",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Cogumelo-salmão"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Melocactus zehntneri",
+   "nome": "Coroa-de-frade",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Coroa-de-frade"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Athene cunicularia",
+   "nome": "Coruja-buraqueira",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Coruja-buraqueira"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Discocactus pseudoinsignis",
+   "nome": "Discocacto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Discocacto"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Schlumbergera truncata",
+   "nome": "Flor-de-maio",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Flor-de-maio"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Leopardus tigrinus",
+   "nome": "Gato-do-mato-pequeno",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Gato-do-mato-pequeno"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Heterospizias meridionalis",
+   "nome": "Gavião-caboclo",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Gavião-caboclo"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Melipona bicolor",
+   "nome": "Guaraipo",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Guaraipo"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Harpia harpyja",
+   "nome": "Harpia",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Harpia"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Hatiora salicornioides",
+   "nome": "Hatiora",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Hatiora"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Handroanthus ochraceus",
+   "nome": "Ipê-amarelo-do-cerrado",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Ipê-amarelo-do-cerrado"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Handroanthus impetiginosus",
+   "nome": "Ipê-roxo ou pau-d’arco",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Ipê-roxo ou pau-d’arco"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Melipona subnitida",
+   "nome": "Jandaíra",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Jandaíra"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Hymenaea stigonocarpa",
+   "nome": "Jatobá-do-cerrado",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Jatobá-do-cerrado"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Cariniana legalis",
+   "nome": "Jequitibá-rosa",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Jequitibá-rosa"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Ziziphus joazeiro",
+   "nome": "Juazeiro",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Juazeiro"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Chrysocyon brachyurus",
+   "nome": "Lobo-guará",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Lobo-guará"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Pleroma mutabile",
+   "nome": "Manacá-da-serra",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Manacá-da-serra"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Cereus jamacaru",
+   "nome": "Mandacaru",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Mandacaru"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Melipona mandacaia",
+   "nome": "Mandaçaia-da-caatinga",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Mandaçaia-da-caatinga"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Melipona quadrifasciata",
+   "nome": "Mandaçaia",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Mandaçaia"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Frieseomelitta varia",
+   "nome": "Marmelada-amarela",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Marmelada-amarela"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Leontopithecus rosalia",
+   "nome": "Mico-leão-dourado",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Mico-leão-dourado"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Miltonia clowesii",
+   "nome": "Miltônia",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Miltônia"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Frieseomelitta doederleini",
+   "nome": "Moça-branca",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Moça-branca"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Brachyteles arachnoides",
+   "nome": "Muriqui-do-sul",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Muriqui-do-sul"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Pulsatrix koeniswaldiana",
+   "nome": "Murucututu-de-barriga-amarela",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Murucututu-de-barriga-amarela"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Auricularia cornea",
+   "nome": "Orelha-de-pau da Mata Atlântica",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Orelha-de-pau da Mata Atlântica"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Auricularia nigricans",
+   "nome": "Orelha-de-pau do Cerrado",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Orelha-de-pau do Cerrado"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Paubrasilia echinata",
+   "nome": "Pau-brasil",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Pau-brasil"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Kielmeyera coriacea",
+   "nome": "Pau-santo",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Pau-santo"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Caryocar brasiliense",
+   "nome": "Pequizeiro",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Pequizeiro"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Aspidosperma pyrifolium",
+   "nome": "Pereiro",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Pereiro"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Pleroma granulosum",
+   "nome": "Quaresmeira",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Quaresmeira"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Myrmecophaga tridactyla",
+   "nome": "Tamanduá-bandeira",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Tamanduá-bandeira"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Tolypeutes tricinctus",
+   "nome": "Tatu-bola",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Tatu-bola"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Amburana cearensis",
+   "nome": "Umburana-de-cheiro",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Umburana-de-cheiro"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Spondias tuberosa",
+   "nome": "Umbuzeiro",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Umbuzeiro"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Melipona rufiventris",
+   "nome": "Uruçu-amarela-do-cerrado",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Uruçu-amarela-do-cerrado"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Melipona quinquefasciata",
+   "nome": "Uruçu-do-chão",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Uruçu-do-chão"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "especie:Eugenia pyriformis",
+   "nome": "Uvaieira",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Espécies/Uvaieira"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "bioma:caatinga",
+   "nome": "Caatinga",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Biomas/Caatinga"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "bioma:cerrado",
+   "nome": "Cerrado",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Biomas/Cerrado"
+  },
+  {
+   "pagina": "index.html",
+   "alvo": "bioma:mata",
+   "nome": "Mata Atlântica",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Biomas/Mata Atlântica"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/001-manifesto-gnu.html",
+   "alvo": "main",
+   "nome": "Manifesto GNU",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/001-manifesto-gnu"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-2-internet-e-cultura-digital.html",
+   "alvo": "#002-the-hacker-manifesto-the-conscience-of-a-hacker",
+   "nome": "The Hacker Manifesto — The Conscience of a Hacker",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/002-the-hacker-manifesto-the-conscience-of-a-hacker"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-2-internet-e-cultura-digital.html",
+   "alvo": "#003-the-crypto-anarchist-manifesto",
+   "nome": "The Crypto Anarchist Manifesto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/003-the-crypto-anarchist-manifesto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-2-internet-e-cultura-digital.html",
+   "alvo": "#004-a-cypherpunks-manifesto",
+   "nome": "A Cypherpunk’s Manifesto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/004-a-cypherpunks-manifesto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/005-the-debian-manifesto.html",
+   "alvo": "main",
+   "nome": "The Debian Manifesto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/005-the-debian-manifesto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/006-a-declaration-of-the-independence-of-cyberspace.html",
+   "alvo": "main",
+   "nome": "A Declaration of the Independence of Cyberspace",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/006-a-declaration-of-the-independence-of-cyberspace"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/007-the-open-source-definition.html",
+   "alvo": "main",
+   "nome": "The Open Source Definition",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/007-the-open-source-definition"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/008-the-cluetrain-manifesto.html",
+   "alvo": "main",
+   "nome": "The Cluetrain Manifesto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/008-the-cluetrain-manifesto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/009-manifesto-mozilla.html",
+   "alvo": "main",
+   "nome": "Manifesto Mozilla",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/009-manifesto-mozilla"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/010-guerilla-open-access-manifesto.html",
+   "alvo": "main",
+   "nome": "Guerilla Open Access Manifesto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/010-guerilla-open-access-manifesto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/011-principios-para-a-governanca-e-uso-da-internet-no-brasil.html",
+   "alvo": "main",
+   "nome": "Princípios para a governança e uso da Internet no Brasil",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/011-principios-para-a-governanca-e-uso-da-internet-no-brasil"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/012-carta-de-principios-da-coalizao-direitos-na-rede.html",
+   "alvo": "main",
+   "nome": "Carta de princípios da Coalizão Direitos na Rede",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/012-carta-de-principios-da-coalizao-direitos-na-rede"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/013-compromisso-com-a-democracia-e-os-direitos-digitais.html",
+   "alvo": "main",
+   "nome": "Compromisso com a democracia e os direitos digitais",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/013-compromisso-com-a-democracia-e-os-direitos-digitais"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-2-internet-e-cultura-digital.html",
+   "alvo": "#014-carta-aberta-da-campanha-tire-meu-rosto-da-sua-mira",
+   "nome": "Carta aberta da campanha Tire Meu Rosto da Sua Mira",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/014-carta-aberta-da-campanha-tire-meu-rosto-da-sua-mira"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-2-internet-e-cultura-digital.html",
+   "alvo": "#015-manifesto-da-rede-pela-soberania-digital",
+   "nome": "Manifesto da Rede pela Soberania Digital",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/015-manifesto-da-rede-pela-soberania-digital"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-2-internet-e-cultura-digital.html",
+   "alvo": "#016-manifesto-pela-soberania-digital-nas-universidades-publicas-brasileiras",
+   "nome": "Manifesto pela soberania digital nas universidades públicas brasileiras",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/016-manifesto-pela-soberania-digital-nas-universidades-publicas-brasileiras"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-2-internet-e-cultura-digital.html",
+   "alvo": "#017-a-cyborg-manifesto-manifesto-ciborgue",
+   "nome": "A Cyborg Manifesto — Manifesto ciborgue",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/017-a-cyborg-manifesto-manifesto-ciborgue"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-2-internet-e-cultura-digital.html",
+   "alvo": "#018-a-cyberfeminist-manifesto-for-the-21st-century",
+   "nome": "A Cyberfeminist Manifesto for the 21st Century",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/018-a-cyberfeminist-manifesto-for-the-21st-century"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/019-100-anti-theses-of-cyberfeminism.html",
+   "alvo": "main",
+   "nome": "100 Anti-Theses of Cyberfeminism",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/019-100-anti-theses-of-cyberfeminism"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/020-principios-feministas-para-a-internet.html",
+   "alvo": "main",
+   "nome": "Princípios feministas para a internet",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/020-principios-feministas-para-a-internet"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-2-internet-e-cultura-digital.html",
+   "alvo": "#021-xenofeminism-a-politics-for-alienation",
+   "nome": "Xenofeminism: A Politics for Alienation",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/021-xenofeminism-a-politics-for-alienation"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/022-manifiesto-por-algoritmias-hackfeministas.html",
+   "alvo": "main",
+   "nome": "Manifiesto por algoritmias hackfeministas",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/022-manifiesto-por-algoritmias-hackfeministas"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-2-internet-e-cultura-digital.html",
+   "alvo": "#023-glitch-feminism-a-manifesto",
+   "nome": "Glitch Feminism: A Manifesto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/023-glitch-feminism-a-manifesto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-2-internet-e-cultura-digital.html",
+   "alvo": "#024-manifesto-marialab",
+   "nome": "Manifesto MariaLab",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/024-manifesto-marialab"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-2-internet-e-cultura-digital.html",
+   "alvo": "main",
+   "nome": "Internet e cultura digital",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/01-internet-e-cultura-digital/Índice - Internet e cultura digital"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/025-manifesto-anarquista-lanarchie-journal-de-lordre.html",
+   "alvo": "main",
+   "nome": "Manifesto anarquista — L’Anarchie, journal de l’ordre",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/025-manifesto-anarquista-lanarchie-journal-de-lordre"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-3-politica-e-liberdade.html",
+   "alvo": "#026-manifesto-of-libertarian-communism",
+   "nome": "Manifesto of Libertarian Communism",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/026-manifesto-of-libertarian-communism"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-3-politica-e-liberdade.html",
+   "alvo": "#027-who-we-are-an-anarcho-feminist-manifesto",
+   "nome": "Who We Are: An Anarcho-Feminist Manifesto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/027-who-we-are-an-anarcho-feminist-manifesto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-3-politica-e-liberdade.html",
+   "alvo": "#028-anarchafeminist-manifesto-1-0",
+   "nome": "Anarchafeminist Manifesto 1.0",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/028-anarchafeminist-manifesto-1-0"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/029-manifesto-do-partido-comunista.html",
+   "alvo": "main",
+   "nome": "Manifesto do Partido Comunista",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/029-manifesto-do-partido-comunista"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/030-what-does-the-spartacus-league-want-programa-da-liga-spartacus.html",
+   "alvo": "main",
+   "nome": "What Does the Spartacus League Want? — programa da Liga Spartacus",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/030-what-does-the-spartacus-league-want-programa-da-liga-spartacus"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/031-left-wing-manifesto.html",
+   "alvo": "main",
+   "nome": "Left Wing Manifesto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/031-left-wing-manifesto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-3-politica-e-liberdade.html",
+   "alvo": "#032-comunicado-final-da-conferencia-de-bandung",
+   "nome": "Comunicado final da Conferência de Bandung",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/032-comunicado-final-da-conferencia-de-bandung"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-3-politica-e-liberdade.html",
+   "alvo": "#033-segunda-declaracao-de-havana",
+   "nome": "Segunda Declaração de Havana",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/033-segunda-declaracao-de-havana"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-3-politica-e-liberdade.html",
+   "alvo": "#034-ten-point-program-programa-dos-dez-pontos",
+   "nome": "Ten-Point Program — programa dos dez pontos",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/034-ten-point-program-programa-dos-dez-pontos"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-3-politica-e-liberdade.html",
+   "alvo": "#035-carta-de-principios-do-partido-dos-trabalhadores",
+   "nome": "Carta de Princípios do Partido dos Trabalhadores",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/035-carta-de-principios-do-partido-dos-trabalhadores"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-3-politica-e-liberdade.html",
+   "alvo": "#036-manifesto-de-fundacao-do-pt",
+   "nome": "Manifesto de Fundação do PT",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/036-manifesto-de-fundacao-do-pt"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-3-politica-e-liberdade.html",
+   "alvo": "#037-programa-do-psol",
+   "nome": "Programa do PSOL",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/037-programa-do-psol"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/038-manifesto-do-pcb.html",
+   "alvo": "main",
+   "nome": "Manifesto do PCB",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/038-manifesto-do-pcb"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-3-politica-e-liberdade.html",
+   "alvo": "#039-programa-socialista",
+   "nome": "Programa Socialista",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/039-programa-socialista"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-3-politica-e-liberdade.html",
+   "alvo": "#040-manifesto-2020",
+   "nome": "Manifesto 2020",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/040-manifesto-2020"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-3-politica-e-liberdade.html",
+   "alvo": "#041-programa-da-unidade-popular",
+   "nome": "Programa da Unidade Popular",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/041-programa-da-unidade-popular"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-3-politica-e-liberdade.html",
+   "alvo": "#042-manifesto-de-refundacao-do-psb",
+   "nome": "Manifesto de refundação do PSB",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/042-manifesto-de-refundacao-do-psb"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-3-politica-e-liberdade.html",
+   "alvo": "#043-manifesto-do-pdt",
+   "nome": "Manifesto do PDT",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/043-manifesto-do-pdt"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-3-politica-e-liberdade.html",
+   "alvo": "#044-carta-de-lisboa",
+   "nome": "Carta de Lisboa",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/044-carta-de-lisboa"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/045-declaracao-universal-dos-direitos-humanos.html",
+   "alvo": "main",
+   "nome": "Declaração Universal dos Direitos Humanos",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/045-declaracao-universal-dos-direitos-humanos"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-3-politica-e-liberdade.html",
+   "alvo": "main",
+   "nome": "Política e liberdade",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/02-politica-e-liberdade/Índice - Política e liberdade"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-4-feminismos-e-dissidencias.html",
+   "alvo": "#046-scum-manifesto",
+   "nome": "SCUM Manifesto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/03-feminismos-e-dissidencias/046-scum-manifesto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-4-feminismos-e-dissidencias.html",
+   "alvo": "#047-the-combahee-river-collective-statement",
+   "nome": "The Combahee River Collective Statement",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/03-feminismos-e-dissidencias/047-the-combahee-river-collective-statement"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-4-feminismos-e-dissidencias.html",
+   "alvo": "#048-queers-read-this",
+   "nome": "Queers Read This",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/03-feminismos-e-dissidencias/048-queers-read-this"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-4-feminismos-e-dissidencias.html",
+   "alvo": "#049-the-transfeminist-manifesto",
+   "nome": "The Transfeminist Manifesto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/03-feminismos-e-dissidencias/049-the-transfeminist-manifesto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-4-feminismos-e-dissidencias.html",
+   "alvo": "#050-feminismo-para-os-99-um-manifesto",
+   "nome": "Feminismo para os 99%: um manifesto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/03-feminismos-e-dissidencias/050-feminismo-para-os-99-um-manifesto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-4-feminismos-e-dissidencias.html",
+   "alvo": "main",
+   "nome": "Feminismos e dissidências",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/03-feminismos-e-dissidencias/Índice - Feminismos e dissidências"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/051-manifesto-da-poesia-pau-brasil.html",
+   "alvo": "main",
+   "nome": "Manifesto da Poesia Pau-Brasil",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/051-manifesto-da-poesia-pau-brasil"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/052-manifesto-antropofago.html",
+   "alvo": "main",
+   "nome": "Manifesto Antropófago",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/052-manifesto-antropofago"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#053-manifesto-ruptura",
+   "nome": "Manifesto Ruptura",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/053-manifesto-ruptura"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#054-manifesto-neoconcreto",
+   "nome": "Manifesto Neoconcreto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/054-manifesto-neoconcreto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#055-uma-estetica-da-fome",
+   "nome": "Uma estética da fome",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/055-uma-estetica-da-fome"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#056-manifesto-ainda-que-tardio",
+   "nome": "Manifesto ainda que tardio",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/056-manifesto-ainda-que-tardio"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#057-actual-n-o-1-hoja-de-vanguardia-manifesto-estridentista",
+   "nome": "Actual n.º 1 — Hoja de vanguardia; manifesto estridentista",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/057-actual-n-o-1-hoja-de-vanguardia-manifesto-estridentista"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#058-manifesto-da-revista-martin-fierro",
+   "nome": "Manifesto da revista Martín Fierro",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/058-manifesto-da-revista-martin-fierro"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#059-manifestes-coletanea-de-manifestos",
+   "nome": "Manifestes — coletânea de manifestos",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/059-manifestes-coletanea-de-manifestos"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#060-manifiesto-invencionista",
+   "nome": "Manifiesto invencionista",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/060-manifiesto-invencionista"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#061-madi-ha-inventado-el-marco-recortado-irregular",
+   "nome": "MADÍ ha inventado el marco recortado irregular",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/061-madi-ha-inventado-el-marco-recortado-irregular"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#062-hacia-un-tercer-cine",
+   "nome": "Hacia un tercer cine",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/062-hacia-un-tercer-cine"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#063-manifesto-dada",
+   "nome": "Manifesto Dada",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/063-manifesto-dada"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#064-manifesto-e-programa-da-bauhaus",
+   "nome": "Manifesto e programa da Bauhaus",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/064-manifesto-e-programa-da-bauhaus"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#065-manifesto-do-surrealismo",
+   "nome": "Manifesto do Surrealismo",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/065-manifesto-do-surrealismo"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#066-por-uma-arte-revolucionaria-independente",
+   "nome": "Por uma arte revolucionária independente",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/066-por-uma-arte-revolucionaria-independente"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/067-manifesto-da-internacional-situacionista.html",
+   "alvo": "main",
+   "nome": "Manifesto da Internacional Situacionista",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/067-manifesto-da-internacional-situacionista"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#068-fluxus-manifesto",
+   "nome": "Fluxus Manifesto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/068-fluxus-manifesto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#069-manifesto-for-maintenance-art-1969",
+   "nome": "Manifesto for Maintenance Art 1969!",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/069-manifesto-for-maintenance-art-1969"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#070-riot-grrrl-manifesto",
+   "nome": "Riot Grrrl Manifesto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/070-riot-grrrl-manifesto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#071-a-punk-manifesto",
+   "nome": "A Punk Manifesto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/071-a-punk-manifesto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#072-caranguejos-com-cerebro-manifesto-mangue",
+   "nome": "Caranguejos com cérebro — manifesto mangue",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/072-caranguejos-com-cerebro-manifesto-mangue"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#073-hip-hop-declaration-of-peace",
+   "nome": "Hip Hop Declaration of Peace",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/073-hip-hop-declaration-of-peace"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#074-manifesto-da-antropofagia-periferica",
+   "nome": "Manifesto da Antropofagia Periférica",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/074-manifesto-da-antropofagia-periferica"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "#075-rap-pela-democracia",
+   "nome": "Rap pela Democracia",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/075-rap-pela-democracia"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-5-arte-e-contraculturas.html",
+   "alvo": "main",
+   "nome": "Arte e contraculturas",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/04-arte-e-contraculturas/Índice - Arte e contraculturas"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-6-ecologia-e-alimentacao.html",
+   "alvo": "#076-carta-da-terra",
+   "nome": "Carta da Terra",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/05-ecologia-e-alimentacao/076-carta-da-terra"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-6-ecologia-e-alimentacao.html",
+   "alvo": "#077-manifesto-ecossocialista-internacional",
+   "nome": "Manifesto Ecossocialista Internacional",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/05-ecologia-e-alimentacao/077-manifesto-ecossocialista-internacional"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-6-ecologia-e-alimentacao.html",
+   "alvo": "#078-manifesto-pela-educacao-ambiental",
+   "nome": "Manifesto pela Educação Ambiental",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/05-ecologia-e-alimentacao/078-manifesto-pela-educacao-ambiental"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-6-ecologia-e-alimentacao.html",
+   "alvo": "#079-acordo-dos-povos-e-documentos-de-cochabamba",
+   "nome": "Acordo dos Povos e documentos de Cochabamba",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/05-ecologia-e-alimentacao/079-acordo-dos-povos-e-documentos-de-cochabamba"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-6-ecologia-e-alimentacao.html",
+   "alvo": "#080-manifesto-da-sociedade-vegana",
+   "nome": "Manifesto da Sociedade Vegana",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/05-ecologia-e-alimentacao/080-manifesto-da-sociedade-vegana"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-6-ecologia-e-alimentacao.html",
+   "alvo": "#081-manifesto-vegano-queer",
+   "nome": "Manifesto vegano queer",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/05-ecologia-e-alimentacao/081-manifesto-vegano-queer"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-6-ecologia-e-alimentacao.html",
+   "alvo": "#082-plant-based-manifesto",
+   "nome": "Plant-Based Manifesto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/05-ecologia-e-alimentacao/082-plant-based-manifesto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-6-ecologia-e-alimentacao.html",
+   "alvo": "#083-vegan-manifesto-for-a-sustainable-plant-based-transition",
+   "nome": "Vegan Manifesto for a Sustainable Plant-Based Transition",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/05-ecologia-e-alimentacao/083-vegan-manifesto-for-a-sustainable-plant-based-transition"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-6-ecologia-e-alimentacao.html",
+   "alvo": "#084-declaracao-de-nyeleni",
+   "nome": "Declaração de Nyéléni",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/05-ecologia-e-alimentacao/084-declaracao-de-nyeleni"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-6-ecologia-e-alimentacao.html",
+   "alvo": "#085-declaracao-das-mulheres-pela-soberania-alimentar",
+   "nome": "Declaração das mulheres pela soberania alimentar",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/05-ecologia-e-alimentacao/085-declaracao-das-mulheres-pela-soberania-alimentar"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-6-ecologia-e-alimentacao.html",
+   "alvo": "#086-declaracao-do-forum-internacional-de-agroecologia",
+   "nome": "Declaração do Fórum Internacional de Agroecologia",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/05-ecologia-e-alimentacao/086-declaracao-do-forum-internacional-de-agroecologia"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-6-ecologia-e-alimentacao.html",
+   "alvo": "#087-carta-politica-do-iv-encontro-nacional-de-agroecologia",
+   "nome": "Carta Política do IV Encontro Nacional de Agroecologia",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/05-ecologia-e-alimentacao/087-carta-politica-do-iv-encontro-nacional-de-agroecologia"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-6-ecologia-e-alimentacao.html",
+   "alvo": "main",
+   "nome": "Ecologia e alimentação",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/05-ecologia-e-alimentacao/Índice - Ecologia e alimentação"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/088-sexta-declaracao-da-selva-lacandona.html",
+   "alvo": "main",
+   "nome": "Sexta Declaração da Selva Lacandona",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/06-territorio-e-lutas-do-campo/088-sexta-declaracao-da-selva-lacandona"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-7-territorio-e-lutas-do-campo.html",
+   "alvo": "#089-declaracao-kari-oca-2",
+   "nome": "Declaração Kari-Oca 2",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/06-territorio-e-lutas-do-campo/089-declaracao-kari-oca-2"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-7-territorio-e-lutas-do-campo.html",
+   "alvo": "#090-manifesto-do-piaracu",
+   "nome": "Manifesto do Piaraçu",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/06-territorio-e-lutas-do-campo/090-manifesto-do-piaracu"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-7-territorio-e-lutas-do-campo.html",
+   "alvo": "#091-manifesto-pelo-direito-a-vida-e-ao-territorio-dos-povos-indigenas",
+   "nome": "Manifesto pelo direito à vida e ao território dos povos indígenas",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/06-territorio-e-lutas-do-campo/091-manifesto-pelo-direito-a-vida-e-ao-territorio-dos-povos-indigenas"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-7-territorio-e-lutas-do-campo.html",
+   "alvo": "#092-nota-de-posicionamento-da-campanha-a-resposta-somos-nos",
+   "nome": "Nota de posicionamento da campanha A Resposta Somos Nós",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/06-territorio-e-lutas-do-campo/092-nota-de-posicionamento-da-campanha-a-resposta-somos-nos"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-7-territorio-e-lutas-do-campo.html",
+   "alvo": "#093-linhas-politicas-reafirmadas-no-v-congresso-nacional-do-mst",
+   "nome": "Linhas políticas reafirmadas no V Congresso Nacional do MST",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/06-territorio-e-lutas-do-campo/093-linhas-politicas-reafirmadas-no-v-congresso-nacional-do-mst"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-7-territorio-e-lutas-do-campo.html",
+   "alvo": "#094-reafirmamos-nosso-compromisso-com-a-luta-pela-reforma-agraria-declaracao-dos-25-anos",
+   "nome": "Reafirmamos nosso compromisso com a luta pela Reforma Agrária — declaração dos 25 anos",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/06-territorio-e-lutas-do-campo/094-reafirmamos-nosso-compromisso-com-a-luta-pela-reforma-agraria-declaracao-dos-25-anos"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-7-territorio-e-lutas-do-campo.html",
+   "alvo": "#095-manifesto-pela-reforma-agraria",
+   "nome": "Manifesto pela Reforma Agrária",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/06-territorio-e-lutas-do-campo/095-manifesto-pela-reforma-agraria"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-7-territorio-e-lutas-do-campo.html",
+   "alvo": "#096-programa-agrario-do-mst",
+   "nome": "Programa Agrário do MST",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/06-territorio-e-lutas-do-campo/096-programa-agrario-do-mst"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-7-territorio-e-lutas-do-campo.html",
+   "alvo": "#097-manifesto-das-educadoras-e-dos-educadores-da-reforma-agraria-ii-enera",
+   "nome": "Manifesto das educadoras e dos educadores da Reforma Agrária — II ENERA",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/06-territorio-e-lutas-do-campo/097-manifesto-das-educadoras-e-dos-educadores-da-reforma-agraria-ii-enera"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-7-territorio-e-lutas-do-campo.html",
+   "alvo": "main",
+   "nome": "Território e lutas do campo",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/06-territorio-e-lutas-do-campo/Índice - Território e lutas do campo"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-8-cuidado-e-justica-sem-exclusao.html",
+   "alvo": "#098-statement-on-gender-violence-and-the-prison-industrial-complex",
+   "nome": "Statement on Gender Violence and the Prison Industrial Complex",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/07-cuidado-e-justica-sem-exclusao/098-statement-on-gender-violence-and-the-prison-industrial-complex"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-8-cuidado-e-justica-sem-exclusao.html",
+   "alvo": "#099-agenda-nacional-pelo-desencarceramento",
+   "nome": "Agenda Nacional pelo Desencarceramento",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/07-cuidado-e-justica-sem-exclusao/099-agenda-nacional-pelo-desencarceramento"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-8-cuidado-e-justica-sem-exclusao.html",
+   "alvo": "#100-manifesto-em-apoio-ao-desencarceramento-durante-a-pandemia",
+   "nome": "Manifesto em apoio ao desencarceramento durante a pandemia",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/07-cuidado-e-justica-sem-exclusao/100-manifesto-em-apoio-ao-desencarceramento-durante-a-pandemia"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-8-cuidado-e-justica-sem-exclusao.html",
+   "alvo": "#101-manifesto-publico-22-dias-de-ativismo-contra-a-tortura-e-pelo-desencarceramento",
+   "nome": "Manifesto público: 22 dias de ativismo contra a tortura e pelo desencarceramento",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/07-cuidado-e-justica-sem-exclusao/101-manifesto-publico-22-dias-de-ativismo-contra-a-tortura-e-pelo-desencarceramento"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-8-cuidado-e-justica-sem-exclusao.html",
+   "alvo": "#102-mudar-as-politicas-de-drogas-para-proteger-nosso-povo-e-nossa-soberania",
+   "nome": "Mudar as políticas de drogas para proteger nosso povo e nossa soberania",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/07-cuidado-e-justica-sem-exclusao/102-mudar-as-politicas-de-drogas-para-proteger-nosso-povo-e-nossa-soberania"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/103-manifesto-de-bauru.html",
+   "alvo": "main",
+   "nome": "Manifesto de Bauru",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/07-cuidado-e-justica-sem-exclusao/103-manifesto-de-bauru"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-8-cuidado-e-justica-sem-exclusao.html",
+   "alvo": "#104-carta-de-bauru-30-anos",
+   "nome": "Carta de Bauru — 30 anos",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/07-cuidado-e-justica-sem-exclusao/104-carta-de-bauru-30-anos"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-8-cuidado-e-justica-sem-exclusao.html",
+   "alvo": "#105-mad-pride-day-manifesto",
+   "nome": "Mad Pride Day Manifesto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/07-cuidado-e-justica-sem-exclusao/105-mad-pride-day-manifesto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/obras/106-dont-mourn-for-us-ensaio-fundador-da-autodefensoria-autista.html",
+   "alvo": "main",
+   "nome": "Don’t Mourn for Us — ensaio fundador da autodefensoria autista",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/07-cuidado-e-justica-sem-exclusao/106-dont-mourn-for-us-ensaio-fundador-da-autodefensoria-autista"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-8-cuidado-e-justica-sem-exclusao.html",
+   "alvo": "#107-10-principles-of-disability-justice",
+   "nome": "10 Principles of Disability Justice",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/07-cuidado-e-justica-sem-exclusao/107-10-principles-of-disability-justice"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-8-cuidado-e-justica-sem-exclusao.html",
+   "alvo": "#108-autism-neurodiversity-manifesto",
+   "nome": "Autism / Neurodiversity Manifesto",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/07-cuidado-e-justica-sem-exclusao/108-autism-neurodiversity-manifesto"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-8-cuidado-e-justica-sem-exclusao.html",
+   "alvo": "#109-manifesto-pelo-direito-a-vida-inclusiva-da-pessoa-com-deficiencia",
+   "nome": "Manifesto pelo direito à vida inclusiva da pessoa com deficiência",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/07-cuidado-e-justica-sem-exclusao/109-manifesto-pelo-direito-a-vida-inclusiva-da-pessoa-com-deficiencia"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-8-cuidado-e-justica-sem-exclusao.html",
+   "alvo": "main",
+   "nome": "Cuidado e justiça sem exclusão",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/07-cuidado-e-justica-sem-exclusao/Índice - Cuidado e justiça sem exclusão"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-9-cidade-e-mobilidade.html",
+   "alvo": "#110-international-charter-for-walking-carta-internacional-do-caminhar",
+   "nome": "International Charter for Walking — Carta Internacional do Caminhar",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/08-cidade-e-mobilidade/110-international-charter-for-walking-carta-internacional-do-caminhar"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-9-cidade-e-mobilidade.html",
+   "alvo": "#111-carta-compromisso-com-a-mobilidade-urbana-sustentavel",
+   "nome": "Carta-compromisso com a Mobilidade Urbana Sustentável",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/08-cidade-e-mobilidade/111-carta-compromisso-com-a-mobilidade-urbana-sustentavel"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-9-cidade-e-mobilidade.html",
+   "alvo": "#112-queremos-respirar-no-novo-agora",
+   "nome": "Queremos respirar no novo agora",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/08-cidade-e-mobilidade/112-queremos-respirar-no-novo-agora"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-9-cidade-e-mobilidade.html",
+   "alvo": "#113-manifesto-da-coalizao-mobilidade-triplo-zero",
+   "nome": "Manifesto da Coalizão Mobilidade Triplo Zero",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/08-cidade-e-mobilidade/113-manifesto-da-coalizao-mobilidade-triplo-zero"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-9-cidade-e-mobilidade.html",
+   "alvo": "#114-passe-livre-pra-geral-ninguem-vai-nos-parar",
+   "nome": "Passe Livre pra Geral: Ninguém Vai Nos Parar",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/08-cidade-e-mobilidade/114-passe-livre-pra-geral-ninguem-vai-nos-parar"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-9-cidade-e-mobilidade.html",
+   "alvo": "main",
+   "nome": "Cidade e mobilidade",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/08-cidade-e-mobilidade/Índice - Cidade e mobilidade"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-1-como-a-colecao-foi-feita.html",
+   "alvo": "#disponibilidade",
+   "nome": "Relatório de disponibilidade",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/Disponibilidade das edições"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-1-como-a-colecao-foi-feita.html",
+   "alvo": "#guia-de-leitura",
+   "nome": "Guia de leitura dos manifestos",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/Guia de leitura dos manifestos"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-1-como-a-colecao-foi-feita.html",
+   "alvo": "#colecao",
+   "nome": "Manifestos e declarações",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/Manifestos e declarações"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-1-como-a-colecao-foi-feita.html",
+   "alvo": "#metodologia",
+   "nome": "Metodologia da pesquisa de manifestos",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Manifestos/Metodologia da coleção"
+  },
+  {
+   "pagina": "biblioteca-da-matilde/livro-0-manuscrito-da-matilde.html",
+   "alvo": "main",
+   "nome": "Manuscrito da Matilde",
+   "revisao": "não visto",
+   "revisado_em": null,
+   "nota": "Sítio da Gabriela/Locais do Sítio/Ao ar livre/Quintal da Matilde/Biblioteca da Matilde/Manuscrito da Matilde"
+  }
+ ]
+}

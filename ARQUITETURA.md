@@ -128,6 +128,12 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/paginas/nao-encontrada.css` | Arruma o cartão da página 404 (404.html). |
 | `css/paginas/guia-de-estilo.css` | Arruma a página do guia de estilo interno (bastidores/guia-de-estilo.html). |
 
+### `css/dev/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `css/dev/revisao.css` | Faixa de revisão, só na versão dev. Carregado por js/dev/revisao.js; não vai para a versão publicada. |
+
 ### `js/`
 
 | Arquivo | O que faz |
@@ -208,6 +214,12 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | --- | --- |
 | `js/paginas/teia.js` | Teia do Manuscrito: grafo de links navegável na página do livro 0. |
 | `js/paginas/guia-de-estilo.js` | Guia de estilo: desenha as amostras da paleta e ajusta a altura das duas janelas. |
+
+### `js/dev/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `js/dev/revisao.js` | Faixa de revisão no topo de cada conteúdo, só na versão dev (ver "Versão dev e status de revisão"). Se inicia sozinho. |
 
 ## Como a página carrega
 
@@ -451,6 +463,32 @@ O repositório guarda o site e também os bastidores: scripts, testes, backlog, 
 Na cópia do `index.html`, os lugares futuros perdem o texto de dentro (ver "Status dos lugares", abaixo). Depois de copiar, ele confere se cada arquivo que uma página, um CSS ou o `js/cenas.js` pede está dentro de `publico/`. Se faltar algo, ele falha e a publicação não acontece.
 
 Na Cloudflare Pages, o projeto se chama `sitiotapiti` (endereço `sitiotapiti.pages.dev`), a branch de produção é `main`, o comando de build é `python3 scripts/montar_publicacao.py` e a pasta de saída é `publico`. O nome do projeto vira o endereço e não pode ser trocado depois. Para publicar um arquivo ou pasta novos na raiz, acrescente o nome nas listas `ARQUIVOS` ou `PASTAS` do script. A pasta `publico/` não entra no Git.
+
+## Versão dev e status de revisão
+
+O site tem duas versões montadas do mesmo código:
+
+- **Publicada:** a da branch `main`, que vai para `sitiotapiti.pages.dev`.
+- **Dev:** a do computador (Live Server) e a das prévias da Cloudflare. Cada branch que não é a `main` ganha um endereço próprio, `<branch>.sitiotapiti.pages.dev`. Quem tem o link consegue ver, mas a prévia pede aos buscadores que não guardem nada (`robots.txt` fechado e cabeçalho `X-Robots-Tag: noindex`).
+
+Na versão dev, cada conteúdo mostra no topo uma **faixa de revisão**: "Não visto", "Em revisão" ou "Revisado em 18/12/2026", o nome da nota e um link `obsidian://` que abre a nota no Obsidian. Valem os lugares do `index.html` (inclusive os internos e os que não estão no mapa), as fichas de espécies, os três biomas (no Guia, conforme o bioma escolhido) e as páginas da Biblioteca da Matilde (livros e fichas dos manifestos). O Vocabulário digital fica de fora.
+
+Como funciona:
+
+1. No Obsidian, cada nota tem as propriedades `revisao` (`não visto`, `em revisão` ou `revisado`) e `revisado_em` (a data). Quem marca é a Gabriela.
+2. O `scripts/gerar_revisao.py` lê essas propriedades e grava `dev/revisao.json`: só o nome, o caminho da nota, o status e a data. Nenhum texto sai do Obsidian.
+3. O `js/dev/revisao.js` lê esse arquivo e coloca as faixas. As páginas carregam o módulo com uma tag marcada com `data-so-dev`.
+4. O `scripts/montar_publicacao.py` sabe a branch pela variável `CF_PAGES_BRANCH`, que a Cloudflare define. Na `main`, ele tira das páginas as tags com `data-so-dev` e deixa de fora `js/dev/`, `css/dev/` e `dev/`. Nas outras branches, monta a versão dev. No computador, sem a variável, monta a publicada; `--dev` monta a dev.
+
+Para revisar no computador, deixe rodando num terminal:
+
+```
+python scripts/gerar_revisao.py --cofre "C:/Users/Home/Desktop/obsidian cofre" --vigiar
+```
+
+A cada nota salva no Obsidian, o arquivo é regravado, e o Live Server recarrega a página. Para a prévia da Cloudflare mostrar o status novo, o `dev/revisao.json` precisa ir num commit da branch.
+
+**Link `obsidian://`.** O Obsidian registra esse "endereço" no sistema. Um link `obsidian://open?vault=…&file=…` abre o cofre e a nota indicados, como um link `mailto:` abre o programa de e-mail.
 
 ## Status dos lugares
 

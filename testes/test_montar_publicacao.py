@@ -48,3 +48,45 @@ class TestesDaPublicacao(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestesDaVersaoDev(unittest.TestCase):
+    """A versão dev (prévias da Cloudflare) leva as faixas de revisão; a publicada, não."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.temporaria = tempfile.TemporaryDirectory()
+        cls.publicada = Path(cls.temporaria.name) / 'publicada'
+        cls.dev = Path(cls.temporaria.name) / 'dev'
+        montar_publicacao.montar(cls.publicada)
+        montar_publicacao.montar(cls.dev, dev=True)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temporaria.cleanup()
+
+    def test_a_publicada_nao_tem_nada_da_dev(self):
+        for pasta in montar_publicacao.SO_DEV:
+            with self.subTest(pasta=pasta):
+                self.assertFalse((self.publicada / pasta).exists())
+        for pagina in self.publicada.rglob('*.html'):
+            self.assertNotIn('data-so-dev', pagina.read_text(encoding='utf-8'), pagina.name)
+        self.assertEqual(montar_publicacao.conferir(self.publicada), [])
+
+    def test_a_dev_tem_as_faixas_e_pede_para_nao_indexar(self):
+        self.assertTrue((self.dev / 'js' / 'dev' / 'revisao.js').exists())
+        self.assertTrue((self.dev / 'dev' / 'revisao.json').exists())
+        self.assertIn('data-so-dev', (self.dev / 'index.html').read_text(encoding='utf-8'))
+        self.assertIn('Disallow: /', (self.dev / 'robots.txt').read_text(encoding='utf-8'))
+        self.assertIn('X-Robots-Tag: noindex', (self.dev / '_headers').read_text(encoding='utf-8'))
+        self.assertEqual(montar_publicacao.conferir(self.dev, dev=True), [])
+
+    def test_a_branch_decide_a_versao(self):
+        import os
+        from unittest import mock
+
+        casos = {'': False, 'main': False, 'codigo/qualquer': True}
+        for branch, esperado in casos.items():
+            with self.subTest(branch=branch), mock.patch.dict(os.environ, {'CF_PAGES_BRANCH': branch}):
+                self.assertEqual(montar_publicacao.eh_dev(False), esperado)
+        self.assertTrue(montar_publicacao.eh_dev(True))
