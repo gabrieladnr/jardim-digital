@@ -462,7 +462,7 @@ A mata, as árvores soltas e o lago do mapa mudam de duas maneiras, ambas em `cs
 
 ## Organização do mapa: Praça central
 
-O mapa segue a distribuição "Praça central" (decidida em 18/12/2026): uma cruz de ruas (a de baixo é a entrada) se encontra numa praça redonda no meio, e um anel de ruas, mais estreito e com cantos redondos, passa em volta. Os lugares ficam em grupos: casa em cima à esquerda (Casinha no canto, Biblioteca, Oficina e Fale comigo), produção em cima à direita (Pomar, Horta, Cesta, Galinheiro e Apiário), água embaixo à direita (Quintal, lago maior e Rede) e, dentro do anel, a Lojinha, a Estufa, a Varanda e o Café em volta da praça.
+O mapa segue a distribuição "Praça central" (decidida em 18/12/2026): uma cruz de ruas (a de baixo é a entrada) se encontra numa praça redonda no meio, e um anel de ruas, mais estreito e com cantos redondos, passa em volta. Os lugares ficam em grupos: casa em cima à esquerda (Casinha no canto, Oficina e Fale comigo; a Biblioteca não tem desenho no mapa e se abre pelo menu), produção em cima à direita (Pomar, Horta, Cesta, Galinheiro e Apiário), água embaixo à direita (Quintal, lago maior e Rede) e, dentro do anel, a Lojinha, a Estufa, a Varanda e o Café em volta da praça.
 
 Como o `assets/cenas/mapa.svg` está organizado:
 - **Chão e grama** primeiro; depois as **ruas** (`#ruas-mapa`: bordas, miolo e textura), a **praça** (`#praca-mapa`, com piso de pedras) e os **detalhes das ruas** (`#ruas-detalhes`: grama nas beiradas, pedrinhas e marcas de uso), para as ruas não parecerem riscos retos.

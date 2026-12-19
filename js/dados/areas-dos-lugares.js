@@ -20,7 +20,6 @@ export const areasDosLugares = {
   estufa: { area: [285, 388, 143, 95] },
   oficina: { desenho: '#oficina-mapa' },
   casinha: { area: [-1, 35, 197, 163] },
-  biblioteca: { desenho: '[data-lugar="biblioteca"]' },
   lojinha: { desenho: '[data-lugar="lojinha"]' },
   'cesta-da-estacao': { desenho: '#cesta-mapa' },
   'cafe-virtual': { desenho: '#cafe-mapa' },
