@@ -4,6 +4,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Mapa: nova distribuição "Praça central". As ruas em cruz se encontram numa praça redonda com piso de pedras, e um anel de ruas mais estreito, de cantos redondos, passa em volta. As ruas ficaram mais suaves, com grama nas beiradas, pedrinhas e marcas de uso. A Casinha foi para o canto de cima à esquerda, junto da Biblioteca, da Oficina e do Fale comigo; a produção (Pomar, Horta, Cesta, Galinheiro e Apiário) ficou em cima à direita; a Lojinha, a Estufa, a Varanda e o Café ficam em volta da praça; o lago ficou maior. As duas floríferas do bioma ficam dos lados da praça.
 - Bastidores: kit de pixel art (fora do menu), com as regras dos desenhos, o tamanho do pixel por tipo, as fichas da Matilde e do gato, a paleta e moldes em grade para baixar.
 - Mapa: a placa da Biblioteca foi para baixo da estante, e o gato embaixo da Casinha voltou a aparecer.
 - Horta de Bits: o canteiro ganhou terra com textura, borda de madeira e sombra, e cada fileira ficou um pouco mais alta que o canteiro. A enxada saiu e o espantalho foi um pouco para a esquerda.

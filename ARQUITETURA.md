@@ -296,7 +296,7 @@ O teste `testes/navegador/test_pontos_do_mapa.py` confere, no computador e no ce
 
 **Ajustes que dependem da arte nova** (anotados para quando chegarem as ilustrações do artista):
 - **Áreas de toque feitas à mão:** a da mangueira e as das galinhas têm a medida do desenho provisório. Ao trocar o desenho, refaça o retângulo transparente com a medida nova; o teste avisa se ficar pequeno ou coberto.
-- **Caminhos:** hoje são faixas de cor, sem destaque. Com a arte nova, dá para decidir se o caminho até um lugar acende quando o mouse ou o foco chega na placa.
+- **Caminhos:** são as ruas da Praça central (ver "Organização do mapa"), sem destaque. Com a arte nova, dá para decidir se o caminho até um lugar acende quando o mouse ou o foco chega na placa.
 - **Placas:** a área invisível delas conta com placas de 17 a 20 px de altura. Se a arte mudar o tamanho das placas, confira de novo.
 - **Contorno do Quintal:** é só desenho; se a arte nova trouxer uma cerca ou muro, ele também deve deixar os cliques passarem.
 
@@ -449,6 +449,16 @@ As folhas da copa e a terra das fileiras têm classes (`copa-1`, `copa-2`, `copa
 A mata, as árvores soltas e o lago do mapa mudam de duas maneiras, ambas em `css/temas/paisagem-por-bioma.css`:
 - **Troca de cores:** um seletor de atributo (por exemplo, `[fill='#5f9a5a']`) troca cada cor do desenho original por outra, só quando o `<html>` tem aquele `data-biome`. O SVG continua um só, e o navegador repinta sem recarregar nada.
 - **Grupos extras:** `#paisagem-caatinga` e `#paisagem-cerrado`, no `assets/cenas/mapa.svg`, trazem o que não existe na Mata Atlântica (mandacarus, lama rachada, buritis, cupinzeiros). Eles ficam escondidos (`display: none`) e aparecem só no bioma deles.
+
+## Organização do mapa: Praça central
+
+O mapa segue a distribuição "Praça central" (decidida em 18/12/2026): uma cruz de ruas (a de baixo é a entrada) se encontra numa praça redonda no meio, e um anel de ruas, mais estreito e com cantos redondos, passa em volta. Os lugares ficam em grupos: casa em cima à esquerda (Casinha no canto, Biblioteca, Oficina e Fale comigo), produção em cima à direita (Pomar, Horta, Cesta, Galinheiro e Apiário), água embaixo à direita (Quintal, lago maior e Rede) e, dentro do anel, a Lojinha, a Estufa, a Varanda e o Café em volta da praça.
+
+Como o `assets/cenas/mapa.svg` está organizado:
+- **Chão e grama** primeiro; depois as **ruas** (`#ruas-mapa`: bordas, miolo e textura), a **praça** (`#praca-mapa`, com piso de pedras) e os **detalhes das ruas** (`#ruas-detalhes`: grama nas beiradas, pedrinhas e marcas de uso), para as ruas não parecerem riscos retos.
+- Depois, a **paisagem solta** (moitas, flores, paisagem de cada bioma).
+- Por fim, **um grupo por lugar**: `<g data-mapa-lugar="…" transform="translate(x y)">`. O translate leva o desenho inteiro do lugar para a posição dele. Para mudar um lugar de lugar, muda-se esse translate e, junto, as posições que ficam por cima do mapa: a placa (`style` do `.pin` no `index.html`), a área em `js/dados/areas-dos-lugares.js` (quando é `area`), as espécies em `js/dados/posicoes-do-mapa.js` e, no Poleiro, `css/lugares/poleiro-no-mapa.css`.
+- Grupos de paisagem que ficaram divididos entre lugares usam **classe** em vez de id (por exemplo, `class="detalhes-mapa"`), e o CSS dos biomas usa a classe.
 
 ## Detalhes das construções do mapa
 
