@@ -94,9 +94,9 @@ class TestesDosPontosDoMapa(SiteNoNavegador):
     def test_desenho_do_lugar_mostra_a_placa_e_leva_ao_lugar(self):
         """Com mouse, passar pelo desenho da Oficina mostra a placa; o clique leva ao lugar."""
         self.abrir()
-        caixa = self.pagina.locator('svg[viewBox="0 0 900 650"]').bounding_box()
-        escala = caixa['width'] / 900
-        x, y = caixa['x'] + 330 * escala, caixa['y'] + 250 * escala
+        # O meio do desenho da Oficina, onde quer que ela esteja no mapa.
+        caixa = self.pagina.locator('#oficina-mapa').bounding_box()
+        x, y = caixa['x'] + caixa['width'] / 2, caixa['y'] + caixa['height'] / 2
         self.pagina.mouse.move(x, y)
         ativas = self.pagina.evaluate("() => [...document.querySelectorAll('.pin-ativa')].map((p) => p.textContent)")
         self.assertEqual(ativas, ['Oficina'])
