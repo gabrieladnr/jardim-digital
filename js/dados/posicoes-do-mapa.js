@@ -21,7 +21,8 @@ export const posicoesNoMapa = [
   [6.92, 63.31],
   [11.42, 68.31],
   [87.22, 60.0],
-  [94.44, 60.31],
+  [76.22, 61.54],
+  // (A segunda florífera fica no canto de cima, à esquerda, do Quintal da Matilde.)
   // Frutíferas: as duas primeiras árvores do Pomar (fila de trás).
   [55.17, 9.42],
   [60.67, 9.42],
