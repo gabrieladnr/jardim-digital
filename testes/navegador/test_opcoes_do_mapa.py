@@ -62,11 +62,12 @@ class TestesDasOpcoesDoMapa(SiteNoNavegador):
         self.pagina.on('pageerror', lambda erro: self.erros.append(str(erro)))
         self.abrir()
         botao = self.pagina.locator('#placas-do-mapa')
-        # No celular, o botão mora no alto do menu, junto com Bioma e Modo, com o nome escrito.
-        self.assertEqual(botao.evaluate("(b) => b.closest('#site-menu') !== null"), True)
+        # No celular, o botão mora na faixa presa no alto do menu, junto com Bioma e Modo,
+        # só com o ícone; o nome continua no botão para o leitor de tela.
+        self.assertEqual(botao.evaluate("(b) => b.closest('#site-menu .menu-faixa') !== null"), True)
         self.pagina.locator('#toggle-menu').tap()
         self.assertTrue(botao.is_visible(), 'o botão da placa devia aparecer no menu do celular')
-        self.assertEqual(self.pagina.evaluate(OPACIDADE, '#placas-do-mapa .opcao-legenda'), '1')
+        self.assertIn('placas', botao.text_content())
         self.assertEqual(botao.get_attribute('aria-pressed'), 'false')
         botao.tap()
         self.assertEqual(self.html('placas'), 'escondidas')
