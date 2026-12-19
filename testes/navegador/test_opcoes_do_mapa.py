@@ -1,0 +1,85 @@
+"""Testes dos botões do olho (véu) e da placa no cabeçalho (#155 e #154).
+
+- O olho tira e põe o véu, muda o aria-pressed e guarda a escolha no navegador.
+- A placa mostra e esconde as placas dos lugares, no computador e no celular, e guarda a escolha.
+- Cada botão tem nome para o leitor de tela e mostra a legenda no foco do teclado.
+- No celular, com as placas escondidas, o primeiro toque num desenho mostra a placa e o segundo entra.
+
+Rode na pasta do repositório:
+    python -m unittest discover -s testes/navegador -v
+"""
+import unittest
+
+from test_comportamento import SiteNoNavegador
+
+OPACIDADE = "(s) => getComputedStyle(document.querySelector(s)).opacity"
+
+
+class TestesDasOpcoesDoMapa(SiteNoNavegador):
+    def test_olho_tira_e_poe_o_veu(self):
+        self.abrir()
+        olho = self.pagina.locator('#veu-do-sitio')
+        self.assertEqual(olho.get_attribute('aria-pressed'), 'false')
+        olho.click()
+        self.assertEqual(self.html('veu'), 'tirado')
+        self.assertEqual(olho.get_attribute('aria-pressed'), 'true')
+        self.pagina.reload()
+        self.pagina.wait_for_selector('.map > svg')
+        self.assertEqual(self.html('veu'), 'tirado', 'a escolha devia ficar guardada')
+        self.pagina.locator('#veu-do-sitio').click()
+        self.assertIsNone(self.html('veu'))
+
+    def test_placa_esconde_e_mostra_no_computador(self):
+        self.abrir()
+        botao = self.pagina.locator('#placas-do-mapa')
+        # Com mouse, o padrão é esconder: o botão começa apertado.
+        self.assertEqual(botao.get_attribute('aria-pressed'), 'true')
+        self.assertEqual(self.pagina.evaluate(OPACIDADE, '.map .pin'), '0')
+        botao.click()
+        self.assertEqual(self.html('placas'), 'visiveis')
+        self.assertEqual(botao.get_attribute('aria-pressed'), 'false')
+        self.pagina.wait_for_function("getComputedStyle(document.querySelector('.map .pin')).opacity === '1'")
+        self.pagina.reload()
+        self.pagina.wait_for_selector('.map > svg')
+        self.assertEqual(self.html('placas'), 'visiveis', 'a escolha devia ficar guardada')
+
+    def test_nome_e_legenda_no_foco(self):
+        self.abrir()
+        for seletor, nome in (('#veu-do-sitio', 'Ver o Sítio de verdade'), ('#placas-do-mapa', 'Esconder placas')):
+            with self.subTest(botao=seletor):
+                botao = self.pagina.locator(seletor)
+                self.assertEqual(botao.inner_text().strip().split('\n')[-1], nome)
+                botao.focus()
+                self.pagina.keyboard.press('Shift')
+                self.assertEqual(self.pagina.evaluate(OPACIDADE, f'{seletor} .opcao-legenda'), '1')
+
+    def test_celular_esconde_placas_e_toque_mostra_o_nome(self):
+        self.contexto.close()
+        self.contexto = self.navegador.new_context(
+            viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, reduced_motion='reduce'
+        )
+        self.pagina = self.contexto.new_page()
+        self.pagina.on('pageerror', lambda erro: self.erros.append(str(erro)))
+        self.abrir()
+        botao = self.pagina.locator('#placas-do-mapa')
+        self.assertTrue(botao.is_visible(), 'o botão da placa devia aparecer no cabeçalho do celular')
+        self.assertEqual(botao.get_attribute('aria-pressed'), 'false')
+        botao.tap()
+        self.assertEqual(self.html('placas'), 'escondidas')
+        self.assertEqual(self.pagina.evaluate(OPACIDADE, '.map .pin'), '0')
+        # Primeiro toque no desenho da Oficina: mostra a placa, sem sair do mapa.
+        oficina = self.pagina.locator('#oficina-mapa')
+        oficina.scroll_into_view_if_needed()
+        caixa = oficina.bounding_box()
+        x, y = caixa['x'] + caixa['width'] / 2, caixa['y'] + caixa['height'] / 2
+        self.pagina.touchscreen.tap(x, y)
+        ativas = self.pagina.evaluate("() => [...document.querySelectorAll('.pin-ativa')].map((p) => p.textContent)")
+        self.assertEqual(ativas, ['Oficina'])
+        self.assertNotEqual(self.pagina.evaluate('() => location.hash'), '#oficina')
+        # Segundo toque no mesmo lugar: entra.
+        self.pagina.touchscreen.tap(x, y)
+        self.assertEqual(self.pagina.evaluate('() => location.hash'), '#oficina')
+
+
+if __name__ == '__main__':
+    unittest.main()

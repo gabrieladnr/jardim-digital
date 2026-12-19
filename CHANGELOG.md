@@ -4,6 +4,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Cabeçalho: dois botões novos, só com ícone, ao lado de Bioma e Modo, no computador e no celular. O olho (👁️) tira e põe o "véu" do Sítio (antes ficava no Sobre o Sítio), e a placa (🪧) mostra ou esconde os nomes dos lugares no mapa. O nome de cada botão aparece ao passar o mouse ou focar com o teclado, e a escolha fica guardada no navegador. Com as placas escondidas no celular, o primeiro toque num lugar mostra o nome e o segundo entra.
 - Quintal da Matilde: a mangueira mostra a legenda "Banho de Mangueira" ao passar o mouse ou focar com o teclado, como os outros pontos do mapa.
 - Toca da Matilde: a etiqueta "Seu livro →" saiu. A toca mostra a legenda "Toca da Matilde" ao passar o mouse ou focar com o teclado.
 - Bastidores: kit de pixel art (fora do menu), com as regras dos desenhos, o tamanho do pixel por tipo, as fichas da Matilde e do gato, a paleta e moldes em grade para baixar.

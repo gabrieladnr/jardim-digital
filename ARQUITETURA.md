@@ -97,6 +97,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/componentes/rodape.css` | Rodapé do site: nome com o © e os links Sobre, Termos de uso, Privacidade e Contato. Aparece também na tela do mapa. |
 | `css/componentes/status.css` | Status dos lugares: selos "em breve" e "em andamento", placas tracejadas e desenhos apagados no mapa. |
 | `css/componentes/pontos-clicaveis.css` | Padrão único dos pontos clicáveis do mapa: brilho ao passar o mouse, contorno no foco e área de toque. |
+| `css/componentes/opcoes-do-mapa.css` | Botões do olho (véu) e da placa (mostrar/esconder placas) no cabeçalho, só com ícone e legenda no hover e no foco. |
 
 ### `css/lugares/`
 
@@ -163,7 +164,8 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 
 | Arquivo | O que faz |
 | --- | --- |
-| `js/mapa/lugares-futuros.js` | Marca o desenho dos lugares futuros no mapa, conforme o `data-status` da placa, e liga o botão "Ver o Sítio de verdade", que deixa esses desenhos em cinza. |
+| `js/mapa/lugares-futuros.js` | Marca o desenho dos lugares futuros no mapa, conforme o `data-status` da placa, e liga o botão do olho no cabeçalho ("Ver o Sítio de verdade"), que deixa esses desenhos em cinza. |
+| `js/mapa/placas.js` | Botão da placa no cabeçalho: mostra ou esconde as placas dos lugares no mapa, no computador e no celular, e guarda a escolha (`sitio-placas`). |
 | `js/mapa/mapa-celular.js` | No celular em pé, o mapa começa centralizado e mostra a dica de arrastar. |
 | `js/mapa/legendas.js` | Legenda com o nome de cada ponto clicável do mapa, no hover e no foco; placas dos lugares escondidas até o mouse passar pelo desenho. |
 | `js/mapa/toca-no-mapa.js` | Chama a Matilde para fora da toca sem sair do mapa. |
@@ -291,6 +293,8 @@ Placas, espécies, a ave, a pena e a carta do Poleiro, a toca e a mangueira segu
 Os pontos que não são placas (plantas, bichos, aves, a pena, a carta, as galinhas, a toca e a mangueira) também ganham uma **legenda**: ao passar o mouse ou focar com o teclado, aparece embaixo deles uma plaquinha com o nome, desenhada por `js/mapa/legendas.js`. É um único elemento, reposicionado a cada ponto. Ela substitui a dica do navegador (`title`), que demora a aparecer e não aparece no foco; o texto passa do `title` para `data-legenda`. A legenda é só visual (`aria-hidden`): o leitor de tela continua usando o `aria-label`. Nos links do SVG, o nome da legenda fica em `data-legenda` (por exemplo, a mangueira e a toca da Matilde), e o link não leva um `<title>` dentro, para a dica do navegador não aparecer junto.
 
 As placas dos lugares seguem a mesma ideia. Em telas com mouse, ficam escondidas (`opacity: 0`, mas continuam no Tab e aparecem no foco) e surgem quando o mouse passa pelo desenho do lugar, que ganha o mesmo brilho dos outros pontos; o clique no desenho leva ao lugar. Para não pôr nada por cima do mapa (o que bloquearia a mangueira, as galinhas e a toca), `js/mapa/legendas.js` não cria áreas clicáveis: ele compara a posição do mouse com a área de cada desenho, calculada a partir de `js/dados/areas-dos-lugares.js`. Em telas de toque, sem mouse, as placas continuam sempre à vista, porque ali não existe "passar o mouse".
+
+**Mostrar ou esconder as placas.** O botão da placa (🪧), no cabeçalho, inverte esse padrão e guarda a escolha no navegador (`localStorage`, chave `sitio-placas`), como o bioma e o modo. A escolha vira o atributo `data-placas` no `<html>` (`visiveis` ou `escondidas`); sem escolha, vale o padrão de cada tela. Com as placas escondidas no toque, o primeiro toque num desenho mostra a placa com o nome e o segundo toque, no mesmo lugar, entra. O botão fica "apertado" (`aria-pressed="true"`) quando as placas estão escondidas. Ao lado dele, o botão do olho (👁️) tira e põe o véu (ver "Lugares futuros"). Os dois são só ícone, com o nome escrito dentro do botão: o leitor de tela lê sempre, e a legenda aparece ao passar o mouse ou focar com o teclado (`css/componentes/opcoes-do-mapa.css`).
 
 O teste `testes/navegador/test_pontos_do_mapa.py` confere, no computador e no celular, que cada ponto tem pelo menos 24 x 24 px, entra no Tab, mostra contorno no foco e recebe o toque no meio, sem outro desenho por cima.
 
@@ -526,7 +530,7 @@ Cada lugar e projeto do Sítio está numa de três situações:
 
 O atributo `data-status` vai no lugar (`<section>`, sublugar ou cartão), na placa do mapa (`.pin`) e no link do menu. O visual fica no `css/componentes/status.css`.
 
-**Desenho com menos cor.** No `assets/cenas/mapa.svg`, cada parte do desenho de um lugar (a construção, as árvores do Pomar, a caixa de correio) tem o atributo `data-lugar` com o id dele. O `js/mapa/lugares-futuros.js` procura as placas com `data-status="futuro"` e põe a classe `apagado` nas partes do desenho daquele lugar. O CSS aplica um filtro SVG (`feColorMatrix`, que mexe na saturação das cores), definido no próprio mapa, e um pouco de transparência, mas só quando o `<html>` tem `data-veu="tirado"`. Por padrão o Sítio aparece todo colorido. O botão "Ver o Sítio de verdade", na página Sobre o Sítio, liga e desliga esse atributo e guarda a escolha no navegador (`localStorage`, chave `sitio-veu`). Só o desenho do lugar muda; o chão em volta continua igual. Desenho novo de um lugar ganha `data-lugar` também.
+**Desenho com menos cor.** No `assets/cenas/mapa.svg`, cada parte do desenho de um lugar (a construção, as árvores do Pomar, a caixa de correio) tem o atributo `data-lugar` com o id dele. O `js/mapa/lugares-futuros.js` procura as placas com `data-status="futuro"` e põe a classe `apagado` nas partes do desenho daquele lugar. O CSS aplica um filtro SVG (`feColorMatrix`, que mexe na saturação das cores), definido no próprio mapa, e um pouco de transparência, mas só quando o `<html>` tem `data-veu="tirado"`. Por padrão o Sítio aparece todo colorido. O botão do olho (👁️, "Ver o Sítio de verdade"), no cabeçalho, liga e desliga esse atributo (`aria-pressed` diz se o véu está tirado) e guarda a escolha no navegador (`localStorage`, chave `sitio-veu`). Só o desenho do lugar muda; o chão em volta continua igual. Desenho novo de um lugar ganha `data-lugar` também.
 
 **Rascunho no repositório, resumo na web.** O texto de dentro de um lugar futuro é rascunho: ajuda a planejar, mas não vai ao ar. O `scripts/limpar_futuros.py`, chamado pelo `montar_publicacao.py`, mantém só a trilha, as âncoras antigas, o título com o selo, o que tem `data-resumo` e os sublugares futuros (limpos do mesmo jeito). Cada id que estava no texto retirado vira uma âncora vazia, para nenhum link quebrar. Todo lugar futuro precisa de um título com selo e de uma linha com `data-resumo`; a montagem falha se faltar.
 
