@@ -63,16 +63,24 @@ class TestesDosPontosDoMapa(SiteNoNavegador):
                     self.assertGreaterEqual(ponto['tab'], 0)
                     self.assertTrue(ponto['tocado'], 'outro desenho está por cima do meio do ponto')
 
-    def test_fileiras_de_ervas_viram_desenho_no_celular(self):
-        """No celular, as fileiras do Canteiro de Ervas (menores que 24 px) saem do toque e do teclado."""
-        self.medir(390, True)
-        estado = self.pagina.evaluate(
-            """() => [...document.querySelectorAll('[data-desenho="fileira-deitada"]')].map((e) =>
-              [e.tabIndex, e.hasAttribute('aria-hidden'), getComputedStyle(e).pointerEvents])"""
-        )
-        self.assertEqual(len(estado), 8)
-        for tab, escondida, toque in estado:
-            self.assertEqual((tab, escondida, toque), (-1, True, 'none'))
+    def test_fileiras_de_ervas_so_sao_clicaveis_com_24_px(self):
+        """Fileiras do Canteiro de Ervas com menos de 24 px viram só desenho (sem toque nem teclado);
+        com 24 px ou mais, continuam clicáveis. O tamanho muda com a tela: com o cabeçalho de uma
+        linha só, no celular de 390 px elas já passam de 24 px."""
+        for largura, celular in ((390, True), (320, True), (1280, False)):
+            self.medir(largura, celular)
+            estado = self.pagina.evaluate(
+                """() => [...document.querySelectorAll('[data-desenho="fileira-deitada"]')].map((e) =>
+                  [e.getBoundingClientRect().height, e.tabIndex, e.hasAttribute('aria-hidden'),
+                   getComputedStyle(e).pointerEvents])"""
+            )
+            self.assertEqual(len(estado), 8)
+            for altura, tab, escondida, toque in estado:
+                with self.subTest(largura=largura, altura=round(altura, 1)):
+                    if altura < 24:
+                        self.assertEqual((tab, escondida, toque), (-1, True, 'none'))
+                    else:
+                        self.assertEqual((tab >= 0, escondida, toque), (True, False, 'auto'))
 
     def test_foco_pelo_teclado_mostra_contorno(self):
         self.abrir()

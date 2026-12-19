@@ -45,12 +45,12 @@
 <!-- TOPO: role="banner" marca a faixa de cima como "cabeçalho" para os leitores de tela.
      É uma <div> (e não <header>) porque o CSS antigo dá margens a todo <header>. -->
 <div class="site-header" role="banner">
-<a href="#entrada"><img class="marca-matilde" src="assets/icones/favicon.svg" alt="" width="24" height="24"> Sítio Tapiti</a>
-<button type="button" id="toggle-menu" aria-controls="site-menu" aria-expanded="false">☰ Menu</button>
+<a href="#entrada"><img class="marca-matilde" src="assets/icones/favicon.svg" alt="" width="24" height="24"> <span class="nome-do-sitio">Sítio Tapiti</span></a>
+<button type="button" id="toggle-menu" aria-controls="site-menu" aria-expanded="false"><span aria-hidden="true">☰</span> <span class="rotulo-botao">Menu</span></button>
 <form class="site-search" id="site-search" role="search">
 <label for="query" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Buscar no Sítio</label>
 <input type="search" id="query" placeholder="Buscar lugares, assuntos…" autocomplete="off">
-<button type="submit">Buscar</button>
+<button type="submit"><span class="icone-busca" aria-hidden="true">🔍</span><span class="rotulo-botao">Buscar</span></button>
 </form>
 <div class="ambiente-topo" aria-label="Ambientação do mapa">
 <label for="bioma-sitio"><span class="rotulo">Bioma</span> <select id="bioma-sitio">

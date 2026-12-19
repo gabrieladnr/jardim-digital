@@ -280,9 +280,52 @@ div[id],
   .site-header > a {
     font-size: 1rem;
   }
+  /* Uma linha só: Matilde, nome do Sítio, busca e o botão do menu (☰) no fim.
+     A busca (🔍) e o menu (☰) mostram só o ícone; o nome continua no botão. */
+  .site-header {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .site-header > a {
+    flex: none;
+  }
   .site-search {
-    flex-basis: 100%;
+    flex: 1 1 auto;
+    min-width: 0;
     max-width: none;
+    order: 2;
+  }
+  .site-search input {
+    min-width: 0;
+  }
+  .site-header #toggle-menu {
     order: 3;
   }
+  .site-header :is(#toggle-menu, .site-search button) {
+    flex: none;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0 8px;
+  }
+  /* O nome do Sítio e o nome dos botões somem da tela, mas o leitor de tela continua lendo:
+     no celular fica só a Matilde, a lupa e o ☰. */
+  .site-header :is(.rotulo-botao, .nome-do-sitio) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .site-header .icone-busca {
+    display: inline;
+  }
+}
+/* A lupa da busca só aparece no celular; no computador o botão diz "Buscar". */
+.icone-busca {
+  display: none;
+}
+/* Espaço entre o ☰ e a palavra "Menu" (o botão é flex, que ignora o espaço do HTML). */
+#toggle-menu {
+  gap: 0.35em;
 }
