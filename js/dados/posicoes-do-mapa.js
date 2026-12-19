@@ -58,17 +58,18 @@ export const posicoesNoMapa = [
   // Arbustos e flores dos biomas: espalhados pela grama do mapa (2 arbustos e 4 flores).
   [66.44, 74.62],
   [79.56, 25.85],
-  [23.78, 13.54],
+  [87.78, 24.62],
   [30.22, 57.23],
   [16.67, 76.92],
   [79.44, 76.0],
   // Plantas dos espaços vazios (#231): pela grama, fora da praça central. As quatro
   // últimas mudadas a pedido: acima do Jardim Seco, duas embaixo da Lojinha e uma embaixo da Rede.
+  // Um arbusto fica no canto de cima, acima da Casinha.
   [10.56, 37.54],
   [12.44, 54.15],
   [55.89, 60.92],
   [95.89, 25.23],
-  [54.11, 30.15],
+  [4.44, 4.0],
   [72.78, 84.31],
   [38.11, 94.15],
   [79.0, 36.31],
