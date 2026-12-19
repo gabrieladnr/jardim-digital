@@ -177,7 +177,8 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | Arquivo | O que faz |
 | --- | --- |
 | `js/especies/especies.js` | Põe no mapa as plantas e os bichos do bioma escolhido, monta a lista de moradores do Guia e conta as pistas. Inicia os módulos vizinhos abaixo. |
-| `js/especies/ficha.js` | A janela da ficha (`abrirFicha()`), usada por todas as partes que mostram espécies. |
+| `js/especies/achados.js` | Registro de achados por bioma, guardado no navegador: o que a pessoa achou no mapa, nos lugares e no jogo (#74, #76). |
+| `js/especies/ficha.js` | A janela da ficha (`abrirFicha()`), usada por todas as partes que mostram espécies. Abrir a ficha conta como achado. |
 | `js/especies/desenho-pixel.js` | Funções de desenho em pixel art (`desenharPlanta()`, `botaoSvg()`). Só funções auxiliares, sem `iniciar…()`. |
 | `js/especies/desenho-pomar-horta.js` | Desenha em SVG a árvore do Pomar (`desenharArvore()`), a fileira da Horta (`desenharFileira()`) e a fileira deitada do Canteiro de Ervas (`desenharFileiraDeitada()`). Só funções auxiliares, sem `iniciar…()`. |
 | `js/especies/pomar-e-horta.js` | Cartões das frutíferas, hortaliças e ervas do bioma nas páginas do Pomar, da Horta e do Canteiro de Ervas. |
@@ -216,7 +217,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | Arquivo | O que faz |
 | --- | --- |
 | `js/jogo/banho-de-mangueira.js` | Liga as partes do jogo: estado compartilhado, controles, gotas, descobertas e laço de animação. |
-| `js/jogo/paisagens.js` | Dados do jogo: nomes, cores e bichos de cada bioma, pontos do quintal, descobertas e paletas. |
+| `js/jogo/paisagens.js` | Dados do jogo: cores, fruto e bichos de cada bioma (os nomes das espécies vêm da lista do mapa), pontos do quintal, descobertas e paletas. |
 | `js/jogo/pincel.js` | Peças básicas da pixel art no canvas (retângulo, círculo, copas, folhas). Só funções auxiliares. |
 | `js/jogo/cenario.js` | Céu, chão, árvores, bichos e torneira do jogo. |
 | `js/jogo/quintal.js` | Rede, café, plantas e Matilde, com as reações à água. |
@@ -289,6 +290,8 @@ Quem envia não precisa saber quem está ouvindo. Isso permite trocar ou tirar u
 ### Guardar escolhas no navegador
 
 O bioma, o modo e as marcações de tarefas ficam no `localStorage`, uma pequena memória do próprio navegador. Esses dados não vão para nenhum servidor e não passam de um aparelho para outro.
+
+**Registro de achados (#74, #76).** O `js/especies/achados.js` guarda, na chave `sitio-achados`, o que a pessoa já achou em cada bioma: `{ caatinga: […], cerrado: […], mata: […] }`. Cada item é o nome científico de uma espécie ou `jogo:<id>` para o que, no Banho de Mangueira, não é espécie (o fruto, as flores do canteiro, o arco-íris, a rede, o café). Três partes escrevem nele: a `abrirFicha()` (abrir a ficha de uma espécie conta como achado no bioma escolhido; os cogumelos da toca contam no bioma deles), o jogo (cada descoberta) e, no futuro, o Caderno de achados da Biblioteca (#163), que só lê. O registro avisa com o evento `sitio-achado`. O jogo lê o registro ao trocar de bioma, então o painel "Descobertas" mostra o que já foi achado naquele bioma. Os nomes das espécies do jogo saem da mesma lista do mapa (`speciesByBiome`), montados em `js/jogo/paisagens.js`; o `testes/jogo.test.mjs` confere que batem.
 
 ### Pontos clicáveis do mapa
 
@@ -614,6 +617,7 @@ Os testes de navegador "reduzir movimento para as cenas" e "impressão esconde a
 
 Os testes ficam na pasta `testes/` e rodam no workflow `testes.yml`.
 
+- **Jogo (`testes/jogo.test.mjs`):** confere que cada espécie do Banho de Mangueira existe no mapa do mesmo bioma, com o mesmo nome.
 - **Dados (`testes/dados.test.mjs`):** usa o executor de testes que já vem com o Node (`node:test` e `node:assert`), sem instalar nada. Cada `test('…', () => { … })` é uma conferência com nome em português. Dentro dela, `assert` para tudo se algo estiver errado e mostra a mensagem. O teste importa os mesmos módulos de `js/dados/` que o site usa, então confere exatamente o que vai para a tela.
   - Rode com `node --test "testes/*.test.mjs"`.
   - **Por que as posições saíram do `especies.js`:** a posição de cada planta no mapa vale pela ordem da espécie no bioma. Por isso `posicoesNoMapa` e `tiposForaDoMapa` ficam em `js/dados/posicoes-do-mapa.js`, onde o teste também consegue lê-las. O teste confere que os três biomas mantêm os tipos na mesma ordem e que nenhuma planta clicável fica a menos de 30 unidades de outra (unidades do mapa de 900 × 650).

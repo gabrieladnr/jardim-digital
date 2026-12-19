@@ -11,6 +11,9 @@ import { galinhasDoGalinheiro } from '../dados/especies.js';
 import { notas } from '../dados/notas.js';
 import { abrirFicha } from './ficha.js';
 
+// Nome do bioma nas notas do Obsidian → chave do bioma no site.
+const CHAVE_DO_BIOMA = { Caatinga: 'caatinga', Cerrado: 'cerrado', 'Mata Atlântica': 'mata' };
+
 const AVISO_COGUMELOS =
   'Atenção: este site não serve para identificar cogumelos. Muitos venenosos se parecem com os comestíveis. Não coma nenhum cogumelo colhido sem a confirmação de um especialista.';
 
@@ -29,6 +32,10 @@ export function abrirNota(cientifico, button) {
     category: 'Morador da Casinha',
     rotulo: fungo ? `${nota.biomas.join(', ')} · Cogumelo da toca` : '',
     aviso: fungo ? AVISO_COGUMELOS : '',
+    // O cogumelo conta como achado no bioma dele, qualquer que seja o bioma da tela.
+    ...(fungo && {
+      biomasDoAchado: nota.biomas.map((nome) => CHAVE_DO_BIOMA[nome]).filter(Boolean),
+    }),
   });
 }
 

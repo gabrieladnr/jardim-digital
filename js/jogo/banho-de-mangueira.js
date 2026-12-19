@@ -19,6 +19,7 @@ import { criarPincel } from './pincel.js';
 import { criarCenario } from './cenario.js';
 import { criarQuintal } from './quintal.js';
 import { criarSomDaAgua } from './som.js';
+import { registrarAchado, foiAchado } from '../especies/achados.js';
 
 export function iniciarBanhoDeMangueira() {
   // ===== ESTADO DO JOGO =====
@@ -41,7 +42,7 @@ export function iniciarBanhoDeMangueira() {
     desertBloom: 0,
     matildeOut: false,
     matildeRise: 0,
-    landscape: landscapes.mata,
+    landscape: landscapes[document.documentElement.dataset.biome] || landscapes.mata,
   };
   // <canvas> é uma área de desenho; ctx (contexto 2D) é o "pincel" usado para pintar nela.
   // As variáveis com let mudam a cada quadro da animação; as com const ficam fixas.
@@ -91,9 +92,14 @@ export function iniciarBanhoDeMangueira() {
       el.hidden = true;
     }, 2600);
   }
-  /** Marca uma descoberta no painel, anuncia para leitores de tela e conta o total. */
-  function discover(id) {
-    if (!id || found.has(id)) return;
+  /**
+   * A chave da descoberta no registro de achados: o nome científico, quando é uma espécie
+   * do mapa (árvore, cacto, orquídea, semente, florífera, bichos, Matilde), ou
+   * "jogo:<id>" para o resto (fruto, flores do canteiro, arco-íris, rede, café).
+   */
+  const chaveDoAchado = (id) => estado.landscape.especies[id] || 'jogo:' + id;
+  /** Pinta um item do painel como descoberto e atualiza a contagem (sem aviso). */
+  function marcar(id) {
     found.add(id);
     const li = document.getElementById('found-' + id);
     li.classList.add('on');
@@ -101,12 +107,34 @@ export function iniciarBanhoDeMangueira() {
     document.getElementById('found-count').textContent =
       'Descobertas: ' + found.size + ' de ' + TOTAL;
     document.getElementById('found-bar').value = found.size;
+  }
+  /**
+   * Monta o painel com o que já foi achado neste bioma (#76): cada bioma tem as próprias
+   * descobertas, guardadas no navegador, e o painel muda quando o bioma muda.
+   */
+  function restaurarDescobertas() {
+    found.clear();
+    for (const li of foundList.children) {
+      li.classList.remove('on');
+      li.querySelector('.sr').textContent = '(ainda não descoberto)';
+    }
+    for (const id of Object.keys(FOUND)) if (foiAchado(chaveDoAchado(id))) marcar(id);
+    document.getElementById('found-count').textContent =
+      'Descobertas: ' + found.size + ' de ' + TOTAL;
+    document.getElementById('found-bar').value = found.size;
+  }
+  /** Marca uma descoberta no painel, guarda no registro de achados e anuncia o total. */
+  function discover(id) {
+    if (!id || found.has(id)) return;
+    marcar(id);
+    registrarAchado(chaveDoAchado(id));
     toast(
       found.size === TOTAL
         ? '🎉 Quintal completo! Você descobriu tudo.'
         : '✨ Descoberta: ' + FOUND[id][1] + '!'
     );
   }
+  restaurarDescobertas();
   function setHintBtn() {
     hintBtn.setAttribute('aria-pressed', String(hints.on));
     hintBtn.textContent = hints.on ? 'Esconder dicas' : 'Mostrar dicas';
@@ -384,6 +412,7 @@ export function iniciarBanhoDeMangueira() {
     spots.bicho0 = [estado.landscape.bichos[0].x, estado.landscape.bichos[0].y];
     spots.bicho1 = [estado.landscape.bichos[1].x, estado.landscape.bichos[1].y];
     estado.afasta = [0, 0];
+    restaurarDescobertas();
     sceneColors.sky = styles.getPropertyValue('--garden-sky').trim();
     sceneColors.light = styles.getPropertyValue('--garden-sun').trim();
     sceneColors.night = root.dataset.mode === 'night';
