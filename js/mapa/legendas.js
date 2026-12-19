@@ -22,7 +22,7 @@ import { areasDosLugares } from '../dados/areas-dos-lugares.js';
 import { placasEscondidas } from './placas.js';
 
 const PONTOS =
-  '.map .especie-marca, #poleiro-ave-mapa, #poleiro-mapa, #poleiro-carta, ' +
+  '.map .especie-marca, .map .paisagem-ponto, #poleiro-ave-mapa, #poleiro-mapa, #poleiro-carta, ' +
   '.map svg a.galinha-link, .map svg a.mangueira-link, #matilde-burrow';
 
 /** Texto curto da legenda: tira o "· abrir a ficha" e o "Abrir a ficha." do fim. */

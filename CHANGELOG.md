@@ -4,6 +4,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Paisagem clicável (#219): no Cerrado, cupinzeiro, capim-dourado e buriti; na Caatinga, xique-xique, mandacaru, macambira e o barro rachado do açude; na Mata Atlântica, bromélia e samambaiaçu com desenho novo. Cada ponto abre uma ficha com fonte.
 - Arbustos e flores dos biomas (#206): dois arbustos floridos e quatro flores do chão em cada bioma, espalhados pela grama do mapa, com desenho, ficha, nome científico e fonte. Caatinga: marmeleiro, pinhão-bravo, salsa, mussambê, mariana e chanana. Cerrado: caliandra, saca-rolha, chuveirinho, sombreiro, joão-bobo e quaresmeirinha. Mata Atlântica: esponjinha, jacobínia, begônia-do-brejo, açucena, falsa-íris e ruélia-vermelha.
 - Canteiro de Ervas: a prateleira virou um canteiro deitado, com moldura de madeira como a da Horta, entre a Cabana Mística e o Poleiro, que foi para a direita, até a beira do anel. São oito fileiras deitadas, em duas colunas: hortelã, camomila, alecrim, capim-santo, babosa e arruda (cultivadas, iguais nos três biomas) e duas nativas do bioma (alecrim-pimenta e jurubeba na Caatinga, carqueja e velame-branco no Cerrado, guaco e espinheira-santa na Mata Atlântica). Cada erva tem ficha com nome científico, fonte e um aviso de que é saber popular; nas cultivadas, a ficha diz de onde a planta veio. A página do Canteiro mostra os cartões das ervas do bioma.
 - Quintal da Matilde: saíram o contorno de pedrinhas e o chão mais claro, e a mangueira ficou ao lado da toca.
