@@ -4,6 +4,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Quintal da Matilde: a mangueira mostra a legenda "Banho de Mangueira" ao passar o mouse ou focar com o teclado, como os outros pontos do mapa.
+- Toca da Matilde: a etiqueta "Seu livro →" saiu. A toca mostra a legenda "Toca da Matilde" ao passar o mouse ou focar com o teclado.
 - Bastidores: kit de pixel art (fora do menu), com as regras dos desenhos, o tamanho do pixel por tipo, as fichas da Matilde e do gato, a paleta e moldes em grade para baixar.
 - Mapa: a placa da Biblioteca foi para baixo da estante, e o gato embaixo da Casinha voltou a aparecer.
 - Horta de Bits: o canteiro ganhou terra com textura, borda de madeira e sombra, e cada fileira ficou um pouco mais alta que o canteiro. A enxada saiu e o espantalho foi um pouco para a esquerda.

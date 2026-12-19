@@ -79,7 +79,7 @@ class TestesDosPontosDoMapa(SiteNoNavegador):
     def test_foco_mostra_a_legenda_com_o_nome(self):
         """No foco, a legenda (js/mapa/legendas.js) aparece com o nome do ponto, sem o title do navegador."""
         self.abrir()
-        for seletor in ('.map .especie-marca', '#poleiro-ave-mapa', '#poleiro-carta'):
+        for seletor in ('.map .especie-marca', '#poleiro-ave-mapa', '#poleiro-carta', '.map svg a.mangueira-link'):
             with self.subTest(ponto=seletor):
                 self.pagina.locator(seletor).first.focus()
                 legenda = self.pagina.evaluate(
@@ -90,6 +90,16 @@ class TestesDosPontosDoMapa(SiteNoNavegador):
                 self.assertFalse(legenda[0], 'a legenda devia aparecer')
                 self.assertTrue(legenda[1].strip())
                 self.assertFalse(legenda[2], 'o title do navegador devia sair')
+
+    def test_toca_mostra_a_legenda_sem_o_livro(self):
+        """A toca tem a legenda "Toca da Matilde" e a etiqueta do livro não existe mais."""
+        self.abrir()
+        self.pagina.locator('#matilde-burrow').focus()
+        texto = self.pagina.evaluate("() => document.querySelector('.mapa-legenda').textContent")
+        self.assertEqual(texto, 'Toca da Matilde')
+        self.assertEqual(self.pagina.locator('#matilde-read').count(), 0)
+        self.pagina.locator('#matilde-burrow').click()
+        self.assertEqual(self.pagina.locator('#matilde-burrow').get_attribute('aria-expanded'), 'true')
 
     def test_desenho_do_lugar_mostra_a_placa_e_leva_ao_lugar(self):
         """Com mouse, passar pelo desenho da Oficina mostra a placa; o clique leva ao lugar."""
