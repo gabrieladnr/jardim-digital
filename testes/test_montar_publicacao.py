@@ -42,6 +42,19 @@ class TestesDaPublicacao(unittest.TestCase):
         self.assertEqual(limpo, '<p>a</p>\n<p>b</p>\n<script>const x = "<!-- fica -->";</script>')
         self.assertNotIn('<!--', (self.pasta / 'index.html').read_text(encoding='utf-8'))
 
+    def test_comentario_com_codigo_na_mesma_linha_nao_leva_o_codigo(self):
+        # O mapa.svg começa assim: o comentário termina na mesma linha da tag <svg>.
+        exemplo = '<!-- cabeçalho\n     do mapa --><svg viewBox="0 0 9 6">\n<rect/>\n<!-- outro -->\n<g/></svg>\n'
+        limpo = montar_publicacao.sem_comentarios(exemplo)
+        self.assertIn('<svg viewBox="0 0 9 6">', limpo)
+        self.assertIn('<rect/>', limpo)
+        self.assertNotIn('<!--', limpo)
+
+    def test_as_cenas_publicadas_comecam_pela_tag_svg(self):
+        for cena in (RAIZ / 'assets' / 'cenas').glob('*.svg'):
+            limpo = montar_publicacao.sem_comentarios(cena.read_text(encoding='utf-8'))
+            self.assertIn('<svg', limpo.split('>', 1)[0] + '>', f'{cena.name} perdeu a tag <svg> ao tirar comentários')
+
     def test_nada_que_o_site_pede_ficou_de_fora(self):
         self.assertEqual(montar_publicacao.conferir(self.pasta), [])
 
