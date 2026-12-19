@@ -248,13 +248,17 @@ test('a Estufa tem duas borboletas por bioma, todas com desenho', () => {
 });
 
 test('as galinhas do Galinheiro têm apelido, curiosidade e fonte', () => {
-  assert.equal(galinhasDoGalinheiro.length, 3);
+  // 3 galinhas-d'angola, 3 galinhas comuns (Pipeta, Mary e Jane) e o Galo.
+  assert.equal(galinhasDoGalinheiro.length, 7);
   for (const galinha of galinhasDoGalinheiro) {
     assert.ok(
       galinha.apelido && galinha.fact && galinha.source,
       `galinha sem dados: ${galinha.apelido}`
     );
     assert.match(galinha.url, /^https:\/\//);
+    // Quem não é galinha-d'angola diz o próprio nome, nome científico e rótulo da ficha.
+    if (galinha.nome)
+      assert.ok(galinha.cientifico && galinha.rotulo && galinha.descricao, galinha.apelido);
   }
 });
 

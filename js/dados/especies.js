@@ -1403,6 +1403,47 @@ export const galinhasDoGalinheiro = [
     source: 'Redalyc (Universidade Federal do Tocantins)',
     url: 'https://www.redalyc.org/journal/7375/737578461018/737578461018.pdf',
   },
+  // Galinhas comuns e o Galo (#222): mesma espécie, Gallus gallus domesticus.
+  {
+    apelido: 'Pipeta',
+    nome: 'Galinha',
+    cientifico: 'Gallus gallus domesticus',
+    rotulo: 'Galinheiro · ave doméstica de origem asiática',
+    descricao: 'a galinha branca',
+    fact: 'A galinha doméstica descende da galinha-vermelha-da-selva, ave das florestas do sul e do sudeste da Ásia.',
+    source: 'Repositório da UFMG',
+    url: 'https://repositorio.ufmg.br/bitstream/1843/76324/2/Domestica%c3%a7%c3%a3o%20e%20comportamento%20do%20gallus%20gallus%20domesticus.pdf',
+  },
+  {
+    apelido: 'Mary',
+    nome: 'Galinha',
+    cientifico: 'Gallus gallus domesticus',
+    rotulo: 'Galinheiro · ave doméstica de origem asiática',
+    descricao: 'a galinha branca',
+    fact: 'No Nordeste, a galinha caipira criada solta no quintal também é chamada de galinha de capoeira.',
+    source: 'Embrapa Meio-Norte',
+    url: 'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1122469/1/SPOCriacaoGalinhasCaipiras2018.pdf',
+  },
+  {
+    apelido: 'Jane',
+    nome: 'Galinha',
+    cientifico: 'Gallus gallus domesticus',
+    rotulo: 'Galinheiro · ave doméstica de origem asiática',
+    descricao: 'a galinha pintada de marrom',
+    fact: 'A galinha caipira passa o dia ciscando na terra e na grama, completando a comida com o que encontra no quintal.',
+    source: 'Embrapa Suínos e Aves',
+    url: 'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1123600/1/5253.pdf',
+  },
+  {
+    apelido: 'Galo',
+    nome: 'Galo',
+    cientifico: 'Gallus gallus domesticus',
+    rotulo: 'Galinheiro · ave doméstica de origem asiática',
+    descricao: 'o galo do Galinheiro',
+    fact: 'O galo canta antes de o dia clarear guiado por um relógio interno, e não só pela luz: foi o que mostrou um estudo da Universidade de Nagoya, no Japão, em 2013.',
+    source: 'Universidade de Nagoya',
+    url: 'https://en.nagoya-u.ac.jp/?p=2918',
+  },
 ];
 
 /**

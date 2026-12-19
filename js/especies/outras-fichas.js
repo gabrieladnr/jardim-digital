@@ -43,18 +43,22 @@ export function botaoNota(cientifico, nota) {
   return li;
 }
 
-/** As três galinhas do Galinheiro (links do mapa e botões do Guia com data-galinha) abrem a ficha de cada uma. */
+/**
+ * As aves do Galinheiro (links do mapa e botões do Guia com data-galinha) abrem a ficha de
+ * cada uma. As galinhas-d'angola usam os dados padrão; as galinhas comuns e o Galo trazem
+ * nome, nome científico e rótulo próprios (`galinhasDoGalinheiro`, em js/dados/especies.js).
+ */
 function abrirGalinha(alvo) {
   const galinha = galinhasDoGalinheiro[Number(alvo.dataset.galinha)];
   if (!galinha) return;
   abrirFicha({
-    name: 'Galinha-d’angola',
-    scientific: 'Numida meleagris',
+    name: galinha.nome || 'Galinha-d’angola',
+    scientific: galinha.cientifico || 'Numida meleagris',
     fact: galinha.fact,
     source: galinha.source,
     url: galinha.url,
     button: alvo,
-    rotulo: 'Galinheiro · ave de origem africana',
+    rotulo: galinha.rotulo || 'Galinheiro · ave de origem africana',
     apelido: galinha.apelido,
   });
 }
