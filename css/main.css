@@ -32,6 +32,7 @@
 @import url('componentes/especies-e-fichas.css'); /* Espécies e fichas */
 @import url('componentes/paisagem-clicavel.css'); /* Paisagem de cada bioma que abre ficha */
 @import url('lugares/pomar-e-horta.css'); /* Árvores do Pomar, fileiras da Horta e cartões das espécies */
+@import url('lugares/caderno-de-achados.css'); /* Caderno de achados, na Biblioteca */
 @import url('lugares/apiario.css'); /* Apiário */
 @import url('lugares/poleiro-no-mapa.css'); /* Poleiro no mapa */
 @import url('layout/cantos-trilha-menu.css'); /* Cantos, trilha e menu */

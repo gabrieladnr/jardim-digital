@@ -30,6 +30,7 @@ import { iniciarToca } from './lugares/toca.js';
 import { iniciarAbacoDaMatilde } from './lugares/abaco-da-matilde.js';
 import { iniciarBibliotecaDaMatilde } from './lugares/biblioteca-da-matilde.js';
 import { iniciarMural } from './lugares/mural.js';
+import { iniciarCadernoDeAchados } from './lugares/caderno-de-achados.js';
 import { iniciarLegendasDoMapa } from './mapa/legendas.js';
 import { iniciarPlacasDoMapa } from './mapa/placas.js';
 
@@ -63,5 +64,6 @@ iniciar('lugares/toca.js', iniciarToca);
 iniciar('lugares/abaco-da-matilde.js', iniciarAbacoDaMatilde);
 iniciar('lugares/biblioteca-da-matilde.js', iniciarBibliotecaDaMatilde);
 iniciar('lugares/mural.js', iniciarMural);
+iniciar('lugares/caderno-de-achados.js', iniciarCadernoDeAchados);
 iniciar('mapa/placas.js', iniciarPlacasDoMapa);
 iniciar('mapa/legendas.js', iniciarLegendasDoMapa);

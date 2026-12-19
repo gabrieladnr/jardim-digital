@@ -109,6 +109,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/lugares/banho-de-mangueira.css` | Painel do jogo, descobertas e avisos. |
 | `css/lugares/casinha-e-mural.css` | Cena interna da Casinha, com o mural da parede (post-its e folha de calendário), e os blocos das páginas Tarefas e Calendário do Sítio. |
 | `css/lugares/estufa.css` | Cena da Estufa e as portas para o Orquidário e o Banco de Sementes. |
+| `css/lugares/caderno-de-achados.css` | Caderno de achados, na Biblioteca: abas por bioma, contadores, grade de miniaturas e silhuetas. |
 | `css/lugares/pomar-e-horta.css` | Árvores do Pomar, fileiras da Horta e fileiras deitadas do Canteiro de Ervas no mapa, e os cartões das espécies nas páginas dos três lugares. |
 | `css/lugares/poleiro-corujas.css` | À noite, a coruja do bioma aparece no tronco do Poleiro. |
 | `css/lugares/poleiro-no-mapa.css` | A ave pousada, a pena que leva ao Poleiro e a carta do Carta Animada no mapa. |
@@ -195,6 +196,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/dados/especies.js` | Plantas, bichos e abelhas de cada bioma. |
 | `js/dados/notas.js` | Fichas de espécies vindas do Obsidian. Arquivo gerado por `scripts/obsidian_para_site.py`. |
 | `js/dados/leitura-da-matilde.js` | Quanto a Matilde já leu de cada livro da biblioteca. Arquivo gerado por `scripts/gerar_biblioteca.py`. |
+| `js/dados/caderno-pixel.js` | Desenhos provisórios de 16 × 16 pixels para o Caderno de achados: bichos do mapa, aves do Poleiro, abelhas, cogumelos, gato, tapiti, aves do Galinheiro e três pontos da paisagem. |
 | `js/dados/plantas-pixel.js` | Desenhos de 16 × 16 pixels das plantas e das borboletas. |
 | `js/dados/pomar-e-horta.js` | Formas das frutas do Pomar e miniaturas de 8 × 12 pixels das hortaliças. |
 | `js/dados/paisagem-clicavel.js` | Pontos de paisagem de cada bioma que abrem ficha: posição, tamanho e ficha (própria ou de uma espécie que já existe). |
@@ -207,6 +209,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/lugares/agenda.js` | Datas públicas e a navegação por mês do calendário. |
 | `js/lugares/biblioteca-da-matilde.js` | Os dez livros da toca são links para as páginas de biblioteca-da-matilde/. |
 | `js/lugares/mural-obras.js` | Lista de tarefas marcáveis do bloco "Obras no Sítio" (#progresso), na página Tarefas do Sítio. |
+| `js/lugares/caderno-de-achados.js` | Monta o Caderno de achados da Biblioteca: todas as espécies do bioma da aba, por tipo, com contador; silhueta para o que não foi achado e o botão "Ver todas as espécies". |
 | `js/lugares/mural.js` | Preenche a folha de calendário do mural da Casinha com o mês atual (horário de Brasília), o dia de hoje e as datas com evento. |
 | `js/lugares/poleiro.js` | A ave pousada no mapa abre a ficha (lida do cartão do Poleiro); à noite, a coruja. |
 | `js/lugares/toca.js` | Botão "Chegar mais perto": a Matilde esconde o livro secreto. |
@@ -291,7 +294,9 @@ Quem envia não precisa saber quem está ouvindo. Isso permite trocar ou tirar u
 
 O bioma, o modo e as marcações de tarefas ficam no `localStorage`, uma pequena memória do próprio navegador. Esses dados não vão para nenhum servidor e não passam de um aparelho para outro.
 
-**Registro de achados (#74, #76).** O `js/especies/achados.js` guarda, na chave `sitio-achados`, o que a pessoa já achou em cada bioma: `{ caatinga: […], cerrado: […], mata: […] }`. Cada item é o nome científico de uma espécie ou `jogo:<id>` para o que, no Banho de Mangueira, não é espécie (o fruto, as flores do canteiro, o arco-íris, a rede, o café). Três partes escrevem nele: a `abrirFicha()` (abrir a ficha de uma espécie conta como achado no bioma escolhido; os cogumelos da toca contam no bioma deles), o jogo (cada descoberta) e, no futuro, o Caderno de achados da Biblioteca (#163), que só lê. O registro avisa com o evento `sitio-achado`. O jogo lê o registro ao trocar de bioma, então o painel "Descobertas" mostra o que já foi achado naquele bioma. Os nomes das espécies do jogo saem da mesma lista do mapa (`speciesByBiome`), montados em `js/jogo/paisagens.js`; o `testes/jogo.test.mjs` confere que batem.
+**Silhueta no Caderno de achados.** A silhueta é o mesmo SVG da miniatura com um filtro de CSS: `filter: brightness(0)` deixa todos os pixels pretos (de noite, `invert(1)` os deixa brancos) e a opacidade baixa os apaga. Assim não é preciso guardar um segundo desenho para cada espécie.
+
+**Registro de achados (#74, #76).** O `js/especies/achados.js` guarda, na chave `sitio-achados`, o que a pessoa já achou em cada bioma: `{ caatinga: […], cerrado: […], mata: […] }`. Cada item é o nome científico de uma espécie ou `jogo:<id>` para o que, no Banho de Mangueira, não é espécie (o fruto, as flores do canteiro, o arco-íris, a rede, o café). Três partes escrevem nele: a `abrirFicha()` (abrir a ficha de uma espécie conta como achado no bioma escolhido; os cogumelos da toca contam no bioma deles), o jogo (cada descoberta) e o Caderno de achados da Biblioteca (#163), que só lê. O registro avisa com o evento `sitio-achado`. O Caderno de achados (`js/lugares/caderno-de-achados.js`) lê o registro para decidir o que mostra como silhueta e se atualiza com o aviso `sitio-achado`; as fichas abertas por ele passam `semAchado: true`, para o próprio Caderno não contar como achado. O jogo lê o registro ao trocar de bioma, então o painel "Descobertas" mostra o que já foi achado naquele bioma. Os nomes das espécies do jogo saem da mesma lista do mapa (`speciesByBiome`), montados em `js/jogo/paisagens.js`; o `testes/jogo.test.mjs` confere que batem.
 
 ### Pontos clicáveis do mapa
 

@@ -59,7 +59,7 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | **Casa** | Casinha (`#casinha`) | Quem sou eu (com Meus perfis), o mural (tarefas e calendário), a estante que leva à Biblioteca e o Escritório (links) |
 | | Tarefas do Sítio (`#tarefas-do-sitio`; âncora antiga `#mural`) | Post-its do mural da Casinha, acima do computador: obras, mudanças e próximas atividades |
 | | Calendário do Sítio (`#calendario`) | Folha de calendário do mural da Casinha, com a Agenda do Sítio |
-| | Biblioteca (`#biblioteca`) | Textos longos e livros · em breve |
+| | Biblioteca (`#biblioteca`) | Textos longos e livros, com o Caderno de achados (`#caderno-de-achados`): o catálogo de todas as espécies do Sítio, por bioma, com silhueta até a pessoa achar cada uma. As Genealogias continuam em breve. |
 | | Fale comigo (`#fale-comigo`) | Contato · em breve |
 | | Guia dos lugares (`#guia`) | Lista de todos os lugares, legenda do mapa e espécies |
 | | Sobre o Sítio (`#sobre-o-sitio`) | O que é o projeto, como passear e os direitos autorais (©, até a licença da #171) |
@@ -110,7 +110,7 @@ flowchart LR
 **Como a página carrega:**
 
 1. Um script pequeno no `<head>` aplica o bioma e o modo salvos antes de a página aparecer, para as cores não piscarem.
-2. O `css/main.css` importa 37 arquivos de estilo, na ordem da cascata.
+2. O `css/main.css` importa 38 arquivos de estilo, na ordem da cascata.
 3. O `js/main.js` busca os desenhos grandes em `assets/cenas/` e os coloca na página.
 4. Em seguida, ele inicia cada parte do site em ordem: navegação, jogo, busca, Poleiro, tema, espécies, e assim por diante. Se uma parte falhar, as outras continuam.
 
