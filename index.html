@@ -87,7 +87,10 @@
 <details class="side-grupo">
 <summary class="side-title">Textos</summary>
 <a href="#cesta-da-estacao" data-status="futuro"><span>Cesta da Estação</span><small class="side-sub">textos por tema <em>· em breve</em></small></a>
-<a href="#biblioteca" data-status="futuro"><span>Biblioteca</span><small class="side-sub">textos longos e livros <em>· em breve</em></small></a>
+<a href="#biblioteca"><span>Biblioteca</span><small class="side-sub">textos longos, livros e o Caderno de achados</small></a>
+<ul class="side-subplaces" aria-label="Lugares na Biblioteca">
+<li><a href="#caderno-de-achados">Caderno de achados</a></li>
+</ul>
 </details>
 <details class="side-grupo">
 <summary class="side-title">Projetos meus</summary>
@@ -890,11 +893,12 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 </section>
 
 <!-- ESPAÇO: biblioteca | Edite os textos abaixo; preserve o id para manter os links. -->
-<section class="card" data-area="casa" id="biblioteca" data-status="futuro" tabindex="-1">
+<section class="card" data-area="casa" id="biblioteca" tabindex="-1">
 <p class="trilha" data-area="casa"><a href="#mapa">Casa</a> › <strong>Biblioteca</strong> <span class="trilha-sub">· textos longos e livros</span></p>
-<h2>Biblioteca <span class="selo" data-selo="futuro">em breve</span></h2>
-<p data-resumo>Textos mais trabalhados e livros. Gênero, tecnologia, direito, moda e cultura se encontram pelas conexões entre as páginas.</p>
+<h2>Biblioteca</h2>
+<p data-resumo>Textos mais trabalhados, livros e o Caderno de achados. Gênero, tecnologia, direito, moda e cultura se encontram pelas conexões entre as páginas.</p>
 <ul>
+<li><a href="#caderno-de-achados">Caderno de achados →</a> · Todas as espécies do Sítio, para ir achando.</li>
 <li><a href="#banco-de-sementes">Banco de Sementes →</a> · Referências e favoritos comentados.</li>
 <li><a href="#genealogias">Genealogias →</a> · Acervo em preparação.</li>
 <li>
@@ -916,6 +920,23 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <h3>Ler, ouvir e voltar <span class="selo" data-selo="futuro">em breve</span></h3>
 <p>Os textos da Cesta da Estação terão seus caminhos de leitura reunidos aqui. O catálogo será preenchido conforme as publicações forem concluídas.</p>
 </article>
+</div>
+<!-- CADERNO DE ACHADOS (#163): catálogo de todas as espécies do Sítio, por bioma e por tipo.
+     O catálogo é montado por js/lugares/caderno-de-achados.js; o que ainda não foi achado vira silhueta. -->
+<div class="subplace" id="caderno-de-achados">
+<small>NA BIBLIOTECA</small>
+<h3>Caderno de achados</h3>
+<p>Todas as espécies do Sítio, bioma por bioma: bichos, aves, abelhas, borboletas, orquídeas, cactos, árvores, o que cresce no Pomar, na Horta e no Canteiro, sementes, flores e os cogumelos da toca. Quem você ainda não achou aparece como sombra. Para achar, abra a ficha da espécie no mapa ou nos lugares, ou descubra no <a href="#quintal-da-matilde">Banho de Mangueira</a>. O caderno fica guardado só neste navegador.</p>
+<div class="caderno-controles">
+<div class="caderno-abas" role="group" aria-label="Bioma do caderno">
+<button type="button" data-caderno-bioma="caatinga" aria-pressed="false">Caatinga</button>
+<button type="button" data-caderno-bioma="cerrado" aria-pressed="false">Cerrado</button>
+<button type="button" data-caderno-bioma="mata" aria-pressed="false">Mata Atlântica</button>
+</div>
+<button type="button" id="caderno-ver-todas" aria-pressed="false">Ver todas as espécies</button>
+</div>
+<p id="caderno-resumo" class="caderno-resumo" role="status"></p>
+<div id="caderno-catalogo" class="caderno-catalogo"></div>
 </div>
 <article id="genealogias" class="garden-note" data-status="futuro">
 <small>ACERVO DIGITAL</small>
@@ -1074,7 +1095,8 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <tr><th scope="row"><a href="#tarefas-do-sitio">Tarefas do Sítio</a></th><td>post-its do mural da Casinha: obras, mudanças e próximas atividades</td><td>Bastidores</td></tr>
 <tr><th scope="row"><a href="#calendario">Calendário do Sítio</a></th><td>folha de calendário do mural da Casinha, com a Agenda do Sítio</td><td>Bastidores</td></tr>
 <tr><th scope="row"><a href="#escritorio">Escritório</a> <span class="selo" data-selo="futuro">em breve</span></th><td>links dos bastidores, dentro da Casinha</td><td>Bastidores</td></tr>
-<tr><th scope="row"><a href="#biblioteca">Biblioteca</a> <span class="selo" data-selo="futuro">em breve</span></th><td>textos longos e livros</td><td>Textos</td></tr>
+<tr><th scope="row"><a href="#biblioteca">Biblioteca</a></th><td>textos longos e livros</td><td>Textos</td></tr>
+<tr><th scope="row"><a href="#caderno-de-achados">Caderno de achados</a></th><td>catálogo de todas as espécies do Sítio, dentro da Biblioteca</td><td>Textos, Explorar</td></tr>
 </tbody></table></div>
 <div class="space-table" tabindex="0" role="region" aria-label="Canteiros · o que está crescendo"><table><caption>Canteiros · o que está crescendo</caption><thead><tr><th scope="col">Lugar</th><th scope="col">O que é</th><th scope="col">Categoria</th></tr></thead><tbody>
 <tr><th scope="row"><a href="#banco-de-sementes">Banco de Sementes</a> <span class="selo" data-selo="futuro">em breve</span></th><td>referências e links comentados, num armário dentro da Estufa</td><td>Recomendações</td></tr>
@@ -1102,7 +1124,7 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <tr><th scope="row"><a href="#cesta-da-estacao">Cesta da Estação</a> <span class="selo" data-selo="futuro">em breve</span></th><td>newsletter e textos por tema: corpo e cotidiano, cultura pop, internet ativa, mãos na terra e Delas</td><td>Newsletter, Textos</td></tr>
 <tr><th scope="row"><a href="#varanda">Varanda</a> <span class="selo" data-selo="andamento">em andamento</span></th><td>sites que recomendo</td><td>Recomendações</td></tr>
 </tbody></table></div>
-<h3>Em breve</h3><p>Lugares e partes que já têm endereço, mas ainda não têm conteúdo: <a href="#cesta-da-estacao">Cesta da Estação</a> (com o <a href="#cultura-pop">Canteiro de Cultura Pop</a> e o <a href="#flores">Canteiro Delas</a>), <a href="#biblioteca">Biblioteca</a> (com as <a href="#genealogias">Genealogias</a>), <a href="#banco-de-sementes">Banco de Sementes</a>, <a href="#lojinha">Lojinha</a> (com o <a href="#apoie">Apoie o Sítio</a> e a <a href="#vizinhanca">Vizinhança</a>), <a href="#cafe-virtual">Café Virtual</a>, <a href="#fale-comigo">Fale comigo</a> e, na Casinha, <a href="#conexoes">Meus perfis</a> e o <a href="#escritorio">Escritório</a>.</p>
+<h3>Em breve</h3><p>Lugares e partes que já têm endereço, mas ainda não têm conteúdo: <a href="#cesta-da-estacao">Cesta da Estação</a> (com o <a href="#cultura-pop">Canteiro de Cultura Pop</a> e o <a href="#flores">Canteiro Delas</a>), as <a href="#genealogias">Genealogias</a>, na <a href="#biblioteca">Biblioteca</a>, <a href="#banco-de-sementes">Banco de Sementes</a>, <a href="#lojinha">Lojinha</a> (com o <a href="#apoie">Apoie o Sítio</a> e a <a href="#vizinhanca">Vizinhança</a>), <a href="#cafe-virtual">Café Virtual</a>, <a href="#fale-comigo">Fale comigo</a> e, na Casinha, <a href="#conexoes">Meus perfis</a> e o <a href="#escritorio">Escritório</a>.</p>
 </section>
 <!-- ESPAÇO: sobre-o-sitio | Sobre o Sítio: o que é o projeto e os direitos autorais. O © vira o selo
      Creative Commons quando a licença for decidida (issue #171). -->

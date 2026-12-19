@@ -17,8 +17,11 @@ const CHAVE_DO_BIOMA = { Caatinga: 'caatinga', Cerrado: 'cerrado', 'Mata Atlânt
 const AVISO_COGUMELOS =
   'Atenção: este site não serve para identificar cogumelos. Muitos venenosos se parecem com os comestíveis. Não coma nenhum cogumelo colhido sem a confirmação de um especialista.';
 
-/** Abre a ficha de uma nota do Obsidian: as curiosidades viram o texto, a primeira fonte vira o link. */
-export function abrirNota(cientifico, button) {
+/**
+ * Abre a ficha de uma nota do Obsidian: as curiosidades viram o texto, a primeira fonte vira o
+ * link. `opcoes` passa adiante opções da ficha (o Caderno de achados usa `semAchado`).
+ */
+export function abrirNota(cientifico, button, opcoes = {}) {
   const nota = notas[cientifico];
   if (!nota) return;
   const fungo = nota.grupo === 'fungo';
@@ -36,6 +39,7 @@ export function abrirNota(cientifico, button) {
     ...(fungo && {
       biomasDoAchado: nota.biomas.map((nome) => CHAVE_DO_BIOMA[nome]).filter(Boolean),
     }),
+    ...opcoes,
   });
 }
 

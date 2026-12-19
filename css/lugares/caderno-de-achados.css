@@ -1,0 +1,74 @@
+/* ========================================================================
+   Caderno de achados (na Biblioteca)
+   ------------------------------------------------------------------------
+   Abas por bioma, botão "Ver todas as espécies", um grupo por tipo com
+   contador e a grade de miniaturas. As achadas usam o mesmo cartão do
+   Pomar e da Horta (.cartao-especie); as que faltam achar viram silhueta:
+   o mesmo desenho, todo numa cor só, sem nome.
+   ======================================================================== */
+.caderno-controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0 4px;
+}
+.caderno-abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.caderno-resumo {
+  margin: 6px 0 4px;
+  font-weight: 700;
+}
+.caderno-grupo h4 {
+  margin: 18px 0 6px;
+}
+.caderno-grupo h4 small {
+  margin-left: 4px;
+  font-weight: 400;
+  color: var(--cor-folha-musgo);
+}
+.caderno-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.caderno-desenho svg {
+  display: block;
+  width: auto;
+  height: 56px;
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
+.caderno-cartao i {
+  font-size: 0.78em;
+}
+/* Silhueta: o desenho fica todo escuro e meio apagado (de noite, todo claro). */
+.caderno-silhueta {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-height: 100%;
+  padding: 8px 6px 10px;
+  border: 2px dashed var(--cor-papel-borda);
+  border-radius: 6px;
+  text-align: center;
+}
+.caderno-silhueta svg {
+  filter: brightness(0);
+  opacity: 0.28;
+}
+:root[data-mode='night'] .caderno-silhueta svg {
+  filter: brightness(0) invert(1);
+  opacity: 0.3;
+}
+.caderno-silhueta .caderno-nome {
+  color: var(--cor-folha-musgo);
+  font-weight: 700;
+}

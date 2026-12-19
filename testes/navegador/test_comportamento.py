@@ -158,6 +158,41 @@ class TestesDoJogo(SiteNoNavegador):
         self.assertEqual(self.pagina.locator('#found-count').text_content(), contagem)
 
 
+class TestesDoCaderno(SiteNoNavegador):
+    """Caderno de achados (#163): silhueta até achar, contador e "Ver todas as espécies"."""
+
+    def test_achar_no_mapa_revela_no_caderno(self):
+        self.abrir()
+        self.pagina.evaluate("localStorage.removeItem('sitio-achados')")
+        self.pagina.select_option('#bioma-sitio', 'mata')
+        self.pagina.goto(self.pagina.url.split('#')[0] + '#caderno-de-achados')
+        resumo = self.pagina.locator('#caderno-resumo')
+        self.assertIn('Mata Atlântica: 0 de', resumo.text_content())
+        self.assertEqual(self.pagina.locator('#caderno-catalogo .caderno-cartao').count(), 0)
+        # Toda silhueta tem desenho e é anunciada como espécie não achada.
+        silhuetas = self.pagina.locator('#caderno-catalogo .caderno-silhueta')
+        self.assertGreater(silhuetas.count(), 40)
+        self.assertEqual(self.pagina.locator('.caderno-silhueta svg').count(), silhuetas.count())
+        # Abrir a ficha da Harpia no Poleiro conta como achado e revela a miniatura.
+        self.pagina.goto(self.pagina.url.split('#')[0] + '#mapa')
+        self.pagina.click('#poleiro-ave-mapa')
+        self.pagina.keyboard.press('Escape')
+        self.pagina.goto(self.pagina.url.split('#')[0] + '#caderno-de-achados')
+        self.assertIn('Mata Atlântica: 1 de', resumo.text_content())
+        self.assertEqual(self.pagina.locator('#caderno-catalogo .caderno-cartao').count(), 1)
+        # "Ver todas as espécies" mostra tudo; abrir uma ficha pelo Caderno não conta.
+        self.pagina.click('#caderno-ver-todas')
+        cartoes = self.pagina.locator('#caderno-catalogo .caderno-cartao')
+        self.assertGreater(cartoes.count(), 40)
+        self.assertEqual(self.pagina.locator('.caderno-silhueta').count(), 0)
+        cartoes.last.click()
+        self.pagina.keyboard.press('Escape')
+        self.assertIn('Mata Atlântica: 1 de', resumo.text_content())
+        # Outra aba, outro bioma.
+        self.pagina.click('[data-caderno-bioma="caatinga"]')
+        self.assertIn('Caatinga: 0 de', resumo.text_content())
+
+
 if __name__ == '__main__':
     unittest.main()
 

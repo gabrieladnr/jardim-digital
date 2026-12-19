@@ -12,6 +12,27 @@
 import { apelidos } from '../dados/especies.js';
 import { abrirFicha } from '../especies/ficha.js';
 
+/**
+ * Lê do cartão o que a ficha mostra: nome, nome científico, curiosidade e links. Também é
+ * usado pelo Caderno de achados (js/lugares/caderno-de-achados.js).
+ */
+export function fichaDoCartao(card) {
+  const links = [...card.querySelectorAll(':scope > p a')];
+  const [ouvir, fonte = ouvir] = links;
+  const curiosidade = [...card.querySelectorAll('p')].find((p) =>
+    p.textContent.startsWith('Curiosidade:')
+  );
+  return {
+    name: card.querySelector('h3').textContent,
+    scientific: card.querySelector('i').textContent,
+    fact: curiosidade ? curiosidade.textContent.replace('Curiosidade:', '').trim() : '',
+    source: fonte.textContent,
+    url: fonte.href,
+    extra: fonte === ouvir ? undefined : [ouvir.textContent, ouvir.href],
+    category: card.dataset.aveTurno === 'noite' ? 'Coruja do Poleiro' : 'Ave de rapina do Poleiro',
+  };
+}
+
 export function iniciarPoleiro() {
   const ave = document.getElementById('poleiro-ave-mapa');
   const cards = [...document.querySelectorAll('[data-ave-bioma]')];
@@ -37,25 +58,6 @@ export function iniciarPoleiro() {
     const biome = document.documentElement.dataset.biome || 'mata';
     const turno = document.documentElement.dataset.mode === 'night' ? 'noite' : 'dia';
     return cards.find((item) => item.dataset.aveBioma === biome && item.dataset.aveTurno === turno);
-  }
-
-  /** Lê do cartão o que a ficha mostra: nome, nome científico, curiosidade e links. */
-  function fichaDoCartao(card) {
-    const links = [...card.querySelectorAll(':scope > p a')];
-    const [ouvir, fonte = ouvir] = links;
-    const curiosidade = [...card.querySelectorAll('p')].find((p) =>
-      p.textContent.startsWith('Curiosidade:')
-    );
-    return {
-      name: card.querySelector('h3').textContent,
-      scientific: card.querySelector('i').textContent,
-      fact: curiosidade ? curiosidade.textContent.replace('Curiosidade:', '').trim() : '',
-      source: fonte.textContent,
-      url: fonte.href,
-      extra: fonte === ouvir ? undefined : [ouvir.textContent, ouvir.href],
-      category:
-        card.dataset.aveTurno === 'noite' ? 'Coruja do Poleiro' : 'Ave de rapina do Poleiro',
-    };
   }
 
   /** Atualiza o nome da ave pousada (para leitores de tela) e pausa o áudio fora do Poleiro. */
