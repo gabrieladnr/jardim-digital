@@ -39,6 +39,8 @@ const TIPOS = [
   'suculenta',
   'hortalica',
   'erva',
+  'arbusto',
+  'flor',
 ];
 // Gênero com maiúscula e epíteto em minúsculas; aceita subespécie, hífen (ex.: Paubrasilia echinata)
 // e o "×" dos híbridos (ex.: Mentha × piperita).
