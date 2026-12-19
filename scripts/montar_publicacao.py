@@ -117,7 +117,10 @@ def sem_comentarios(texto):
     """
     partes = re.split(r'(<script\b.*?</script>|<style\b.*?</style>)', texto, flags=re.S | re.I)
     for i in range(0, len(partes), 2):  # as partes pares ficam fora de <script> e <style>
-        partes[i] = re.sub(r'^[ \t]*<!--.*?-->[ \t]*\n', '', partes[i], flags=re.S | re.M)
+        # (?:(?!-->).)* anda até o primeiro "-->" e para: sem isso, um comentário que termina
+        # com código na mesma linha (como "--><svg ...>") emendava no comentário seguinte e
+        # levava junto tudo o que havia entre os dois.
+        partes[i] = re.sub(r'^[ \t]*<!--(?:(?!-->).)*-->[ \t]*\n', '', partes[i], flags=re.S | re.M)
         partes[i] = re.sub(r'<!--.*?-->', '', partes[i], flags=re.S)
     return ''.join(partes)
 
