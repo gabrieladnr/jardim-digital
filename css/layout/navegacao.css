@@ -151,8 +151,32 @@ button:active {
   padding: 6px 10px 12px;
   box-shadow: 0 6px 18px #5a432822;
 }
+/* Categorias do menu (#215): cada uma é um <details> que começa fechado.
+   O nome da categoria é o <summary>, com uma setinha que gira ao abrir. */
+.side-grupo > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  cursor: pointer;
+  list-style: none;
+}
+.side-grupo > summary::-webkit-details-marker {
+  display: none;
+}
+.side-grupo > summary::before {
+  content: '▸';
+  font-size: 0.9em;
+}
+.side-grupo[open] > summary::before {
+  content: '▾';
+}
+.side-grupo > summary:focus-visible {
+  outline: 2px solid var(--cor-folha);
+  outline-offset: 2px;
+}
 .side-title {
-  margin: 14px 6px 4px;
+  margin: 6px 6px 2px;
   font: 700 0.72rem monospace;
   letter-spacing: 0.12em;
   text-transform: uppercase;

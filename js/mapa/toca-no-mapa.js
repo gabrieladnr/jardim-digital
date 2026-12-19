@@ -15,7 +15,6 @@ export function iniciarTocaNoMapa() {
       out ? 'Deixar Matilde voltar para a toca' : 'Chamar Matilde para fora da toca'
     );
     document.getElementById('matilde-sprite').setAttribute('aria-hidden', String(!out));
-    document.getElementById('matilde-read').setAttribute('visibility', out ? 'visible' : 'hidden');
   }
   hole.addEventListener('click', toggleMatilde);
   hole.addEventListener('keydown', (e) => {

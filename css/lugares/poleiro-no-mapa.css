@@ -8,8 +8,8 @@
 #poleiro-ave-mapa {
   position: absolute;
   z-index: 3;
-  left: 35.44%;
-  top: 84.85%;
+  left: 41.22%;
+  top: 84.08%;
   width: 46px;
   height: 46px;
   display: grid;
@@ -25,8 +25,8 @@
 #poleiro-mapa {
   position: absolute;
   z-index: 3;
-  left: 39.84%;
-  top: 88.75%;
+  left: 45.62%;
+  top: 87.98%;
   width: 34px;
   height: 34px;
   display: grid;
@@ -156,8 +156,8 @@
 #poleiro-carta {
   position: absolute;
   z-index: 3;
-  left: 38.84%;
-  top: 97.25%;
+  left: 44.62%;
+  top: 96.48%;
   display: grid;
   place-items: center;
   width: 34px;

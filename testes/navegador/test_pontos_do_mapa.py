@@ -22,8 +22,10 @@ PONTOS = (
 # Placas: a área de toque invisível (::after em pontos-clicaveis.css) passa 2 px de cada lado e 4 px em cima e embaixo.
 FOLGA_DAS_PLACAS = (4, 8)
 
+# Pontos com aria-hidden são só desenho naquele tamanho de tela (as fileiras do Canteiro de
+# Ervas no celular): não recebem toque nem foco, então ficam fora da medida.
 MEDIR = """([seletor, folga]) => [...document.querySelectorAll(seletor)]
-  .filter((e) => e.getBoundingClientRect().width > 0)
+  .filter((e) => e.getBoundingClientRect().width > 0 && !e.hasAttribute('aria-hidden'))
   .map((e, i) => {
     e.scrollIntoView({ block: 'center', inline: 'center' });
     const r = e.getBoundingClientRect();
@@ -61,6 +63,17 @@ class TestesDosPontosDoMapa(SiteNoNavegador):
                     self.assertGreaterEqual(ponto['tab'], 0)
                     self.assertTrue(ponto['tocado'], 'outro desenho está por cima do meio do ponto')
 
+    def test_fileiras_de_ervas_viram_desenho_no_celular(self):
+        """No celular, as fileiras do Canteiro de Ervas (menores que 24 px) saem do toque e do teclado."""
+        self.medir(390, True)
+        estado = self.pagina.evaluate(
+            """() => [...document.querySelectorAll('[data-desenho="fileira-deitada"]')].map((e) =>
+              [e.tabIndex, e.hasAttribute('aria-hidden'), getComputedStyle(e).pointerEvents])"""
+        )
+        self.assertEqual(len(estado), 8)
+        for tab, escondida, toque in estado:
+            self.assertEqual((tab, escondida, toque), (-1, True, 'none'))
+
     def test_foco_pelo_teclado_mostra_contorno(self):
         self.abrir()
         for seletor in (
@@ -79,7 +92,7 @@ class TestesDosPontosDoMapa(SiteNoNavegador):
     def test_foco_mostra_a_legenda_com_o_nome(self):
         """No foco, a legenda (js/mapa/legendas.js) aparece com o nome do ponto, sem o title do navegador."""
         self.abrir()
-        for seletor in ('.map .especie-marca', '#poleiro-ave-mapa', '#poleiro-carta'):
+        for seletor in ('.map .especie-marca', '#poleiro-ave-mapa', '#poleiro-carta', '.map svg a.mangueira-link'):
             with self.subTest(ponto=seletor):
                 self.pagina.locator(seletor).first.focus()
                 legenda = self.pagina.evaluate(
@@ -90,6 +103,16 @@ class TestesDosPontosDoMapa(SiteNoNavegador):
                 self.assertFalse(legenda[0], 'a legenda devia aparecer')
                 self.assertTrue(legenda[1].strip())
                 self.assertFalse(legenda[2], 'o title do navegador devia sair')
+
+    def test_toca_mostra_a_legenda_sem_o_livro(self):
+        """A toca tem a legenda "Toca da Matilde" e a etiqueta do livro não existe mais."""
+        self.abrir()
+        self.pagina.locator('#matilde-burrow').focus()
+        texto = self.pagina.evaluate("() => document.querySelector('.mapa-legenda').textContent")
+        self.assertEqual(texto, 'Toca da Matilde')
+        self.assertEqual(self.pagina.locator('#matilde-read').count(), 0)
+        self.pagina.locator('#matilde-burrow').click()
+        self.assertEqual(self.pagina.locator('#matilde-burrow').get_attribute('aria-expanded'), 'true')
 
     def test_desenho_do_lugar_mostra_a_placa_e_leva_ao_lugar(self):
         """Com mouse, passar pelo desenho da Oficina mostra a placa; o clique leva ao lugar."""

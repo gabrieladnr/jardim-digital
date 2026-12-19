@@ -1,0 +1,62 @@
+/* ========================================================================
+   Opções do mapa no cabeçalho
+   ------------------------------------------------------------------------
+   Dois botões só com ícone, ao lado de Bioma e Modo: o olho (👁️, "Ver o Sítio
+   de verdade", #155) e a placa (🪧, "Esconder placas", #154). O nome de cada
+   um fica escrito no próprio botão, mas só aparece, como uma legenda embaixo
+   dele, ao passar o mouse ou focar com o teclado. O leitor de tela lê o nome
+   sempre. A cara de madeira vem do css/componentes/botoes.css; aqui ficam só
+   o tamanho, a legenda e o aviso escondido.
+   ======================================================================== */
+.mapa-opcoes {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.ambiente-topo + .mapa-opcoes {
+  margin-left: 4px;
+}
+.opcao-mapa {
+  position: relative;
+  min-width: 34px;
+  padding: 0 6px;
+  font-size: 1rem;
+  line-height: 1;
+}
+/* A legenda: escondida até o mouse ou o foco chegarem, como uma plaquinha de madeira, nas cores dos botões (que já trocam à noite). */
+.opcao-legenda {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  padding: 1px 6px;
+  border: 1px solid var(--cor-madeira-veio);
+  border-radius: 3px;
+  background: var(--cor-madeira-clara);
+  color: var(--cor-madeira-tinta);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+.opcao-mapa:is(:hover, :focus-visible) .opcao-legenda {
+  opacity: 1;
+}
+/* O aviso de "véu tirado" / "placas escondidas" é só para o leitor de tela. */
+.opcao-aviso {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .mapa-opcoes {
+    order: 3;
+  }
+}

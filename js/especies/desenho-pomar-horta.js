@@ -10,6 +10,8 @@
  *   (`formasDasFrutas`, em js/dados/pomar-e-horta.js).
  * - A fileira é um canteiro de terra com uma plaquinha e quatro miniaturas da hortaliça
  *   (`miniaturasDaHorta`, no mesmo arquivo de dados).
+ * - A fileira deitada é a do Canteiro de Ervas (#204): o mesmo canteiro, só que na horizontal,
+ *   com as miniaturas lado a lado (`miniaturasDasErvas`, em js/dados/canteiro-de-ervas.js).
  * As folhas e a terra têm classes (copa-1, copa-2, copa-3, fileira-terra) para o CSS
  * trocar as cores conforme o bioma (css/temas/detalhes-do-mapa.css).
  * Este arquivo só exporta funções: não tem `iniciar…()`, porque não age sozinho na página.
@@ -174,7 +176,27 @@ export function desenharFileira(desenho, cor) {
   return svg;
 }
 
-/** Só a miniatura da hortaliça, maior, para o cartão da página da Horta. */
+/**
+ * Desenha uma fileira deitada do Canteiro de Ervas (64 × 22): plaquinha com a cor da erva
+ * à esquerda, terra e quatro miniaturas lado a lado. É a fileira da Horta girada.
+ */
+export function desenharFileiraDeitada(desenho, cor) {
+  const [svg, g] = svgVazio(64, 22);
+  g.append(
+    bloco(0, 3, 7, 16, '#e9d4a6'),
+    bloco(2, 5, 3, 12, cor),
+    bloco(7, 10, 3, 2, '#8a6a45'),
+    bloco(10, 0, 54, 22, '#77503a', 'fileira-terra'),
+    // Leira um pouco mais alta que o canteiro: borda clara em cima e sombra à direita e embaixo.
+    bloco(10, 0, 54, 1, '#9a6e4e'),
+    bloco(10, 20, 54, 2, '#5a3c2a'),
+    bloco(62, 1, 2, 19, '#5a3c2a'),
+    ...[13, 26, 39, 52].map((x) => miniatura(desenho, x, 5))
+  );
+  return svg;
+}
+
+/** Só a miniatura da hortaliça (ou da erva), maior, para o cartão da página da Horta e do Canteiro. */
 export function desenharHortalica(desenho) {
   const [svg, g] = svgVazio(8, 12);
   g.append(miniatura(desenho, 0, 0));

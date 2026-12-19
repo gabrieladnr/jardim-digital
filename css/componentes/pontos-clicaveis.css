@@ -51,17 +51,10 @@
 #poleiro-carta:focus-visible,
 .map svg a.mangueira-link:focus-visible,
 .map svg a.galinha-link:focus-visible,
-#matilde-burrow:focus-visible,
-#matilde-read:focus-visible {
+#matilde-burrow:focus-visible {
   outline: 2px solid var(--contorno-foco);
   outline-offset: 2px;
   filter: var(--brilho-hover);
-}
-
-/* O contorno de pedrinhas do Quintal é só desenho: os cliques passam por ele e
-   chegam à mangueira, que fica por baixo. */
-#matilde-yard-border {
-  pointer-events: none;
 }
 
 /* Área de toque de pelo menos 24 px nas placas (invisível) */
@@ -97,13 +90,23 @@
 /* Placas dos lugares: em telas com mouse, ficam escondidas e aparecem quando o mouse
    passa pelo desenho do lugar (classe .pin-ativa, posta por js/mapa/legendas.js), pela
    própria placa ou no foco do teclado. Em telas de toque, continuam sempre à vista. */
+/* Placas escondidas: com mouse, por padrão; em qualquer tela, se a pessoa escolher
+   pelo botão da placa (js/mapa/placas.js, atributo data-placas no <html>). */
+:root[data-placas='escondidas'] .map .pin {
+  opacity: 0;
+}
+:root[data-placas='escondidas'] .map .pin:is(.pin-ativa, :hover, :focus-visible) {
+  opacity: 1;
+}
 @media (hover: hover) and (pointer: fine) {
-  .map .pin {
+  :root:not([data-placas]) .map .pin {
     opacity: 0;
-    transition: opacity 0.15s;
   }
-  .map .pin:is(.pin-ativa, :hover, :focus-visible) {
+  :root:not([data-placas]) .map .pin:is(.pin-ativa, :hover, :focus-visible) {
     opacity: 1;
+  }
+  .map .pin {
+    transition: opacity 0.15s;
   }
   /* A placa do lugar é maior e tem mais sombra que a legenda das espécies (.mapa-legenda),
      para ficar claro que ali é um lugar inteiro, e não uma planta ou um bicho. */

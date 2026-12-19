@@ -2,7 +2,7 @@
  * Legendas do mapa
  * ----------------
  * Quando o mouse passa por um ponto clicável do mapa (planta, árvore, fileira, bicho,
- * ave, pena, carta, galinha, toca) ou quando ele recebe o foco do teclado, aparece
+ * ave, pena, carta, galinha, toca, mangueira) ou quando ele recebe o foco do teclado, aparece
  * embaixo dele uma plaquinha com o nome: a mesma legenda para todos.
  * Ela substitui a dica do navegador (o atributo `title`), que demora a aparecer e
  * não aparece no foco do teclado. As placas dos lugares (.pin) já são legendas e ficam de fora.
@@ -14,14 +14,16 @@
  * aparecem quando o mouse passa pelo desenho do lugar (ou pela placa) e no foco do
  * teclado. Clicar no desenho leva ao lugar, como a placa. As áreas de cada desenho
  * ficam em js/dados/areas-dos-lugares.js. Em telas de toque, sem mouse, as placas
- * continuam sempre à vista (css/componentes/pontos-clicaveis.css).
+ * continuam sempre à vista (css/componentes/pontos-clicaveis.css), a não ser que a
+ * pessoa esconda pelo botão da placa no cabeçalho (js/mapa/placas.js).
  */
 
 import { areasDosLugares } from '../dados/areas-dos-lugares.js';
+import { placasEscondidas } from './placas.js';
 
 const PONTOS =
   '.map .especie-marca, #poleiro-ave-mapa, #poleiro-mapa, #poleiro-carta, ' +
-  '.map svg a.galinha-link, #matilde-burrow';
+  '.map svg a.galinha-link, .map svg a.mangueira-link, #matilde-burrow';
 
 /** Texto curto da legenda: tira o "· abrir a ficha" e o "Abrir a ficha." do fim. */
 function textoDaLegenda(ponto) {
@@ -170,11 +172,23 @@ function iniciarPlacasEscondidas(mapa) {
     const caixa = svg.getBoundingClientRect();
     ativar(lugarEm(e.clientX - caixa.left, e.clientY - caixa.top));
   });
-  mapa.addEventListener('pointerleave', () => ativar(null));
+  mapa.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse') ativar(null);
+  });
+  let tipoDoToque = 'mouse';
+  mapa.addEventListener('pointerdown', (e) => {
+    tipoDoToque = e.pointerType;
+  });
   // Clique no desenho: vai para o lugar, como se a placa tivesse sido clicada.
+  // No toque, com as placas escondidas (js/mapa/placas.js), o primeiro toque mostra
+  // a placa com o nome e o segundo, no mesmo lugar, entra.
   mapa.addEventListener('click', (e) => {
-    if (!ativo || e.target.closest(INTERATIVOS)) return;
-    placas.get(ativo.id)?.click();
+    if (e.target.closest(INTERATIVOS)) return;
+    const caixa = svg.getBoundingClientRect();
+    const area = lugarEm(e.clientX - caixa.left, e.clientY - caixa.top);
+    if (!area) return ativar(null);
+    if (tipoDoToque !== 'mouse' && placasEscondidas() && ativo?.id !== area.id) return ativar(area);
+    placas.get(area.id)?.click();
   });
   medir();
   addEventListener('resize', medir);

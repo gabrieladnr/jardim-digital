@@ -26,7 +26,8 @@ import {
 } from '../dados/especies.js';
 import { desenhosDePlantas } from '../dados/plantas-pixel.js';
 import { formasDasFrutas, miniaturasDaHorta } from '../dados/pomar-e-horta.js';
-import { desenharArvore, desenharFileira } from './desenho-pomar-horta.js';
+import { desenharArvore, desenharFileira, desenharFileiraDeitada } from './desenho-pomar-horta.js';
+import { miniaturasDasErvas, avisoDasErvas, rotuloDaErva } from '../dados/canteiro-de-ervas.js';
 import { iniciarPomarEHorta } from './pomar-e-horta.js';
 import { posicoesNoMapa, tiposForaDoMapa } from '../dados/posicoes-do-mapa.js';
 import { abrirFicha, biomaAtual, nomesDosBiomas, iniciarFicha } from './ficha.js';
@@ -45,6 +46,7 @@ export function iniciarEspecies() {
     semente: 'Sementes',
     suculenta: 'Floríferas e suculentas',
     hortalica: 'Legumes, verduras e hortaliças',
+    erva: 'Ervas medicinais',
   };
   const map = document.querySelector('.map');
   const layer = document.createElement('div');
@@ -91,6 +93,11 @@ export function iniciarEspecies() {
       url,
       button,
       category: kind === 'animal' ? 'Animal encontrado' : kinds[kind],
+      // Ervas: aviso de saber popular e, nas cultivadas, a origem no lugar do bioma.
+      ...(kind === 'erva' && {
+        aviso: avisoDasErvas,
+        rotulo: rotuloDaErva(scientific, kinds[kind]),
+      }),
     });
   }
   // O jogo do Quintal abre as mesmas fichas do mapa.
@@ -114,6 +121,23 @@ export function iniciarEspecies() {
     const total = animals.filter(([, , scientific]) => found.has(scientific)).length;
     counter.textContent = `${nomesDosBiomas[activeBiome]} · ${total} de ${animals.length} animais descobertos pelas pegadas`;
   }
+  /**
+   * Fileiras do Canteiro de Ervas em tela pequena: abaixo de 24 px de altura, ficam fáceis
+   * de errar no toque (WCAG 2.2, tamanho do alvo). Aí elas viram só desenho: saem do
+   * teclado e do toque, e o toque no canteiro leva à página dele, onde os cartões abrem as
+   * mesmas fichas (e o Guia também lista as ervas). Em tela grande, cada fileira abre a sua.
+   */
+  function ajustarFileirasDeErvas() {
+    const fileiras = layer.querySelectorAll('[data-desenho="fileira-deitada"]');
+    const pequenas = fileiras.length > 0 && fileiras[0].getBoundingClientRect().height < 24;
+    layer.toggleAttribute('data-ervas-so-desenho', pequenas);
+    for (const fileira of fileiras) {
+      fileira.tabIndex = pequenas ? -1 : 0;
+      fileira.toggleAttribute('aria-hidden', pequenas);
+    }
+  }
+  new ResizeObserver(ajustarFileirasDeErvas).observe(layer);
+
   /** Troca os marcadores do mapa pelas espécies do bioma escolhido. */
   function showSpecies() {
     const biome = biomaAtual();
@@ -146,6 +170,10 @@ export function iniciarEspecies() {
         // Pomar: todas as árvores têm o mesmo desenho; mudam a cor e a forma da fruta.
         marker.dataset.desenho = 'arvore';
         art.append(desenharArvore(detail, formasDasFrutas[scientific]));
+      } else if (kind === 'erva') {
+        // Canteiro de Ervas: cada erva é uma fileira deitada, com quatro miniaturas.
+        marker.dataset.desenho = 'fileira-deitada';
+        art.append(desenharFileiraDeitada(miniaturasDasErvas[scientific], detail));
       } else if (kind === 'hortalica') {
         // Horta: cada hortaliça é uma fileira do canteiro, com quatro miniaturas.
         marker.dataset.desenho = 'fileira';
@@ -178,6 +206,7 @@ export function iniciarEspecies() {
       groups.get(kind).querySelector('ul').append(item);
     }
     layer.replaceChildren(...marks);
+    ajustarFileirasDeErvas();
     library.replaceChildren(...groups.values(), ...outrosMoradores(biome));
     // Quem também mora no Quintal da Matilde ganha uma observação ao lado do nome.
     for (const li of library.querySelectorAll('li[data-nome]')) {

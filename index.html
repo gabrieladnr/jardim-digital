@@ -60,34 +60,57 @@
 <option value="system">Sistema</option><option value="day">Diurno</option><option value="night">Noturno</option>
 </select></label>
 </div>
+<!-- OPÇÕES DO MAPA (#155 e #154): dois botões só com ícone. A legenda com o nome aparece ao
+     passar o mouse ou focar com o teclado (css/componentes/opcoes-do-mapa.css). Ficam no cabeçalho
+     também no celular. O véu é tratado em js/mapa/lugares-futuros.js; as placas, em js/mapa/placas.js. -->
+<div class="mapa-opcoes" role="group" aria-label="Como ver o mapa">
+<button type="button" id="veu-do-sitio" class="opcao-mapa" aria-pressed="false"><span class="opcao-icone" aria-hidden="true">👁️</span><span class="opcao-legenda">Ver o Sítio de verdade</span></button>
+<button type="button" id="placas-do-mapa" class="opcao-mapa" aria-pressed="false"><span class="opcao-icone" aria-hidden="true">🪧</span><span class="opcao-legenda">Esconder placas</span></button>
+<p id="veu-status" class="opcao-aviso" role="status"></p>
+</div>
 </div>
 <nav class="site-side" id="site-menu" aria-label="Menu lateral">
-<p class="side-title">Começar</p>
+<!-- MENU POR CATEGORIAS (#215): cada categoria é um <details> que começa fechado e abre ao clicar no nome.
+     Categorias: Começar, Sobre mim, Textos, Projetos meus, Recomendações, Newsletter, Explorar, Jogos, Redes,
+     Lojinha, Apoiar e Bastidores. -->
+<details class="side-grupo">
+<summary class="side-title">Começar</summary>
 <a href="#entrada">🗺️ Mapa do Sítio</a>
 <a href="#guia"><span>Guia dos lugares</span><small class="side-sub">lista de todos os lugares</small></a>
 <a href="#sobre-o-sitio"><span>Sobre o Sítio</span><small class="side-sub">o projeto e os direitos</small></a>
-<p class="side-title">Sobre mim</p>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Sobre mim</summary>
 <a href="#casinha"><span>Casinha</span><small class="side-sub">quem sou eu, meus perfis, tarefas e calendário</small></a>
 <a href="#fale-comigo" data-status="futuro"><span>Fale comigo</span><small class="side-sub">contato <em>· em breve</em></small></a>
-<p class="side-title">Textos</p>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Textos</summary>
 <a href="#cesta-da-estacao" data-status="futuro"><span>Cesta da Estação</span><small class="side-sub">textos por tema <em>· em breve</em></small></a>
 <a href="#biblioteca" data-status="futuro"><span>Biblioteca</span><small class="side-sub">textos longos e livros <em>· em breve</em></small></a>
-<p class="side-title">Projetos meus</p>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Projetos meus</summary>
 <a href="#estufa"><span>Estufa de Protótipos</span><small class="side-sub">projetos em andamento</small></a>
 <a href="#oficina" data-status="andamento"><span>Oficina</span><small class="side-sub">ferramentas gratuitas <em>· em andamento</em></small></a>
 <a href="#cafe-virtual" data-status="futuro"><span>Café Virtual</span><small class="side-sub">podcast <em>· em breve</em></small></a>
-<p class="side-title">Recomendações</p>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Recomendações</summary>
 <a href="#banco-de-sementes" data-status="futuro"><span>Banco de Sementes</span><small class="side-sub">referências comentadas · na Estufa <em>· em breve</em></small></a>
 <a href="#varanda" data-status="andamento"><span>Varanda</span><small class="side-sub">sites que recomendo <em>· em andamento</em></small></a>
 <a href="#orquidario"><span>O Precioso Orquidário</span><small class="side-sub">galeria de imagens · na Estufa</small></a>
 <a href="#rede-de-descanso" data-status="andamento"><span>Rede de Descanso</span><small class="side-sub">pausa e playlists <em>· em andamento</em></small></a>
-<p class="side-title">Newsletter</p>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Newsletter</summary>
 <a href="#cesta-da-estacao" data-status="futuro"><span>Cesta da Estação</span><small class="side-sub">cartas e textos por estação <em>· em breve</em></small></a>
-<p class="side-title">Explorar</p>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Explorar</summary>
 <a href="#quintal-da-matilde"><span>Quintal da Matilde</span><small class="side-sub">brincadeira e a toca</small></a>
 <ul class="side-subplaces" aria-label="Lugares no Quintal da Matilde">
 <li><a href="#toca-da-matilde">Toca da Matilde</a></li>
-<li><a href="#banho-de-mangueira">Banho de Mangueira</a></li>
 </ul>
 <a href="#apiario"><span>Apiário</span><small class="side-sub">abelhas nativas</small></a>
 <a href="#poleiro"><span>Poleiro</span><small class="side-sub">aves de rapina e corujas</small></a>
@@ -97,15 +120,30 @@
 <a href="#pomar-de-pixels" data-status="andamento"><span>Pomar de Pixels</span><small class="side-sub">frutíferas de cada bioma <em>· em andamento</em></small></a>
 <a href="#horta-de-bits" data-status="andamento"><span>Horta de Bits</span><small class="side-sub">hortaliças de cada bioma <em>· em andamento</em></small></a>
 <a href="#galinheiro"><span>Galinheiro</span><small class="side-sub">Capote, Guiné e Tôfraco</small></a>
-<p class="side-title">Redes</p>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Jogos</summary>
+<a href="#banho-de-mangueira"><span>Banho de Mangueira</span><small class="side-sub">molhar as plantas e achar os bichos · no Quintal</small></a>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Redes</summary>
 <a href="#conexoes" data-status="futuro"><span>Meus perfis</span><small class="side-sub">redes e projetos, em Quem sou eu <em>· em breve</em></small></a>
 <a href="#vizinhanca" data-status="futuro"><span>Vizinhança do Sítio</span><small class="side-sub">comunidade de apoiadores <em>· em breve</em></small></a>
-<p class="side-title">Dinheiro</p>
-<a href="#lojinha" data-status="futuro"><span>Lojinha</span><small class="side-sub">comprar e apoiar <em>· em breve</em></small></a>
-<p class="side-title">Bastidores</p>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Lojinha</summary>
+<a href="#lojinha" data-status="futuro"><span>Lojinha</span><small class="side-sub">comprar coisas do Sítio <em>· em breve</em></small></a>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Apoiar</summary>
+<a href="#apoie" data-status="futuro"><span>Apoie o Sítio</span><small class="side-sub">ajudar o Sítio a crescer · na Lojinha <em>· em breve</em></small></a>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Bastidores</summary>
 <a href="#tarefas-do-sitio"><span>Tarefas do Sítio</span><small class="side-sub">obras, mudanças e próximas atividades</small></a>
 <a href="#calendario"><span>Calendário do Sítio</span><small class="side-sub">datas, publicações e estações</small></a>
 <a href="#escritorio" data-status="futuro"><span>Escritório</span><small class="side-sub">links dos bastidores · na Casinha <em>· em breve</em></small></a>
+</details>
 </nav>
 <main id="entrada">
 <div class="map-tela">
@@ -143,8 +181,8 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <a class="pin" data-area="arlivre" style="left:82.22%;top:54.04%" href="#quintal-da-matilde" title="Quintal da Matilde — brincadeira e a toca" aria-label="Quintal da Matilde — brincadeira e a toca">Quintal da Matilde</a>
 <a class="pin" data-area="arlivre" style="left:95.82%;top:73.54%" href="#toca-da-matilde" title="Toca da Matilde — a coelha e seu livro secreto" aria-label="Toca da Matilde — a coelha e seu livro secreto">Toca da Matilde</a>
 <a class="pin" data-area="arlivre" style="left:60.83%;top:97.71%" data-status="andamento" href="#rede-de-descanso" title="Rede de Descanso — pausa e playlists" aria-label="Rede de Descanso — pausa e playlists">Rede de Descanso</a>
-<a class="pin" data-area="arlivre" style="left:4.67%;top:85.34%" data-status="andamento" href="#canteiro-de-ervas" title="Canteiro de Ervas — plantas medicinais, chás e receitas" aria-label="Canteiro de Ervas — plantas medicinais, chás e receitas">Canteiro de Ervas</a>
-<a class="pin" data-area="arlivre" style="left:16.38%;top:98.06%" href="#cabana-mistica" title="Cabana Mística — tarô, astrologia e magia de quintal" aria-label="Cabana Mística — tarô, astrologia e magia de quintal">Cabana Mística</a>
+<a class="pin" data-area="arlivre" style="left:21.78%;top:80.6%" data-status="andamento" href="#canteiro-de-ervas" title="Canteiro de Ervas — plantas medicinais, chás e receitas" aria-label="Canteiro de Ervas — plantas medicinais, chás e receitas">Canteiro de Ervas</a>
+<a class="pin" data-area="arlivre" style="left:6.82%;top:98.06%" href="#cabana-mistica" title="Cabana Mística — tarô, astrologia e magia de quintal" aria-label="Cabana Mística — tarô, astrologia e magia de quintal">Cabana Mística</a>
 <a class="pin" data-area="casa" style="left:4.14%;top:48.61%" data-status="futuro" href="#fale-comigo" title="Fale comigo — contato (em breve)" aria-label="Fale comigo — contato (em breve)">Fale comigo</a>
 <a class="pin" data-area="cafezinho" style="left:61.97%;top:74.0%" data-status="andamento" href="#varanda" title="Varanda — sites que recomendo" aria-label="Varanda — sites que recomendo">Varanda</a>
 </nav>
@@ -402,12 +440,9 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <p class="place-subtitle">
 <strong>Hortelã, camomila, alecrim, capim-santo, babosa e arruda</strong>
 </p>
-<p>Ao lado da Cabana Mística, uma caixa de madeira guarda as plantas que viram chá, compressa e conversa de quintal. Cada erva vai ganhar uma ficha com nome científico, bioma, uso tradicional e fonte. Este canteiro apresenta saberes populares e não substitui o cuidado de profissionais de saúde.</p>
+<p>Ao lado da Cabana Mística, um canteiro de madeira guarda as plantas que viram chá, compressa e conversa de quintal: seis ervas cultivadas que vieram de longe e duas nativas do bioma escolhido. Toque numa fileira do mapa ou num cartão abaixo para abrir a ficha. Este canteiro apresenta saberes populares e não substitui o cuidado de profissionais de saúde.</p>
+<ul class="fichario" data-fichario="erva" aria-label="Ervas medicinais do bioma escolhido"></ul>
 <div class="preview-grid">
-<article class="garden-note" data-status="futuro">
-<h3>Fichas das plantas <span class="selo" data-selo="futuro">em breve</span></h3>
-<p data-resumo>Uma ficha por erva: nome popular e científico, bioma de origem, uso tradicional e fonte.</p>
-</article>
 <article class="garden-note" data-status="futuro">
 <h3>Receitas de chás <span class="selo" data-selo="futuro">em breve</span></h3>
 <p data-resumo>Chás e infusões do meu caderno, com o jeito de preparar.</p>
@@ -1043,7 +1078,7 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <div class="space-table" tabindex="0" role="region" aria-label="Colheitas · o que ficou pronto"><table><caption>Colheitas · o que ficou pronto</caption><thead><tr><th scope="col">Lugar</th><th scope="col">O que é</th><th scope="col">Categoria</th></tr></thead><tbody>
 <tr><th scope="row"><a href="#pomar-de-pixels">Pomar de Pixels</a> <span class="selo" data-selo="andamento">em andamento</span></th><td>árvores frutíferas de cada bioma</td><td>Explorar</td></tr>
 <tr><th scope="row"><a href="#jardim-seco">Jardim Seco</a></th><td>canteiro com cactos, floríferas e suculentas de cada bioma</td><td>Explorar</td></tr>
-<tr><th scope="row"><a href="#lojinha">Lojinha</a> <span class="selo" data-selo="futuro">em breve</span></th><td>comprar e apoiar; inclui a Vizinhança</td><td>Dinheiro</td></tr>
+<tr><th scope="row"><a href="#lojinha">Lojinha</a> <span class="selo" data-selo="futuro">em breve</span></th><td>comprar e apoiar; inclui a Vizinhança</td><td>Lojinha</td></tr>
 </tbody></table></div>
 <div class="space-table" tabindex="0" role="region" aria-label="Ao ar livre"><table><caption>Ao ar livre</caption><thead><tr><th scope="col">Lugar</th><th scope="col">O que é</th><th scope="col">Categoria</th></tr></thead><tbody>
 <tr><th scope="row"><a href="#galinheiro">Galinheiro</a></th><td>a casa das galinhas-d'angola, perto da Cesta da Estação</td><td>Explorar</td></tr>
@@ -1074,9 +1109,7 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <h3>Como passear</h3>
 <p>Toque nas placas do mapa ou abra o <a href="#guia">Guia dos lugares</a>, que lista tudo. Placas tracejadas são de lugares que ainda vão abrir.</p>
 <div class="veu-do-sitio">
-<p><strong>O Sítio que você vê está meio sonhado.</strong> No mapa, tudo aparece colorido, mas alguns lugares ainda vão abrir. Tire o véu para ver o Sítio como ele está hoje: os lugares em breve ficam em cinza.</p>
-<button type="button" id="veu-do-sitio" class="veu-botao"><span class="veu-icone" aria-hidden="true">👁️</span><span class="veu-rotulo">Ver o Sítio de verdade</span></button>
-<p id="veu-status" class="veu-status" role="status"></p>
+<p><strong>O Sítio que você vê está meio sonhado.</strong> No mapa, tudo aparece colorido, mas alguns lugares ainda vão abrir. Para ver o Sítio como ele está hoje, use o olho (👁️) no topo da página: os lugares em breve ficam em cinza. Ao lado dele, a placa (🪧) esconde ou mostra os nomes dos lugares no mapa.</p>
 <a href="#mapa">Ver no mapa →</a>
 </div>
 <div id="como-foi-feito" tabindex="-1">

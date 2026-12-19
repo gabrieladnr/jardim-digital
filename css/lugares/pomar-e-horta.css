@@ -1,17 +1,33 @@
 /* ========================================================================
    Pomar e Horta
    ------------------------------------------------------------------------
-   As árvores do Pomar e as fileiras da Horta no mapa (desenhadas por
-   js/especies/desenho-pomar-horta.js) e os cartões das espécies nas
-   páginas dos dois lugares (js/especies/pomar-e-horta.js).
+   As árvores do Pomar, as fileiras da Horta e as fileiras deitadas do
+   Canteiro de Ervas no mapa (desenhadas por js/especies/desenho-pomar-horta.js)
+   e os cartões das espécies nas páginas dos três lugares
+   (js/especies/pomar-e-horta.js).
    ======================================================================== */
 
 /* Desenhos próprios: sem as formas de CSS das outras plantas. */
-.especie-marca:is([data-desenho='arvore'], [data-desenho='fileira']) .especie-figura {
+.especie-marca:is(
+    [data-desenho='arvore'],
+    [data-desenho='fileira'],
+    [data-desenho='fileira-deitada']
+  )
+  .especie-figura {
   background: none;
 }
-.especie-marca:is([data-desenho='arvore'], [data-desenho='fileira']) .especie-figura::before,
-.especie-marca:is([data-desenho='arvore'], [data-desenho='fileira']) .especie-figura::after {
+.especie-marca:is(
+    [data-desenho='arvore'],
+    [data-desenho='fileira'],
+    [data-desenho='fileira-deitada']
+  )
+  .especie-figura::before,
+.especie-marca:is(
+    [data-desenho='arvore'],
+    [data-desenho='fileira'],
+    [data-desenho='fileira-deitada']
+  )
+  .especie-figura::after {
   content: none;
 }
 
@@ -35,11 +51,45 @@
   transform: translate(-50%, -50%);
   filter: none;
 }
-.map .especie-marca:is([data-desenho='arvore'], [data-desenho='fileira']) .especie-figura,
-.map .especie-marca:is([data-desenho='arvore'], [data-desenho='fileira']) .especie-figura svg {
+/* Fileira deitada do Canteiro de Ervas: 64 × 22, centrada no ponto marcado. 7,11% da
+   largura do mapa; são duas colunas de quatro fileiras coladas (23 unidades uma da outra),
+   como num canteiro de verdade. Quando a fileira fica mais baixa que 24px (tela pequena),
+   js/especies/especies.js marca a camada com data-ervas-so-desenho: as fileiras viram só
+   desenho e o toque passa para o canteiro, que leva à página com os cartões (#204). */
+.map .especie-marca[data-desenho='fileira-deitada'] {
+  width: 7.11%;
+  height: auto;
+  /* Sem isto, a altura mínima vem do desenho de dentro, e a fileira cobre a vizinha. */
+  min-height: 0;
+  overflow: hidden;
+  aspect-ratio: 64 / 22;
+  padding: 0;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  filter: none;
+}
+.map
+  .especie-marca:is(
+    [data-desenho='arvore'],
+    [data-desenho='fileira'],
+    [data-desenho='fileira-deitada']
+  )
+  .especie-figura,
+.map
+  .especie-marca:is(
+    [data-desenho='arvore'],
+    [data-desenho='fileira'],
+    [data-desenho='fileira-deitada']
+  )
+  .especie-figura
+  svg {
   width: 100%;
   height: 100%;
   margin: 0;
+}
+
+[data-ervas-so-desenho] .especie-marca[data-desenho='fileira-deitada'] {
+  pointer-events: none;
 }
 
 /* Cartões das páginas do Pomar e da Horta: uma grade de botões com desenho e nome. */

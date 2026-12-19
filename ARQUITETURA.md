@@ -97,6 +97,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/componentes/rodape.css` | Rodapé do site: nome com o © e os links Sobre, Termos de uso, Privacidade e Contato. Aparece também na tela do mapa. |
 | `css/componentes/status.css` | Status dos lugares: selos "em breve" e "em andamento", placas tracejadas e desenhos apagados no mapa. |
 | `css/componentes/pontos-clicaveis.css` | Padrão único dos pontos clicáveis do mapa: brilho ao passar o mouse, contorno no foco e área de toque. |
+| `css/componentes/opcoes-do-mapa.css` | Botões do olho (véu) e da placa (mostrar/esconder placas) no cabeçalho, só com ícone e legenda no hover e no foco. |
 
 ### `css/lugares/`
 
@@ -107,7 +108,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/lugares/banho-de-mangueira.css` | Painel do jogo, descobertas e avisos. |
 | `css/lugares/casinha-e-mural.css` | Cena interna da Casinha, com o mural da parede (post-its e folha de calendário), e os blocos das páginas Tarefas e Calendário do Sítio. |
 | `css/lugares/estufa.css` | Cena da Estufa e as portas para o Orquidário e o Banco de Sementes. |
-| `css/lugares/pomar-e-horta.css` | Árvores do Pomar e fileiras da Horta no mapa, e os cartões das espécies nas páginas dos dois lugares. |
+| `css/lugares/pomar-e-horta.css` | Árvores do Pomar, fileiras da Horta e fileiras deitadas do Canteiro de Ervas no mapa, e os cartões das espécies nas páginas dos três lugares. |
 | `css/lugares/poleiro-corujas.css` | À noite, a coruja do bioma aparece no tronco do Poleiro. |
 | `css/lugares/poleiro-no-mapa.css` | A ave pousada, a pena que leva ao Poleiro e a carta do Carta Animada no mapa. |
 | `css/lugares/quintal.css` | Botão que começa o jogo e destaque da mangueira no mapa. |
@@ -163,7 +164,8 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 
 | Arquivo | O que faz |
 | --- | --- |
-| `js/mapa/lugares-futuros.js` | Marca o desenho dos lugares futuros no mapa, conforme o `data-status` da placa, e liga o botão "Ver o Sítio de verdade", que deixa esses desenhos em cinza. |
+| `js/mapa/lugares-futuros.js` | Marca o desenho dos lugares futuros no mapa, conforme o `data-status` da placa, e liga o botão do olho no cabeçalho ("Ver o Sítio de verdade"), que deixa esses desenhos em cinza. |
+| `js/mapa/placas.js` | Botão da placa no cabeçalho: mostra ou esconde as placas dos lugares no mapa, no computador e no celular, e guarda a escolha (`sitio-placas`). |
 | `js/mapa/mapa-celular.js` | No celular em pé, o mapa começa centralizado e mostra a dica de arrastar. |
 | `js/mapa/legendas.js` | Legenda com o nome de cada ponto clicável do mapa, no hover e no foco; placas dos lugares escondidas até o mouse passar pelo desenho. |
 | `js/mapa/toca-no-mapa.js` | Chama a Matilde para fora da toca sem sair do mapa. |
@@ -175,8 +177,9 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/especies/especies.js` | Põe no mapa as plantas e os bichos do bioma escolhido, monta a lista de moradores do Guia e conta as pistas. Inicia os módulos vizinhos abaixo. |
 | `js/especies/ficha.js` | A janela da ficha (`abrirFicha()`), usada por todas as partes que mostram espécies. |
 | `js/especies/desenho-pixel.js` | Funções de desenho em pixel art (`desenharPlanta()`, `botaoSvg()`). Só funções auxiliares, sem `iniciar…()`. |
-| `js/especies/desenho-pomar-horta.js` | Desenha em SVG a árvore do Pomar (`desenharArvore()`) e a fileira da Horta (`desenharFileira()`). Só funções auxiliares, sem `iniciar…()`. |
-| `js/especies/pomar-e-horta.js` | Cartões das frutíferas e das hortaliças do bioma nas páginas do Pomar e da Horta. |
+| `js/especies/desenho-pomar-horta.js` | Desenha em SVG a árvore do Pomar (`desenharArvore()`), a fileira da Horta (`desenharFileira()`) e a fileira deitada do Canteiro de Ervas (`desenharFileiraDeitada()`). Só funções auxiliares, sem `iniciar…()`. |
+| `js/especies/pomar-e-horta.js` | Cartões das frutíferas, hortaliças e ervas do bioma nas páginas do Pomar, da Horta e do Canteiro de Ervas. |
+| `js/dados/canteiro-de-ervas.js` | Miniaturas das ervas, origem das ervas cultivadas, o aviso de saber popular e o rótulo das fichas delas. |
 | `js/especies/estufa-especies.js` | Orquidário, borboletas e Banco de Sementes dentro da cena da Estufa. |
 | `js/especies/apiario.js` | As abelhas nativas do Apiário e os botões de bioma de lá. |
 | `js/especies/outras-fichas.js` | Fichas do Obsidian (gato da Casinha, cogumelos) e das galinhas do Galinheiro. |
@@ -286,11 +289,13 @@ O bioma, o modo e as marcações de tarefas ficam no `localStorage`, uma pequena
 
 ### Pontos clicáveis do mapa
 
-Placas, espécies, a ave, a pena e a carta do Poleiro, a toca e a mangueira seguem um padrão só, em `css/componentes/pontos-clicaveis.css`: com o mouse por cima aparece um brilho suave, sem caixa; com o foco do teclado aparece um contorno bem visível. As placas ganham uma área de toque invisível (`::after`) para chegar aos 24 px que a WCAG 2.2 pede. A mangueira e as galinhas, que são desenhos finos ou pequenos, ganham um retângulo transparente dentro do próprio desenho (`assets/cenas/mapa.svg`), e o contorno de pedrinhas do Quintal deixa os cliques passarem (`pointer-events: none`).
+Placas, espécies, a ave, a pena e a carta do Poleiro, a toca e a mangueira seguem um padrão só, em `css/componentes/pontos-clicaveis.css`: com o mouse por cima aparece um brilho suave, sem caixa; com o foco do teclado aparece um contorno bem visível. As placas ganham uma área de toque invisível (`::after`) para chegar aos 24 px que a WCAG 2.2 pede. A mangueira e as galinhas, que são desenhos finos ou pequenos, ganham um retângulo transparente dentro do próprio desenho (`assets/cenas/mapa.svg`).
 
-Os pontos que não são placas (plantas, bichos, aves, a pena, a carta, as galinhas e a toca) também ganham uma **legenda**: ao passar o mouse ou focar com o teclado, aparece embaixo deles uma plaquinha com o nome, desenhada por `js/mapa/legendas.js`. É um único elemento, reposicionado a cada ponto. Ela substitui a dica do navegador (`title`), que demora a aparecer e não aparece no foco; o texto passa do `title` para `data-legenda`. A legenda é só visual (`aria-hidden`): o leitor de tela continua usando o `aria-label`.
+Os pontos que não são placas (plantas, bichos, aves, a pena, a carta, as galinhas, a toca e a mangueira) também ganham uma **legenda**: ao passar o mouse ou focar com o teclado, aparece embaixo deles uma plaquinha com o nome, desenhada por `js/mapa/legendas.js`. É um único elemento, reposicionado a cada ponto. Ela substitui a dica do navegador (`title`), que demora a aparecer e não aparece no foco; o texto passa do `title` para `data-legenda`. A legenda é só visual (`aria-hidden`): o leitor de tela continua usando o `aria-label`. Nos links do SVG, o nome da legenda fica em `data-legenda` (por exemplo, a mangueira e a toca da Matilde), e o link não leva um `<title>` dentro, para a dica do navegador não aparecer junto.
 
 As placas dos lugares seguem a mesma ideia. Em telas com mouse, ficam escondidas (`opacity: 0`, mas continuam no Tab e aparecem no foco) e surgem quando o mouse passa pelo desenho do lugar, que ganha o mesmo brilho dos outros pontos; o clique no desenho leva ao lugar. Para não pôr nada por cima do mapa (o que bloquearia a mangueira, as galinhas e a toca), `js/mapa/legendas.js` não cria áreas clicáveis: ele compara a posição do mouse com a área de cada desenho, calculada a partir de `js/dados/areas-dos-lugares.js`. Em telas de toque, sem mouse, as placas continuam sempre à vista, porque ali não existe "passar o mouse".
+
+**Mostrar ou esconder as placas.** O botão da placa (🪧), no cabeçalho, inverte esse padrão e guarda a escolha no navegador (`localStorage`, chave `sitio-placas`), como o bioma e o modo. A escolha vira o atributo `data-placas` no `<html>` (`visiveis` ou `escondidas`); sem escolha, vale o padrão de cada tela. Com as placas escondidas no toque, o primeiro toque num desenho mostra a placa com o nome e o segundo toque, no mesmo lugar, entra. O botão fica "apertado" (`aria-pressed="true"`) quando as placas estão escondidas. Ao lado dele, o botão do olho (👁️) tira e põe o véu (ver "Lugares futuros"). Os dois são só ícone, com o nome escrito dentro do botão: o leitor de tela lê sempre, e a legenda aparece ao passar o mouse ou focar com o teclado (`css/componentes/opcoes-do-mapa.css`).
 
 O teste `testes/navegador/test_pontos_do_mapa.py` confere, no computador e no celular, que cada ponto tem pelo menos 24 x 24 px, entra no Tab, mostra contorno no foco e recebe o toque no meio, sem outro desenho por cima.
 
@@ -299,6 +304,10 @@ O teste `testes/navegador/test_pontos_do_mapa.py` confere, no computador e no ce
 - **Caminhos:** são as ruas da Praça central (ver "Organização do mapa"), sem destaque. Com a arte nova, dá para decidir se o caminho até um lugar acende quando o mouse ou o foco chega na placa.
 - **Placas:** a área invisível delas conta com placas de 17 a 20 px de altura. Se a arte mudar o tamanho das placas, confira de novo.
 - **Contorno do Quintal:** é só desenho; se a arte nova trouxer uma cerca ou muro, ele também deve deixar os cliques passarem.
+
+### Menu lateral por categorias
+
+O menu lateral (`<nav class="site-side">` no `index.html`) agrupa os lugares por **categoria**: Começar, Sobre mim, Textos, Projetos meus, Recomendações, Newsletter, Explorar, Jogos, Redes, Lojinha, Apoiar e Bastidores (decisão de 18/12/2026, #215). Cada categoria é um `<details class="side-grupo">`, e o nome dela é o `<summary>`. O `<details>` é um elemento do próprio HTML que abre e fecha sozinho, sem JavaScript, e já funciona com teclado (Enter ou Espaço) e leitor de tela. Todas começam fechadas; a setinha (▸ / ▾) vem do CSS (`css/layout/navegacao.css`). A categoria de cada lugar também fica na propriedade `categoria` da nota dele no Obsidian e na planilha de nomes.
 
 ### Fontes do próprio site
 
@@ -436,19 +445,20 @@ O Orquidário usa os mesmos desenhos. Em `js/dados/especies.js`, a lista `orquid
 
 As regras dos desenhos ficam em `bastidores/kit-de-pixel-art.html`: vista de cima a três quartos, sem contorno, luz do alto à esquerda e um tamanho de pixel por tipo de desenho (construções, plantas clicáveis, paisagem, aves, personagens e cenas por dentro). Os moldes em grade ficam em `bastidores/kit/moldes/` e as imagens de exemplo em `bastidores/kit/exemplos/`. Como `bastidores/` não vai para a publicação, o kit é só para quem desenha.
 
-## Pomar e Horta: um desenho para muitas espécies
+## Pomar, Horta e Canteiro de Ervas: um desenho para muitas espécies
 
-O Pomar de Pixels e a Horta de Bits não guardam um desenho para cada espécie. As frutíferas (tipo `frutifera`) e as hortaliças (tipo `hortalica`) ficam em `speciesByBiome`, com as outras plantas, e o desenho sai de um molde:
+O Pomar de Pixels, a Horta de Bits e o Canteiro de Ervas não guardam um desenho para cada espécie. As frutíferas (tipo `frutifera`) e as hortaliças (tipo `hortalica`) ficam em `speciesByBiome`, com as outras plantas, e o desenho sai de um molde:
 - **Árvore do Pomar:** `desenharArvore(cor, forma)`, em `js/especies/desenho-pomar-horta.js`, refaz em pequeno as árvores antigas do Pomar (chão, tronco, copa em três verdes). Muda só a fruta: a cor vem do último campo da ficha, e a forma (`redonda`, `cacho`, `tronco`, `vagem` ou `pendente`) vem de `formasDasFrutas`, em `js/dados/pomar-e-horta.js`. Assim, as palmeiras ganham cachos e a jabuticaba dá fruta no tronco.
 - **Fileira da Horta:** `desenharFileira(miniatura, cor)` desenha a plaquinha, a terra e quatro cópias da miniatura de 8 × 12 pixels da hortaliça (`miniaturasDaHorta`, no mesmo formato de letras dos desenhos de 16 × 16).
+- **Fileira do Canteiro de Ervas:** `desenharFileiraDeitada(miniatura, cor)` é a fileira da Horta deitada (64 × 22), em duas colunas de quatro. As ervas (tipo `erva`) são oito por bioma: seis cultivadas, iguais nos três biomas, e duas nativas. As miniaturas ficam em `miniaturasDasErvas`, em `js/dados/canteiro-de-ervas.js`. As cultivadas vieram de outros continentes e não são de bioma nenhum, então a ficha delas troca "bioma · categoria" por "Cultivada · veio de: …" (`rotuloDaErva()`). Toda ficha de erva mostra um aviso: é saber popular, não receita. As fileiras ficam a 23 unidades uma da outra, menos que a distância mínima das outras plantas, e o teste de distância abre essa exceção só entre ervas. Em tela pequena, quando a fileira fica com menos de 24 px de altura (o mínimo de toque da WCAG 2.2), `ajustarFileirasDeErvas()` transforma as fileiras em só desenho: o toque vai para o canteiro, que leva à página com os cartões, e o Guia continua listando as ervas. Um `ResizeObserver` (um vigia que avisa quando o tamanho de um elemento muda) refaz a conta quando a tela muda de tamanho.
 
-As folhas da copa e a terra das fileiras têm classes (`copa-1`, `copa-2`, `copa-3`, `fileira-terra`), e o `css/temas/detalhes-do-mapa.css` troca as cores delas conforme o bioma. Nas páginas dos dois lugares, `js/especies/pomar-e-horta.js` monta um cartão para cada espécie do bioma, com o mesmo desenho, e o cartão abre a mesma ficha do mapa.
+As folhas da copa e a terra das fileiras têm classes (`copa-1`, `copa-2`, `copa-3`, `fileira-terra`), e o `css/temas/detalhes-do-mapa.css` troca as cores delas conforme o bioma. Nas páginas dos três lugares, `js/especies/pomar-e-horta.js` monta um cartão para cada espécie do bioma, com o mesmo desenho, e o cartão abre a mesma ficha do mapa.
 
 ## Paisagem por bioma
 
 A mata, as árvores soltas e o lago do mapa mudam de duas maneiras, ambas em `css/temas/paisagem-por-bioma.css`:
 - **Troca de cores:** um seletor de atributo (por exemplo, `[fill='#5f9a5a']`) troca cada cor do desenho original por outra, só quando o `<html>` tem aquele `data-biome`. O SVG continua um só, e o navegador repinta sem recarregar nada.
-- **Grupos extras:** `#paisagem-caatinga` e `#paisagem-cerrado`, no `assets/cenas/mapa.svg`, trazem o que não existe na Mata Atlântica (mandacarus, lama rachada, buritis, cupinzeiros). Eles ficam escondidos (`display: none`) e aparecem só no bioma deles.
+- **Grupos extras:** `.paisagem-caatinga` e `.paisagem-cerrado`, no `assets/cenas/mapa.svg`, trazem o que não existe na Mata Atlântica (mandacarus, lama rachada, buritis, cupinzeiros). Eles ficam escondidos (`display: none`) e aparecem só no bioma deles.
 
 ## Organização do mapa: Praça central
 
@@ -536,7 +546,7 @@ Cada lugar e projeto do Sítio está numa de três situações:
 
 O atributo `data-status` vai no lugar (`<section>`, sublugar ou cartão), na placa do mapa (`.pin`) e no link do menu. O visual fica no `css/componentes/status.css`.
 
-**Desenho com menos cor.** No `assets/cenas/mapa.svg`, cada parte do desenho de um lugar (a construção, as árvores do Pomar, a caixa de correio) tem o atributo `data-lugar` com o id dele. O `js/mapa/lugares-futuros.js` procura as placas com `data-status="futuro"` e põe a classe `apagado` nas partes do desenho daquele lugar. O CSS aplica um filtro SVG (`feColorMatrix`, que mexe na saturação das cores), definido no próprio mapa, e um pouco de transparência, mas só quando o `<html>` tem `data-veu="tirado"`. Por padrão o Sítio aparece todo colorido. O botão "Ver o Sítio de verdade", na página Sobre o Sítio, liga e desliga esse atributo e guarda a escolha no navegador (`localStorage`, chave `sitio-veu`). Só o desenho do lugar muda; o chão em volta continua igual. Desenho novo de um lugar ganha `data-lugar` também.
+**Desenho com menos cor.** No `assets/cenas/mapa.svg`, cada parte do desenho de um lugar (a construção, as árvores do Pomar, a caixa de correio) tem o atributo `data-lugar` com o id dele. O `js/mapa/lugares-futuros.js` procura as placas com `data-status="futuro"` e põe a classe `apagado` nas partes do desenho daquele lugar. O CSS aplica um filtro SVG (`feColorMatrix`, que mexe na saturação das cores), definido no próprio mapa, e um pouco de transparência, mas só quando o `<html>` tem `data-veu="tirado"`. Por padrão o Sítio aparece todo colorido. O botão do olho (👁️, "Ver o Sítio de verdade"), no cabeçalho, liga e desliga esse atributo (`aria-pressed` diz se o véu está tirado) e guarda a escolha no navegador (`localStorage`, chave `sitio-veu`). Só o desenho do lugar muda; o chão em volta continua igual. Desenho novo de um lugar ganha `data-lugar` também.
 
 **Rascunho no repositório, resumo na web.** O texto de dentro de um lugar futuro é rascunho: ajuda a planejar, mas não vai ao ar. O `scripts/limpar_futuros.py`, chamado pelo `montar_publicacao.py`, mantém só a trilha, as âncoras antigas, o título com o selo, o que tem `data-resumo` e os sublugares futuros (limpos do mesmo jeito). Cada id que estava no texto retirado vira uma âncora vazia, para nenhum link quebrar. Todo lugar futuro precisa de um título com selo e de uma linha com `data-resumo`; a montagem falha se faltar.
 

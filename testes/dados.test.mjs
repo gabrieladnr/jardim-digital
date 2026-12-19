@@ -25,6 +25,7 @@ import {
 } from '../js/dados/especies.js';
 import { desenhosDePlantas, desenhosDeBorboletas } from '../js/dados/plantas-pixel.js';
 import { formasDasFrutas, miniaturasDaHorta } from '../js/dados/pomar-e-horta.js';
+import { miniaturasDasErvas, ervasCultivadas } from '../js/dados/canteiro-de-ervas.js';
 import { posicoesNoMapa, tiposForaDoMapa } from '../js/dados/posicoes-do-mapa.js';
 
 const BIOMAS = ['caatinga', 'cerrado', 'mata'];
@@ -37,13 +38,18 @@ const TIPOS = [
   'semente',
   'suculenta',
   'hortalica',
+  'erva',
 ];
-// Gênero com maiúscula e epíteto em minúsculas; aceita subespécie e hífen (ex.: Paubrasilia echinata).
-const NOME_CIENTIFICO = /^[A-Z][a-z]+ [a-z-]+( [a-z-]+)?$/;
+// Gênero com maiúscula e epíteto em minúsculas; aceita subespécie, hífen (ex.: Paubrasilia echinata)
+// e o "×" dos híbridos (ex.: Mentha × piperita).
+const NOME_CIENTIFICO = /^[A-Z][a-z]+ (× )?[a-z-]+( [a-z-]+)?$/;
 const COR = /^#[0-9a-f]{6}$/i;
 // Distância mínima entre duas plantas clicáveis, em unidades do mapa (viewBox de 900 × 650).
 // Abaixo disso, as áreas de toque de 24 px se sobrepõem em telas pequenas.
 const DISTANCIA_MINIMA = 30;
+// As fileiras deitadas do Canteiro de Ervas ficam coladas umas nas outras (23 unidades),
+// como as leiras de um canteiro: cada uma é larga (64 unidades) e não cobre a vizinha.
+const DISTANCIA_ENTRE_ERVAS = 22;
 
 /** Confere um registro no formato [tipo, nome, científico, curiosidade, fonte, link, pista ou cor]. */
 function conferirRegistro(registro, onde) {
@@ -132,9 +138,11 @@ test('nenhuma planta clicável do mapa fica em cima de outra', () => {
         const [xa, ya] = posicoesNoMapa[a.i];
         const [xb, yb] = posicoesNoMapa[b.i];
         const distancia = Math.hypot((xa - xb) * 9, (ya - yb) * 6.5);
+        const minimo =
+          a.tipo === 'erva' && b.tipo === 'erva' ? DISTANCIA_ENTRE_ERVAS : DISTANCIA_MINIMA;
         assert.ok(
-          distancia >= DISTANCIA_MINIMA,
-          `${bioma}: ${a.cientifico} e ${b.cientifico} estão a ${distancia.toFixed(1)} unidades (mínimo ${DISTANCIA_MINIMA})`
+          distancia >= minimo,
+          `${bioma}: ${a.cientifico} e ${b.cientifico} estão a ${distancia.toFixed(1)} unidades (mínimo ${minimo})`
         );
       }
     }
@@ -142,12 +150,12 @@ test('nenhuma planta clicável do mapa fica em cima de outra', () => {
 });
 
 test('toda planta (do mapa e do Orquidário) tem um desenho em pixel art', () => {
-  // Frutíferas e hortaliças têm desenhos próprios (árvore do Pomar e fileira da Horta),
-  // conferidos no teste seguinte.
+  // Frutíferas, hortaliças e ervas têm desenhos próprios (árvore do Pomar, fileira da Horta e
+  // fileira do Canteiro de Ervas), conferidos nos testes seguintes.
   const plantas = [
     ...BIOMAS.flatMap((bioma) => speciesByBiome[bioma]),
     ...especiesDoOrquidario,
-  ].filter(([tipo]) => !['animal', 'frutifera', 'hortalica'].includes(tipo));
+  ].filter(([tipo]) => !['animal', 'frutifera', 'hortalica', 'erva'].includes(tipo));
   const semDesenho = plantas
     .map(([, , cientifico]) => cientifico)
     .filter((nome) => !desenhosDePlantas[nome]);
@@ -165,6 +173,26 @@ test('o Pomar e a Horta têm 7 frutíferas e 6 hortaliças por bioma, com desenh
     for (const [, , cientifico] of doTipo('hortalica')) {
       const mini = miniaturasDaHorta[cientifico];
       assert.ok(mini, `${cientifico}: falta a miniatura em js/dados/pomar-e-horta.js`);
+      assert.equal(mini.linhas.length, 12, `${cientifico}: a miniatura tem 12 linhas`);
+      mini.linhas.forEach((linha, i) => {
+        assert.equal(linha.length, 8, `${cientifico}: a linha ${i + 1} deve ter 8 letras`);
+        for (const letra of linha)
+          assert.ok(letra === '.' || letra in mini.cores, `${cientifico}: "${letra}" sem cor`);
+      });
+      for (const cor of Object.values(mini.cores)) assert.match(cor, COR);
+    }
+  }
+});
+
+test('o Canteiro de Ervas tem 6 ervas cultivadas e 2 nativas por bioma, com desenho', () => {
+  for (const bioma of BIOMAS) {
+    const ervas = speciesByBiome[bioma].filter(([t]) => t === 'erva');
+    assert.equal(ervas.length, 8, `${bioma}: o Canteiro de Ervas tem 8 ervas`);
+    const cultivadas = ervas.filter(([, , cientifico]) => cientifico in ervasCultivadas);
+    assert.equal(cultivadas.length, 6, `${bioma}: 6 ervas cultivadas (as mesmas nos três biomas)`);
+    for (const [, , cientifico] of ervas) {
+      const mini = miniaturasDasErvas[cientifico];
+      assert.ok(mini, `${cientifico}: falta a miniatura em js/dados/canteiro-de-ervas.js`);
       assert.equal(mini.linhas.length, 12, `${cientifico}: a miniatura tem 12 linhas`);
       mini.linhas.forEach((linha, i) => {
         assert.equal(linha.length, 8, `${cientifico}: a linha ${i + 1} deve ter 8 letras`);
