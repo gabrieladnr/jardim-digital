@@ -57,12 +57,6 @@
   filter: var(--brilho-hover);
 }
 
-/* O contorno de pedrinhas do Quintal é só desenho: os cliques passam por ele e
-   chegam à mangueira, que fica por baixo. */
-#matilde-yard-border {
-  pointer-events: none;
-}
-
 /* Área de toque de pelo menos 24 px nas placas (invisível) */
 .map .pin::after {
   content: '';

@@ -22,8 +22,10 @@ PONTOS = (
 # Placas: a área de toque invisível (::after em pontos-clicaveis.css) passa 2 px de cada lado e 4 px em cima e embaixo.
 FOLGA_DAS_PLACAS = (4, 8)
 
+# Pontos com aria-hidden são só desenho naquele tamanho de tela (as fileiras do Canteiro de
+# Ervas no celular): não recebem toque nem foco, então ficam fora da medida.
 MEDIR = """([seletor, folga]) => [...document.querySelectorAll(seletor)]
-  .filter((e) => e.getBoundingClientRect().width > 0)
+  .filter((e) => e.getBoundingClientRect().width > 0 && !e.hasAttribute('aria-hidden'))
   .map((e, i) => {
     e.scrollIntoView({ block: 'center', inline: 'center' });
     const r = e.getBoundingClientRect();
@@ -60,6 +62,17 @@ class TestesDosPontosDoMapa(SiteNoNavegador):
                     self.assertGreaterEqual(round(ponto['altura']), 24)
                     self.assertGreaterEqual(ponto['tab'], 0)
                     self.assertTrue(ponto['tocado'], 'outro desenho está por cima do meio do ponto')
+
+    def test_fileiras_de_ervas_viram_desenho_no_celular(self):
+        """No celular, as fileiras do Canteiro de Ervas (menores que 24 px) saem do toque e do teclado."""
+        self.medir(390, True)
+        estado = self.pagina.evaluate(
+            """() => [...document.querySelectorAll('[data-desenho="fileira-deitada"]')].map((e) =>
+              [e.tabIndex, e.hasAttribute('aria-hidden'), getComputedStyle(e).pointerEvents])"""
+        )
+        self.assertEqual(len(estado), 8)
+        for tab, escondida, toque in estado:
+            self.assertEqual((tab, escondida, toque), (-1, True, 'none'))
 
     def test_foco_pelo_teclado_mostra_contorno(self):
         self.abrir()
@@ -104,9 +117,9 @@ class TestesDosPontosDoMapa(SiteNoNavegador):
     def test_desenho_do_lugar_mostra_a_placa_e_leva_ao_lugar(self):
         """Com mouse, passar pelo desenho da Oficina mostra a placa; o clique leva ao lugar."""
         self.abrir()
-        caixa = self.pagina.locator('svg[viewBox="0 0 900 650"]').bounding_box()
-        escala = caixa['width'] / 900
-        x, y = caixa['x'] + 330 * escala, caixa['y'] + 250 * escala
+        # O meio do desenho da Oficina, onde quer que ela esteja no mapa.
+        caixa = self.pagina.locator('#oficina-mapa').bounding_box()
+        x, y = caixa['x'] + caixa['width'] / 2, caixa['y'] + caixa['height'] / 2
         self.pagina.mouse.move(x, y)
         ativas = self.pagina.evaluate("() => [...document.querySelectorAll('.pin-ativa')].map((p) => p.textContent)")
         self.assertEqual(ativas, ['Oficina'])

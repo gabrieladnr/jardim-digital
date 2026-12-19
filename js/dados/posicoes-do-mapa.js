@@ -9,42 +9,51 @@
  * Mesmas posições nos três biomas: pistas de animais e orquídeas (selvagens) na mata
  * do Quintal, cactos e suculentas dentro do canteiro do Jardim Seco, floríferas no
  * canto de baixo à esquerda, acima do Galinheiro, frutíferas nas duas filas do Pomar e
- * hortaliças nas seis fileiras da Horta. Orquídeas e sementes têm posição guardada, mas
+ * hortaliças nas seis fileiras da Horta e ervas nas oito fileiras do Canteiro de Ervas. Orquídeas e sementes têm posição guardada, mas
  * não aparecem no mapa principal (ver `tiposForaDoMapa`).
  */
 export const posicoesNoMapa = [
-  [90, 57],
-  [77, 92],
-  [80, 52],
-  [91.5, 43],
-  [29.7, 11],
-  [34.2, 16],
-  [9, 60],
-  [18.5, 60],
+  [70.5, 73.5],
+  [72.2, 92.3],
+  [77.8, 24.6],
+  [16.7, 43.1],
+  [6.48, 58.08],
+  [10.98, 63.08],
+  [41.8, 42.3],
+  [58.2, 42.3],
   // Frutíferas: as duas primeiras árvores do Pomar (fila de trás).
-  [76.5, 10.5],
-  [82, 10.5],
+  [55.17, 9.42],
+  [60.67, 9.42],
   // Sementes: no lado esquerdo de cima da Estufa.
-  [13.5, 34],
-  [18, 29.5],
-  [38.2, 11],
-  [41.2, 16],
+  [34.28, 60.77],
+  [38.78, 56.27],
+  [14.98, 58.08],
+  [17.98, 63.08],
   // Floríferas e suculentas, também dentro do Jardim Seco.
-  [27.7, 15.5],
-  [34, 7.6],
+  [4.48, 62.58],
+  [10.78, 54.68],
   // Mais cinco frutíferas no Pomar: duas na fila de trás e três na da frente.
-  [87.5, 10.5],
-  [93, 10.5],
-  [79.2, 19],
-  [84.7, 19],
-  [90.2, 19],
+  [66.17, 9.42],
+  [71.67, 9.42],
+  [57.87, 17.92],
+  [63.37, 17.92],
+  [68.87, 17.92],
   // Hortaliças: as seis fileiras da Horta, da esquerda para a direita.
-  [6.22, 13.85],
-  [9.84, 13.85],
-  [13.46, 13.85],
-  [17.08, 13.85],
-  [20.7, 13.85],
-  [24.32, 13.85],
+  [79.33, 11.54],
+  [82.95, 11.54],
+  [86.57, 11.54],
+  [90.19, 11.54],
+  [93.81, 11.54],
+  [97.43, 11.54],
+  // Ervas: as oito fileiras deitadas do Canteiro de Ervas, em duas colunas de quatro.
+  [18.0, 84.0],
+  [18.0, 87.54],
+  [18.0, 91.08],
+  [18.0, 94.62],
+  [25.56, 84.0],
+  [25.56, 87.54],
+  [25.56, 91.08],
+  [25.56, 94.62],
 ];
 
 /** Tipos que moram no Orquidário, no Banco de Sementes e no jogo, e não no mapa principal. */

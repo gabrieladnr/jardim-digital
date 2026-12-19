@@ -7,9 +7,9 @@
      aquáticas;
    - Caatinga: copas cinza-esverdeadas e ralas, troncos claros, chão seco,
      açude de água barrenta com lama rachada, mandacarus, xique-xiques e
-     macambiras (grupo #paisagem-caatinga do mapa);
+     macambiras (grupos com a classe paisagem-caatinga no mapa);
    - Cerrado: copas cor de oliva, troncos escuros, vereda com buritis em volta
-     do lago, cupinzeiros e capim (grupo #paisagem-cerrado do mapa).
+     do lago, cupinzeiros e capim (grupos com a classe paisagem-cerrado no mapa).
    As cores do desenho original são trocadas pelo atributo fill de cada bloco,
    do mesmo jeito que o chão do mapa em biomas-e-modo-noturno.css.
    ======================================================================== */
@@ -18,86 +18,86 @@
 .map .paisagem-bioma {
   display: none;
 }
-:root[data-biome='caatinga'] .map #paisagem-caatinga,
-:root[data-biome='cerrado'] .map #paisagem-cerrado {
+:root[data-biome='caatinga'] .map .paisagem-caatinga,
+:root[data-biome='cerrado'] .map .paisagem-cerrado {
   display: inline;
 }
 
 /* ----- Caatinga ----- */
-:root[data-biome='caatinga'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#5f9a5a'] {
+:root[data-biome='caatinga'] .map :is(.mata-quintal, .detalhes-mapa) [fill='#5f9a5a'] {
   fill: #b3ad86;
 }
-:root[data-biome='caatinga'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#4f8a4c'] {
+:root[data-biome='caatinga'] .map :is(.mata-quintal, .detalhes-mapa) [fill='#4f8a4c'] {
   fill: #9c9872;
 }
-:root[data-biome='caatinga'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#3f7a46'] {
+:root[data-biome='caatinga'] .map :is(.mata-quintal, .detalhes-mapa) [fill='#3f7a46'] {
   fill: #868460;
 }
-:root[data-biome='caatinga'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#2f5e36'] {
+:root[data-biome='caatinga'] .map :is(.mata-quintal, .detalhes-mapa) [fill='#2f5e36'] {
   fill: #6c6a4e;
 }
-:root[data-biome='caatinga'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#6b4a31'] {
+:root[data-biome='caatinga'] .map :is(.mata-quintal, .detalhes-mapa) [fill='#6b4a31'] {
   fill: #8f8070;
 }
-:root[data-biome='caatinga'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#87603f'] {
+:root[data-biome='caatinga'] .map :is(.mata-quintal, .detalhes-mapa) [fill='#87603f'] {
   fill: #b2a493;
 }
-:root[data-biome='caatinga'] .map #chao-mata [fill='#3c6a3e'] {
+:root[data-biome='caatinga'] .map .chao-mata [fill='#3c6a3e'] {
   fill: #8a6438;
 }
 /* Açude: água barrenta, margem de lama seca e sem plantas aquáticas. */
-:root[data-biome='caatinga'] .map #lago-mapa [fill='#4a9cbc'] {
+:root[data-biome='caatinga'] .map .lago-mapa [fill='#4a9cbc'] {
   fill: #7f9a86;
 }
-:root[data-biome='caatinga'] .map #lago-mapa [fill='#3a86a8'] {
+:root[data-biome='caatinga'] .map .lago-mapa [fill='#3a86a8'] {
   fill: #6c8874;
 }
-:root[data-biome='caatinga'] .map #lago-mapa [fill='#2f789a'] {
+:root[data-biome='caatinga'] .map .lago-mapa [fill='#2f789a'] {
   fill: #5d7864;
 }
-:root[data-biome='caatinga'] .map #lago-mapa [fill='#a8e0ec'] {
+:root[data-biome='caatinga'] .map .lago-mapa [fill='#a8e0ec'] {
   fill: #b8c8b4;
 }
-:root[data-biome='caatinga'] .map #lago-mapa [fill='#d8c08a'] {
+:root[data-biome='caatinga'] .map .lago-mapa [fill='#d8c08a'] {
   fill: #b48e5e;
 }
 :root[data-biome='caatinga']
   .map
-  #lago-mapa
+  .lago-mapa
   :is([fill='#4f8a4c'], [fill='#6f9e55'], [fill='#5d8a45'], [fill='#f2a6c8'], [fill='#fff0f6']) {
   fill: #6c8874;
 }
 
 /* ----- Cerrado ----- */
-:root[data-biome='cerrado'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#5f9a5a'] {
+:root[data-biome='cerrado'] .map :is(.mata-quintal, .detalhes-mapa) [fill='#5f9a5a'] {
   fill: #93a24e;
 }
-:root[data-biome='cerrado'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#4f8a4c'] {
+:root[data-biome='cerrado'] .map :is(.mata-quintal, .detalhes-mapa) [fill='#4f8a4c'] {
   fill: #7d8e40;
 }
-:root[data-biome='cerrado'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#3f7a46'] {
+:root[data-biome='cerrado'] .map :is(.mata-quintal, .detalhes-mapa) [fill='#3f7a46'] {
   fill: #687a36;
 }
-:root[data-biome='cerrado'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#2f5e36'] {
+:root[data-biome='cerrado'] .map :is(.mata-quintal, .detalhes-mapa) [fill='#2f5e36'] {
   fill: #4f5e2c;
 }
-:root[data-biome='cerrado'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#6b4a31'] {
+:root[data-biome='cerrado'] .map :is(.mata-quintal, .detalhes-mapa) [fill='#6b4a31'] {
   fill: #4a3426;
 }
-:root[data-biome='cerrado'] .map :is(#mata-quintal, #detalhes-mapa) [fill='#87603f'] {
+:root[data-biome='cerrado'] .map :is(.mata-quintal, .detalhes-mapa) [fill='#87603f'] {
   fill: #6a4c36;
 }
-:root[data-biome='cerrado'] .map #chao-mata [fill='#3c6a3e'] {
+:root[data-biome='cerrado'] .map .chao-mata [fill='#3c6a3e'] {
   fill: #6a6a2e;
 }
 /* Vereda: água escura e margem de capim verde, em volta dos buritis. */
-:root[data-biome='cerrado'] .map #lago-mapa [fill='#4a9cbc'] {
+:root[data-biome='cerrado'] .map .lago-mapa [fill='#4a9cbc'] {
   fill: #3f8aa0;
 }
-:root[data-biome='cerrado'] .map #lago-mapa [fill='#3a86a8'] {
+:root[data-biome='cerrado'] .map .lago-mapa [fill='#3a86a8'] {
   fill: #33768e;
 }
-:root[data-biome='cerrado'] .map #lago-mapa [fill='#d8c08a'] {
+:root[data-biome='cerrado'] .map .lago-mapa [fill='#d8c08a'] {
   fill: #7e9a48;
 }
 
@@ -108,57 +108,57 @@
    - Mata Atlântica: violeta, branco e rosa (violetas e maria-sem-vergonha);
    - Cerrado: amarelo, branco e lilás, com folhas cor de oliva;
    - Caatinga: amarelo, magenta e laranja, com folhas cinza-esverdeadas. */
-.map #jardim-da-lagoa .folha-rasteira {
+.map .jardim-da-lagoa .folha-rasteira {
   fill: #6a9149;
 }
-.map #jardim-da-lagoa .flor-a {
+.map .jardim-da-lagoa .flor-a {
   fill: #8a64a8;
 }
-.map #jardim-da-lagoa .flor-b {
+.map .jardim-da-lagoa .flor-b {
   fill: #eee8d8;
 }
-.map #jardim-da-lagoa .flor-c {
+.map .jardim-da-lagoa .flor-c {
   fill: #d98aa8;
 }
-:root[data-biome='cerrado'] .map #jardim-da-lagoa .folha-rasteira {
+:root[data-biome='cerrado'] .map .jardim-da-lagoa .folha-rasteira {
   fill: #8a9550;
 }
-:root[data-biome='cerrado'] .map #jardim-da-lagoa .flor-a {
+:root[data-biome='cerrado'] .map .jardim-da-lagoa .flor-a {
   fill: #e0b83c;
 }
-:root[data-biome='cerrado'] .map #jardim-da-lagoa .flor-b {
+:root[data-biome='cerrado'] .map .jardim-da-lagoa .flor-b {
   fill: #efe9d6;
 }
-:root[data-biome='cerrado'] .map #jardim-da-lagoa .flor-c {
+:root[data-biome='cerrado'] .map .jardim-da-lagoa .flor-c {
   fill: #a68ac2;
 }
-:root[data-biome='caatinga'] .map #jardim-da-lagoa .folha-rasteira {
+:root[data-biome='caatinga'] .map .jardim-da-lagoa .folha-rasteira {
   fill: #9b9a68;
 }
-:root[data-biome='caatinga'] .map #jardim-da-lagoa .flor-a {
+:root[data-biome='caatinga'] .map .jardim-da-lagoa .flor-a {
   fill: #e8c547;
 }
-:root[data-biome='caatinga'] .map #jardim-da-lagoa .flor-b {
+:root[data-biome='caatinga'] .map .jardim-da-lagoa .flor-b {
   fill: #c45a8e;
 }
-:root[data-biome='caatinga'] .map #jardim-da-lagoa .flor-c {
+:root[data-biome='caatinga'] .map .jardim-da-lagoa .flor-c {
   fill: #d9823a;
 }
-.map #jardim-da-lagoa .haste {
+.map .jardim-da-lagoa .haste {
   fill: #5a8445;
 }
-.map #jardim-da-lagoa .miolo {
+.map .jardim-da-lagoa .miolo {
   fill: #f4d47f;
 }
-:root[data-biome='cerrado'] .map #jardim-da-lagoa .haste {
+:root[data-biome='cerrado'] .map .jardim-da-lagoa .haste {
   fill: #74843f;
 }
-:root[data-biome='cerrado'] .map #jardim-da-lagoa .miolo {
+:root[data-biome='cerrado'] .map .jardim-da-lagoa .miolo {
   fill: #c9773a;
 }
-:root[data-biome='caatinga'] .map #jardim-da-lagoa .haste {
+:root[data-biome='caatinga'] .map .jardim-da-lagoa .haste {
   fill: #868556;
 }
-:root[data-biome='caatinga'] .map #jardim-da-lagoa .miolo {
+:root[data-biome='caatinga'] .map .jardim-da-lagoa .miolo {
   fill: #9a5a2e;
 }
