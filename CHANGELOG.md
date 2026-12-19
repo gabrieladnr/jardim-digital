@@ -4,6 +4,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Canteiro de Ervas: a página lista as ervas de cada bioma (as seis cultivadas e as duas nativas de cada um), como o Pomar, e os cartões com miniatura ficam embaixo do título "No canteiro deste bioma", mudando com o bioma escolhido.
 - Celular: Bioma, Modo, o olho (👁️) e a placa (🪧) saíram do cabeçalho e foram para uma faixa presa no alto do menu, que não rola junto com as categorias. No cabeçalho, a Matilde (sem o nome do Sítio escrito), a busca (só com a lupa) e o botão do menu (só com o ☰) ficam numa linha só. O mapa ganhou mais espaço na tela. No computador nada muda.
 - Publicação: o mapa voltou a aparecer no site publicado. Ao tirar os comentários dos SVGs, o script de publicação apagava o começo do `mapa.svg` (a tag `<svg>`), porque o comentário do cabeçalho termina na mesma linha da tag. Dois testes novos conferem isso.
 - Praça central (#230): a terra batida virou um jardim solto, com grama da cor do bioma, trilhas de terra em cruz até o meio, flores espalhadas, uma borda de pedrinhas em volta do círculo todo e um bebedouro de pássaros no centro. As flores são enfeite; as floríferas com ficha vêm na #207.
