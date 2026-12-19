@@ -10,6 +10,49 @@
  * Desenhos provisórios, feitos com IA (Claude), até as ilustrações definitivas.
  */
 export const desenhosDePlantas = {
+  // Paisagem da Mata Atlântica que abre ficha (#219)
+  'Vriesea gigantea': {
+    cores: { g: '#5f8a3a', G: '#3e6428', l: '#86b05a', r: '#d84a3a', y: '#f2d04a', b: '#7a5a3a' },
+    linhas: [
+      '.......y........',
+      '......yry.......',
+      '.......r........',
+      '.......r........',
+      '..l....r....l...',
+      '...l...r...l....',
+      '.g..l..r..l..g..',
+      '..g..lgrgl..g...',
+      '...gg.lgl.gg....',
+      '.l..ggglggg..l..',
+      '..lll.ggg.lll...',
+      '....llgGgll.....',
+      '..GGgggGgggGG...',
+      '....GGGGGGG.....',
+      '...bbbbbbbbb....',
+      '................',
+    ],
+  },
+  'Cyathea delgadii': {
+    cores: { g: '#4f8a3a', G: '#2f5a2a', l: '#7cb35c', t: '#5a4030', T: '#3e2c20' },
+    linhas: [
+      '..l.g....g.l....',
+      '.lgg.g..g.ggl...',
+      'lg..ggllgg..gl..',
+      'g.lgg.gggg.ggl.g',
+      '.gg..lgGGgl..gg.',
+      'gl..gg.tt.gg..lg',
+      '...g...tT...g...',
+      '.......tT.......',
+      '.......tT.......',
+      '.......tT.......',
+      '.......tT.......',
+      '.......tT.......',
+      '.......tT.......',
+      '......ttTT......',
+      '.....tTTTTt.....',
+      '................',
+    ],
+  },
   // Orquídeas
   'Cattleya labiata': {
     cores: {

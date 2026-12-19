@@ -15,7 +15,7 @@
    o verde dos painéis (temas/biomas-e-modo-noturno.css).
 
    Ficam de fora:
-   - .especie-marca: os botões transparentes sobre os desenhos do mapa;
+   - .especie-marca e .paisagem-ponto: os botões transparentes sobre os desenhos do mapa;
    - os botões dos cogumelos da toca, que parecem links de propósito.
    ======================================================================== */
 /* As cores vêm da família madeira da paleta (base/paleta.css), que já troca no modo Noturno. */
@@ -34,6 +34,7 @@
 
 :is(button, .btn, .back-link, select):not(
   .especie-marca,
+  .paisagem-ponto,
   .cogumelos-da-toca button,
   #poleiro-ave-mapa
 ) {
@@ -55,11 +56,17 @@
     box-shadow 0.1s;
 }
 /* O espaço da sombra fica reservado embaixo, para o botão não encostar no que vem depois. */
-:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button, #poleiro-ave-mapa) {
+:is(button, .btn, .back-link):not(
+  .especie-marca,
+  .paisagem-ponto,
+  .cogumelos-da-toca button,
+  #poleiro-ave-mapa
+) {
   margin-bottom: 2px;
 }
 :is(button, .btn, .back-link, select):not(
     .especie-marca,
+    .paisagem-ponto,
     .cogumelos-da-toca button,
     #poleiro-ave-mapa
   ):hover {
@@ -69,24 +76,30 @@
 }
 :is(button, .btn, .back-link):not(
     .especie-marca,
+    .paisagem-ponto,
     .cogumelos-da-toca button,
     #poleiro-ave-mapa
   ):active,
-:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button, #poleiro-ave-mapa):is(
-    [aria-pressed='true'],
-    [aria-expanded='true']
-  ) {
+:is(button, .btn, .back-link):not(
+    .especie-marca,
+    .paisagem-ponto,
+    .cogumelos-da-toca button,
+    #poleiro-ave-mapa
+  ):is([aria-pressed='true'], [aria-expanded='true']) {
   transform: translateY(2px);
   box-shadow: 0 0 0 var(--botao-sombra);
 }
-:is(button, .btn, .back-link):not(.especie-marca, .cogumelos-da-toca button, #poleiro-ave-mapa):is(
-    [aria-pressed='true'],
-    [aria-expanded='true']
-  ) {
+:is(button, .btn, .back-link):not(
+    .especie-marca,
+    .paisagem-ponto,
+    .cogumelos-da-toca button,
+    #poleiro-ave-mapa
+  ):is([aria-pressed='true'], [aria-expanded='true']) {
   background: var(--botao-madeira-ligado);
 }
 :is(button, .btn, .back-link, select):not(
     .especie-marca,
+    .paisagem-ponto,
     .cogumelos-da-toca button,
     #poleiro-ave-mapa
   ):focus-visible {
@@ -97,6 +110,7 @@
 @media (prefers-reduced-motion: reduce) {
   :is(button, .btn, .back-link, select):not(
     .especie-marca,
+    .paisagem-ponto,
     .cogumelos-da-toca button,
     #poleiro-ave-mapa
   ) {
@@ -104,6 +118,7 @@
   }
   :is(button, .btn, .back-link):not(
       .especie-marca,
+      .paisagem-ponto,
       .cogumelos-da-toca button,
       #poleiro-ave-mapa
     ):is(:active, [aria-pressed='true'], [aria-expanded='true']) {
