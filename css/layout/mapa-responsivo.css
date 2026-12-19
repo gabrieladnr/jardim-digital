@@ -99,9 +99,39 @@ body:not(.in-place) .map-tela {
   gap: 6px;
   margin: 10px 4px 4px;
 }
+.site-side .ambiente-topo label {
+  display: grid;
+  grid-template-columns: 4.2em 1fr;
+  align-items: center;
+}
 .site-side .ambiente-topo .rotulo {
   position: static;
   clip-path: none;
   width: auto;
   height: auto;
+}
+/* No menu do celular, o olho e a placa viram botões com o nome escrito ao lado do ícone
+   (no toque não existe "passar o mouse" para mostrar a legenda). */
+.site-side .mapa-opcoes {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin: 4px 4px 10px;
+}
+.site-side .opcao-mapa {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 10px;
+  text-align: left;
+}
+.site-side .opcao-legenda {
+  position: static;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 0.9rem;
+  opacity: 1;
 }
