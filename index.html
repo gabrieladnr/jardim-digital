@@ -45,12 +45,12 @@
 <!-- TOPO: role="banner" marca a faixa de cima como "cabeçalho" para os leitores de tela.
      É uma <div> (e não <header>) porque o CSS antigo dá margens a todo <header>. -->
 <div class="site-header" role="banner">
-<a href="#entrada"><img class="marca-matilde" src="assets/icones/favicon.svg" alt="" width="24" height="24"> Sítio Tapiti</a>
-<button type="button" id="toggle-menu" aria-controls="site-menu" aria-expanded="false">☰ Menu</button>
+<a href="#entrada"><img class="marca-matilde" src="assets/icones/favicon.svg" alt="" width="24" height="24"> <span class="nome-do-sitio">Sítio Tapiti</span></a>
+<button type="button" id="toggle-menu" aria-controls="site-menu" aria-expanded="false"><span aria-hidden="true">☰</span> <span class="rotulo-botao">Menu</span></button>
 <form class="site-search" id="site-search" role="search">
 <label for="query" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Buscar no Sítio</label>
 <input type="search" id="query" placeholder="Buscar lugares, assuntos…" autocomplete="off">
-<button type="submit">Buscar</button>
+<button type="submit"><span class="icone-busca" aria-hidden="true">🔍</span><span class="rotulo-botao">Buscar</span></button>
 </form>
 <div class="ambiente-topo" aria-label="Ambientação do mapa">
 <label for="bioma-sitio"><span class="rotulo">Bioma</span> <select id="bioma-sitio">
@@ -61,8 +61,8 @@
 </select></label>
 </div>
 <!-- OPÇÕES DO MAPA (#155 e #154): dois botões só com ícone. A legenda com o nome aparece ao
-     passar o mouse ou focar com o teclado (css/componentes/opcoes-do-mapa.css). Ficam no cabeçalho
-     também no celular. O véu é tratado em js/mapa/lugares-futuros.js; as placas, em js/mapa/placas.js. -->
+     passar o mouse ou focar com o teclado (css/componentes/opcoes-do-mapa.css). No celular, vão para
+     o alto do menu, junto com Bioma e Modo (js/mapa/mapa-celular.js), com o nome escrito. O véu é tratado em js/mapa/lugares-futuros.js; as placas, em js/mapa/placas.js. -->
 <div class="mapa-opcoes" role="group" aria-label="Como ver o mapa">
 <button type="button" id="veu-do-sitio" class="opcao-mapa" aria-pressed="false"><span class="opcao-icone" aria-hidden="true">👁️</span><span class="opcao-legenda">Ver o Sítio de verdade</span></button>
 <button type="button" id="placas-do-mapa" class="opcao-mapa" aria-pressed="false"><span class="opcao-icone" aria-hidden="true">🪧</span><span class="opcao-legenda">Esconder placas</span></button>

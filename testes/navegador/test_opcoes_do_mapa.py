@@ -62,10 +62,16 @@ class TestesDasOpcoesDoMapa(SiteNoNavegador):
         self.pagina.on('pageerror', lambda erro: self.erros.append(str(erro)))
         self.abrir()
         botao = self.pagina.locator('#placas-do-mapa')
-        self.assertTrue(botao.is_visible(), 'o botão da placa devia aparecer no cabeçalho do celular')
+        # No celular, o botão mora na faixa presa no alto do menu, junto com Bioma e Modo,
+        # só com o ícone; o nome continua no botão para o leitor de tela.
+        self.assertEqual(botao.evaluate("(b) => b.closest('#site-menu .menu-faixa') !== null"), True)
+        self.pagina.locator('#toggle-menu').tap()
+        self.assertTrue(botao.is_visible(), 'o botão da placa devia aparecer no menu do celular')
+        self.assertIn('placas', botao.text_content())
         self.assertEqual(botao.get_attribute('aria-pressed'), 'false')
         botao.tap()
         self.assertEqual(self.html('placas'), 'escondidas')
+        self.pagina.locator('#toggle-menu').tap()
         self.assertEqual(self.pagina.evaluate(OPACIDADE, '.map .pin'), '0')
         # Primeiro toque no desenho da Oficina: mostra a placa, sem sair do mapa.
         oficina = self.pagina.locator('#oficina-mapa')
