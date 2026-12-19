@@ -2,7 +2,7 @@
  * Legendas do mapa
  * ----------------
  * Quando o mouse passa por um ponto clicável do mapa (planta, árvore, fileira, bicho,
- * ave, pena, carta, galinha, toca) ou quando ele recebe o foco do teclado, aparece
+ * ave, pena, carta, galinha, toca, mangueira, livro da Matilde) ou quando ele recebe o foco do teclado, aparece
  * embaixo dele uma plaquinha com o nome: a mesma legenda para todos.
  * Ela substitui a dica do navegador (o atributo `title`), que demora a aparecer e
  * não aparece no foco do teclado. As placas dos lugares (.pin) já são legendas e ficam de fora.
@@ -21,7 +21,7 @@ import { areasDosLugares } from '../dados/areas-dos-lugares.js';
 
 const PONTOS =
   '.map .especie-marca, #poleiro-ave-mapa, #poleiro-mapa, #poleiro-carta, ' +
-  '.map svg a.galinha-link, #matilde-burrow';
+  '.map svg a.galinha-link, .map svg a.mangueira-link, #matilde-burrow, #matilde-read';
 
 /** Texto curto da legenda: tira o "· abrir a ficha" e o "Abrir a ficha." do fim. */
 function textoDaLegenda(ponto) {

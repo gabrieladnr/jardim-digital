@@ -32,7 +32,8 @@
 #poleiro-carta:hover,
 .map svg a.mangueira-link:hover > g,
 .map svg a.galinha-link:hover > g,
-#matilde-burrow:hover {
+#matilde-burrow:hover,
+#matilde-read:hover > g {
   outline: none;
   filter: var(--brilho-hover);
 }
