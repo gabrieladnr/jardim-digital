@@ -61,14 +61,14 @@ export const posicoesNoMapa = [
   [87.78, 24.62],
   [30.22, 57.23],
   [16.67, 76.92],
-  [79.44, 76.0],
+  [55.22, 40.31],
   // Plantas dos espaços vazios (#231): pela grama, fora da praça central. As quatro
   // últimas mudadas a pedido: acima do Jardim Seco, duas embaixo da Lojinha e uma embaixo da Rede.
-  // Um arbusto fica no canto de cima, acima da Casinha.
+  // Um arbusto fica no canto de cima, acima da Casinha, e um arbusto e uma flor à esquerda do Galinheiro.
   [10.56, 37.54],
   [12.44, 54.15],
   [55.89, 60.92],
-  [95.89, 25.23],
+  [55.0, 31.54],
   [4.44, 4.0],
   [72.78, 84.31],
   [38.11, 94.15],
