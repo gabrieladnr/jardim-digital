@@ -4,64 +4,98 @@
  * O que muda de bioma para bioma no jogo (nomes, cores e bichos de cada paisagem),
  * onde fica cada ponto do quintal e a lista de descobertas. Só dados: o desenho e
  * os controles ficam em js/jogo/cenario.js e js/jogo/banho-de-mangueira.js.
+ *
+ * Os nomes das espécies não ficam aqui: vêm da mesma lista do mapa (speciesByBiome, em
+ * js/dados/especies.js), para o jogo nunca contar uma espécie diferente da do mapa (#74).
+ * Aqui ficam só as cores, o fruto e a forma e a posição dos bichos de cada paisagem.
  */
 
+import { speciesByBiome } from '../dados/especies.js';
+
 // ===== PAISAGENS POR BIOMA =====
-// Nomes, cores e bichos de cada bioma. A troca de bioma (evento "sitio-ambiente")
-// escolhe qual paisagem o desenho usa.
-export const landscapes = {
+// Cores, fruto e bichos de cada bioma. A troca de bioma (evento "sitio-ambiente")
+// escolhe qual paisagem o desenho usa; os nomes entram logo abaixo, em `landscapes`.
+const cenarios = {
   caatinga: {
-    tree: 'Umbuzeiro',
     fruit: 'Umbu',
-    cactus: 'Mandacaru',
     color: '#d4d77e',
     flower: '#fff2db',
-    orquidea: 'Catleia-roxa',
     orqCor: '#b664cd',
-    semente: 'Umburana-de-cheiro',
     semCor: '#a96643',
-    florifera: 'Ipê-roxo',
     florOrdem: 1,
     bichos: [
-      { nome: 'Arara-azul-de-lear', tipo: 'arara', x: 0.9, y: 76 },
-      { nome: 'Tatu-bola', tipo: 'tatu', x: 0.84, y: 306 },
+      { tipo: 'arara', x: 0.9, y: 76 },
+      { tipo: 'tatu', x: 0.84, y: 306 },
     ],
   },
   cerrado: {
-    tree: 'Pequizeiro',
     fruit: 'Pequi',
-    cactus: 'Cacto-do-campo-rupestre',
     color: '#e9bf4a',
     flower: '#fff7e5',
-    orquidea: 'Catleia nobilior',
     orqCor: '#d17aab',
-    semente: 'Baru',
     semCor: '#956342',
-    florifera: 'Ipê-amarelo-do-cerrado',
     florOrdem: 0,
     bichos: [
-      { nome: 'Lobo-guará', tipo: 'lobo', x: 0.84, y: 296 },
-      { nome: 'Tamanduá-bandeira', tipo: 'tamandua', x: 0.55, y: 330 },
+      { tipo: 'lobo', x: 0.84, y: 296 },
+      { tipo: 'tamandua', x: 0.55, y: 330 },
     ],
   },
   mata: {
-    tree: 'Cambucizeiro',
     fruit: 'Cambuci',
-    cactus: 'Flor-de-maio',
     color: '#a7cc76',
     flower: '#df739e',
-    orquidea: 'Catleia intermedia',
     orqCor: '#d983bd',
-    semente: 'Pau-brasil',
     semCor: '#ad7046',
-    florifera: 'Manacá-da-serra',
     florOrdem: 0,
     bichos: [
-      { nome: 'Mico-leão-dourado', tipo: 'mico', x: 0.9, y: 96 },
-      { nome: 'Muriqui-do-sul', tipo: 'muriqui', x: 0.095, y: 176 },
+      { tipo: 'mico', x: 0.9, y: 96 },
+      { tipo: 'muriqui', x: 0.095, y: 176 },
     ],
   },
 };
+
+/** As espécies de um tipo no bioma, na ordem do mapa. */
+const doTipo = (bioma, tipo) => speciesByBiome[bioma].filter(([t]) => t === tipo);
+
+/**
+ * A paisagem completa de cada bioma: as cores e formas acima mais os nomes das espécies
+ * do mapa (a primeira árvore do Pomar, o primeiro cacto, a primeira orquídea, a primeira
+ * semente, a florífera escolhida e os dois bichos). `especies` liga cada descoberta do
+ * jogo ao nome científico, para ela entrar no registro de achados (#76). O fruto colhido
+ * não entra aqui: a espécie é a da árvore, que conta quando a água chega nela.
+ */
+function montarPaisagem(bioma) {
+  const cenario = cenarios[bioma];
+  const [arvore] = doTipo(bioma, 'frutifera'),
+    [cacto] = doTipo(bioma, 'cacto'),
+    [orquidea] = doTipo(bioma, 'orquidea'),
+    [semente] = doTipo(bioma, 'semente'),
+    florifera = doTipo(bioma, 'florifera')[cenario.florOrdem],
+    bichos = doTipo(bioma, 'animal');
+  return {
+    ...cenario,
+    tree: arvore[1],
+    cactus: cacto[1],
+    orquidea: orquidea[1],
+    semente: semente[1],
+    florifera: florifera[1],
+    bichos: cenario.bichos.map((bicho, i) => ({ ...bicho, nome: bichos[i][1] })),
+    especies: {
+      tree: arvore[2],
+      desert: cacto[2],
+      orquidea: orquidea[2],
+      semente: semente[2],
+      florifera: florifera[2],
+      bicho0: bichos[0][2],
+      bicho1: bichos[1][2],
+      matilde: 'Sylvilagus brasiliensis',
+    },
+  };
+}
+
+export const landscapes = Object.fromEntries(
+  Object.keys(cenarios).map((bioma) => [bioma, montarPaisagem(bioma)])
+);
 
 // Posição de cada descoberta: [fração da largura do canvas, altura em pixels].
 export const spots = {

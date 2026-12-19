@@ -136,6 +136,27 @@ class TestesDoJogo(SiteNoNavegador):
         self.assertIn('colhidos: 1', self.pagina.locator('#garden-discovery').text_content())
         self.assertIn('Descobertas: 1', self.pagina.locator('#found-count').text_content())
 
+    def test_descobertas_ficam_guardadas_por_bioma(self):
+        """O que se acha no jogo fica guardado no navegador e é separado por bioma (#76)."""
+        self.abrir('#quintal-da-matilde')
+        self.pagina.evaluate("localStorage.removeItem('sitio-achados')")
+        self.pagina.select_option('#bioma-sitio', 'cerrado')
+        self.pagina.click('#comecar-jogo')
+        self.pagina.locator('#tap').focus()
+        self.pagina.keyboard.press('Enter')  # fecha a torneira: nada mais é achado sozinho
+        self.pagina.click('[data-garden="fruit"]')
+        contagem = self.pagina.locator('#found-count').text_content()
+        self.assertNotIn('Descobertas: 0', contagem)
+        achados = self.pagina.evaluate("JSON.parse(localStorage.getItem('sitio-achados'))")
+        self.assertIn('jogo:fruit', achados['cerrado'])
+        self.assertEqual(achados['mata'], [])
+        # Outro bioma, outro painel; de volta ao Cerrado, o achado continua lá.
+        self.pagina.select_option('#bioma-sitio', 'mata')
+        self.assertIn('Descobertas: 0', self.pagina.locator('#found-count').text_content())
+        self.pagina.reload()
+        self.pagina.select_option('#bioma-sitio', 'cerrado')
+        self.assertEqual(self.pagina.locator('#found-count').text_content(), contagem)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -4,6 +4,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Banho de Mangueira: o jogo usa as mesmas espécies do mapa de cada bioma (#74), e as descobertas ficam guardadas no navegador, separadas por bioma (#76): ao voltar ao Quintal, o painel "Descobertas" mostra o que você já achou naquele bioma. Abrir a ficha de uma espécie no mapa ou nos lugares também conta como achado, para o futuro Caderno de achados.
 - Canteiro de Ervas: a página lista as ervas de cada bioma (as seis cultivadas e as duas nativas de cada um), como o Pomar, e os cartões com miniatura ficam embaixo do título "No canteiro deste bioma", mudando com o bioma escolhido.
 - Quintal da Matilde: a segunda árvore florífera saiu de cima da toca e foi para o canto de cima, à esquerda, do Quintal.
 - Celular: Bioma, Modo, o olho (👁️) e a placa (🪧) saíram do cabeçalho e foram para uma faixa presa no alto do menu, que não rola junto com as categorias. No cabeçalho, a Matilde (sem o nome do Sítio escrito), a busca (só com a lupa) e o botão do menu (só com o ☰) ficam numa linha só. O mapa ganhou mais espaço na tela. No computador nada muda.

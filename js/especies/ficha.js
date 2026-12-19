@@ -4,10 +4,13 @@
  * A janela (<dialog id="ficha-especie">) que mostra nome, nome científico, curiosidade,
  * fonte, situação de ameaça e Wikipédia de uma espécie. Todas as partes do site que
  * abrem fichas (mapa, Guia, Apiário, Estufa, Galinheiro, jogo) usam `abrirFicha()`.
- * Ao fechar, o foco volta para quem abriu a ficha.
+ * Ao fechar, o foco volta para quem abriu a ficha. Abrir a ficha também marca a espécie
+ * como achada no registro de achados (js/especies/achados.js), menos quando quem abre é
+ * o próprio Caderno de achados.
  */
 
 import { conservacao, categorias, listasOficiais, apelidos, wikipedia } from '../dados/especies.js';
+import { registrarAchado } from './achados.js';
 
 export const nomesDosBiomas = { caatinga: 'Caatinga', cerrado: 'Cerrado', mata: 'Mata Atlântica' };
 
@@ -32,7 +35,11 @@ export function abrirFicha({
   rotulo,
   aviso,
   apelido: apelidoProprio,
+  biomasDoAchado,
+  semAchado = false,
 }) {
+  // Conta como achado no bioma escolhido (ou nos biomas próprios da espécie, como os cogumelos).
+  if (!semAchado) registrarAchado(scientific, biomasDoAchado);
   // `rotulo` substitui "bioma da tela · categoria" quando a espécie tem bioma próprio (ex.: cogumelos da toca).
   document.getElementById('ficha-categoria').textContent =
     rotulo || nomesDosBiomas[biomaAtual()] + ' · ' + category;
