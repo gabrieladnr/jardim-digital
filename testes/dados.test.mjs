@@ -112,7 +112,10 @@ test('nenhuma espécie aparece duas vezes no mesmo bioma com o mesmo tipo', () =
 });
 
 test('os três biomas têm os tipos na mesma ordem (as posições do mapa valem pela ordem)', () => {
-  const ordem = (bioma) => speciesByBiome[bioma].map(([tipo]) => tipo);
+  // Arbustos e flores moram na grama, em posições que servem às duas coisas: por isso
+  // podem trocar de lugar entre si (a Mata Atlântica tem mais flores do que arbustos).
+  const lugar = (tipo) => (tipo === 'arbusto' || tipo === 'flor' ? 'grama' : tipo);
+  const ordem = (bioma) => speciesByBiome[bioma].map(([tipo]) => lugar(tipo));
   assert.deepEqual(ordem('cerrado'), ordem('caatinga'));
   assert.deepEqual(ordem('mata'), ordem('caatinga'));
 });

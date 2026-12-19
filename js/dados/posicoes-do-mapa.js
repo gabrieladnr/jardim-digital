@@ -62,6 +62,18 @@ export const posicoesNoMapa = [
   [30.22, 57.23],
   [16.67, 76.92],
   [79.44, 76.0],
+  // Plantas dos espaços vazios (#231): onze espalhadas pela grama, fora da praça central.
+  [10.56, 37.54],
+  [3.44, 81.85],
+  [55.89, 60.92],
+  [95.89, 25.23],
+  [54.11, 30.15],
+  [72.78, 84.31],
+  [38.11, 94.15],
+  [79.0, 36.31],
+  [15.0, 92.92],
+  [55.0, 40.0],
+  [27.44, 5.54],
 ];
 
 /** Tipos que moram no Orquidário, no Banco de Sementes e no jogo, e não no mapa principal. */
