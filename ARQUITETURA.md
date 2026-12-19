@@ -304,6 +304,10 @@ O teste `testes/navegador/test_pontos_do_mapa.py` confere, no computador e no ce
 - **Placas:** a área invisível delas conta com placas de 17 a 20 px de altura. Se a arte mudar o tamanho das placas, confira de novo.
 - **Contorno do Quintal:** é só desenho; se a arte nova trouxer uma cerca ou muro, ele também deve deixar os cliques passarem.
 
+### Menu lateral por categorias
+
+O menu lateral (`<nav class="site-side">` no `index.html`) agrupa os lugares por **categoria**: Começar, Sobre mim, Textos, Projetos meus, Recomendações, Newsletter, Explorar, Jogos, Redes, Lojinha, Apoiar e Bastidores (decisão de 18/12/2026, #215). Cada categoria é um `<details class="side-grupo">`, e o nome dela é o `<summary>`. O `<details>` é um elemento do próprio HTML que abre e fecha sozinho, sem JavaScript, e já funciona com teclado (Enter ou Espaço) e leitor de tela. Todas começam fechadas; a setinha (▸ / ▾) vem do CSS (`css/layout/navegacao.css`). A categoria de cada lugar também fica na propriedade `categoria` da nota dele no Obsidian e na planilha de nomes.
+
 ### Fontes do próprio site
 
 As letras do conjunto "web antiga" (Gelasio nos títulos, Atkinson Hyperlegible no texto e Silkscreen, uma letra de pixel, nas etiquetas pequenas; as placas do mapa usam a letra do texto) ficam em `assets/fontes/` e são declaradas com `@font-face` em `css/base/fontes-locais.css`. Antes elas vinham do Google Fonts, o que fazia cada visita passar pelo Google. Com os arquivos no próprio site, nenhuma visita é contada por outra empresa e a página não depende de outro serviço para aparecer. O `unicode-range` de cada `@font-face` faz o navegador baixar só os arquivos com as letras que a página usa. Para trocar as letras, mude as variáveis `--font-head`, `--font-body` e `--font-placa` em `css/base/fontes.css`. A Gelasio tem as mesmas medidas da Georgia, uma letra comum nos sites dos anos 2000. A Atkinson Hyperlegible foi desenhada pelo Braille Institute para ser fácil de ler por pessoas com baixa visão. A Silkscreen é uma letra de pixel feita para ficar nítida em tamanhos pequenos, por isso aparece só em textos curtos.

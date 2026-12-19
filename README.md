@@ -83,7 +83,7 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | | Varanda (`#varanda`) | Sites que recomendo |
 | | Galinheiro (`#galinheiro`) | A casa das galinhas-d'angola Capote, Guiné e Tôfraco |
 
-O menu lateral organiza os mesmos lugares por **categoria**: Começar (Guia dos lugares, Sobre o Sítio, Termos de uso e Política de privacidade), Sobre mim, Textos, Projetos meus, Recomendações, Newsletter, Explorar, Redes, Dinheiro e Bastidores.
+O menu lateral organiza os mesmos lugares por **categoria**: Começar (Guia dos lugares, Sobre o Sítio, Termos de uso e Política de privacidade), Sobre mim, Textos, Projetos meus, Recomendações, Newsletter, Explorar, Jogos, Redes, Lojinha, Apoiar e Bastidores. Cada categoria começa fechada e abre ao clicar no nome.
 
 ### Cenas, jogo e personagem
 
