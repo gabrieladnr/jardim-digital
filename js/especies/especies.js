@@ -278,7 +278,7 @@ export function iniciarEspecies() {
           const li = document.createElement('li');
           const b = document.createElement('button');
           b.type = 'button';
-          b.textContent = `${galinha.apelido}, a galinha-d’angola`;
+          b.textContent = `${galinha.apelido}, ${galinha.descricao || 'a galinha-d’angola'}`;
           b.dataset.galinha = String(i);
           li.append(b, ' · no Galinheiro, nos três biomas');
           return li;
