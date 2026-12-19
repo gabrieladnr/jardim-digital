@@ -4,6 +4,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Galinheiro: a cerca agora fica em volta da casinha e de todas as aves (as três galinhas-d'angola, a Pipeta, a Mary, a Jane e o Galo), com estacas em cima, embaixo e dos lados.
 - Mapa mais equilibrado: o Jardim Seco foi para o meio do seu canto; o Canteiro de Ervas ficou no meio entre a Cabana Mística e o Poleiro; a Cesta da Estação foi para baixo da Casinha, à direita; as duas árvores floríferas foram para o Quintal da Matilde, acima da mangueira e da toca; a caliandra (e as outras plantas da mesma posição) foi para perto da Varanda; a bromélia da Mata Atlântica desceu para não cobrir a placa da Toca; a placa do Café Virtual ficou logo abaixo da mesa, a da Cesta da Estação, embaixo do desenho, e a da Casinha desceu para a varanda da casa.
 - Galinheiro (#222): as galinhas comuns Pipeta e Mary (brancas) e Jane (pintada de marrom) ciscam na frente do cercado, e o Galo fica ao lado da casinha. Cada um abre a própria ficha e aparece no Guia, em Personagens.
 - Paisagem clicável (#219): no Cerrado, cupinzeiro, capim-dourado e buriti; na Caatinga, xique-xique, mandacaru, macambira e o barro rachado do açude; na Mata Atlântica, bromélia e samambaiaçu com desenho novo. Cada ponto abre uma ficha com fonte.
