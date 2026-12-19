@@ -47,6 +47,8 @@ export function iniciarEspecies() {
     suculenta: 'Floríferas e suculentas',
     hortalica: 'Legumes, verduras e hortaliças',
     erva: 'Ervas medicinais',
+    arbusto: 'Arbustos floridos',
+    flor: 'Flores do chão',
   };
   const map = document.querySelector('.map');
   const layer = document.createElement('div');

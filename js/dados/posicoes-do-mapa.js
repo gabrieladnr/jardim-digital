@@ -9,7 +9,8 @@
  * Mesmas posições nos três biomas: pistas de animais e orquídeas (selvagens) na mata
  * do Quintal, cactos e suculentas dentro do canteiro do Jardim Seco, floríferas no
  * canto de baixo à esquerda, acima do Galinheiro, frutíferas nas duas filas do Pomar e
- * hortaliças nas seis fileiras da Horta e ervas nas oito fileiras do Canteiro de Ervas. Orquídeas e sementes têm posição guardada, mas
+ * hortaliças nas seis fileiras da Horta, ervas nas oito fileiras do Canteiro de Ervas e
+ * arbustos e flores espalhados pela grama. Orquídeas e sementes têm posição guardada, mas
  * não aparecem no mapa principal (ver `tiposForaDoMapa`).
  */
 export const posicoesNoMapa = [
@@ -54,6 +55,13 @@ export const posicoesNoMapa = [
   [25.56, 87.54],
   [25.56, 91.08],
   [25.56, 94.62],
+  // Arbustos e flores dos biomas: espalhados pela grama do mapa (2 arbustos e 4 flores).
+  [14.44, 40.31],
+  [79.56, 25.85],
+  [23.78, 13.54],
+  [30.22, 57.23],
+  [16.67, 76.92],
+  [79.44, 76.0],
 ];
 
 /** Tipos que moram no Orquidário, no Banco de Sementes e no jogo, e não no mapa principal. */
