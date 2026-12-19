@@ -58,10 +58,24 @@ export const posicoesNoMapa = [
   // Arbustos e flores dos biomas: espalhados pela grama do mapa (2 arbustos e 4 flores).
   [66.44, 74.62],
   [79.56, 25.85],
-  [23.78, 13.54],
+  [87.78, 24.62],
   [30.22, 57.23],
   [16.67, 76.92],
-  [79.44, 76.0],
+  [55.22, 40.31],
+  // Plantas dos espaços vazios (#231): pela grama, fora da praça central. As quatro
+  // últimas mudadas a pedido: acima do Jardim Seco, duas embaixo da Lojinha e uma à direita da árvore da direita da Rede.
+  // Um arbusto fica no canto de cima, acima da Casinha, e um arbusto e uma flor à esquerda do Galinheiro.
+  [10.56, 37.54],
+  [12.44, 54.15],
+  [55.89, 60.92],
+  [55.0, 31.54],
+  [4.44, 4.0],
+  [72.78, 84.31],
+  [38.11, 94.15],
+  [79.0, 36.31],
+  [30.56, 44.31],
+  [42.78, 44.31],
+  [68.89, 91.08],
 ];
 
 /** Tipos que moram no Orquidário, no Banco de Sementes e no jogo, e não no mapa principal. */
