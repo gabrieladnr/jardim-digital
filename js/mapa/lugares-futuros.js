@@ -2,8 +2,8 @@
  * Lugares futuros no mapa
  * -----------------------
  * Marca, no desenho do mapa, as construções dos lugares que ainda vão abrir.
- * Por padrão o Sítio aparece todo colorido; o botão "Ver o Sítio de verdade",
- * na página Tarefas do Sítio, tira o "véu" e deixa essas construções em cinza.
+ * Por padrão o Sítio aparece todo colorido; o botão do olho no cabeçalho
+ * ("Ver o Sítio de verdade") tira o "véu" e deixa essas construções em cinza.
  * Cada parte do desenho de um lugar tem, no assets/cenas/mapa.svg, o
  * atributo data-lugar com o id do lugar (por exemplo, data-lugar="lojinha").
  * Quem diz se o lugar é futuro é a placa: <a class="pin" data-status="futuro">.
@@ -28,7 +28,6 @@ export function iniciarLugaresFuturos() {
 export function iniciarVeuDoSitio() {
   const raiz = document.documentElement;
   const botao = document.getElementById('veu-do-sitio');
-  const rotulo = botao && botao.querySelector('.veu-rotulo');
   const aviso = document.getElementById('veu-status');
   let guardado = null;
   try {
@@ -44,8 +43,8 @@ export function iniciarVeuDoSitio() {
   function aplicar(tirado, avisar) {
     if (tirado) raiz.dataset.veu = 'tirado';
     else delete raiz.dataset.veu;
-    if (rotulo) rotulo.textContent = tirado ? 'Voltar a sonhar' : 'Ver o Sítio de verdade';
-    if (botao) botao.classList.toggle('veu-tirado', tirado);
+    // O nome do botão fica o mesmo; aria-pressed diz se o véu está tirado.
+    if (botao) botao.setAttribute('aria-pressed', String(tirado));
     try {
       if (tirado) localStorage.setItem('sitio-veu', 'tirado');
       else localStorage.removeItem('sitio-veu');

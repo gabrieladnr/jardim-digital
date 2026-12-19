@@ -60,6 +60,14 @@
 <option value="system">Sistema</option><option value="day">Diurno</option><option value="night">Noturno</option>
 </select></label>
 </div>
+<!-- OPÇÕES DO MAPA (#155 e #154): dois botões só com ícone. A legenda com o nome aparece ao
+     passar o mouse ou focar com o teclado (css/componentes/opcoes-do-mapa.css). Ficam no cabeçalho
+     também no celular. O véu é tratado em js/mapa/lugares-futuros.js; as placas, em js/mapa/placas.js. -->
+<div class="mapa-opcoes" role="group" aria-label="Como ver o mapa">
+<button type="button" id="veu-do-sitio" class="opcao-mapa" aria-pressed="false"><span class="opcao-icone" aria-hidden="true">👁️</span><span class="opcao-legenda">Ver o Sítio de verdade</span></button>
+<button type="button" id="placas-do-mapa" class="opcao-mapa" aria-pressed="false"><span class="opcao-icone" aria-hidden="true">🪧</span><span class="opcao-legenda">Esconder placas</span></button>
+<p id="veu-status" class="opcao-aviso" role="status"></p>
+</div>
 </div>
 <nav class="site-side" id="site-menu" aria-label="Menu lateral">
 <p class="side-title">Começar</p>
@@ -1074,9 +1082,7 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <h3>Como passear</h3>
 <p>Toque nas placas do mapa ou abra o <a href="#guia">Guia dos lugares</a>, que lista tudo. Placas tracejadas são de lugares que ainda vão abrir.</p>
 <div class="veu-do-sitio">
-<p><strong>O Sítio que você vê está meio sonhado.</strong> No mapa, tudo aparece colorido, mas alguns lugares ainda vão abrir. Tire o véu para ver o Sítio como ele está hoje: os lugares em breve ficam em cinza.</p>
-<button type="button" id="veu-do-sitio" class="veu-botao"><span class="veu-icone" aria-hidden="true">👁️</span><span class="veu-rotulo">Ver o Sítio de verdade</span></button>
-<p id="veu-status" class="veu-status" role="status"></p>
+<p><strong>O Sítio que você vê está meio sonhado.</strong> No mapa, tudo aparece colorido, mas alguns lugares ainda vão abrir. Para ver o Sítio como ele está hoje, use o olho (👁️) no topo da página: os lugares em breve ficam em cinza. Ao lado dele, a placa (🪧) esconde ou mostra os nomes dos lugares no mapa.</p>
 <a href="#mapa">Ver no mapa →</a>
 </div>
 <div id="como-foi-feito" tabindex="-1">
