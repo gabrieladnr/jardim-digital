@@ -91,20 +91,15 @@ class TestesDosPontosDoMapa(SiteNoNavegador):
                 self.assertTrue(legenda[1].strip())
                 self.assertFalse(legenda[2], 'o title do navegador devia sair')
 
-    def test_livro_da_matilde_aparece_e_leva_ao_manuscrito(self):
-        """Com a Matilde fora da toca, o livrinho dela aparece, mostra a legenda no foco e leva ao Manuscrito 0."""
+    def test_toca_mostra_a_legenda_sem_o_livro(self):
+        """A toca tem a legenda "Toca da Matilde" e a etiqueta do livro não existe mais."""
         self.abrir()
-        livro = self.pagina.locator('#matilde-read')
-        self.assertEqual(livro.get_attribute('visibility'), 'hidden')
-        self.pagina.locator('#matilde-burrow').click()
-        self.assertEqual(livro.get_attribute('visibility'), 'visible')
-        livro.focus()
+        self.pagina.locator('#matilde-burrow').focus()
         texto = self.pagina.evaluate("() => document.querySelector('.mapa-legenda').textContent")
-        self.assertIn('Manuscrito 0', texto)
-        self.assertTrue(livro.get_attribute('href').endswith('livro-0-manuscrito-da-matilde.html'))
-        caixa = livro.bounding_box()
-        self.assertGreaterEqual(round(caixa['width']), 24)
-        self.assertGreaterEqual(round(caixa['height']), 24)
+        self.assertEqual(texto, 'Toca da Matilde')
+        self.assertEqual(self.pagina.locator('#matilde-read').count(), 0)
+        self.pagina.locator('#matilde-burrow').click()
+        self.assertEqual(self.pagina.locator('#matilde-burrow').get_attribute('aria-expanded'), 'true')
 
     def test_desenho_do_lugar_mostra_a_placa_e_leva_ao_lugar(self):
         """Com mouse, passar pelo desenho da Oficina mostra a placa; o clique leva ao lugar."""

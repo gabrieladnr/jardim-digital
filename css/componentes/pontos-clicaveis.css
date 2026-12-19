@@ -32,8 +32,7 @@
 #poleiro-carta:hover,
 .map svg a.mangueira-link:hover > g,
 .map svg a.galinha-link:hover > g,
-#matilde-burrow:hover,
-#matilde-read:hover > g {
+#matilde-burrow:hover {
   outline: none;
   filter: var(--brilho-hover);
 }
@@ -52,8 +51,7 @@
 #poleiro-carta:focus-visible,
 .map svg a.mangueira-link:focus-visible,
 .map svg a.galinha-link:focus-visible,
-#matilde-burrow:focus-visible,
-#matilde-read:focus-visible {
+#matilde-burrow:focus-visible {
   outline: 2px solid var(--contorno-foco);
   outline-offset: 2px;
   filter: var(--brilho-hover);
