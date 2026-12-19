@@ -63,7 +63,7 @@ export const posicoesNoMapa = [
   [16.67, 76.92],
   [55.22, 40.31],
   // Plantas dos espaços vazios (#231): pela grama, fora da praça central. As quatro
-  // últimas mudadas a pedido: acima do Jardim Seco, duas embaixo da Lojinha e uma embaixo da Rede.
+  // últimas mudadas a pedido: acima do Jardim Seco, duas embaixo da Lojinha e uma à direita da árvore da direita da Rede.
   // Um arbusto fica no canto de cima, acima da Casinha, e um arbusto e uma flor à esquerda do Galinheiro.
   [10.56, 37.54],
   [12.44, 54.15],
@@ -75,7 +75,7 @@ export const posicoesNoMapa = [
   [79.0, 36.31],
   [30.56, 44.31],
   [42.78, 44.31],
-  [60.67, 93.08],
+  [68.89, 91.08],
 ];
 
 /** Tipos que moram no Orquidário, no Banco de Sementes e no jogo, e não no mapa principal. */
