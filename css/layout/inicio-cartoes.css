@@ -103,8 +103,19 @@ body.in-place h1 {
     flex-basis: 100%;
   }
 }
+/* Os lugares recebem foco pelo script ao abrir (tabindex="-1"); esse foco não precisa de
+   contorno. Elementos que se focam pelo teclado (como o mapa, tabindex="0") mantêm o contorno. */
 section.card:focus,
 section.card:focus-visible,
-div[id]:focus {
+div[id][tabindex='-1']:focus {
   outline: none;
+}
+/* O desenho do mapa cobre o contorno do próprio mapa. Por isso, quando o mapa recebe foco
+   pelo teclado, o contorno vai para a moldura em volta dele (.map-tela). */
+.map-scroll:focus-visible {
+  outline: none;
+}
+.map-tela:has(.map-scroll:focus-visible) {
+  outline: 4px solid var(--cor-folha);
+  outline-offset: 2px;
 }

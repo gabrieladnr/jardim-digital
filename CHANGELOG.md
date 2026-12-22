@@ -4,6 +4,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Acessibilidade: o mapa volta a mostrar o contorno de foco quando recebe foco pelo teclado (o contorno fica na moldura em volta dele), e o botão "Toque na mangueira para começar" do Quintal quebra em duas linhas no celular, em vez de passar da tela. Achados pelo novo teste de percurso completo.
 - Biblioteca aberta, com o Caderno de achados (#163, #218): um catálogo com a miniatura de todas as espécies do Sítio (bichos do mapa, aves do Poleiro, abelhas, borboletas, o gato, a tapiti, as aves do Galinheiro, orquídeas, cactos, árvores, Pomar, Horta, Canteiro, sementes, arbustos, flores, paisagem e cogumelos da toca), em abas por bioma e grupos por tipo, cada um com contador. O que você ainda não achou aparece como silhueta; o botão "Ver todas as espécies" mostra tudo. Fica no menu, dentro da Biblioteca. As Genealogias continuam em breve.
 - Banho de Mangueira: o jogo usa as mesmas espécies do mapa de cada bioma (#74), e as descobertas ficam guardadas no navegador, separadas por bioma (#76): ao voltar ao Quintal, o painel "Descobertas" mostra o que você já achou naquele bioma. Abrir a ficha de uma espécie no mapa ou nos lugares também conta como achado, para o futuro Caderno de achados.
 - Canteiro de Ervas: a página lista as ervas de cada bioma (as seis cultivadas e as duas nativas de cada um), como o Pomar, e os cartões com miniatura ficam embaixo do título "No canteiro deste bioma", mudando com o bioma escolhido.
