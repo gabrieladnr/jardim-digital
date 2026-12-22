@@ -45,6 +45,8 @@ PASTA = 'Sítio Tapiti'
 PROPRIAS = ('revisao', 'revisado_em')  # propriedades da Gabriela: nunca mudam
 CORRECOES = '## Correções'
 VAZIOS = {'area', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
+# Seções que não são lugares (a lista de resultados da busca, montada na hora).
+FORA_DO_ESPELHO = {'search-results'}
 # Partes montadas pelo JavaScript: no espelho viram um aviso, porque o texto delas não está no HTML.
 MONTADAS = {
     'data-fichario': 'cartões das espécies do bioma escolhido',
@@ -108,7 +110,7 @@ def ler_html(caminho):
 
 # ------------------------------------------------------------------------- endereços
 def eh_pagina(no):
-    return no.tag and no.attrs.get('id') and 'hidden' not in no.attrs and (
+    return no.tag and no.attrs.get('id') and no.attrs['id'] not in FORA_DO_ESPELHO and (
         (no.tag == 'section' and 'card' in no.classes()) or 'subplace' in no.classes()
     )
 
@@ -155,9 +157,22 @@ class Conversor:
     def inline(self, no):
         if no.tag is None:
             return re.sub(r'\s+', ' ', no.texto)
+        # Botão no meio de uma frase (como os nomes dos cogumelos da toca, que abrem a ficha)
+        # é texto do site: entra como texto. Botões soltos (controles) ficam de fora em blocos().
+        if no.tag == 'button' and 'data-so-dev' not in no.attrs and no.attrs.get('aria-hidden') != 'true':
+            return no.texto_puro()
         if self.pular(no):
             return ''
-        dentro = ''.join(self.inline(f) for f in no.filhos)
+        # Dois elementos seguidos sem espaço entre eles (como <strong>Nome</strong><span>texto</span>
+        # ou vários links lado a lado) ganham um espaço, para as palavras não grudarem.
+        partes = []
+        for f in no.filhos:
+            t = self.inline(f)
+            if partes and f.tag is not None and t and not t[0].isspace() and not partes[-1][-1:].isspace():
+                partes.append(' ')
+            if t:
+                partes.append(t)
+        dentro = ''.join(partes)
         if no.tag == 'a':
             return self.link(no, dentro.strip())
         if no.tag in ('strong', 'b') and dentro.strip():
