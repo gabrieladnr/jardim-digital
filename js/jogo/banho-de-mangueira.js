@@ -62,11 +62,13 @@ export function iniciarBanhoDeMangueira() {
   let lastNote = '';
   const found = new Set(),
     hints = { on: false, aimed: false },
-    TOTAL = 14;
+    // O total é o tamanho da lista de descobertas (antes era 14 fixo, com 13 itens na lista).
+    TOTAL = Object.keys(FOUND).length;
   // Nome curto para as dicas do desenho e os avisos: o apelido, se o bicho tiver um.
   const apelido = (b) => apelidos[b.nome]?.[0];
   const foundList = document.getElementById('found-list'),
     hintBtn = document.getElementById('hint-btn');
+  document.getElementById('found-bar').max = TOTAL;
   for (const [id, [e, n]] of Object.entries(FOUND)) {
     const li = document.createElement('li');
     li.id = 'found-' + id;

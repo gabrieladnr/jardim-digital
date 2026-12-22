@@ -37,7 +37,8 @@ import { fichaDoCartao } from './poleiro.js';
 const BIOMAS = ['caatinga', 'cerrado', 'mata'];
 
 // A tapiti (a espécie da Matilde) não tem registro na lista de espécies: a ficha fica aqui.
-const TAPITI = {
+// Exportada também para o espelho do site no Obsidian (scripts/exportar_especies.mjs).
+export const TAPITI = {
   name: 'Tapiti',
   scientific: 'Sylvilagus brasiliensis',
   fact: 'Também chamado de coelho-do-mato, é o único coelho nativo do Brasil e come só plantas.',
