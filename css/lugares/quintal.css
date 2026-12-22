@@ -9,7 +9,10 @@
   left: 50%;
   top: 12px;
   transform: translateX(-50%);
-  white-space: nowrap;
+  /* Numa linha quando cabe; em telas estreitas, quebra em duas em vez de passar da tela. */
+  width: max-content;
+  max-width: calc(100% - 24px);
+  text-align: center;
   z-index: 3;
 }
 .comecar-jogo[hidden] {
