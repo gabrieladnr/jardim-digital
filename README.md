@@ -154,6 +154,7 @@ flowchart LR
 | **Planilha "Nomes do Sítio da Gabriela"** (nome antigo do site; o oficial agora é Sítio Tapiti) | Liga cada lugar ao nome, à âncora do site e à nota do Obsidian. |
 | **GitHub Issues** | As tarefas que vão ser feitas: 19 entregas (JD-01 a JD-19), com checklist, e tarefas soltas, organizadas por marco e rótulo. |
 | **Quadro "jardim digital"** (GitHub Projects) | Visão em colunas e roteiro das issues. |
+| **`scripts/espelhar_site.py`** | Leva o site para o Obsidian: escreve na pasta `Sítio Tapiti` uma nota para cada endereço (lugares e espécies), com o texto que o site mostra. O site é a fonte; nas notas, o que muda é escrito na seção **Correções**, que o script nunca apaga, assim como as propriedades `revisao` e `revisado_em`. Roda em simulação e depois com `--aplicar`. |
 | **`scripts/gerar_biblioteca.py`** e **`scripts/obsidian_para_site.py`** | Levam conteúdo aprovado do Obsidian para o site: as páginas da Biblioteca da Matilde e as fichas de espécies marcadas com `publico: true`. Rodam em simulação e depois com `--aplicar`. |
 | **`scripts/sincronizar_backlog.py`** | Mantém o status das tarefas igual nas notas e nas issues. Roda manualmente, quando pedido. |
 
@@ -217,6 +218,16 @@ As páginas da Biblioteca da Matilde (`biblioteca-da-matilde/`) e o ábaco de le
 5. **Confira e publique:** rode `python scripts/verificar_site.py`, abra uma página da biblioteca no Live Server e veja o ábaco na Toca. Depois faça o commit e abra o pull request.
 
 Também dá para pedir ao Claude: "atualiza a biblioteca".
+
+### Revisar o conteúdo pelo Obsidian (espelho do site)
+
+A pasta `Sítio Tapiti` do cofre é o espelho do site: uma nota para cada endereço, nos endereços curtos decididos para o site em páginas (#244), como `Sítio Tapiti/pomar-de-pixels`, `Sítio Tapiti/estufa/orquidario` e `Sítio Tapiti/especies/pequizeiro` (#245). A nota `Endereços` lista todas.
+
+1. **Atualizar o espelho:** `python scripts/espelhar_site.py --cofre "C:/Users/Home/Desktop/obsidian cofre"` (simulação) e, depois, com `--aplicar`.
+2. **Revisar:** leia a nota e escreva o que quer mudar na seção **Correções**, no fim. Marque `revisao` e `revisado_em`. Não edite o texto espelhado: ele é reescrito a cada atualização.
+3. **Aplicar:** as correções viram mudança no `index.html` (ou nos dados das espécies) numa branch, com pull request. Depois do merge, rode o espelho de novo e apague da nota as correções já aplicadas.
+
+As notas antigas de `Sítio da Gabriela/Locais do Sítio` continuam lá, com as propriedades (`ancora`, `canto`, `abertura`) e o planejamento de cada lugar.
 
 ### Revisar o conteúdo (versão dev)
 
@@ -318,6 +329,7 @@ As issues de cada marco estão em **Issues → Milestones**.
 | `scripts/tirar_prints.py` e `scripts/comparar_prints.py` | Prints do site em várias situações e a comparação com os do `main` |
 | `scripts/gerar_biblioteca.py` e `scripts/obsidian_para_site.py` | Levam conteúdo aprovado do Obsidian para o site |
 | `scripts/versoes_do_manuscrito.py` | Guarda no Obsidian as versões do Manuscrito da Matilde |
+| `scripts/espelhar_site.py` e `scripts/exportar_especies.mjs` | Espelho do site no Obsidian (pasta `Sítio Tapiti`): uma nota por endereço, para revisar o conteúdo |
 | `scripts/gerar_revisao.py` e `dev/revisao.json` | Status de revisão das notas (não visto, em revisão, revisado em…), mostrado só na versão dev |
 | `scripts/montar_publicacao.py` | Monta a pasta `publico/` só com o que vai para a web (a Cloudflare Pages publica essa pasta) |
 | `scripts/limpar_futuros.py` | Na versão publicada, deixa os lugares futuros só com título, selo e resumo |
