@@ -633,6 +633,7 @@ Os testes ficam na pasta `testes/` e rodam no workflow `testes.yml`.
   - Cada teste começa num contexto novo do navegador, como uma janela anônima, sem nada guardado no `localStorage`.
   - O teste também falha se aparecer qualquer erro de JavaScript.
   - Fica numa pasta à parte porque precisa do navegador instalado. Rode com `python -m unittest discover -s testes/navegador -v`.
+- **Percurso completo (`testes/navegador/test_percurso.py`):** visita todos os lugares e lugares de dentro em 18 combinações (360, 768 e 1280 px × três biomas × Diurno e Noturno). Em cada uma, confere que o lugar aparece, que a página não fica mais larga que a tela, que não há erro no console nem de JavaScript, e que o foco aparece nos primeiros itens do Tab (no próprio elemento ou na moldura em volta dele). Os lugares saem do `index.html` (cards e subplaces), então um lugar novo entra no teste sozinho. Leva cerca de um minuto e meio.
 - **Comparação de prints (`scripts/comparar_prints.py`):** no workflow `prints.yml`, o `main` é baixado numa pasta à parte (`base/`) e os prints dele são tirados na mesma máquina que os do pull request. Isso evita diferenças de fonte e de sistema entre as duas rodadas.
   - O script compara as duas pastas pixel a pixel com o Pillow. Diferenças pequenas de cor (até 16 em 255) e mudanças em menos de 0,1% da imagem não contam.
   - Para cada print que mudou, ele monta um quadro com antes, depois e as diferenças em magenta.
