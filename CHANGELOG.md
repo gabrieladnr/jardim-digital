@@ -4,6 +4,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Cabana Mística: o Esotericon saiu de "em breve" e ganhou link para o site (esotericon.com.br), com uma frase sobre o que há lá. Na Casinha, a lista de projetos de que participo também leva ao Esotericon (#22).
 - Banho de Mangueira: a contagem de descobertas passa a ser "de 13", o número de itens do painel (antes dizia "de 14", e não dava para completar), e o texto do jogo diz que as descobertas ficam guardadas no navegador, separadas por bioma.
 - Biblioteca aberta, com o Caderno de achados (#163, #218): um catálogo com a miniatura de todas as espécies do Sítio (bichos do mapa, aves do Poleiro, abelhas, borboletas, o gato, a tapiti, as aves do Galinheiro, orquídeas, cactos, árvores, Pomar, Horta, Canteiro, sementes, arbustos, flores, paisagem e cogumelos da toca), em abas por bioma e grupos por tipo, cada um com contador. O que você ainda não achou aparece como silhueta; o botão "Ver todas as espécies" mostra tudo. Fica no menu, dentro da Biblioteca. As Genealogias continuam em breve.
 - Banho de Mangueira: o jogo usa as mesmas espécies do mapa de cada bioma (#74), e as descobertas ficam guardadas no navegador, separadas por bioma (#76): ao voltar ao Quintal, o painel "Descobertas" mostra o que você já achou naquele bioma. Abrir a ficha de uma espécie no mapa ou nos lugares também conta como achado, para o futuro Caderno de achados.
