@@ -2,7 +2,7 @@
    Opções do mapa no cabeçalho
    ------------------------------------------------------------------------
    Dois botões só com ícone, ao lado de Bioma e Modo: o olho (👁️, "Ver o Sítio
-   de verdade", #155) e a placa (🪧, "Esconder placas", #154). O nome de cada
+   de verdade", #155) e a placa (desenho em pixel art, "Esconder placas", #154). O nome de cada
    um fica escrito no próprio botão, mas só aparece, como uma legenda embaixo
    dele, ao passar o mouse ou focar com o teclado. O leitor de tela lê o nome
    sempre. A cara de madeira vem do css/componentes/botoes.css; aqui ficam só
@@ -41,6 +41,18 @@
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
+}
+/* Ícone da placa em pixel art: o emoji 🪧 não existe em muitos sistemas (no
+   Windows aparecia um quadradinho vazio), por isso a placa é desenhada em SVG.
+   O contorno usa a cor do texto do botão, e a tábua, o tom de veio da madeira;
+   as duas cores já trocam sozinhas à noite. */
+.icone-placa {
+  display: block;
+  fill: currentColor;
+  shape-rendering: crispEdges;
+}
+.icone-placa .placa-tabua {
+  fill: var(--cor-madeira-veio);
 }
 .opcao-mapa:is(:hover, :focus-visible) .opcao-legenda {
   opacity: 1;
