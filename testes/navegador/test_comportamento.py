@@ -147,6 +147,10 @@ class TestesDoJogo(SiteNoNavegador):
         self.pagina.click('[data-garden="fruit"]')
         contagem = self.pagina.locator('#found-count').text_content()
         self.assertNotIn('Descobertas: 0', contagem)
+        # O total é o número de itens do painel, e a barra vai até ele.
+        itens = self.pagina.locator('#found-list li').count()
+        self.assertTrue(contagem.endswith(f' de {itens}'), contagem)
+        self.assertEqual(self.pagina.locator('#found-bar').get_attribute('max'), str(itens))
         achados = self.pagina.evaluate("JSON.parse(localStorage.getItem('sitio-achados'))")
         self.assertIn('jogo:fruit', achados['cerrado'])
         self.assertEqual(achados['mata'], [])
