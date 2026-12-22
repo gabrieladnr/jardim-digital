@@ -4,6 +4,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Botão das placas: o emoji 🪧, que aparecia como um quadradinho vazio no Windows e em outros sistemas, virou uma plaquinha de madeira em pixel art, nas cores do botão (que trocam à noite).
 - Cabana Mística: o Esotericon saiu de "em breve" e ganhou link para o site (esotericon.com.br), com uma frase sobre o que há lá. Na Casinha, a lista de projetos de que participo também leva ao Esotericon (#22).
 - Acessibilidade: o mapa volta a mostrar o contorno de foco quando recebe foco pelo teclado (o contorno fica na moldura em volta dele), e o botão "Toque na mangueira para começar" do Quintal quebra em duas linhas no celular, em vez de passar da tela. Achados pelo novo teste de percurso completo.
 - Banho de Mangueira: a contagem de descobertas passa a ser "de 13", o número de itens do painel (antes dizia "de 14", e não dava para completar), e o texto do jogo diz que as descobertas ficam guardadas no navegador, separadas por bioma.

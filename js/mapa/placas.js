@@ -1,7 +1,7 @@
 /**
  * Placas do mapa: mostrar ou esconder
  * -----------------------------------
- * Botão da placa (🪧) no cabeçalho, no computador e no celular (#154).
+ * Botão da placa (desenhada em SVG no index.html) no cabeçalho, no computador e no celular (#154).
  * Sem escolha guardada, vale o jeito de sempre: com mouse, as placas dos lugares
  * ficam escondidas até o mouse passar pelo desenho; no toque, ficam à vista.
  * O botão inverte o que a pessoa está vendo e guarda a escolha neste navegador
