@@ -5,6 +5,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 ## Não lançado
 
 - Galinheiro: as galinhas comuns trocaram de nome. Da esquerda para a direita: Mary e Jane (brancas) e Pipeta (pintada de marrom). O galo também passou a se chamar Galão da Massa no rótulo do desenho.
+- Mapa: a 2ª pista de animal e o cupinzeiro do Cerrado saíram da margem do lago, para o réptil e o anfíbio de lá aparecerem mais.
 - Canteiro de Ervas: fileiras mais baixas e divisões de terra mais largas entre elas, para aparecerem também em telas menores.
 - Maturidade revista em 23/12/2026: Testes e Design sobem para 4 (média 3,4), medidas refeitas e cada área ganha o caminho até a próxima nota, com issues novas (#264 a #268).
 - Mapa: os moradores do lago e as plantas desenhadas da Mata Atlântica brilham no mouse sem caixa quadrada, como os outros desenhos.
