@@ -63,7 +63,7 @@ Medidas de 11/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 | --- | --- | --- |
 | ~~Ligar compressão e cache na hospedagem~~ (conferido no ar em 18/12/2026: HTML, CSS, JS e SVG chegam em Brotli; fontes e ícones ficam 30 dias no navegador; HTML, CSS, JS e desenhos são guardados e reconferidos a cada visita) | #102 | P1 |
 | Aliviar o mapa juntando os retângulos de cada cor | #88 | P2 |
-| Carregar o jogo só quando o Quintal for aberto | #90 | P2 |
+| ~~Carregar o jogo só quando o Quintal for aberto~~ (feito em 23/12/2026: os 65 KB de `js/jogo/` só são baixados quando o Quintal aparece) | #90 | P2 |
 | Meta de desempenho na verificação automática | #103 | P3 |
 
 ### Segurança e privacidade

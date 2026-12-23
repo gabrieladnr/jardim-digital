@@ -118,8 +118,23 @@ class TestesDoMenu(SiteNoNavegador):
 
 
 class TestesDoJogo(SiteNoNavegador):
-    def test_uma_rodada_do_banho_de_mangueira(self):
+    def abrir_quintal(self):
+        # O jogo só é baixado quando o Quintal aparece (#90): espera ele ficar pronto.
         self.abrir('#quintal-da-matilde')
+        self.pagina.wait_for_selector('#water-canvas[data-jogo="pronto"]', state='attached')
+
+    def test_jogo_so_e_baixado_quando_o_quintal_aparece(self):
+        pedidos = []
+        self.pagina.on('request', lambda pedido: pedidos.append(pedido.url))
+        self.abrir()
+        self.pagina.wait_for_timeout(500)
+        self.assertFalse([u for u in pedidos if '/js/jogo/' in u], 'o jogo foi baixado antes de abrir o Quintal')
+        self.pagina.evaluate("location.hash = '#quintal-da-matilde'")
+        self.pagina.wait_for_selector('#water-canvas[data-jogo="pronto"]', state='attached')
+        self.assertTrue([u for u in pedidos if u.endswith('/js/jogo/banho-de-mangueira.js')])
+
+    def test_uma_rodada_do_banho_de_mangueira(self):
+        self.abrir_quintal()
         self.assertFalse(self.pagina.locator('#jogo-controles').is_visible())
         self.pagina.click('#comecar-jogo')
         self.assertTrue(self.pagina.locator('#jogo-controles').is_visible())
@@ -138,7 +153,7 @@ class TestesDoJogo(SiteNoNavegador):
 
     def test_descobertas_ficam_guardadas_por_bioma(self):
         """O que se acha no jogo fica guardado no navegador e é separado por bioma (#76)."""
-        self.abrir('#quintal-da-matilde')
+        self.abrir_quintal()
         self.pagina.evaluate("localStorage.removeItem('sitio-achados')")
         self.pagina.select_option('#bioma-sitio', 'cerrado')
         self.pagina.click('#comecar-jogo')
@@ -158,6 +173,7 @@ class TestesDoJogo(SiteNoNavegador):
         self.pagina.select_option('#bioma-sitio', 'mata')
         self.assertIn('Descobertas: 0', self.pagina.locator('#found-count').text_content())
         self.pagina.reload()
+        self.pagina.wait_for_selector('#water-canvas[data-jogo="pronto"]', state='attached')
         self.pagina.select_option('#bioma-sitio', 'cerrado')
         self.assertEqual(self.pagina.locator('#found-count').text_content(), contagem)
 
