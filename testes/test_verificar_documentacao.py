@@ -2,7 +2,7 @@
 
 Cada teste cria um repositório temporário com um ARQUITETURA.md e alguns arquivos,
 aponta o script para ele e confere o que é acusado: arquivo sem citação, arquivo sem
-cabeçalho e mudança no site sem mudança no CHANGELOG.
+cabeçalho e mudança no site sem mudança registrada (em mudancas/ ou no CHANGELOG).
 
 Rode na pasta do repositório:
     python -m unittest discover -s testes -v
@@ -116,14 +116,21 @@ class TestesDaDocumentacao(RepositorioDeMentira):
         self.commit('mudança')
         problemas, saida = self.conferir(base='main')
         self.assertEqual(problemas, [])
-        self.assertIn('o CHANGELOG.md não', saida)
+        self.assertIn('nenhuma mudança foi registrada', saida)
 
     def test_site_mudou_com_changelog_nao_avisa(self):
         self.git('checkout', '-q', '-b', 'tarefa')
         self.escrever('js/busca.js', '/** Busca e menu. */\nexport function iniciarBusca() { return 1; }\n')
         self.escrever('CHANGELOG.md', '# Mudanças\n- Busca melhor.\n')
         self.commit('mudança')
-        self.assertNotIn('CHANGELOG', self.conferir(base='main')[1])
+        self.assertNotIn('registrada', self.conferir(base='main')[1])
+
+    def test_site_mudou_com_arquivo_em_mudancas_nao_avisa(self):
+        self.git('checkout', '-q', '-b', 'tarefa')
+        self.escrever('js/busca.js', '/** Busca e menu. */\nexport function iniciarBusca() { return 1; }\n')
+        self.escrever('mudancas/12-busca.md', '- Busca melhor.\n')
+        self.commit('mudança')
+        self.assertNotIn('registrada', self.conferir(base='main')[1])
 
 
 if __name__ == '__main__':

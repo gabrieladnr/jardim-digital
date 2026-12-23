@@ -18,8 +18,8 @@ O que confere
    `data-area`), cada script de `scripts/`, cada workflow de `.github/workflows/` e cada
    documento `.md` da raiz. Os números que ele dá também são conferidos: quantos arquivos
    o `css/main.css` importa e em quantas situações roda o teste de acessibilidade.
-5. **CHANGELOG (só com --base):** se a branch mudou o site (`index.html`, `css/`, `js/`
-   ou `assets/`) e não mudou o `CHANGELOG.md`, avisa. É só um aviso, porque nem toda
+5. **Mudança registrada (só com --base):** se a branch mudou o site (`index.html`, `css/`,
+   `js/` ou `assets/`) e não criou um arquivo em `mudancas/` (nem mexeu no `CHANGELOG.md`), avisa. É só um aviso, porque nem toda
    mudança interna precisa entrar no CHANGELOG.
 
 O `verificar_site.py` roda as conferências 1 a 4. O workflow `verificar-site.yml`
@@ -125,14 +125,17 @@ def readme_desatualizado():
 
 
 def changelog_esquecido(base):
-    """True se a branch mudou o site e não mudou o CHANGELOG.md, comparando com `base`."""
+    """True se a branch mudou o site e não registrou a mudança (arquivo em mudancas/ ou CHANGELOG.md)."""
     saida = subprocess.run(['git', 'diff', '--name-only', f'{base}...HEAD'], cwd=RAIZ, capture_output=True, text=True)
     if saida.returncode != 0:
         print(f'Aviso: não consegui comparar com {base} ({saida.stderr.strip()}).')
         return False
     mudados = saida.stdout.split()
     mexeu_no_site = any(m == p or m.startswith(p) for m in mudados for p in PASTAS_DO_SITE)
-    return mexeu_no_site and 'CHANGELOG.md' not in mudados
+    registrou = 'CHANGELOG.md' in mudados or any(
+        m.startswith('mudancas/') and not m.lower().endswith('readme.md') for m in mudados
+    )
+    return mexeu_no_site and not registrou
 
 
 def conferir(base=None):
@@ -147,7 +150,10 @@ def conferir(base=None):
             'Reveja as notas e as medidas e acrescente a linha (issue #105).'
         )
     if base and changelog_esquecido(base):
-        aviso = 'O site mudou nesta branch, mas o CHANGELOG.md não. Se a mudança aparece para quem visita, registre-a.'
+        aviso = (
+            'O site mudou nesta branch, mas nenhuma mudança foi registrada. Se ela aparece para quem visita, '
+            'crie um arquivo em mudancas/ (veja mudancas/README.md).'
+        )
         print(f'::warning::{aviso}' if 'GITHUB_ACTIONS' in __import__('os').environ else f'Aviso: {aviso}')
     return problemas
 
