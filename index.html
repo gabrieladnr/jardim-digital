@@ -739,11 +739,14 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <h2>Quintal da Matilde</h2>
 <p>No fundo do Sítio, a Matilde tem um quintal só dela: árvores e sementes do bioma, uma rede, a mesa do café e bichos que passam por ali. Toque na mangueira para começar o Banho de Mangueira.</p>
 <div class="game-stage">
-<canvas id="water-canvas" tabindex="0" role="img" aria-label="Brincadeira de água. Abra a torneira para ver o arco-íris. Use o mouse, o toque ou as setas para direcionar o jato." style="display:block;width:100%;height:350px;border-radius:10px;background:#c8e5de;touch-action:none">
+<canvas id="water-canvas" tabindex="0" role="img" aria-label="Desenho do Quintal da Matilde, com o jogo Banho de Mangueira" aria-describedby="jogo-cena jogo-teclado" style="display:block;width:100%;height:350px;border-radius:10px;background:#c8e5de;touch-action:none">
 </canvas>
 <button type="button" id="comecar-jogo" class="comecar-jogo">💦 Toque na mangueira para começar o Banho de Mangueira</button>
 <div id="found-toast" class="found-toast" role="status" hidden></div>
+<p id="jogo-cena" class="sr"></p>
+<p id="jogo-mira" class="sr" role="status"></p>
 </div>
+<p id="jogo-teclado" class="jogo-teclado"><small>No teclado: chegue ao desenho com Tab, mire com as setas e use Enter ou Espaço para interagir. Os botões de Brincadeiras, mais abaixo, fazem o mesmo.</small></p>
 <div id="jogo-controles" hidden>
 <div class="game-bar">
 <button type="button" id="tap" class="game-main" aria-pressed="false">Abrir a torneira</button>

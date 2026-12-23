@@ -4,6 +4,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Banho de Mangueira pelo teclado: as teclas aparecem escritas logo abaixo do jogo; ao chegar no desenho, o leitor de tela lê o que há no quintal e onde; ao mirar com as setas, avisa em que ponto a mira está (#100).
 - O jogo Banho de Mangueira só é baixado quando o Quintal da Matilde aparece na tela. Quem não abre o Quintal deixa de baixar cerca de 65 KB de JavaScript (#90).
 - Ficha da palma: a fonte da Embrapa tinha mudado de endereço e agora aponta para o livro completo do sistema de produção (#129).
 - Sobre o Sítio: o texto de bastidores agora diz que o código fica num repositório público no GitHub. A documentação (README, AGENTS e MATURIDADE) também passou a tratar o repositório como público, com as regras do que pode entrar nele (#2).

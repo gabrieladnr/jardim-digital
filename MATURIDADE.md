@@ -89,7 +89,7 @@ Medidas de 11/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 | ~~Devolver o título principal (`<h1>`) à página~~ (feito) | #97 | P1 |
 | ~~Incluir as regras moderadas no teste de acessibilidade~~ (feito) | #99 | P1 |
 | Testar o site com leitor de tela | #106 | P2 |
-| Jogar o Banho de Mangueira só pelo teclado | #100 | P2 |
+| ~~Jogar o Banho de Mangueira só pelo teclado~~ (feito em 23/12/2026: teclas escritas no Quintal, descrição da cena e aviso de onde está a mira; falta o teste com leitor de tela, na #106) | #100 | P2 |
 
 ### Padronização e design
 

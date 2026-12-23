@@ -100,6 +100,34 @@ export function iniciarBanhoDeMangueira() {
    * "jogo:<id>" para o resto (fruto, flores do canteiro, arco-íris, rede, café).
    */
   const chaveDoAchado = (id) => estado.landscape.especies[id] || 'jogo:' + id;
+  // ===== DESCRIÇÃO EM TEXTO (#100) =====
+  // Quem não enxerga o desenho ouve, ao chegar nele, o que há no quintal e onde,
+  // e, ao mirar com as setas, em que ponto a mira está.
+  const cena = document.getElementById('jogo-cena'),
+    mira = document.getElementById('jogo-mira');
+  let ultimaMira = '';
+  /** Nome de um ponto do quintal para ler em voz alta. */
+  const nomeDoPonto = (id) => (id === 'tap' ? 'Torneira' : FOUND[id][1]);
+  /** Escreve a descrição da cena: cada ponto, da esquerda para a direita, e se já foi achado. */
+  function descreverCena() {
+    const lado = (x) => (x < 0.33 ? 'à esquerda' : x < 0.66 ? 'no meio' : 'à direita');
+    const pontos = Object.entries(spots)
+      .sort(([, a], [, b]) => a[0] - b[0])
+      .map(
+        ([id, [x]]) => `${nomeDoPonto(id)} (${lado(x)}${found.has(id) ? ', já descoberto' : ''})`
+      );
+    cena.textContent =
+      'No quintal: torneira (no canto de baixo, à esquerda); ' + pontos.join('; ') + '.';
+  }
+  /** Diz onde a mira está, só quando ela muda de ponto (para não repetir a cada tecla). */
+  function anunciarMira(id) {
+    const chave = id || 'nada';
+    if (chave === ultimaMira) return;
+    ultimaMira = chave;
+    mira.textContent = id
+      ? `Mira: ${nomeDoPonto(id)}. Enter para interagir.`
+      : 'Mira: nenhum ponto aqui.';
+  }
   /** Pinta um item do painel como descoberto e atualiza a contagem (sem aviso). */
   function marcar(id) {
     found.add(id);
@@ -109,6 +137,7 @@ export function iniciarBanhoDeMangueira() {
     document.getElementById('found-count').textContent =
       'Descobertas: ' + found.size + ' de ' + TOTAL;
     document.getElementById('found-bar').value = found.size;
+    descreverCena();
   }
   /**
    * Monta o painel com o que já foi achado neste bioma (#76): cada bioma tem as próprias
@@ -121,6 +150,7 @@ export function iniciarBanhoDeMangueira() {
       li.querySelector('.sr').textContent = '(ainda não descoberto)';
     }
     for (const id of Object.keys(FOUND)) if (foiAchado(chaveDoAchado(id))) marcar(id);
+    descreverCena();
     document.getElementById('found-count').textContent =
       'Descobertas: ' + found.size + ' de ' + TOTAL;
     document.getElementById('found-bar').value = found.size;
@@ -624,6 +654,7 @@ export function iniciarBanhoDeMangueira() {
     hints.aimed = true;
     estado.aim.x = Math.max(10, Math.min(estado.width - 10, estado.aim.x + moves[e.key][0]));
     estado.aim.y = Math.max(15, Math.min(estado.height - 40, estado.aim.y + moves[e.key][1]));
+    anunciarMira(hotspot());
   });
   /** Fecha a torneira e para a animação (também ao sair do Quintal ou trocar de aba). */
   function stop() {
