@@ -549,7 +549,7 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 </a>
 <a href="#moradores">
 <strong>Moradores do Sítio</strong>
-<span>Plantas, bichos, aves, abelhas, a Matilde e o gato-do-mato</span>
+<span>Os bichos com nome: a Matilde, a Nhanã, o Molenga e outros</span>
 </a>
 </div>
 <p>Para explorar outros cantos, volte ao <a href="#entrada">mapa do Sítio</a>.</p>
@@ -746,7 +746,7 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <p id="jogo-cena" class="sr"></p>
 <p id="jogo-mira" class="sr" role="status"></p>
 </div>
-<p id="jogo-teclado" class="jogo-teclado"><small>No teclado: chegue ao desenho com Tab, mire com as setas e use Enter ou Espaço para interagir. Os botões de Brincadeiras, mais abaixo, fazem o mesmo.</small></p>
+<p id="jogo-teclado" class="jogo-teclado"><small>No teclado: chegue ao desenho com Tab, mire com as setas e use Enter ou Espaço para interagir.</small></p>
 <div id="jogo-controles" hidden>
 <div class="game-bar">
 <button type="button" id="tap" class="game-main" aria-pressed="false">Abrir a torneira</button>
@@ -755,32 +755,17 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 </div>
 <p id="water-status" role="status">Torneira fechada · som desligado</p>
 <p id="garden-discovery" role="status">Um quintal para explorar sem pressa. Pequis colhidos: 0.</p>
+<details class="how">
+<summary>Como jogar</summary>
+<p>Abra a torneira e regue as flores, a árvore e a semente do bioma, que brota. Toque na orquídea, na árvore florida e nos bichos para abrir as fichas, iguais às do mapa. Os bichos só se observam: se a água chega perto, eles se afastam com calma. Toque na toca para chamar Matilde. Para descobrir a fauna de cada bioma, <a href="#mapa">volte ao mapa</a> e procure as pistas.</p>
+<p>
+<small>Use as setas para mirar e Enter para interagir com o desenho selecionado. Abra a torneira para regar. As descobertas ficam guardadas neste navegador, separadas por bioma.</small>
+</p>
+</details>
 <div class="found-panel">
 <b id="found-count">Descobertas: 0 de 13</b>
 <progress id="found-bar" max="13" value="0" aria-labelledby="found-count"></progress>
 <ul id="found-list"></ul>
-</div>
-<details class="how">
-<summary>Como brincar</summary>
-<p>Abra a torneira e regue as flores, a árvore e a semente do bioma, que brota. Toque na orquídea, na árvore florida e nos bichos para abrir as fichas, iguais às do mapa. Os bichos só se observam: se a água chega perto, eles se afastam com calma. Toque na toca para chamar Matilde. Para descobrir a fauna de cada bioma, <a href="#mapa">volte ao mapa</a> e procure as pistas.</p>
-<p>
-<small>Use as setas para mirar e Enter para interagir com o desenho selecionado. Os botões acima também permitem explorar o quintal pelo teclado. Abra a torneira para regar. As descobertas ficam guardadas neste navegador, separadas por bioma.</small>
-</p>
-</details>
-<h3>Brincadeiras</h3>
-<div id="garden-actions" style="display:flex;gap:8px;flex-wrap:wrap">
-<button type="button" data-garden="flowers">Regar sempre-vivas</button>
-<button type="button" data-garden="tree">Refrescar o pequizeiro</button>
-<button type="button" data-garden="rede">Balançar a rede</button>
-<button type="button" data-garden="matilde" aria-pressed="false">Chamar Matilde da toca</button>
-<button type="button" data-garden="desert">Visitar a caatinga</button>
-<button type="button" data-garden="cafe">Passar um café</button>
-<button type="button" data-garden="fruit">Colher pequi</button>
-<button type="button" data-garden="semente">Ver a semente</button>
-<button type="button" data-garden="orquidea">Ver a orquídea</button>
-<button type="button" data-garden="florifera">Ver a árvore florida</button>
-<button type="button" data-garden="bicho0">Observar um bicho</button>
-<button type="button" data-garden="bicho1">Observar outro bicho</button>
 </div>
 </div>
 <p><a href="#toca-da-matilde">Visitar a toca da Matilde →</a> · <a href="#rede-de-descanso">Deitar na Rede de Descanso →</a> · <a href="#mapa">Voltar ao mapa →</a></p>
@@ -1087,7 +1072,8 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <p class="legenda-mapa"><b>Cantos do Sítio:</b> <span data-area="casa">Casa</span> <span data-area="canteiros">Canteiros</span> <span data-area="colheitas">Colheitas</span> <span data-area="arlivre">Ao ar livre</span> <span data-area="cafezinho">Cafezinho</span> <span class="legenda-em-breve">placa tracejada e desenho apagado = em breve</span></p>
 <details id="catalogo-bioma">
 <summary>Moradores do Sítio<span id="moradores"></span></summary>
-<p>Quem vive no Sítio neste bioma: as plantas e os bichos do mapa, as aves do <a href="#poleiro">Poleiro</a>, as abelhas do <a href="#apiario">Apiário</a>, a Matilde e o gato-do-mato-pequeno da <a href="#casinha">Casinha</a>. Cada nome abre a ficha, mesmo sem achar a pista no mapa. Toque nas plantas e nas sementes desenhadas no mapa para abrir as fichas. Procure as pegadas para descobrir outros animais e a pena para revelar a ave do <a href="#poleiro">Poleiro</a>. O <a href="#quintal-da-matilde">Quintal da Matilde</a> tem a mesma toca nos três biomas.</p>
+<p>Os bichos do Sítio que têm nome próprio: a Matilde, a Nhanã, o Molenga da <a href="#casinha">Casinha</a>, as aves do Galinheiro e do <a href="#poleiro">Poleiro</a>, os bichos do lago e os do mapa. Cada nome abre a ficha. Quem se esconde no mapa aparece como pista até você achar a pegada.</p>
+<p>As outras plantas e os outros bichos do Sítio ficam registrados no <a href="#caderno-de-achados">Caderno de achados</a>, bioma por bioma.</p>
 <p id="pistas-do-bioma" role="status"></p>
 <div id="lista-especies-bioma"></div>
 </details>

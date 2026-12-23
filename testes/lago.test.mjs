@@ -13,6 +13,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   nhana,
+  nomeDoMorador,
   irere,
   ondinha,
   porBioma,
@@ -67,4 +68,13 @@ test('os desenhos do lago têm 16 × 16 e cores declaradas', () => {
     confereDesenho(desenho, cientifico);
   // Um desenho por morador: 2 que moram nos três biomas + 3 por bioma.
   assert.equal(Object.keys(desenhosDoLago).length, 2 + 3 * BIOMAS.length);
+});
+
+test('todos os bichos do lago têm nome próprio, para a lista de Moradores', () => {
+  const todos = [irere, ...Object.values(porBioma).flatMap((b) => [b.peixe, b.dia, b.noite])];
+  for (const m of todos) {
+    assert.ok(m.apelido, `${m.nome} sem nome próprio`);
+    assert.match(nomeDoMorador(m), /^.+, (o|a) .+$/);
+  }
+  assert.equal(nomeDoMorador(porBioma.caatinga.peixe), 'Gonzagão, o curimatã');
 });
