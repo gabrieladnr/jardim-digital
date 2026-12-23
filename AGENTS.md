@@ -86,7 +86,7 @@ O `MATURIDADE.md` guarda a avaliação de maturidade do site: uma nota de 1 a 5 
 - Nunca trabalhe direto no `main`. Use uma branch por tarefa, nomeada por tipo: `conteudo/…`, `visual/…`, `acess/…`, `codigo/…`, `docs/…`, `conserto/…`.
 - Commits pequenos, no formato `tipo: descrição curta` (por exemplo, `acess: foco visível nas placas do mapa`).
 - Todo pull request segue o modelo `.github/pull_request_template.md`: o que mudou, por quê, como foi testado (com as verificações acima) e o que ficou de fora. Ligue a issue com `Closes #número`.
-- Mudanças visíveis para quem visita entram no `CHANGELOG.md`, na seção "Não lançado".
+- Mudanças visíveis para quem visita entram num arquivo novo em `mudancas/` (por exemplo, `mudancas/272-nomes-das-galinhas.md`, com linhas começando com `- `), e não direto no `CHANGELOG.md`. Assim, pull requests abertos ao mesmo tempo não entram em conflito. Na hora de lançar uma versão, `scripts/juntar_mudancas.py --versao X.Y.Z` leva tudo para o CHANGELOG. Veja `mudancas/README.md`.
 - Não junte pull requests ao `main`. Quem decide é a dona do projeto.
 
 ## Code Review Rules

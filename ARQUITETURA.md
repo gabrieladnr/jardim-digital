@@ -657,9 +657,11 @@ O `scripts/verificar_documentacao.py` confere três coisas:
 2. Cada arquivo de `css/`, `js/`, `scripts/` e `testes/` começa com um comentário de cabeçalho.
 3. A versão mais nova do `CHANGELOG.md` (uma linha `## 0.2.0 · 2026-12-21`) tem uma linha no histórico do `MATURIDADE.md`. Assim, lançar uma versão inclui reavaliar a maturidade. Versões anteriores à primeira avaliação (05/12/2026) não contam.
 4. O `README.md` está em dia: cita cada lugar do site (`#id` das seções com `data-area`), cada script, cada workflow e cada documento `.md` da raiz. Os números que ele dá (arquivos importados pelo `main.css`, situações do teste de acessibilidade) batem com o código.
-5. Com `--base origin/main`, compara a branch com o `main` e avisa se o site mudou (`index.html`, `css/`, `js/` ou `assets/`) e o `CHANGELOG.md` não mudou.
+5. Com `--base origin/main`, compara a branch com o `main` e avisa se o site mudou (`index.html`, `css/`, `js/` ou `assets/`) e a branch não criou um arquivo em `mudancas/`.
 
-As quatro primeiras fazem a verificação falhar. A quinta é só um aviso, porque nem toda mudança interna entra no CHANGELOG. O `verificar_site.py` roda as quatro primeiras, e o workflow `verificar-site.yml` roda as cinco nos pull requests. Para comparar com o `main`, esse workflow baixa o histórico inteiro (`fetch-depth: 0`).
+**Mudanças em arquivos separados.** Antes, todo pull request acrescentava uma linha no topo do `CHANGELOG.md`, e dois pull requests abertos ao mesmo tempo entravam em conflito no mesmo trecho. Agora cada um cria o seu arquivo em `mudancas/`, e `scripts/juntar_mudancas.py` junta tudo no CHANGELOG quando uma versão é lançada.
+
+As quatro primeiras fazem a verificação falhar. A quinta é só um aviso, porque mudança interna (testes, documentação) não precisa ser registrada. O `verificar_site.py` roda as quatro primeiras, e o workflow `verificar-site.yml` roda as cinco nos pull requests. Para comparar com o `main`, esse workflow baixa o histórico inteiro (`fetch-depth: 0`).
 
 ## O jogo em módulos e o objeto `estado`
 

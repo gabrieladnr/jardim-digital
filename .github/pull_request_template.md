@@ -28,5 +28,5 @@ Closes #
 ## Cuidados
 
 - [ ] Nenhum id removido ou renomeado sem âncora antiga
-- [ ] `CHANGELOG.md` atualizado, se a mudança aparece para quem visita
+- [ ] Arquivo novo em `mudancas/`, se a mudança aparece para quem visita (veja `mudancas/README.md`)
 - [ ] `ARQUITETURA.md` ou `README.md` atualizados, se a estrutura mudou

@@ -249,10 +249,10 @@ Detalhes em [`ARQUITETURA.md`](ARQUITETURA.md), "Versão dev e status de revisã
 
 - **Git** guarda o histórico de cada arquivo. A pasta antiga `versoes-anteriores`, fora do repositório, ficou só como arquivo.
 - **`main`** é sempre a versão aprovada.
-- **[`CHANGELOG.md`](CHANGELOG.md)** registra o que muda para quem visita. As mudanças entram em "Não lançado" e, a cada versão, ganham um número.
+- **[`CHANGELOG.md`](CHANGELOG.md)** registra o que muda para quem visita. Cada pull request registra a sua mudança num arquivo pequeno da pasta [`mudancas/`](mudancas/README.md), para não haver conflito entre pull requests; a cada versão, `scripts/juntar_mudancas.py` leva esses arquivos para o CHANGELOG, com o número da versão.
 - **Versões** seguem o [versionamento semântico](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORREÇÃO`. Hoje o site está na série `0.x`, de construção. A abertura deve virar a `1.0.0`, marcada com uma *tag* (um marcador fixo no histórico) e uma *release* no GitHub.
 - **Marcos e versões:** a Prévia pública vira a `0.1.0` e a Abertura editorial, a `1.0.0`. Como marcar:
-  1. No `CHANGELOG.md`, troque "Não lançado" por `0.1.0 · AAAA-MM-DD` (o título fica `## 0.1.0 · 2026-12-03`, por exemplo) e abra um "Não lançado" vazio acima.
+  1. Rode `python scripts/juntar_mudancas.py --versao 0.2.0`: ele junta os arquivos de `mudancas/` e o que estiver em "Não lançado" numa seção `## 0.2.0 · AAAA-MM-DD` do `CHANGELOG.md`, abre um "Não lançado" vazio acima e apaga os arquivos.
   2. Reavalie a maturidade: reveja as notas e as medidas do `MATURIDADE.md` e acrescente uma linha no histórico com o número da versão. Sem ela, o `verificar_site.py` falha.
   3. Junte essa mudança ao `main` por um pull request.
   4. No GitHub, em **Releases → Draft a new release**, crie a tag `v0.1.0` no `main` e cole o trecho do `CHANGELOG.md` como descrição.
@@ -280,7 +280,7 @@ Detalhes em [`ARQUITETURA.md`](ARQUITETURA.md), "Versão dev e status de revisã
 
   | Workflow | Quando roda | O que faz |
   |---|---|---|
-  | `verificar-site.yml` | Pull request e `main` | `verificar_site.py`, a montagem da pasta de publicação e, nos pull requests, o aviso de CHANGELOG esquecido |
+  | `verificar-site.yml` | Pull request e `main` | `verificar_site.py`, a montagem da pasta de publicação e, nos pull requests, o aviso de mudança não registrada em `mudancas/` |
   | `acessibilidade.yml` | Pull request e `main` | Teste de acessibilidade com o axe-core |
   | `qualidade-do-codigo.yml` | Pull request e `main` | Formatação (Prettier) e sintaxe do JavaScript |
   | `testes.yml` | Pull request e `main` | Testes de dados, de scripts e no navegador |
@@ -326,7 +326,8 @@ As issues de cada marco estão em **Issues → Milestones**.
 | `scripts/verificar_acessibilidade.py` | Teste de acessibilidade com o axe-core, nos três biomas e nos dois modos |
 | `scripts/sincronizar_backlog.py` | Sincronização entre o Obsidian e as issues |
 | `scripts/preparar_issues.py` | Cria as issues das entregas a partir do catálogo (usado pela automação "Preparar Issues do Jardim") |
-| `scripts/verificar_documentacao.py` | Confere se a documentação acompanha o código: mapa dos arquivos, cabeçalhos, este README, maturidade por versão e CHANGELOG |
+| `scripts/verificar_documentacao.py` | Confere se a documentação acompanha o código: mapa dos arquivos, cabeçalhos, este README, maturidade por versão e mudança registrada |
+| `scripts/juntar_mudancas.py` | Mostra as mudanças ainda não lançadas e, ao lançar uma versão, leva os arquivos de `mudancas/` para o `CHANGELOG.md` |
 | `scripts/tirar_prints.py` e `scripts/comparar_prints.py` | Prints do site em várias situações e a comparação com os do `main` |
 | `scripts/gerar_biblioteca.py` e `scripts/obsidian_para_site.py` | Levam conteúdo aprovado do Obsidian para o site |
 | `scripts/versoes_do_manuscrito.py` | Guarda no Obsidian as versões do Manuscrito da Matilde |

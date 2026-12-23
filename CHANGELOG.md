@@ -2,6 +2,8 @@
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As versões seguem [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+As mudanças ainda não lançadas ficam também em arquivos da pasta [`mudancas/`](mudancas/README.md), um por pull request, e entram aqui quando uma versão é lançada.
+
 ## Não lançado
 
 - Galinheiro: as galinhas comuns trocaram de nome. Da esquerda para a direita: Mary e Jane (brancas) e Pipeta (pintada de marrom). O galo também passou a se chamar Galão da Massa no rótulo do desenho.
