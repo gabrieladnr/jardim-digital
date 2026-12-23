@@ -2,7 +2,7 @@
 
 Jardim digital e portfólio da Gabriela. Em vez de um feed, o site é um **sítio ilustrado em pixel art**: cada lugar do mapa guarda um tipo de conteúdo, e quem visita passeia de um lugar a outro. A ideia é voltar aos primórdios da internet: links em vez de redes, conexões e biblioteca em vez de linha do tempo.
 
-> **Estado atual:** repositório privado, em construção. O site será publicado na **Cloudflare Pages** a partir da pasta montada por `scripts/montar_publicacao.py`. A abertura está prevista para **21 de dezembro de 2026**, no solstício.
+> **Estado atual:** repositório público, em construção. O site será publicado na **Cloudflare Pages** a partir da pasta montada por `scripts/montar_publicacao.py`. A abertura está prevista para **21 de dezembro de 2026**, no solstício.
 
 ## Sumário
 
@@ -256,7 +256,8 @@ Detalhes em [`ARQUITETURA.md`](ARQUITETURA.md), "Versão dev e status de revisã
   2. Reavalie a maturidade: reveja as notas e as medidas do `MATURIDADE.md` e acrescente uma linha no histórico com o número da versão. Sem ela, o `verificar_site.py` falha.
   3. Junte essa mudança ao `main` por um pull request.
   4. No GitHub, em **Releases → Draft a new release**, crie a tag `v0.1.0` no `main` e cole o trecho do `CHANGELOG.md` como descrição.
-- **Proteção do `main`:** num repositório privado do plano gratuito, o GitHub não deixa travar o `main`. A regra combinada vale no lugar dela: nenhuma IA trabalha direto no `main`, e só a Gabriela junta os pull requests. Quando o repositório ficar público, a proteção passa a ser gratuita (issue #35).
+- **Repositório público:** desde 22/12/2026 qualquer pessoa pode ler o código e o histórico. Por isso nada entra aqui sem poder ir para a web: senhas e chaves, rascunhos, notas do Obsidian sem aval, dados pessoais sem aval e localização precisa de espécies ameaçadas. A proteção contra senhas e os alertas do Dependabot ficam ligados em **Settings → Advanced Security**. Em repositório público, as GitHub Actions não gastam minutos da conta.
+- **Proteção do `main`:** a regra combinada continua: nenhuma IA trabalha direto no `main`, e só a Gabriela junta os pull requests. Com o repositório público, o GitHub também permite travar o `main` de graça, em **Settings → Branches** (issue #35).
 - **Estilo do código:** `.editorconfig`, `.gitattributes` (quebras de linha LF) e `.prettierrc.json` mantêm o mesmo padrão em qualquer editor.
 
 ---

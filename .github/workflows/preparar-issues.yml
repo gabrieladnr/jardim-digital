@@ -9,7 +9,7 @@ on:
         options: [previa, todos]
         default: previa
       aplicar:
-        description: Criar rótulos, marcos e Issues no repositório privado
+        description: Criar rótulos, marcos e Issues no repositório
         type: boolean
         default: false
 

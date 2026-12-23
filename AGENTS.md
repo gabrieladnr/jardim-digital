@@ -3,7 +3,7 @@
 Instruções para agentes de código (Codex, Claude Code e outros) que trabalham neste repositório. Escreva commits, pull requests e comentários em português do Brasil, com linguagem simples.
 
 ## O que é
-Jardim digital e portfólio de Gabriela Delamare. É um site estático em HTML, CSS e JavaScript, sem framework. O repositório é privado. A publicação será na Cloudflare Pages, que roda `python3 scripts/montar_publicacao.py` e publica a pasta `publico/`; esse é o único passo de montagem. Não crie nem ative outros fluxos de publicação sem uma issue aprovada. A tela inicial é um mapa em pixel art (SVG) que muda conforme o bioma (Caatinga, Cerrado, Mata Atlântica) e o modo (Diurno/Noturno). O Quintal da Matilde é um jogo em Canvas (Banho de Mangueira). A migração para Astro está planejada.
+Jardim digital e portfólio de Gabriela Delamare. É um site estático em HTML, CSS e JavaScript, sem framework. O repositório é público: tudo o que entra nele (código, histórico, issues e pull requests) pode ser lido por qualquer pessoa. Nunca inclua senhas, chaves, rascunhos privados, notas do Obsidian sem aval, dados pessoais sem aval nem localização precisa de espécies ameaçadas. A publicação será na Cloudflare Pages, que roda `python3 scripts/montar_publicacao.py` e publica a pasta `publico/`; esse é o único passo de montagem. Não crie nem ative outros fluxos de publicação sem uma issue aprovada. A tela inicial é um mapa em pixel art (SVG) que muda conforme o bioma (Caatinga, Cerrado, Mata Atlântica) e o modo (Diurno/Noturno). O Quintal da Matilde é um jogo em Canvas (Banho de Mangueira). A migração para Astro está planejada.
 
 ## Estrutura
 Leia o `ARQUITETURA.md` antes de mexer no código. Em resumo:
