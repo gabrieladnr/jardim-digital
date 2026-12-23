@@ -24,7 +24,7 @@ Avaliação de como o site está em oito áreas, com uma nota de 1 a 5 para cada
 | Segurança e privacidade | 3 | Sem rastreadores nem serviços de fora, e há verificação de segredos. A CSP e os cabeçalhos de segurança estão prontos no `_headers` e passam a valer quando o site for para a Cloudflare. |
 | Navegabilidade e UX | 3 | Cinco caminhos até cada lugar. O caminho pelo teclado é longo e há lugares "em breve". |
 | Padronização e design | 3 | Botões, pontos clicáveis e fontes seguem um padrão. A interface usa uma paleta em variáveis, com versão de dia e de noite; as cores escritas à mão ficaram nas ilustrações. Há um guia de estilo interno. |
-| Infraestrutura e publicação | 2 | Repositório privado e publicação suspensa. Hospedagem e domínio ainda não foram escolhidos. |
+| Infraestrutura e publicação | 2 | Repositório público, com proteção contra senhas e alertas do Dependabot. Publicação suspensa. Hospedagem e domínio ainda não foram escolhidos. |
 | Qualidade dos testes | 2 | Há verificações de estrutura e de acessibilidade. Nada testa o comportamento do código nem os dados. |
 
 ## Medidas

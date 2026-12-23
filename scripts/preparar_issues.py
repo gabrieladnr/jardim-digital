@@ -101,8 +101,10 @@ def apply(repo, token, data, selected):
         raise SystemExit('O modo de aplicação precisa do GH_TOKEN fornecido pelo GitHub Actions.')
     base = '/repos/' + repo
     settings, _ = github(token, base)
+    # O repositório ficou público em 22/12/2026: as issues criadas aqui ficam visíveis
+    # para qualquer pessoa, então o backlog importado não pode ter nada privado.
     if not settings['private']:
-        raise SystemExit('Importação cancelada. Este backlog deve ficar em um repositório privado.')
+        print('Aviso: o repositório é público; as issues criadas ficam visíveis para todos.')
     if not settings['has_issues']:
         raise SystemExit('Ative Issues em Settings → General → Features e rode novamente.')
 
@@ -146,7 +148,7 @@ def apply(repo, token, data, selected):
 def main():
     parser = argparse.ArgumentParser(description='Preparar os rótulos, marcos e Issues do Jardim.')
     parser.add_argument('--lote', choices=('previa', 'todos'), default='previa')
-    parser.add_argument('--aplicar', action='store_true', help='Gravar no repositório privado indicado.')
+    parser.add_argument('--aplicar', action='store_true', help='Gravar no repositório indicado.')
     parser.add_argument('--repo', default=os.environ.get('GITHUB_REPOSITORY', ''))
     args = parser.parse_args()
     data = catalog()
