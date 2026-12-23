@@ -177,21 +177,23 @@ export function desenharFileira(desenho, cor) {
 }
 
 /**
- * Desenha uma fileira deitada do Canteiro de Ervas (64 × 22): plaquinha com a cor da erva
- * à esquerda, terra e quatro miniaturas lado a lado. É a fileira da Horta girada.
+ * Desenha uma fileira deitada do Canteiro de Ervas (64 × 16): plaquinha com a cor da erva
+ * à esquerda, terra e quatro miniaturas lado a lado. É a fileira da Horta girada. A fileira
+ * é mais baixa que o espaço entre uma e outra (23 unidades), então sobra uma faixa da terra
+ * escura do canteiro entre elas: as divisões, como entre as fileiras da Horta.
  */
 export function desenharFileiraDeitada(desenho, cor) {
-  const [svg, g] = svgVazio(64, 22);
+  const [svg, g] = svgVazio(64, 16);
   g.append(
-    bloco(0, 3, 7, 16, '#e9d4a6'),
-    bloco(2, 5, 3, 12, cor),
-    bloco(7, 10, 3, 2, '#8a6a45'),
-    bloco(10, 0, 54, 22, '#77503a', 'fileira-terra'),
+    bloco(0, 1, 7, 14, '#e9d4a6'),
+    bloco(2, 3, 3, 10, cor),
+    bloco(7, 7, 3, 2, '#8a6a45'),
+    bloco(10, 0, 54, 16, '#77503a', 'fileira-terra'),
     // Leira um pouco mais alta que o canteiro: borda clara em cima e sombra à direita e embaixo.
     bloco(10, 0, 54, 1, '#9a6e4e'),
-    bloco(10, 20, 54, 2, '#5a3c2a'),
-    bloco(62, 1, 2, 19, '#5a3c2a'),
-    ...[13, 26, 39, 52].map((x) => miniatura(desenho, x, 5))
+    bloco(10, 14, 54, 2, '#5a3c2a'),
+    bloco(62, 1, 2, 13, '#5a3c2a'),
+    ...[13, 26, 39, 52].map((x) => miniatura(desenho, x, 2))
   );
   return svg;
 }

@@ -4,6 +4,9 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Mapa: os moradores do lago e as plantas desenhadas da Mata Atlântica brilham no mouse sem caixa quadrada, como os outros desenhos.
+- Modo Noturno: tudo o que abre ficha (plantas, bichos, lago, coruja e galinhas) escurece no mesmo nível, um pouco mais claro que o fundo.
+- Canteiro de Ervas: faixas de terra escura entre as fileiras, como as divisões da Horta.
 - Fichários com miniatura iguais em todo o Sítio (#242): o Apiário mostra as abelhas com desenho; o Jardim Seco ganha os cartões do canteiro do bioma; o Banco de Sementes, as sementes do bioma; o Orquidário, as treze orquídeas da prateleira (#208).
 - Borboletário na Estufa (#205): uma seção com as borboletas dos três biomas, cada uma com a ficha.
 - Moradores do Sítio: a lista do Guia agora tem só os bichos com nome próprio, e as outras espécies ficam no Caderno de achados. Ganharam nome o gato da Casinha (Molenga), o tamanduá-bandeira (Seu Tatá), o muriqui-do-sul (Sossego), o gavião-caboclo (Milton, por Milton Nascimento) e os bichos do lago: a irerê Gal; na Caatinga, Gonzagão, Cascudo e Pimentinha; no Cerrado, Bandida, Amarelo (pelo álbum do Emicida) e Cururuzito; na Mata Atlântica, Prata, Beto e Bigorna.

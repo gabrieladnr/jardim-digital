@@ -19,9 +19,20 @@
 .map {
   --brilho-hover: drop-shadow(0 0 3px #fff7c2) drop-shadow(0 0 1px #fff7c2);
   --contorno-foco: #283d30;
+  /* Escurecimento noturno dos desenhos que abrem ficha (plantas, bichos, lago, coruja,
+     galinhas): de dia, nada muda. */
+  --noite-clicavel: brightness(1);
 }
+/* À noite o mapa escurece (brightness 0.59, em biomas-e-modo-noturno.css). Tudo o que abre
+   ficha escurece um pouco menos, sempre no mesmo nível, para se destacar igual. */
 :root[data-mode='night'] .map {
   --contorno-foco: #ffe5a3;
+  --noite-clicavel: brightness(0.78) saturate(0.88);
+}
+/* As galinhas fazem parte do desenho do mapa, que já escureceu: aqui elas clareiam de volta
+   até o mesmo nível dos outros (0,78 ÷ 0,59 ≈ 1,32). */
+:root[data-mode='night'] .map svg a.galinha-link {
+  filter: brightness(1.32) saturate(1.07);
 }
 
 /* Mouse por cima: brilho, sem borda */
