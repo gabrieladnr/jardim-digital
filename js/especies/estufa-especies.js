@@ -6,6 +6,10 @@
  * - borboletas: as duas do bioma escolhido, voando pela Estufa;
  * - Banco de Sementes: as duas sementes do bioma, na frente do armário de gavetinhas.
  * Cada uma abre a sua ficha. Borboletas e sementes mudam com o evento "sitio-ambiente".
+ *
+ * Abaixo da cena, em fichários com miniatura (js/especies/fichario.js, #242):
+ * - Orquidário: as 13 orquídeas, com o bioma de origem (#208);
+ * - Borboletário: as borboletas dos três biomas, sempre à vista (#205).
  */
 
 import {
@@ -17,6 +21,7 @@ import {
 import { desenhosDePlantas, desenhosDeBorboletas } from '../dados/plantas-pixel.js';
 import { abrirFicha, biomaAtual, nomesDosBiomas } from './ficha.js';
 import { botaoSvg, desenharPlanta, fundoDeClique, grupoDoDesenho } from './desenho-pixel.js';
+import { cartaoDeEspecie, preencherFichario } from './fichario.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 
@@ -140,9 +145,48 @@ function montarSementesDoBanco() {
   });
 }
 
+/** Fichário do Orquidário: as 13 orquídeas da prateleira, com o bioma de origem. */
+function montarFicharioDoOrquidario() {
+  const lista = document.getElementById('orquidario-fichario');
+  if (!lista) return;
+  const todos = [...Object.values(speciesByBiome).flat(), ...especiesDoOrquidario];
+  const cartoes = orquidario
+    .map(([bioma, cientifico]) => [bioma, todos.find((r) => r[2] === cientifico)])
+    .filter(([, registro]) => registro)
+    .map(([bioma, registro]) =>
+      cartaoDeEspecie({
+        registro,
+        desenho: desenharPlanta(desenhosDePlantas[registro[2]]),
+        legenda: nomesDosBiomas[bioma],
+        ficha: { rotulo: `${nomesDosBiomas[bioma]} · Orquidário` },
+      })
+    );
+  preencherFichario(lista, cartoes);
+}
+
+/** Borboletário: as borboletas de cada bioma, numa lista por bioma (`data-borboletas`). */
+function montarBorboletario() {
+  for (const lista of document.querySelectorAll('[data-borboletas]')) {
+    const bioma = lista.dataset.borboletas;
+    const cartoes = (borboletasDaEstufa[bioma] || []).map((registro) =>
+      cartaoDeEspecie({
+        registro,
+        desenho: desenharPlanta(desenhosDeBorboletas[registro[2]]),
+        ficha: {
+          category: 'Borboleta da Estufa',
+          rotulo: `${nomesDosBiomas[bioma]} · Borboletário`,
+        },
+      })
+    );
+    preencherFichario(lista, cartoes);
+  }
+}
+
 /** Monta as três coleções e troca borboletas e sementes quando o bioma muda. */
 export function iniciarEstufaEspecies() {
   montarOrquidario();
+  montarFicharioDoOrquidario();
+  montarBorboletario();
   montarBorboletas();
   montarSementesDoBanco();
   document.addEventListener('sitio-ambiente', montarBorboletas);

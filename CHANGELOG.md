@@ -4,6 +4,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Fichários com miniatura iguais em todo o Sítio (#242): o Apiário mostra as abelhas com desenho; o Jardim Seco ganha os cartões do canteiro do bioma; o Banco de Sementes, as sementes do bioma; o Orquidário, as treze orquídeas da prateleira (#208).
+- Borboletário na Estufa (#205): uma seção com as borboletas dos três biomas, cada uma com a ficha.
 - Lago do mapa com moradores: a Nhanã, uma jaçanã que fica em cima das folhas; a irerê, marreca nativa, no lugar do pato doméstico; e, em cada bioma, um réptil na margem de dia, um anfíbio à noite e um peixe escondido, que pula quando alguém clica na ondinha da água. Todos abrem ficha e entram no Caderno de achados e na lista de Moradores (#47, #217).
 - Banho de Mangueira pelo teclado: as teclas aparecem escritas logo abaixo do jogo; ao chegar no desenho, o leitor de tela lê o que há no quintal e onde; ao mirar com as setas, avisa em que ponto a mira está (#100).
 - O jogo Banho de Mangueira só é baixado quando o Quintal da Matilde aparece na tela. Quem não abre o Quintal deixa de baixar cerca de 65 KB de JavaScript (#90).

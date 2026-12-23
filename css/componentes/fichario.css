@@ -1,0 +1,47 @@
+/* ========================================================================
+   Fichário (js/especies/fichario.js)
+   ------------------------------------------------------------------------
+   A grade de cartões de espécie, igual em todos os lugares (#242): Pomar,
+   Horta, Canteiro de Ervas, Jardim Seco, Banco de Sementes, Orquidário,
+   Borboletário e Apiário. Cada cartão é um botão com miniatura, nome,
+   nome científico e, às vezes, uma legenda curta.
+   ======================================================================== */
+.fichario {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 10px;
+  margin: 8px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.cartao-especie {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding: 8px 6px 10px;
+  text-align: center;
+}
+.cartao-especie-desenho svg {
+  display: block;
+  width: auto;
+  height: 72px;
+  image-rendering: pixelated;
+}
+/* Miniaturas de 16 × 16 (plantas, borboletas, abelhas): um pouco menores que as árvores. */
+.cartao-especie-desenho svg[viewBox='0 0 16 16'] {
+  height: 56px;
+}
+.cartao-especie[data-tipo='hortalica'] .cartao-especie-desenho svg {
+  height: 54px;
+}
+.cartao-especie i {
+  font-size: 0.82em;
+  font-weight: 400;
+}
+.cartao-especie small {
+  font-size: 0.78em;
+  font-weight: 400;
+}

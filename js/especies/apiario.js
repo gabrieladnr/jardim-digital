@@ -1,12 +1,15 @@
 /**
  * Apiário
  * -------
- * As abelhas nativas sem ferrão de cada bioma: a lista de fichas do Apiário e os
+ * As abelhas nativas sem ferrão de cada bioma: os cartões com miniatura do Apiário e os
  * botões de bioma de lá (que trocam o bioma do site inteiro). `abelhasDoBioma` também
  * é usado pela lista de moradores do Guia (js/especies/especies.js).
  */
 
-import { abrirFicha, biomaAtual } from './ficha.js';
+import { biomaAtual } from './ficha.js';
+import { desenhosDoCaderno } from '../dados/caderno-pixel.js';
+import { desenharPlanta } from './desenho-pixel.js';
+import { cartaoDeEspecie, preencherFichario } from './fichario.js';
 
 const titulos = {
   caatinga: 'Abelhas da Caatinga',
@@ -106,33 +109,16 @@ function mostrarApiario() {
   titulo.textContent = titulos[bioma];
   for (const botao of document.querySelectorAll('[data-apiario-bioma]'))
     botao.setAttribute('aria-pressed', String(botao.dataset.apiarioBioma === bioma));
-  const fichas = abelhasDoBioma[bioma].map(([name, scientific, fact, source, url, extra]) => {
-    const item = document.createElement('li');
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'apiario-ficha';
-    button.setAttribute('aria-haspopup', 'dialog');
-    const nome = document.createElement('strong'),
-      latim = document.createElement('i');
-    nome.textContent = name;
-    latim.textContent = scientific;
-    button.append(nome, latim);
-    button.addEventListener('click', () =>
-      abrirFicha({
-        name,
-        scientific,
-        fact,
-        source,
-        url,
-        button,
-        category: 'Abelha nativa sem ferrão',
-        extra,
-      })
-    );
-    item.append(button);
-    return item;
+  // Cartões com a miniatura de cada abelha (a mesma do Caderno de achados), como no Pomar (#242).
+  const cartoes = abelhasDoBioma[bioma].map(([name, scientific, fact, source, url, extra]) => {
+    const desenho = desenhosDoCaderno[scientific];
+    return cartaoDeEspecie({
+      registro: ['abelha', name, scientific, fact, source, url],
+      desenho: desenho ? desenharPlanta(desenho) : null,
+      ficha: { category: 'Abelha nativa sem ferrão', extra },
+    });
   });
-  lista.replaceChildren(...fichas);
+  preencherFichario(lista, cartoes);
 }
 
 /** Liga os botões de bioma do Apiário ao seletor de bioma do site e mostra as abelhas. */

@@ -93,6 +93,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/componentes/especies-e-fichas.css` | Marcadores de espécies no mapa (desenhados só com CSS), catálogo do bioma e janela da ficha. |
 | `css/componentes/paisagem-clicavel.css` | Botões transparentes sobre a paisagem de cada bioma que abre ficha (mínimo de 24 × 24 px). |
 | `css/componentes/lago.css` | Moradores do lago: o peixe escondido na ondinha e o pulo dele (só sem "reduzir movimento"). |
+| `css/componentes/fichario.css` | Grade de cartões de espécie com miniatura, igual em todos os lugares (Pomar, Horta, Canteiro, Jardim Seco, Banco de Sementes, Orquidário, Borboletário e Apiário). |
 | `css/componentes/mapa-moldura.css` | Borda, sombra e legibilidade das placas sobre o desenho. |
 | `css/componentes/placas-discretas.css` | Plaquinhas de madeira, menores e integradas ao desenho. |
 | `css/componentes/placas.css` | As placas clicáveis usam a cor do canto. |
@@ -111,7 +112,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/lugares/casinha-e-mural.css` | Cena interna da Casinha, com o mural da parede (post-its e folha de calendário), e os blocos das páginas Tarefas e Calendário do Sítio. |
 | `css/lugares/estufa.css` | Cena da Estufa e as portas para o Orquidário e o Banco de Sementes. |
 | `css/lugares/caderno-de-achados.css` | Caderno de achados, na Biblioteca: abas por bioma, contadores, grade de miniaturas e silhuetas. |
-| `css/lugares/pomar-e-horta.css` | Árvores do Pomar, fileiras da Horta e fileiras deitadas do Canteiro de Ervas no mapa, e os cartões das espécies nas páginas dos três lugares. |
+| `css/lugares/pomar-e-horta.css` | Árvores do Pomar, fileiras da Horta e fileiras deitadas do Canteiro de Ervas no mapa. |
 | `css/lugares/poleiro-corujas.css` | À noite, a coruja do bioma aparece no tronco do Poleiro. |
 | `css/lugares/poleiro-no-mapa.css` | A ave pousada, a pena que leva ao Poleiro e a carta do Carta Animada no mapa. |
 | `css/lugares/quintal.css` | Botão que começa o jogo e destaque da mangueira no mapa. |
@@ -184,9 +185,10 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/especies/ficha.js` | A janela da ficha (`abrirFicha()`), usada por todas as partes que mostram espécies. Abrir a ficha conta como achado. |
 | `js/especies/desenho-pixel.js` | Funções de desenho em pixel art (`desenharPlanta()`, `botaoSvg()`). Só funções auxiliares, sem `iniciar…()`. |
 | `js/especies/desenho-pomar-horta.js` | Desenha em SVG a árvore do Pomar (`desenharArvore()`), a fileira da Horta (`desenharFileira()`) e a fileira deitada do Canteiro de Ervas (`desenharFileiraDeitada()`). Só funções auxiliares, sem `iniciar…()`. |
-| `js/especies/pomar-e-horta.js` | Cartões das frutíferas, hortaliças e ervas do bioma nas páginas do Pomar, da Horta e do Canteiro de Ervas. |
+| `js/especies/fichario.js` | O cartão de espécie com miniatura (`cartaoDeEspecie`) e o preenchimento das listas (`preencherFichario`), usados por todos os fichários. |
+| `js/especies/pomar-e-horta.js` | Fichários por bioma: cartões das espécies nas páginas do Pomar, da Horta, do Canteiro de Ervas, do Jardim Seco e do Banco de Sementes (`data-fichario`). |
 | `js/dados/canteiro-de-ervas.js` | Miniaturas das ervas, origem das ervas cultivadas, o aviso de saber popular e o rótulo das fichas delas. |
-| `js/especies/estufa-especies.js` | Orquidário, borboletas e Banco de Sementes dentro da cena da Estufa. |
+| `js/especies/estufa-especies.js` | Orquidário, borboletas e Banco de Sementes dentro da cena da Estufa, e os fichários do Orquidário e do Borboletário. |
 | `js/especies/apiario.js` | As abelhas nativas do Apiário e os botões de bioma de lá. |
 | `js/especies/outras-fichas.js` | Fichas do Obsidian (gato da Casinha, cogumelos) e das galinhas do Galinheiro. |
 
@@ -479,6 +481,8 @@ O Pomar de Pixels, a Horta de Bits e o Canteiro de Ervas não guardam um desenho
 - **Fileira do Canteiro de Ervas:** `desenharFileiraDeitada(miniatura, cor)` é a fileira da Horta deitada (64 × 22), em duas colunas de quatro. As ervas (tipo `erva`) são oito por bioma: seis cultivadas, iguais nos três biomas, e duas nativas. As miniaturas ficam em `miniaturasDasErvas`, em `js/dados/canteiro-de-ervas.js`. As cultivadas vieram de outros continentes e não são de bioma nenhum, então a ficha delas troca "bioma · categoria" por "Cultivada · veio de: …" (`rotuloDaErva()`). Toda ficha de erva mostra um aviso: é saber popular, não receita. As fileiras ficam a 23 unidades uma da outra, menos que a distância mínima das outras plantas, e o teste de distância abre essa exceção só entre ervas. Em tela pequena, quando a fileira fica com menos de 24 px de altura (o mínimo de toque da WCAG 2.2), `ajustarFileirasDeErvas()` transforma as fileiras em só desenho: o toque vai para o canteiro, que leva à página com os cartões, e o Guia continua listando as ervas. Um `ResizeObserver` (um vigia que avisa quando o tamanho de um elemento muda) refaz a conta quando a tela muda de tamanho.
 
 As folhas da copa e a terra das fileiras têm classes (`copa-1`, `copa-2`, `copa-3`, `fileira-terra`), e o `css/temas/detalhes-do-mapa.css` troca as cores delas conforme o bioma. Nas páginas dos três lugares, `js/especies/pomar-e-horta.js` monta um cartão para cada espécie do bioma, com o mesmo desenho, e o cartão abre a mesma ficha do mapa.
+
+**Fichário (#242).** Todo lugar que mostra espécies em grade usa o mesmo cartão, de `js/especies/fichario.js`: miniatura em pixel art, nome, nome científico e, às vezes, uma legenda (no Orquidário, o bioma de origem). Uma lista com `data-fichario="cacto suculenta"` mostra os tipos indicados no bioma escolhido; o Orquidário e o Borboletário mostram sempre as espécies dos três biomas; o Apiário usa as miniaturas das abelhas do Caderno de achados.
 
 ## Paisagem por bioma
 
