@@ -1,0 +1,48 @@
+/* ========================================================================
+   Moradores do lago (js/mapa/lago.js)
+   ------------------------------------------------------------------------
+   Os botões do lago usam a classe .paisagem-ponto (paisagem-clicavel.css):
+   mesmo desenho por cima, brilho no hover, contorno no foco e área de toque
+   mínima. Aqui fica só o que é do lago: o peixe escondido na ondinha, que
+   aparece pulando quando alguém clica nela.
+   ======================================================================== */
+
+/* A ondinha guarda dois desenhos: a própria ondinha e o peixe, por cima dela. */
+.map .lago-morador {
+  overflow: visible;
+}
+.map .lago-morador .lago-peixe {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+/* Clicou: o peixe aparece (parado, para quem pediu menos movimento). */
+.map .lago-morador[data-pulando] .lago-peixe {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* O pulo: sobe num arco, gira um pouco e volta para a água (0,9 s, igual ao PULO do JS). */
+  .map .lago-morador[data-pulando] .lago-peixe {
+    animation: lago-pulo 0.9s ease-in-out both;
+  }
+  @keyframes lago-pulo {
+    0% {
+      opacity: 0;
+      transform: translate(-40%, 20%) rotate(-30deg);
+    }
+    20% {
+      opacity: 1;
+    }
+    50% {
+      transform: translate(0, -110%) rotate(0deg);
+    }
+    85% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(40%, 20%) rotate(30deg);
+    }
+  }
+}

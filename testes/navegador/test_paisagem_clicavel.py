@@ -11,7 +11,7 @@ import unittest
 
 from test_comportamento import SiteNoNavegador
 
-NOMES = "() => [...document.querySelectorAll('.map .paisagem-ponto')].map((b) => b.dataset.legenda)"
+NOMES = "() => [...document.querySelectorAll('.map .paisagem-clicavel .paisagem-ponto')].map((b) => b.dataset.legenda)"
 
 
 class TestesDaPaisagemClicavel(SiteNoNavegador):
