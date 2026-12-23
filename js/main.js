@@ -13,7 +13,6 @@
 
 import { carregarCenas } from './cenas.js';
 import { iniciarNavegacao } from './navegacao.js';
-import { iniciarBanhoDeMangueira } from './jogo/banho-de-mangueira.js';
 import { iniciarBusca } from './busca.js';
 import { iniciarPoleiro } from './lugares/poleiro.js';
 import { iniciarTocaNoMapa } from './mapa/toca-no-mapa.js';
@@ -43,10 +42,44 @@ function iniciar(parte, funcao) {
   }
 }
 
+/**
+ * O jogo do Quintal (Banho de Mangueira) é o maior arquivo de JavaScript do site.
+ * Em vez de baixá-lo para todo mundo, ele só é buscado quando o desenho do jogo
+ * está para aparecer na tela (#90). O IntersectionObserver avisa quando um elemento
+ * entra na área visível; o import() com parênteses (import dinâmico) busca o módulo
+ * só naquela hora, e não no começo, como os import do topo deste arquivo.
+ */
+function iniciarJogoQuandoAparecer() {
+  const desenho = document.getElementById('water-canvas');
+  if (!desenho) return;
+  const carregar = () =>
+    import('./jogo/banho-de-mangueira.js')
+      .then((jogo) => {
+        iniciar('jogo/banho-de-mangueira.js', jogo.iniciarBanhoDeMangueira);
+        // Marca no desenho que o jogo já está pronto (os testes esperam por isso).
+        desenho.dataset.jogo = 'pronto';
+      })
+      .catch((erro) => console.error('Não foi possível carregar o jogo:', erro));
+  if (!('IntersectionObserver' in window)) {
+    carregar();
+    return;
+  }
+  // rootMargin: começa a buscar um pouco antes, quando o jogo está a 300 px de aparecer.
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      if (!entradas.some((entrada) => entrada.isIntersecting)) return;
+      observador.disconnect();
+      carregar();
+    },
+    { rootMargin: '300px' }
+  );
+  observador.observe(desenho);
+}
+
 await carregarCenas();
 
 iniciar('navegacao.js', iniciarNavegacao);
-iniciar('jogo/banho-de-mangueira.js', iniciarBanhoDeMangueira);
+iniciar('jogo (quando o Quintal aparecer)', iniciarJogoQuandoAparecer);
 iniciar('busca.js', iniciarBusca);
 iniciar('lugares/poleiro.js', iniciarPoleiro);
 iniciar('mapa/toca-no-mapa.js', iniciarTocaNoMapa);

@@ -246,7 +246,8 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 3. O `<link>` para `css/main.css` traz o visual. O `main.css` importa os outros arquivos de CSS.
 4. No fim do `<body>`, `<script type="module" src="js/main.js">` começa o JavaScript.
 5. O `main.js` chama `carregarCenas()`, que busca os SVGs e os coloca nos marcadores `<div class="cena" data-cena="...">`.
-6. Com as cenas no lugar, o `main.js` inicia cada parte do site, uma por vez: navegação, jogo, busca, Poleiro e assim por diante.
+6. Com as cenas no lugar, o `main.js` inicia cada parte do site, uma por vez: navegação, busca, Poleiro e assim por diante.
+7. O jogo do Quintal é a exceção: os arquivos de `js/jogo/` só são baixados quando o desenho do jogo está para aparecer na tela. Quem vigia isso é um `IntersectionObserver` (um "sentinela" do navegador que avisa quando um elemento entra na área visível), e quem busca o código é o `import()` com parênteses, o *import dinâmico*: ele traz um módulo na hora em que é chamado, e não no começo, como os `import` do topo do arquivo (#90).
 
 ## Conceitos usados
 
