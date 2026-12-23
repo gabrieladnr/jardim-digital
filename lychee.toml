@@ -18,6 +18,11 @@ exclude = [
   '^https?://www\.w3\.org/',  # endereços de "namespace" dos SVGs
   '^https?://localhost',
   '^https?://127\.0\.0\.1',
+  '^https://pt/?$',  # pedaço de texto do js/especies/ficha.js ("https://pt."), não é link
+  # O gov.br recusa os robôs do GitHub (erro de conexão ou demora), mesmo com a página no ar.
+  # Esses links (ICMBio, Anvisa, Ministério da Saúde) foram conferidos à mão em 23/12/2026;
+  # confira de novo à mão quando trocar alguma fonte do gov.br.
+  '^https://www\.gov\.br/',
 ]
 
 # As âncoras internas (#lugar) não entram aqui: quem confere é o verificar_site.py.
