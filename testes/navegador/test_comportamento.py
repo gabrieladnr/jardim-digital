@@ -141,6 +141,22 @@ class TestesDoJogo(SiteNoNavegador):
         self.assertIn('Umbuzeiro', self.pagina.locator('#found-tree').text_content())
         self.assertIn('umbuzeiro', self.pagina.locator('[data-garden="tree"]').text_content())
 
+    def test_jogo_pelo_teclado_descreve_a_cena_e_a_mira(self):
+        """#100: quem não vê o desenho ouve o que há no quintal e onde a mira está."""
+        self.abrir()
+        self.pagina.select_option('#bioma-sitio', 'cerrado')
+        self.abrir_quintal()
+        canvas = self.pagina.locator('#water-canvas')
+        self.assertEqual(canvas.get_attribute('aria-describedby'), 'jogo-cena jogo-teclado')
+        cena = self.pagina.locator('#jogo-cena').text_content()
+        self.assertIn('torneira', cena)
+        self.assertIn('Pequizeiro', cena)
+        self.assertTrue(self.pagina.locator('#jogo-teclado').is_visible())
+        canvas.focus()
+        for _ in range(14):
+            self.pagina.keyboard.press('ArrowLeft')
+        self.assertIn('Mira: Pequi.', self.pagina.locator('#jogo-mira').text_content())
+
     def test_uma_rodada_do_banho_de_mangueira(self):
         self.abrir_quintal()
         self.assertFalse(self.pagina.locator('#jogo-controles').is_visible())
