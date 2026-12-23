@@ -11,7 +11,7 @@
  * refeita a cada troca de bioma ou de modo (evento "sitio-ambiente").
  */
 
-import { nhana, irere, ondinha, porBioma } from '../dados/lago.js';
+import { nhana, irere, ondinha, porBioma, nomeDoMorador } from '../dados/lago.js';
 import { desenharPlanta } from '../especies/desenho-pixel.js';
 import { abrirFicha, biomaAtual } from '../especies/ficha.js';
 
@@ -49,7 +49,7 @@ function botaoNoMapa(ponto, desenho, legenda) {
 /** Um morador que aparece no mapa e abre a ficha ao clicar. */
 function morador(dados, legenda = dados.apelido || dados.nome) {
   const botao = botaoNoMapa(dados, dados.desenho, legenda);
-  const quem = dados.apelido ? `${dados.apelido}, a ${dados.nome.toLowerCase()}` : dados.nome;
+  const quem = dados.apelido ? nomeDoMorador(dados) : dados.nome;
   botao.setAttribute('aria-label', `${quem}, no lago · abrir a ficha`);
   botao.addEventListener('click', () => abrirFicha({ ...fichaDe(dados), button: botao }));
   return botao;

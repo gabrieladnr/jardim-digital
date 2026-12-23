@@ -334,7 +334,7 @@ As letras do conjunto "web antiga" (Gelasio nos títulos, Atkinson Hyperlegible 
 
 - Animações conferem `prefers-reduced-motion` e param quando a pessoa pede menos movimento.
 - O som do jogo começa desligado.
-- Tudo o que o jogo faz com mouse também funciona por teclado e pelos botões de Brincadeiras.
+- Tudo o que o jogo faz com mouse também funciona pelo teclado: as setas movem a mira, e Enter ou Espaço interagem com o ponto mirado.
 - O desenho do jogo é um `<canvas>`, que o leitor de tela não consegue ler por dentro. Por isso ele aponta, com `aria-describedby`, para dois textos: `#jogo-cena`, escondido da tela, que o `banho-de-mangueira.js` escreve com cada ponto do quintal (da esquerda para a direita, e se já foi descoberto), e `#jogo-teclado`, visível, com as teclas. Ao mirar com as setas, `#jogo-mira` (um `role="status"`) avisa em que ponto a mira está, só quando ela muda de ponto (#100).
 - As cenas SVG têm `<title>` ou `aria-label`, que leitores de tela leem. Quando um link fica sobre um desenho com textos (como a folha de calendário da Casinha), o desenho fica fora do link e o nome do link começa pelo texto que aparece na tela, para quem usa comando de voz conseguir dizer o que vê.
 - O `scripts/verificar_acessibilidade.py` roda o axe-core, uma ferramenta que confere regras da WCAG, em 12 situações do site. Ele pega boa parte dos problemas, mas não substitui navegar por teclado e ouvir o site num leitor de tela.

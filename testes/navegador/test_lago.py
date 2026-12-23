@@ -24,22 +24,22 @@ class TestesDoLago(SiteNoNavegador):
             self.pagina.select_option('#bioma-sitio', bioma)
             rotulos = ' | '.join(self.rotulos())
             self.assertIn('Nhanã, a jaçanã', rotulos)
-            self.assertIn('Irerê', rotulos)
+            self.assertIn('Gal, a irerê', rotulos)
 
     def test_reptil_de_dia_e_anfibio_de_noite(self):
         self.abrir()
         self.pagina.select_option('#bioma-sitio', 'cerrado')
         self.pagina.select_option('#modo-sitio', 'day')
-        self.assertIn('Jacaré-de-papo-amarelo', ' | '.join(self.rotulos()))
+        self.assertIn('Amarelo, o jacaré-de-papo-amarelo', ' | '.join(self.rotulos()))
         self.pagina.select_option('#modo-sitio', 'night')
         rotulos = ' | '.join(self.rotulos())
-        self.assertIn('Sapo-cururu', rotulos)
-        self.assertNotIn('Jacaré', rotulos)
+        self.assertIn('Cururuzito, o sapo-cururu', rotulos)
+        self.assertNotIn('jacaré', rotulos)
 
     def test_peixe_escondido_pula_e_abre_a_ficha(self):
         self.abrir()
         self.pagina.select_option('#bioma-sitio', 'caatinga')
-        self.assertNotIn('Curimatã', ' | '.join(self.rotulos()))
+        self.assertNotIn('curimatã', ' | '.join(self.rotulos()))
         self.pagina.locator('.lago-morador[aria-label^="Algo se mexe"]').click()
         self.pagina.wait_for_function("document.getElementById('ficha-especie').open", timeout=3000)
         self.assertEqual(self.pagina.locator('#ficha-nome').text_content(), 'Curimatã')
