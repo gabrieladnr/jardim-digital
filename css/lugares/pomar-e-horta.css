@@ -92,34 +92,4 @@
   pointer-events: none;
 }
 
-/* Cartões das páginas do Pomar e da Horta: uma grade de botões com desenho e nome. */
-.fichario {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
-  gap: 10px;
-  margin: 8px 0 16px;
-  padding: 0;
-  list-style: none;
-}
-.cartao-especie {
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  width: 100%;
-  height: 100%;
-  padding: 8px 6px 10px;
-  text-align: center;
-}
-.cartao-especie-desenho svg {
-  display: block;
-  width: auto;
-  height: 72px;
-  image-rendering: pixelated;
-}
-.cartao-especie[data-tipo='hortalica'] .cartao-especie-desenho svg {
-  height: 54px;
-}
-.cartao-especie i {
-  font-size: 0.82em;
-  font-weight: 400;
-}
+/* Os cartões das páginas do Pomar, da Horta e do Canteiro ficam em css/componentes/fichario.css. */

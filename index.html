@@ -212,11 +212,11 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 </section>
 <!-- ESPAÇO: estufa | Edite os textos abaixo; preserve o id para manter os links. -->
 <section class="card" data-area="canteiros" id="estufa" tabindex="-1">
-<p class="trilha" data-area="canteiros"><a href="#mapa">Canteiros</a> › <strong>Estufa de Protótipos</strong> <span class="trilha-sub">· projetos em andamento, com O Precioso Orquidário e o Banco de Sementes lá dentro</span></p>
+<p class="trilha" data-area="canteiros"><a href="#mapa">Canteiros</a> › <strong>Estufa de Protótipos</strong> <span class="trilha-sub">· projetos em andamento, com O Precioso Orquidário, o Borboletário e o Banco de Sementes lá dentro</span></p>
 <h2>Estufa de Protótipos</h2>
 <figure class="estufa-figura">
 <div class="cena" data-cena="estufa"></div>
-<figcaption class="estufa-portas"><a class="btn porta" href="#orquidario"><b>🌸 O Precioso Orquidário</b><span>galeria de imagens</span></a><a class="btn porta" href="#banco-de-sementes"><b>🌰 Banco de Sementes</b><span>referências comentadas · em breve</span></a></figcaption>
+<figcaption class="estufa-portas"><a class="btn porta" href="#orquidario"><b>🌸 O Precioso Orquidário</b><span>galeria de imagens</span></a><a class="btn porta" href="#borboletario"><b>🦋 Borboletário</b><span>as borboletas dos três biomas</span></a><a class="btn porta" href="#banco-de-sementes"><b>🌰 Banco de Sementes</b><span>referências comentadas · em breve</span></a></figcaption>
 </figure>
 <p class="place-subtitle">
 <strong>Projetos em andamento</strong>
@@ -254,6 +254,9 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 </p>
 <p data-resumo>WikiAves, sites, acervos, canais, artigos, subreddits e indicações de leitura.</p>
 <p>Cada referência terá um link e um comentário para ajudar a reencontrá-la. Essas fontes podem alimentar textos na <a href="#cesta-da-estacao">Cesta da Estação</a> ou projetos na <a href="#estufa">Estufa de Protótipos</a>.</p>
+<h4>Sementes do bioma</h4>
+<p>As sementes guardadas na frente do armário de gavetinhas mudam com o bioma escolhido. Toque em uma para abrir a ficha.</p>
+<ul class="fichario" data-fichario="semente" aria-label="Sementes do bioma escolhido"></ul>
 <h4>Fontes para o Guia de Internet Ativa</h4>
 <p>O guia é desenvolvido na <a href="#estufa">Estufa de Protótipos</a>; aqui ficam as referências que alimentam seus percursos. A coleção começa pelo <a href="https://www.wikiaves.com.br/">WikiAves</a>, uma porta para explorar aves do Brasil.</p>
 <article class="garden-note">
@@ -284,6 +287,16 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 </article>
 </div>
 </div>
+<div class="subplace" id="borboletario" tabindex="-1">
+<h3>Borboletário</h3>
+<p>Pela Estufa voam duas borboletas do bioma escolhido. Aqui ficam todas, dos três biomas. Toque em uma para abrir a ficha.</p>
+<h4>Caatinga</h4>
+<ul class="fichario" data-borboletas="caatinga" aria-label="Borboletas da Caatinga"></ul>
+<h4>Cerrado</h4>
+<ul class="fichario" data-borboletas="cerrado" aria-label="Borboletas do Cerrado"></ul>
+<h4>Mata Atlântica</h4>
+<ul class="fichario" data-borboletas="mata" aria-label="Borboletas da Mata Atlântica"></ul>
+</div>
 <div class="subplace" id="orquidario" tabindex="-1">
 <h3>O Precioso Orquidário</h3>
 <p class="place-subtitle">
@@ -291,6 +304,9 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 </p>
 <p>Fotografias, arte, moda e coleções de imagens para observar e apreciar. Cada imagem terá autoria, origem e um comentário sobre sua presença aqui; as coleções também poderão apontar para o Pinterest.</p>
 <p>Galeria em preparação.</p>
+<h4>As orquídeas da prateleira</h4>
+<p>As treze orquídeas dos vasos da Estufa, dos três biomas. Toque em uma para abrir a ficha.</p>
+<ul class="fichario" id="orquidario-fichario" aria-label="Orquídeas do Orquidário"></ul>
 <p>
 <a href="#banco-de-sementes">Encontrar sites e acervos no Banco de Sementes →</a> · <a href="#cesta-da-estacao">Ler ideias e comentários na Cesta da Estação →</a>
 </p>
@@ -634,6 +650,8 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <li><strong>Cerrado:</strong> dois Discocactus, o cacto-colunar-do-cerrado e a uebelmânia.</li>
 <li><strong>Mata Atlântica:</strong> flor-de-maio, Hatiora, ora-pro-nóbis e Lepismium, cactos que vivem sobre árvores e rochas.</li>
 </ul>
+<h3>O canteiro deste bioma</h3>
+<ul class="fichario" data-fichario="cacto suculenta" aria-label="Cactos, floríferas e suculentas do bioma escolhido"></ul>
 </section>
 <!-- ESPAÇO: oficina | Ferramentas gratuitas. Preserve os ids para manter os links. -->
 <section class="card" data-area="canteiros" id="oficina" data-status="andamento" tabindex="-1">
@@ -709,7 +727,7 @@ As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. -->
 <button type="button" data-apiario-bioma="mata" aria-pressed="true" aria-controls="apiario-fichas">Mata Atlântica</button>
 </div>
 <h3 id="apiario-bioma-atual" aria-live="polite">Abelhas da Mata Atlântica</h3>
-<ul class="apiario-fichas" id="apiario-fichas" aria-labelledby="apiario-bioma-atual"></ul>
+<ul class="fichario" id="apiario-fichas" aria-labelledby="apiario-bioma-atual"></ul>
 <p>As fichas mostram exemplos de ocorrência. Uma espécie pode viver em mais de um bioma.</p>
 <ul>
 <li>

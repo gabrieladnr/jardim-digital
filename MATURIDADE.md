@@ -54,7 +54,7 @@ Medidas de 11/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 | Registrar o domínio do Sítio | #191 | P1 |
 | ~~Criar a página 404 e o robots.txt~~ (feito) | #94 | P1 |
 | ~~Proteger as contas e testar uma cópia de segurança~~ (feito em 18/12/2026) | #1 | P0 |
-| Ver cada pull request numa prévia no navegador | #111 | P3 |
+| ~~Ver cada pull request numa prévia no navegador~~ (feito: prévia de cada branch na Cloudflare Pages) | #111 | P3 |
 | ~~Configurar a Cloudflare Pages~~ (feito: projeto `sitio-tapiti`, no ar desde 18/12/2026) | #17 | P1 |
 
 ### Peso e desempenho
