@@ -4,6 +4,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Galinheiro: as galinhas comuns trocaram de nome. Da esquerda para a direita: Mary e Jane (brancas) e Pipeta (pintada de marrom). O galo também passou a se chamar Galão da Massa no rótulo do desenho.
 - Maturidade revista em 23/12/2026: Testes e Design sobem para 4 (média 3,4), medidas refeitas e cada área ganha o caminho até a próxima nota, com issues novas (#264 a #268).
 - Mapa: os moradores do lago e as plantas desenhadas da Mata Atlântica brilham no mouse sem caixa quadrada, como os outros desenhos.
 - Modo Noturno: tudo o que abre ficha (plantas, bichos, lago, coruja e galinhas) escurece no mesmo nível, um pouco mais claro que o fundo.
