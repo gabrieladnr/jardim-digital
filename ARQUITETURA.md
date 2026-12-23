@@ -92,6 +92,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/componentes/cores-dos-cantos.css` | Cada canto do mapa (Casa, Canteiros, Colheitas, Ao ar livre, Cafezinho) tem uma cor de borda e um fundo claro. |
 | `css/componentes/especies-e-fichas.css` | Marcadores de espécies no mapa (desenhados só com CSS), catálogo do bioma e janela da ficha. |
 | `css/componentes/paisagem-clicavel.css` | Botões transparentes sobre a paisagem de cada bioma que abre ficha (mínimo de 24 × 24 px). |
+| `css/componentes/lago.css` | Moradores do lago: o peixe escondido na ondinha e o pulo dele (só sem "reduzir movimento"). |
 | `css/componentes/mapa-moldura.css` | Borda, sombra e legibilidade das placas sobre o desenho. |
 | `css/componentes/placas-discretas.css` | Plaquinhas de madeira, menores e integradas ao desenho. |
 | `css/componentes/placas.css` | As placas clicáveis usam a cor do canto. |
@@ -170,6 +171,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/mapa/placas.js` | Botão da placa no cabeçalho: mostra ou esconde as placas dos lugares no mapa, no computador e no celular, e guarda a escolha (`sitio-placas`). |
 | `js/mapa/mapa-celular.js` | No celular em pé, o mapa começa centralizado e mostra a dica de arrastar. |
 | `js/mapa/paisagem-clicavel.js` | Põe um botão sobre cada ponto de paisagem do bioma escolhido e abre a ficha dele. |
+| `js/mapa/lago.js` | Põe no lago a Nhanã, a irerê, o réptil de dia ou o anfíbio de noite e a ondinha onde o peixe do bioma pula. |
 | `js/mapa/legendas.js` | Legenda com o nome de cada ponto clicável do mapa, no hover e no foco; placas dos lugares escondidas até o mouse passar pelo desenho. |
 | `js/mapa/toca-no-mapa.js` | Chama a Matilde para fora da toca sem sair do mapa. |
 
@@ -200,6 +202,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/dados/plantas-pixel.js` | Desenhos de 16 × 16 pixels das plantas e das borboletas. |
 | `js/dados/pomar-e-horta.js` | Formas das frutas do Pomar e miniaturas de 8 × 12 pixels das hortaliças. |
 | `js/dados/paisagem-clicavel.js` | Pontos de paisagem de cada bioma que abrem ficha: posição, tamanho e ficha (própria ou de uma espécie que já existe). |
+| `js/dados/lago.js` | Moradores do lago: a Nhanã (jaçanã), a irerê e, por bioma, o peixe, o réptil de dia e o anfíbio de noite, com ficha, posição e desenho. |
 | `js/dados/posicoes-do-mapa.js` | Posição de cada espécie no mapa e os tipos que não aparecem nele. |
 
 ### `js/lugares/`
@@ -453,6 +456,8 @@ npx prettier --write "js/**/*.js" "css/**/*.css"
 Cada planta clicável do mapa tem um desenho de 16 × 16 pixels em `js/dados/plantas-pixel.js`, guardado como texto. Cada desenho tem 16 linhas de 16 letras. Cada letra é uma cor (definida em `cores`), e o ponto é transparente. O `js/especies/especies.js` transforma cada sequência de letras iguais numa linha em um retângulo (`<rect>`) de um SVG. Assim, um desenho inteiro cabe em poucas linhas e pode ser corrigido trocando letras, sem programa de desenho. Os retângulos ficam dentro de um `<g>`, porque o CSS do mapa pinta o primeiro `<rect>` solto de cada SVG com a cor do chão. No modo Noturno, os botões do site ganham fundo escuro. Os marcadores do mapa são uma exceção: ficam sem fundo, e o desenho escurece um pouco, como o resto do mapa.
 
 **Paisagem clicável.** Alguns desenhos da paisagem abrem ficha: cupinzeiro, capim-dourado e buriti no Cerrado; xique-xique, mandacaru, macambira e o barro rachado do açude na Caatinga; bromélia e samambaiaçu na Mata Atlântica. Diferente das espécies, cada bioma tem os seus pontos, no lugar onde a paisagem dele foi desenhada, por isso os pontos ficam num arquivo próprio, `js/dados/paisagem-clicavel.js`, com posição e tamanho em unidades do mapa. Quando o ponto é de uma espécie que já tem ficha (o buriti, os cactos), ele abre a mesma ficha, pelo nome científico. A Mata Atlântica não tinha esses desenhos, então os dois pontos dela trazem um desenho de 16 × 16. O barro do açude não é uma espécie: a ficha dele troca "bioma · categoria" por "Caatinga · Paisagem da seca" (`rotulo`).
+
+**Moradores do lago.** O lago tem uma personagem, a Nhanã, uma jaçanã que fica sempre em cima das folhas que boiam, e a irerê, uma marreca nativa, nos três biomas. Cada bioma tem mais três moradores (`js/dados/lago.js`): um réptil que fica na margem de dia e um anfíbio que toma o lugar dele à noite, como as aves do Poleiro, e um peixe escondido. O `js/mapa/lago.js` refaz a camada a cada aviso `sitio-ambiente`, porque o modo também decide quem aparece. O peixe mora dentro do botão da ondinha, invisível: o clique marca o botão com `data-pulando`, o CSS faz o peixe aparecer e pular num arco (`@keyframes`, só sem "reduzir movimento"), e a ficha abre quando o pulo termina, depois de um `setTimeout` com o mesmo tempo da animação. Os botões usam a classe `.paisagem-ponto`, então herdam o brilho, o foco, a legenda e a área de toque mínima. Os moradores entram também no Caderno de achados e na lista de Moradores do Guia.
 
 **Arbustos e flores dos biomas.** Cada bioma tem dois arbustos floridos (tipo `arbusto`) e quatro flores do chão (tipo `flor`), espalhados pela grama do mapa em vez de num canteiro só. As seis posições são as mesmas nos três biomas, como as das outras plantas, e foram escolhidas em pontos livres de grama, longe das placas, das ruas e das outras plantas. Os desenhos saem de poucos moldes (arbusto, pompom, trombeta, flor de três e de cinco pétalas, chuveirinho e bola), com as cores de cada espécie. São provisórios.
 

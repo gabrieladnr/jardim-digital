@@ -1,0 +1,413 @@
+/**
+ * Moradores do lago do mapa
+ * -------------------------
+ * Quem mora no lago (#47 e #217):
+ * - `nhana`: a Nhanã, uma jaçanã, personagem do lago nos três biomas, sempre em cima
+ *   das folhas que boiam. O nome vem do tupi ñaha'nã ("ave muito barulhenta"), de onde
+ *   vem a palavra jaçanã;
+ * - `irere`: a irerê, marreca nativa, no lugar do antigo pato doméstico;
+ * - `porBioma`: em cada bioma, um `peixe` que fica escondido e só aparece pulando quando
+ *   alguém clica na ondinha da água, um réptil de `dia` e um anfíbio de `noite`, perto
+ *   da margem (trocam com o modo Diurno/Noturno, como as aves do Poleiro).
+ *
+ * Cada morador tem `nome`, `cientifico`, `curiosidade`, `fonte` e `link` (a ficha),
+ * `x`, `y`, `largura` e `altura` (centro e tamanho em unidades do mapa, 900 × 650) e
+ * `desenho` (16 × 16 letras, no mesmo formato de js/dados/plantas-pixel.js).
+ *
+ * Situação de ameaça: nenhum está na Lista Nacional Oficial (Portarias MMA 148/2022 e
+ * 1.704/2026), conferido em 23/12/2026, com uma pendência: o cágado-pescoço-de-cobra
+ * (Hydromedusa maximiliani) é Vulnerável na lista da IUCN; a situação nacional precisa
+ * ser conferida no SALVE (ICMBio) antes de publicar. Nenhum ponto indica lugar real.
+ * Desenhos provisórios, feitos com IA (Claude), até as ilustrações definitivas.
+ */
+
+// Cores repetidas entre os desenhos.
+const AGUA = '#a8e0ec';
+
+export const nhana = {
+  nome: 'Jaçanã',
+  apelido: 'Nhanã',
+  cientifico: 'Jacana jacana',
+  curiosidade:
+    'Os dedos enormes espalham o peso sobre as folhas que boiam, e ela parece andar sobre a água. Na jaçanã, a fêmea é maior e é quem domina o território.',
+  fonte: 'Portal Amazônia',
+  link: 'https://portalamazonia.com/meio-ambiente/jacana-ave-que-anda-sobre-as-aguas/',
+  x: 861,
+  y: 538,
+  largura: 16,
+  altura: 16,
+  desenho: {
+    cores: {
+      R: '#c8382e',
+      K: '#1f1a17',
+      Y: '#e8c440',
+      w: '#f4efe2',
+      B: '#7a3a1c',
+      G: '#c9d36a',
+      L: '#7f9a4a',
+    },
+    linhas: [
+      '....RR..........',
+      '...KKKK.........',
+      'YYYKwKK.........',
+      '...KKKK.........',
+      '.....KK.........',
+      '.....KK.........',
+      '.....KBBBBBB....',
+      '....KBBBBBBBBB..',
+      '....BBBBBBBGGBB.',
+      '.....BBBBBGGBB..',
+      '......BBBBBB....',
+      '........L.L.....',
+      '........L.L.....',
+      '........L.L.....',
+      '.......L...L....',
+      '..LLLLL.....LLLL',
+    ],
+  },
+};
+
+export const irere = {
+  nome: 'Irerê',
+  cientifico: 'Dendrocygna viduata',
+  curiosidade:
+    'Marreca nativa de cara branca, muito social: vive em bandos e conversa com assobios, de dia e de noite.',
+  fonte: 'EcoRegistros',
+  link: 'https://www.ecoregistros.org/sheet/Dendrocygna-viduata',
+  x: 873,
+  y: 578,
+  largura: 16,
+  altura: 16,
+  desenho: {
+    cores: {
+      K: '#1f1a17',
+      W: '#f6f2e6',
+      n: '#2e2a26',
+      g: '#7d8487',
+      C: '#8b4a26',
+      U: '#5d4630',
+      u: '#b9a27a',
+      '~': AGUA,
+    },
+    linhas: [
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '..........KKK...',
+      '.........KWWWK..',
+      '.........KWnWWgg',
+      '.........KWWWW..',
+      '..........KCC...',
+      '..UUUUUUUUCCC...',
+      '.UUUUUUUUUCCC...',
+      '.uUuUuUuUUU.....',
+      '~~~~~~~~~~~~~...',
+      '................',
+    ],
+  },
+};
+
+/** Ondinha na água: o lugar onde se clica para o peixe do bioma pular. */
+export const ondinha = {
+  x: 838,
+  y: 600,
+  largura: 18,
+  altura: 12,
+  desenho: {
+    cores: { '~': AGUA },
+    linhas: [
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '.....~~~~~~.....',
+      '...~~......~~...',
+      '.....~~~~~~.....',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+    ],
+  },
+};
+
+/** Desenho de um peixe pulando (16 × 16), com as cores de cada espécie. */
+function peixe(cores, rabo = 'S') {
+  return {
+    cores,
+    linhas: [
+      '................',
+      '................',
+      '................',
+      '................',
+      '.......SS.......',
+      `...SsssssssS...${rabo}`,
+      `..SsssnssssssS${rabo}${rabo}`,
+      `.SsssssssssssS${rabo}.`,
+      `..SsssssssssS..${rabo}`,
+      '...SSSSSSSSS....',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+    ],
+  };
+}
+
+// Posição do réptil de dia e do anfíbio de noite: na margem esquerda, junto da taboa.
+const MARGEM = { x: 686, y: 600, largura: 16, altura: 16 };
+
+export const porBioma = {
+  caatinga: {
+    peixe: {
+      nome: 'Curimatã',
+      cientifico: 'Prochilodus brevis',
+      curiosidade:
+        'Peixe endêmico do semiárido, o curimatã dos açudes do Nordeste. Na seca, desce o rio para se alimentar; nas chuvas, sobe de volta para desovar.',
+      fonte: 'The Scientific World Journal (2012)',
+      link: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3354708/',
+      desenho: peixe({ S: '#8e979a', s: '#c8ccc4', n: '#2e2a26' }),
+    },
+    dia: {
+      nome: 'Cágado-do-nordeste',
+      cientifico: 'Mesoclemmys tuberculata',
+      curiosidade:
+        'Cágado de água doce de tamanho médio, ligado à bacia do rio São Francisco. Vive principalmente na Caatinga, e quase nada se sabe sobre a sua ecologia.',
+      fonte: 'IUCN · Tortoise and Freshwater Turtle Specialist Group',
+      link: 'https://iucn-tftsg.org/cbftt/mesoclemmys-tuberculata-097/',
+      ...MARGEM,
+      desenho: {
+        cores: {
+          O: '#6b5a36',
+          o: '#a08a52',
+          f: '#7a6a44',
+          n: '#1f1a17',
+          s: '#c8ccc4',
+          S: '#8e979a',
+        },
+        linhas: [
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '.....OOOO.......',
+          '...OoOOoOO......',
+          '..OOoOOOoOOff...',
+          '.OOOOOOOOOOfnf..',
+          '..ff....ff......',
+          '.ssssssssssss...',
+          '..SSSSSSSSSS....',
+        ],
+      },
+    },
+    noite: {
+      nome: 'Rã-pimenta',
+      cientifico: 'Leptodactylus vastus',
+      curiosidade:
+        'Rã grande, endêmica do Brasil, que vive na Caatinga e no Cerrado, perto de lagoas e açudes.',
+      fonte: 'AmphibiaWeb',
+      link: 'https://amphibiaweb.org/species/6715',
+      ...MARGEM,
+      desenho: {
+        cores: { h: '#7a6a44', H: '#4e4330', n: '#1f1a17' },
+        linhas: [
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '....hh..hh......',
+          '...hnhhhnhh.....',
+          '..hhHhhhhHhh....',
+          '.hHhhHhhHhhh....',
+          'HhhhhhhhhhhhH...',
+          'H..HH....HH..H..',
+        ],
+      },
+    },
+  },
+  cerrado: {
+    peixe: {
+      nome: 'Traíra',
+      cientifico: 'Hoplias malabaricus',
+      curiosidade:
+        'Peixe predador, de dentes fortes, bem adaptado à água parada de lagoas e veredas. É uma das traíras de maior distribuição na América do Sul.',
+      fonte: 'Museu de Zoologia João Moojen (UFV)',
+      link: 'https://museudezoologia.ufv.br/wp-content/uploads/2021/03/edicao15-1.pdf',
+      desenho: peixe({ S: '#3f4a3a', s: '#6b7a5e', n: '#e8c440' }),
+    },
+    dia: {
+      nome: 'Jacaré-de-papo-amarelo',
+      cientifico: 'Caiman latirostris',
+      curiosidade:
+        'Vive naturalmente no Cerrado, na Caatinga, na Mata Atlântica e no Pampa, em lagoas, brejos e pântanos. Na avaliação do ICMBio, está na categoria "menos preocupante".',
+      fonte: 'ICMBio · Biodiversidade Brasileira',
+      link: 'https://revistaeletronica.icmbio.gov.br/BioBR/article/download/403/312/1643',
+      ...MARGEM,
+      x: 692,
+      desenho: {
+        cores: { a: '#6d8f4e', A: '#3d5a3a', n: '#1f1a17', '~': AGUA },
+        linhas: [
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '....nn..........',
+          '...aAAa.........',
+          '.aaAAAAa.A..A..A',
+          'AAAAAAAAAAAAAAAA',
+          '~~~~~~~~~~~~~~~~',
+        ],
+      },
+    },
+    noite: {
+      nome: 'Sapo-cururu',
+      cientifico: 'Rhinella diptycha',
+      curiosidade:
+        'Sapo grande e muito comum no Cerrado. As glândulas atrás dos olhos soltam uma substância tóxica que o protege.',
+      fonte: 'EcoRegistros',
+      link: 'https://ecoregistros.org/sheet/Rhinella-diptycha',
+      ...MARGEM,
+      desenho: {
+        cores: { M: '#c9a46a', m: '#8f6c42', u: '#a37a4e', n: '#1f1a17' },
+        linhas: [
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '...mm...mm......',
+          '..mnMMMMMnm.....',
+          '.MMMuMMuMMMM....',
+          'MMuMMMMMMuMMM...',
+          'MMMMMMMMMMMMM...',
+          'm..mm....mm..m..',
+        ],
+      },
+    },
+  },
+  mata: {
+    peixe: {
+      nome: 'Lambari',
+      cientifico: 'Deuterodon giton',
+      curiosidade:
+        'Peixinho onívoro, endêmico do Brasil, frequente e abundante nos rios da Mata Atlântica, como o Paraíba do Sul.',
+      fonte: 'ICMBio · SALVE',
+      link: 'https://salve.icmbio.gov.br/salve/api/fichaHash/45677a7175752b7a59675163503262554e42596755513d3d',
+      desenho: peixe({ S: '#9aa3a6', s: '#d6dad3', n: '#2e2a26', Y: '#e2b33c' }, 'Y'),
+    },
+    dia: {
+      nome: 'Cágado-pescoço-de-cobra',
+      cientifico: 'Hydromedusa maximiliani',
+      curiosidade:
+        'Cágado endêmico da Mata Atlântica, que vive nos riachos dentro da mata, nas serras. Para se proteger, dobra o pescoço comprido de lado, para baixo do casco.',
+      fonte: 'Universidade Federal de Juiz de Fora',
+      link: 'https://repositorio.ufjf.br/jspui/bitstream/ufjf/1558/1/luciomoreiracamposlima.pdf',
+      ...MARGEM,
+      desenho: {
+        cores: {
+          O: '#4e5a34',
+          o: '#7f8c4a',
+          f: '#6b7a4a',
+          n: '#1f1a17',
+          s: '#c8ccc4',
+          S: '#8e979a',
+        },
+        linhas: [
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '....OoOOoO......',
+          '...OOoOOOoOO....',
+          '..OOOOOOOOOOfffn',
+          '...ff....ff.....',
+          '.ssssssssssss...',
+          '..SSSSSSSSSS....',
+        ],
+      },
+    },
+    noite: {
+      nome: 'Sapo-ferreiro',
+      cientifico: 'Boana faber',
+      curiosidade:
+        'Perereca grande, de hábitos noturnos. O canto lembra um martelo batendo numa lata: por isso também é chamada de sapo-martelo e bate-lata.',
+      fonte: 'Museu de Zoologia João Moojen (UFV)',
+      link: 'https://museudezoologia.ufv.br/wp-content/uploads/2021/03/edicao07.pdf',
+      ...MARGEM,
+      desenho: {
+        cores: { e: '#d9c27a', M: '#b08a52', n: '#1f1a17' },
+        linhas: [
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '................',
+          '...ee...ee......',
+          '..enMeeeMne.....',
+          '..eeeeeeeeee....',
+          '.eMeeeMeeeMe....',
+          'eeeeeeeeeeeee...',
+          'e.e..ee..ee.e...',
+        ],
+      },
+    },
+  },
+};
+
+/** Todos os moradores do lago de um bioma, na ordem do Caderno e da lista do Guia. */
+export function moradoresDoLago(bioma) {
+  const { peixe: doBioma, dia, noite } = porBioma[bioma];
+  return [nhana, irere, doBioma, dia, noite];
+}
+
+/** O desenho de cada morador do lago, pelo nome científico (para as miniaturas do Caderno). */
+export const desenhosDoLago = Object.fromEntries(
+  [nhana, irere, ...Object.values(porBioma).flatMap((b) => [b.peixe, b.dia, b.noite])].map((m) => [
+    m.cientifico,
+    m.desenho,
+  ])
+);

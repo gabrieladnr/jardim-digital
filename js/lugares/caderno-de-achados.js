@@ -22,6 +22,7 @@ import {
 } from '../dados/especies.js';
 import { desenhosDePlantas, desenhosDeBorboletas } from '../dados/plantas-pixel.js';
 import { desenhosDoCaderno } from '../dados/caderno-pixel.js';
+import { moradoresDoLago, desenhosDoLago } from '../dados/lago.js';
 import { formasDasFrutas, miniaturasDaHorta } from '../dados/pomar-e-horta.js';
 import { miniaturasDasErvas, avisoDasErvas, rotuloDaErva } from '../dados/canteiro-de-ervas.js';
 import { paisagemClicavel } from '../dados/paisagem-clicavel.js';
@@ -68,7 +69,8 @@ function miniatura(tipo, cientifico, cor) {
   const desenho =
     desenhosDePlantas[cientifico] ||
     desenhosDeBorboletas[cientifico] ||
-    desenhosDoCaderno[cientifico];
+    desenhosDoCaderno[cientifico] ||
+    desenhosDoLago[cientifico];
   return desenho ? desenharPlanta(desenho) : document.createElement('span');
 }
 
@@ -180,6 +182,20 @@ function tiposDoBioma(bioma) {
           rotulo: galinha.rotulo,
         }),
       ],
+    ],
+    [
+      'Bichos do lago',
+      moradoresDoLago(bioma).map((m) =>
+        doBicho({
+          name: m.nome,
+          scientific: m.cientifico,
+          fact: m.curiosidade,
+          source: m.fonte,
+          url: m.link,
+          apelido: m.apelido,
+          category: 'Bicho do lago',
+        })
+      ),
     ],
     ...TIPOS_DAS_PLANTAS.map(([tipos, titulo, categoria]) => [
       titulo,

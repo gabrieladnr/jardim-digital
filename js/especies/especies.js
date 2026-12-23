@@ -25,6 +25,7 @@ import {
   galinhasDoGalinheiro,
 } from '../dados/especies.js';
 import { desenhosDePlantas } from '../dados/plantas-pixel.js';
+import { nhana, irere, porBioma } from '../dados/lago.js';
 import { formasDasFrutas, miniaturasDaHorta } from '../dados/pomar-e-horta.js';
 import { desenharArvore, desenharFileira, desenharFileiraDeitada } from './desenho-pomar-horta.js';
 import { miniaturasDasErvas, avisoDasErvas, rotuloDaErva } from '../dados/canteiro-de-ervas.js';
@@ -223,6 +224,35 @@ export function iniciarEspecies() {
     }
     count();
   }
+  /** Um item da lista do Guia que abre a ficha de um morador do lago. */
+  function botaoDoLago(m, texto = m.nome, extra = '') {
+    const li = document.createElement('li'),
+      b = createButton(texto);
+    b.addEventListener('click', () =>
+      abrirFicha({
+        name: m.nome,
+        scientific: m.cientifico,
+        fact: m.curiosidade,
+        source: m.fonte,
+        url: m.link,
+        apelido: m.apelido,
+        button: b,
+        category: 'Bicho do lago',
+      })
+    );
+    li.append(b, extra);
+    return li;
+  }
+  /** Os bichos do lago no bioma (a Nhanã fica nos Personagens): irerê, peixe e a dupla da margem. */
+  function bichosDoLago(biome) {
+    const { peixe, dia, noite } = porBioma[biome];
+    return [
+      botaoDoLago(irere),
+      botaoDoLago(peixe, peixe.nome, ' · escondido, pula se clicar na água'),
+      botaoDoLago(dia, dia.nome, ' · na margem, de dia'),
+      botaoDoLago(noite, noite.nome, ' · na margem, à noite'),
+    ];
+  }
   /**
    * Os outros moradores do bioma, para a lista do Guia: as aves do Poleiro
    * (lidas dos cartões do próprio HTML), as abelhas do Apiário, a Matilde e o gato da Casinha.
@@ -271,8 +301,10 @@ export function iniciarEspecies() {
     return [
       grupo('Aves do Poleiro', aves),
       grupo('Abelhas do Apiário', abelhas),
+      grupo('Bichos do lago', bichosDoLago(biome)),
       grupo('Personagens', [
         link('Matilde, a tapiti', '#toca-da-matilde', ' · na toca, nos três biomas'),
+        botaoDoLago(nhana, 'Nhanã, a jaçanã', ' · nas folhas do lago, nos três biomas'),
         botaoNota('Leopardus tigrinus', ' · cochilando no sofá da Casinha, nos três biomas'),
         ...galinhasDoGalinheiro.map((galinha, i) => {
           const li = document.createElement('li');
