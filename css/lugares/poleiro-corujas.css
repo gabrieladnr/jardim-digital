@@ -187,7 +187,8 @@
     animation: none;
   }
 }
-/* O modo noturno escurece os SVGs do mapa; a coruja é a estrela da noite e fica com as cores vivas. */
+/* O modo noturno escurece os SVGs do mapa; a coruja abre ficha, então fica no mesmo nível
+   dos outros desenhos clicáveis (--noite-clicavel, em pontos-clicaveis.css). */
 :root[data-mode='night'] .map svg.coruja-sprite {
-  filter: none;
+  filter: var(--noite-clicavel);
 }

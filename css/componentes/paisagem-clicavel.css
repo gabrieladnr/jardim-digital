@@ -24,11 +24,25 @@
   outline: 2px solid #283d30;
   outline-offset: 2px;
 }
+/* Pontos com desenho próprio (a bromélia e a samambaia da Mata Atlântica e os moradores do
+   lago) seguem o padrão dos outros desenhos do mapa (pontos-clicaveis.css): no mouse, só o
+   brilho em volta do desenho, sem caixa; no teclado, o contorno da mesma cor dos outros. */
+.map .paisagem-ponto[data-desenho='pixel']:hover {
+  background: transparent;
+  outline: none;
+}
+.map .paisagem-ponto[data-desenho='pixel']:is(:hover, :focus-visible) svg {
+  filter: var(--brilho-hover);
+}
+.map .paisagem-ponto[data-desenho='pixel']:focus-visible {
+  background: transparent;
+  outline-color: var(--contorno-foco);
+}
 /* Na Mata Atlântica, o ponto traz o próprio desenho (a paisagem não tinha bromélia nem samambaia). */
 .map .paisagem-ponto[data-desenho='pixel'] svg {
   display: block;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  filter: drop-shadow(1px 2px 0 #24372785);
+  filter: var(--noite-clicavel) drop-shadow(1px 2px 0 #24372785);
 }

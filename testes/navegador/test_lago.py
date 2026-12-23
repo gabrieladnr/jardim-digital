@@ -51,6 +51,17 @@ class TestesDoLago(SiteNoNavegador):
         self.assertIn('Nhanã', self.pagina.locator('#ficha-apelido').text_content())
         self.assertIn('Bicho do lago', self.pagina.locator('#ficha-categoria').text_content())
 
+    def test_a_noite_tudo_que_abre_ficha_escurece_igual(self):
+        """Plantas, bichos do lago e coruja usam o mesmo escurecimento noturno."""
+        self.abrir()
+        self.pagina.select_option('#bioma-sitio', 'cerrado')
+        self.pagina.select_option('#modo-sitio', 'night')
+        filtros = self.pagina.evaluate("""() => [
+            ...document.querySelectorAll('.map .especie-figura svg, .map .lago-morador svg, .map svg.coruja-cerrado')
+          ].map((el) => getComputedStyle(el).filter.match(/brightness\\([^)]*\\)/)?.[0] || 'nenhum')""")
+        self.assertTrue(filtros)
+        self.assertEqual(set(filtros), {'brightness(0.78)'})
+
 
 if __name__ == '__main__':
     unittest.main()
