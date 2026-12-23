@@ -371,7 +371,12 @@ export function iniciarBanhoDeMangueira() {
     estado.aim.x = Math.min(estado.aim.x, estado.width - 15);
     if (!frame) draw(performance.now());
   }
-  document.addEventListener('sitio-ambiente', () => {
+  /**
+   * Põe no jogo o bioma e o modo escolhidos: paisagem, nomes do painel e dos botões.
+   * Roda a cada troca de bioma e também logo que o jogo começa, porque o jogo é
+   * carregado depois (#90) e pode ter perdido o primeiro aviso "sitio-ambiente".
+   */
+  function aplicarAmbiente() {
     const root = document.documentElement,
       styles = getComputedStyle(root);
     estado.landscape = landscapes[root.dataset.biome] || landscapes.mata;
@@ -422,7 +427,8 @@ export function iniciarBanhoDeMangueira() {
       ? '#3b5443'
       : styles.getPropertyValue('--garden-ground').trim();
     if (!document.getElementById('quintal-da-matilde').hidden) start();
-  });
+  }
+  document.addEventListener('sitio-ambiente', aplicarAmbiente);
   /**
    * Desenha um quadro. requestAnimationFrame chama esta função cerca de 60 vezes por
    * segundo enquanto a torneira está aberta; cada chamada move as gotas e repinta a cena.
@@ -645,4 +651,6 @@ export function iniciarBanhoDeMangueira() {
   });
   new ResizeObserver(resize).observe(canvas);
   labels();
+  // O jogo é carregado só quando o Quintal aparece (#90): aplica já o bioma escolhido.
+  aplicarAmbiente();
 }

@@ -133,6 +133,14 @@ class TestesDoJogo(SiteNoNavegador):
         self.pagina.wait_for_selector('#water-canvas[data-jogo="pronto"]', state='attached')
         self.assertTrue([u for u in pedidos if u.endswith('/js/jogo/banho-de-mangueira.js')])
 
+    def test_jogo_carregado_depois_usa_o_bioma_escolhido(self):
+        # O jogo chega depois do aviso de troca de bioma: mesmo assim usa a Caatinga.
+        self.abrir()
+        self.pagina.select_option('#bioma-sitio', 'caatinga')
+        self.abrir_quintal()
+        self.assertIn('Umbuzeiro', self.pagina.locator('#found-tree').text_content())
+        self.assertIn('umbuzeiro', self.pagina.locator('[data-garden="tree"]').text_content())
+
     def test_uma_rodada_do_banho_de_mangueira(self):
         self.abrir_quintal()
         self.assertFalse(self.pagina.locator('#jogo-controles').is_visible())
