@@ -231,7 +231,7 @@ export const speciesByBiome = {
       'Opuntia ficus-indica',
       'Cacto trazido do México. No Semiárido, alimenta o gado na seca e também vira fruta e verdura.',
       'Embrapa Semiárido',
-      'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1142406/1/Introducao-e-importancia-economica.pdf',
+      'https://ainfo.cnptia.embrapa.br/digital/bitstream/doc/1142333/1/Sistema-de-Producao-de-Palma-Forrageira-para-o-Estado-da-Paraiba.pdf',
       '#5f9a5a',
     ],
     [
