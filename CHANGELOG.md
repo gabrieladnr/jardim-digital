@@ -6,6 +6,8 @@ As mudanças ainda não lançadas ficam também em arquivos da pasta [`mudancas/
 
 ## Não lançado
 
+## 0.2.0 · 2026-12-23
+
 - Galinheiro: as galinhas comuns trocaram de nome. Da esquerda para a direita: Mary e Jane (brancas) e Pipeta (pintada de marrom). O galo também passou a se chamar Galão da Massa no rótulo do desenho.
 - Mapa: a 2ª pista de animal e o cupinzeiro do Cerrado saíram da margem do lago, para o réptil e o anfíbio de lá aparecerem mais.
 - Canteiro de Ervas: fileiras mais baixas e divisões de terra mais largas entre elas, para aparecerem também em telas menores.

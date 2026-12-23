@@ -157,4 +157,4 @@ Cada área tem sempre o caminho até a próxima nota: as pendências P1 e P2 tra
 | Data | Versão | Média | Infra | Peso | Segurança | Navegação | Acessibilidade | Design | Programação | Testes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 05/12/2026 | Não lançado (depois da 0.1.0) | 3,0 | 2 | 3 | 3 | 3 | 4 | 3 | 4 | 2 |
-| 23/12/2026 | Não lançado (revisão pedida pela Gabriela) | 3,4 | 2 | 3 | 3 | 3 | 4 | 4 | 4 | 4 |
+| 23/12/2026 | 0.2.0 | 3,4 | 2 | 3 | 3 | 3 | 4 | 4 | 4 | 4 |
