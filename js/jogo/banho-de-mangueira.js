@@ -2,7 +2,7 @@
  * Jogo Banho de Mangueira
  * -----------------------
  * Liga as partes do jogo do Quintal da Matilde: o estado compartilhado, os controles
- * (mouse, toque, teclado e os botões de Brincadeiras), a física das gotas, as
+ * (mouse, toque e teclado), a física das gotas, as
  * descobertas e avisos, e o laço de animação. O som só liga por escolha da pessoa.
  *
  * As outras partes ficam em módulos vizinhos de js/jogo/:
@@ -261,7 +261,7 @@ export function iniciarBanhoDeMangueira() {
       discovery.textContent = message + ' · Frutos colhidos: ' + estado.harvest;
     }
   }
-  /** O que acontece quando a água (ou um botão de Brincadeiras) chega em cada ponto. */
+  /** O que acontece quando a água (ou o Enter, pelo teclado) chega em cada ponto. */
   function interact(kind) {
     discover(
       {
@@ -311,9 +311,6 @@ export function iniciarBanhoDeMangueira() {
       estado.matildeOut = !estado.matildeOut;
       estado.rabbitJoy = estado.matildeOut ? 1 : 0;
       if (estado.matildeOut) discover('matilde');
-      const button = document.querySelector('[data-garden="matilde"]');
-      button.textContent = estado.matildeOut ? 'Esconder Matilde' : 'Chamar Matilde da toca';
-      button.setAttribute('aria-pressed', String(estado.matildeOut));
       note(
         estado.matildeOut
           ? 'Matilde pula para fora da toca com seu livro!'
@@ -333,21 +330,6 @@ export function iniciarBanhoDeMangueira() {
     }
     start();
   }
-  // Os botões de Brincadeiras fazem o mesmo que mirar com a água: acessível sem mouse.
-  document.querySelectorAll('[data-garden]').forEach(
-    (button) =>
-      (button.onclick = () => {
-        const kind = button.dataset.garden;
-        estado.aim = { x: spots[kind][0] * estado.width, y: spots[kind][1] };
-        if (kind === 'flowers' || kind === 'tree') {
-          if (!estado.running) {
-            note('Abra a torneira para regar este cantinho.');
-            return;
-          }
-        }
-        interact(kind);
-      })
-  );
   // ===== DESENHO =====
   // O desenho fica em três módulos: pincel.js (peças básicas), cenario.js (céu, chão,
   // árvores, bichos e torneira) e quintal.js (rede, café, plantas e Matilde).
@@ -429,23 +411,6 @@ export function iniciarBanhoDeMangueira() {
     estado.landscape.bichos.forEach((b, i) => {
       if (apelido(b)) HOT['bicho' + i] = apelido(b);
     });
-    document.querySelector('[data-garden="tree"]').textContent =
-      'Refrescar ' + estado.landscape.tree.toLowerCase();
-    document.querySelector('[data-garden="fruit"]').textContent =
-      'Colher ' + estado.landscape.fruit.toLowerCase();
-    document.querySelector('[data-garden="desert"]').textContent =
-      'Visitar ' + estado.landscape.cactus.toLowerCase();
-    document.querySelector('[data-garden="semente"]').textContent =
-      'Ver a semente de ' + estado.landscape.semente.toLowerCase();
-    document.querySelector('[data-garden="orquidea"]').textContent =
-      'Ver a ' + estado.landscape.orquidea.toLowerCase();
-    document.querySelector('[data-garden="florifera"]').textContent =
-      'Ver o ' + estado.landscape.florifera.toLowerCase();
-    const observar = (b) => (apelido(b) ? nomeComApelido(b.nome) : b.nome.toLowerCase());
-    document.querySelector('[data-garden="bicho0"]').textContent =
-      'Observar: ' + observar(estado.landscape.bichos[0]);
-    document.querySelector('[data-garden="bicho1"]').textContent =
-      'Observar: ' + observar(estado.landscape.bichos[1]);
     spots.bicho0 = [estado.landscape.bichos[0].x, estado.landscape.bichos[0].y];
     spots.bicho1 = [estado.landscape.bichos[1].x, estado.landscape.bichos[1].y];
     estado.afasta = [0, 0];
@@ -589,10 +554,20 @@ export function iniciarBanhoDeMangueira() {
     labels();
     start();
   };
+  /**
+   * Quem chega pelo link do jogo (a mangueira do mapa, o menu) já vê os controles,
+   * mas com a torneira fechada: a água só sai quando a pessoa decide abrir.
+   */
+  function mostrarControles() {
+    controles.hidden = false;
+    comecar.hidden = true;
+    labels();
+  }
+  const ehLinkDoJogo = () => ['#banho-de-mangueira', '#banho'].includes(location.hash);
   addEventListener('hashchange', () => {
-    if (['#banho-de-mangueira', '#banho'].includes(location.hash)) comecarJogo();
+    if (ehLinkDoJogo()) mostrarControles();
   });
-  if (['#banho-de-mangueira', '#banho'].includes(location.hash)) setTimeout(comecarJogo, 300);
+  if (ehLinkDoJogo()) mostrarControles();
   sound.onclick = async () => {
     if (audible) {
       audible = false;

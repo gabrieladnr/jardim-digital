@@ -1,7 +1,7 @@
 /**
  * Espécies do mapa
  * ----------------
- * Põe no mapa as plantas e os bichos do bioma escolhido, monta a lista de moradores
+ * Põe no mapa as plantas e os bichos do bioma escolhido, monta a lista de moradores com nome
  * do Guia e conta as pistas de animais encontradas. Os dados ficam em js/dados/especies.js.
  *
  * As outras partes das espécies ficam em módulos vizinhos:
@@ -25,7 +25,7 @@ import {
   galinhasDoGalinheiro,
 } from '../dados/especies.js';
 import { desenhosDePlantas } from '../dados/plantas-pixel.js';
-import { nhana, irere, porBioma } from '../dados/lago.js';
+import { nhana } from '../dados/lago.js';
 import { formasDasFrutas, miniaturasDaHorta } from '../dados/pomar-e-horta.js';
 import { desenharArvore, desenharFileira, desenharFileiraDeitada } from './desenho-pomar-horta.js';
 import { miniaturasDasErvas, avisoDasErvas, rotuloDaErva } from '../dados/canteiro-de-ervas.js';
@@ -33,7 +33,7 @@ import { iniciarPomarEHorta } from './pomar-e-horta.js';
 import { posicoesNoMapa, tiposForaDoMapa } from '../dados/posicoes-do-mapa.js';
 import { abrirFicha, biomaAtual, nomesDosBiomas, iniciarFicha } from './ficha.js';
 import { desenharPlanta } from './desenho-pixel.js';
-import { abelhasDoBioma, iniciarApiario } from './apiario.js';
+import { iniciarApiario } from './apiario.js';
 import { botaoNota, iniciarOutrasFichas } from './outras-fichas.js';
 import { iniciarEstufaEspecies } from './estufa-especies.js';
 
@@ -85,7 +85,8 @@ export function iniciarEspecies() {
       marker.dataset.descoberta = 'true';
       marker.setAttribute('aria-label', name);
       marker.title = name;
-      library.querySelector(`[data-especie="${index}"]`).textContent = name;
+      const naLista = library.querySelector(`[data-especie="${index}"]`);
+      if (naLista) naLista.textContent = nomeComApelido(name);
       count();
     }
     abrirFicha({
@@ -146,7 +147,7 @@ export function iniciarEspecies() {
     const biome = biomaAtual();
     if (biome === activeBiome) return;
     activeBiome = biome;
-    const groups = new Map();
+    const bichosComNome = [];
     const marks = [];
     for (const [index, record] of speciesByBiome[biome].entries()) {
       const [kind, name, scientific, , , , detail] = record;
@@ -191,26 +192,21 @@ export function iniciarEspecies() {
       // no Banco de Sementes (dentro da Estufa) e no jogo. Continuam na lista do Guia.
       if (!tiposForaDoMapa.includes(kind)) marks.push(marker);
 
-      if (!groups.has(kind)) {
-        const group = document.createElement('div'),
-          heading = document.createElement('h3'),
-          list = document.createElement('ul');
-        heading.textContent = kinds[kind];
-        group.append(heading, list);
-        groups.set(kind, group);
+      // Na lista de Moradores entram só os bichos do mapa que têm nome próprio.
+      // Enquanto a pegada não é achada, o nome fica escondido e aparece a pista.
+      if (kind === 'animal' && apelidos[name]) {
+        const item = document.createElement('li'),
+          button = createButton(isHidden ? label : nomeComApelido(name));
+        if (!isHidden) item.dataset.nome = name;
+        button.dataset.especie = index;
+        button.addEventListener('click', () => discover(record, button, index));
+        item.append(button);
+        bichosComNome.push(item);
       }
-      const item = document.createElement('li'),
-        button = createButton(label);
-      // Bicho ainda escondido não ganha a observação do Quintal: ela entregaria quem é.
-      if (!isHidden) item.dataset.nome = name;
-      button.dataset.especie = index;
-      button.addEventListener('click', () => discover(record, button, index));
-      item.append(button);
-      groups.get(kind).querySelector('ul').append(item);
     }
     layer.replaceChildren(...marks);
     ajustarFileirasDeErvas();
-    library.replaceChildren(...groups.values(), ...outrosMoradores(biome));
+    library.replaceChildren(...moradoresComNome(biome, bichosComNome));
     // Quem também mora no Quintal da Matilde ganha uma observação ao lado do nome.
     for (const li of library.querySelectorAll('li[data-nome]')) {
       if (noQuintal[biome].includes(li.dataset.nome)) {
@@ -243,21 +239,12 @@ export function iniciarEspecies() {
     li.append(b, extra);
     return li;
   }
-  /** Os bichos do lago no bioma (a Nhanã fica nos Personagens): irerê, peixe e a dupla da margem. */
-  function bichosDoLago(biome) {
-    const { peixe, dia, noite } = porBioma[biome];
-    return [
-      botaoDoLago(irere),
-      botaoDoLago(peixe, peixe.nome, ' · escondido, pula se clicar na água'),
-      botaoDoLago(dia, dia.nome, ' · na margem, de dia'),
-      botaoDoLago(noite, noite.nome, ' · na margem, à noite'),
-    ];
-  }
   /**
-   * Os outros moradores do bioma, para a lista do Guia: as aves do Poleiro
-   * (lidas dos cartões do próprio HTML), as abelhas do Apiário, a Matilde e o gato da Casinha.
+   * A lista de Moradores do Guia: só os bichos com nome próprio. As outras espécies
+   * ficam registradas no Caderno de achados. Grupos: personagens (nos três biomas),
+   * aves do Poleiro com apelido (lidas dos cartões do próprio HTML) e bichos do mapa.
    */
-  function outrosMoradores(biome) {
+  function moradoresComNome(biome, bichosDoMapa) {
     const grupo = (titulo, itens) => {
       const div = document.createElement('div'),
         h = document.createElement('h3'),
@@ -273,39 +260,25 @@ export function iniciarEspecies() {
       li.append(a, extra);
       return li;
     };
-    const aves = [...document.querySelectorAll(`[data-ave-bioma="${biome}"]`)].map((cartao) =>
-      link(
-        nomeComApelido(cartao.querySelector('h3').textContent),
-        '#poleiro',
-        cartao.dataset.aveTurno === 'noite' ? ' · à noite' : ' · de dia'
-      )
+    const molenga = botaoNota(
+      'Leopardus tigrinus',
+      ' · cochilando no sofá da Casinha, nos três biomas'
     );
-    const abelhas = abelhasDoBioma[biome].map(([name, scientific, fact, source, url, extra]) => {
-      const li = document.createElement('li'),
-        b = createButton(name);
-      b.addEventListener('click', () =>
-        abrirFicha({
-          name,
-          scientific,
-          fact,
-          source,
-          url,
-          button: b,
-          category: 'Abelha nativa sem ferrão',
-          extra,
-        })
+    molenga.querySelector('button').textContent = nomeComApelido('Gato-do-mato-pequeno');
+    const aves = [...document.querySelectorAll(`[data-ave-bioma="${biome}"]`)]
+      .filter((cartao) => apelidos[cartao.querySelector('h3').textContent])
+      .map((cartao) =>
+        link(
+          nomeComApelido(cartao.querySelector('h3').textContent),
+          '#poleiro',
+          cartao.dataset.aveTurno === 'noite' ? ' · à noite' : ' · de dia'
+        )
       );
-      li.append(b);
-      return li;
-    });
-    return [
-      grupo('Aves do Poleiro', aves),
-      grupo('Abelhas do Apiário', abelhas),
-      grupo('Bichos do lago', bichosDoLago(biome)),
+    const grupos = [
       grupo('Personagens', [
         link('Matilde, a tapiti', '#toca-da-matilde', ' · na toca, nos três biomas'),
         botaoDoLago(nhana, 'Nhanã, a jaçanã', ' · nas folhas do lago, nos três biomas'),
-        botaoNota('Leopardus tigrinus', ' · cochilando no sofá da Casinha, nos três biomas'),
+        molenga,
         ...galinhasDoGalinheiro.map((galinha, i) => {
           const li = document.createElement('li');
           const b = document.createElement('button');
@@ -317,6 +290,9 @@ export function iniciarEspecies() {
         }),
       ]),
     ];
+    if (aves.length) grupos.push(grupo('Aves do Poleiro', aves));
+    if (bichosDoMapa.length) grupos.push(grupo('Bichos do mapa', bichosDoMapa));
+    return grupos;
   }
 
   iniciarFicha();

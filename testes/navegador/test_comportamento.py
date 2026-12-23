@@ -63,6 +63,17 @@ class SiteNoNavegador(unittest.TestCase):
 
 
 class TestesDoAmbiente(SiteNoNavegador):
+    def test_moradores_tem_so_bichos_com_nome(self):
+        self.abrir()
+        self.pagina.select_option('#bioma-sitio', 'cerrado')
+        lista = self.pagina.locator('#lista-especies-bioma').text_content()
+        for nome in ('Matilde', 'Nhanã', 'Molenga', 'Galão da Massa', 'Pipeta'):
+            self.assertIn(nome, lista)
+        # Plantas, abelhas e bichos sem nome ficam no Caderno de achados.
+        for sem_nome in ('Pequizeiro', 'Jataí', 'Irerê', 'Gavião-caboclo'):
+            self.assertNotIn(sem_nome, lista)
+        self.assertTrue(self.pagina.locator('#catalogo-bioma a[href="#caderno-de-achados"]').count())
+
     def test_trocar_de_bioma_muda_o_mapa_e_fica_guardado(self):
         self.abrir()
         lista_antes = self.pagina.locator('#lista-especies-bioma').text_content()
@@ -139,7 +150,7 @@ class TestesDoJogo(SiteNoNavegador):
         self.pagina.select_option('#bioma-sitio', 'caatinga')
         self.abrir_quintal()
         self.assertIn('Umbuzeiro', self.pagina.locator('#found-tree').text_content())
-        self.assertIn('umbuzeiro', self.pagina.locator('[data-garden="tree"]').text_content())
+        self.assertIn('Umbuzeiro', self.pagina.locator('#jogo-cena').text_content())
 
     def test_jogo_pelo_teclado_descreve_a_cena_e_a_mira(self):
         """#100: quem não vê o desenho ouve o que há no quintal e onde a mira está."""
@@ -157,8 +168,35 @@ class TestesDoJogo(SiteNoNavegador):
             self.pagina.keyboard.press('ArrowLeft')
         self.assertIn('Mira: Pequi.', self.pagina.locator('#jogo-mira').text_content())
 
+    def test_chegar_pelo_link_do_jogo_nao_abre_a_torneira(self):
+        self.abrir()
+        self.pagina.evaluate("location.hash = '#banho-de-mangueira'")
+        self.pagina.wait_for_selector('#water-canvas[data-jogo="pronto"]', state='attached')
+        self.pagina.wait_for_timeout(500)
+        self.assertTrue(self.pagina.locator('#jogo-controles').is_visible())
+        self.assertEqual(self.pagina.locator('#tap').text_content().strip(), 'Abrir a torneira')
+
+    def test_como_jogar_fica_acima_das_descobertas_e_sem_brincadeiras(self):
+        self.abrir_quintal()
+        self.assertEqual(self.pagina.locator('#garden-actions').count(), 0)
+        self.assertEqual(self.pagina.locator('.how summary').text_content(), 'Como jogar')
+        ordem = self.pagina.evaluate(
+            "document.querySelector('.how').compareDocumentPosition(document.querySelector('.found-panel'))"
+        )
+        self.assertTrue(ordem & 4, 'Como jogar deveria vir antes das Descobertas')
+
+    def colher_pequi_pelo_teclado(self):
+        """No Cerrado, a mira chega ao pequi com as setas, e o Enter colhe."""
+        canvas = self.pagina.locator('#water-canvas')
+        canvas.focus()
+        for _ in range(14):
+            self.pagina.keyboard.press('ArrowLeft')
+        self.assertIn('Mira: Pequi.', self.pagina.locator('#jogo-mira').text_content())
+        self.pagina.keyboard.press('Enter')
+
     def test_uma_rodada_do_banho_de_mangueira(self):
         self.abrir_quintal()
+        self.pagina.select_option('#bioma-sitio', 'cerrado')
         self.assertFalse(self.pagina.locator('#jogo-controles').is_visible())
         self.pagina.click('#comecar-jogo')
         self.assertTrue(self.pagina.locator('#jogo-controles').is_visible())
@@ -171,7 +209,7 @@ class TestesDoJogo(SiteNoNavegador):
         self.assertIn('Torneira fechada', self.pagina.locator('#water-status').text_content())
         # Colher um fruto conta como descoberta.
         self.assertIn('Descobertas: 0', self.pagina.locator('#found-count').text_content())
-        self.pagina.click('[data-garden="fruit"]')
+        self.colher_pequi_pelo_teclado()
         self.assertIn('colhidos: 1', self.pagina.locator('#garden-discovery').text_content())
         self.assertIn('Descobertas: 1', self.pagina.locator('#found-count').text_content())
 
@@ -183,7 +221,7 @@ class TestesDoJogo(SiteNoNavegador):
         self.pagina.click('#comecar-jogo')
         self.pagina.locator('#tap').focus()
         self.pagina.keyboard.press('Enter')  # fecha a torneira: nada mais é achado sozinho
-        self.pagina.click('[data-garden="fruit"]')
+        self.colher_pequi_pelo_teclado()
         contagem = self.pagina.locator('#found-count').text_content()
         self.assertNotIn('Descobertas: 0', contagem)
         # O total é o número de itens do painel, e a barra vai até ele.

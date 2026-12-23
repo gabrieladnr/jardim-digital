@@ -1543,6 +1543,8 @@ export const apelidos = {
   Caburé: ['Miúda', 'o'],
   'Coruja-buraqueira': ['Soneca', 'a'],
   'Murucututu-de-barriga-amarela': ['Murucutudobem', 'o'],
+  // Casinha
+  'Gato-do-mato-pequeno': ['Molenga', 'o'],
 };
 
 /** "Guaraná, o lobo-guará" quando há apelido; senão, só o nome da espécie. */
@@ -1700,7 +1702,7 @@ export const galinhasDoGalinheiro = [
     source: 'Redalyc (Universidade Federal do Tocantins)',
     url: 'https://www.redalyc.org/journal/7375/737578461018/737578461018.pdf',
   },
-  // Galinhas comuns e o Galo (#222): mesma espécie, Gallus gallus domesticus.
+  // Galinhas comuns e o Galão da Massa, o galo (#222): mesma espécie, Gallus gallus domesticus.
   {
     apelido: 'Pipeta',
     nome: 'Galinha',
@@ -1732,11 +1734,11 @@ export const galinhasDoGalinheiro = [
     url: 'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1123600/1/5253.pdf',
   },
   {
-    apelido: 'Galo',
+    apelido: 'Galão da Massa',
     nome: 'Galo',
     cientifico: 'Gallus gallus domesticus',
     rotulo: 'Galinheiro · ave doméstica de origem asiática',
-    descricao: 'o galo do Galinheiro',
+    descricao: 'o galo',
     fact: 'O galo canta antes de o dia clarear guiado por um relógio interno, e não só pela luz: foi o que mostrou um estudo da Universidade de Nagoya, no Japão, em 2013.',
     source: 'Universidade de Nagoya',
     url: 'https://en.nagoya-u.ac.jp/?p=2918',

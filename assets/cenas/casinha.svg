@@ -1,7 +1,7 @@
 <!-- Casinha por dentro: Sala, retrato, relógio cuco, estante, o mural (tarefas e calendário) e o canto do Escritório.
      Pixel art provisória: cada <rect> é um bloco de cor. x e y são a posição; width e height, o tamanho.
      Este arquivo é inserido na página por js/cenas.js. -->
-<svg xmlns="http://www.w3.org/2000/svg" class="casa-cena" viewBox="0 0 320 180" aria-labelledby="casa-cena-titulo" shape-rendering="crispEdges"><title id="casa-cena-titulo">Dentro da Casinha: uma sala com janela, sofá e um gato-do-mato-pequeno dormindo; na parede, meu retrato em pixel art feito pelo Paulo (Kiyorox) (Quem sou eu) e um relógio cuco, com uma estantezinha de livros embaixo; acima do computador, bilhetes das tarefas e uma folha de calendário; no canto, o Escritório, com mesa, computador, abajur e uma xícara de café.</title>
+<svg xmlns="http://www.w3.org/2000/svg" class="casa-cena" viewBox="0 0 320 180" aria-labelledby="casa-cena-titulo" shape-rendering="crispEdges"><title id="casa-cena-titulo">Dentro da Casinha: uma sala com janela, sofá e o Molenga, um gato-do-mato-pequeno, dormindo; na parede, meu retrato em pixel art feito pelo Paulo (Kiyorox) (Quem sou eu) e um relógio cuco, com uma estantezinha de livros embaixo; acima do computador, bilhetes das tarefas e uma folha de calendário; no canto, o Escritório, com mesa, computador, abajur e uma xícara de café.</title>
 <rect x="0" y="0" width="320" height="140" fill="#f0d9b0"/>
 <rect x="0" y="0" width="8" height="140" fill="#ecd3a6"/>
 <rect x="16" y="0" width="8" height="140" fill="#ecd3a6"/>
@@ -53,8 +53,8 @@
 <rect x="76" y="100" width="22" height="12" fill="#e8c289"/>
 <rect x="18" y="132" width="6" height="6" fill="#5a3a2a"/>
 <rect x="96" y="132" width="6" height="6" fill="#5a3a2a"/>
-<!-- Gato-do-mato-pequeno (Leopardus tigrinus) cochilando no sofá. Clicar abre a ficha, que vem da nota do Obsidian (js/dados/notas.js). -->
-<a href="#moradores" class="casa-alvo" role="button" data-ficha-nota="Leopardus tigrinus" aria-label="Gato-do-mato-pequeno, cochilando no sofá: abrir a ficha">
+<!-- Molenga, o gato-do-mato-pequeno (Leopardus tigrinus), cochilando no sofá. Clicar abre a ficha, que vem da nota do Obsidian (js/dados/notas.js). -->
+<a href="#moradores" class="casa-alvo" role="button" data-ficha-nota="Leopardus tigrinus" aria-label="Molenga, o gato-do-mato-pequeno, cochilando no sofá: abrir a ficha">
 <g>
 <g class="casa-gato">
 <rect x="52" y="96" width="22" height="9" fill="#a8997e"/>

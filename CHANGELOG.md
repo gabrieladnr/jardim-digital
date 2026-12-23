@@ -4,6 +4,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Moradores do Sítio: a lista do Guia agora tem só os bichos com nome próprio, e as outras espécies ficam no Caderno de achados. O gato da Casinha ganhou nome: Molenga.
+- Banho de Mangueira: saiu a fileira de botões "Brincadeiras" (o teclado já faz o mesmo, mirando com as setas); "Como brincar" virou "Como jogar" e fica logo acima das Descobertas.
+- Galinheiro: o galo agora se chama Galão da Massa.
+- Banho de Mangueira: quem chega pela mangueira do mapa ou pelo menu encontra os controles prontos, mas com a torneira fechada; a água só sai quando a pessoa abre.
 - Lago do mapa com moradores: a Nhanã, uma jaçanã que fica em cima das folhas; a irerê, marreca nativa, no lugar do pato doméstico; e, em cada bioma, um réptil na margem de dia, um anfíbio à noite e um peixe escondido, que pula quando alguém clica na ondinha da água. Todos abrem ficha e entram no Caderno de achados e na lista de Moradores (#47, #217).
 - Banho de Mangueira pelo teclado: as teclas aparecem escritas logo abaixo do jogo; ao chegar no desenho, o leitor de tela lê o que há no quintal e onde; ao mirar com as setas, avisa em que ponto a mira está (#100).
 - O jogo Banho de Mangueira só é baixado quando o Quintal da Matilde aparece na tela. Quem não abre o Quintal deixa de baixar cerca de 65 KB de JavaScript (#90).
