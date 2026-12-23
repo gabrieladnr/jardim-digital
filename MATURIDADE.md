@@ -2,7 +2,7 @@
 
 Avaliação de como o site está em oito áreas, com uma nota de 1 a 5 para cada uma. Cada pendência tem uma issue e uma nota no backlog do Obsidian (tag `sitio/maturidade`). Assim, a avaliação avança junto com o trabalho.
 
-**Última avaliação:** 05/12/2026 · **Nota média:** 3,0 de 5 ("definido") · **Medidas e pendências conferidas em:** 11/12/2026
+**Última avaliação:** 23/12/2026 · **Nota média:** 3,4 de 5 ("definido") · **Medidas e pendências conferidas em:** 23/12/2026
 
 ## Escala
 
@@ -18,35 +18,40 @@ Avaliação de como o site está em oito áreas, com uma nota de 1 a 5 para cada
 
 | Área | Nota | Resumo |
 | --- | --- | --- |
-| Acessibilidade | 4 | Teste automático em 21 situações e cuidado com movimento, som e contraste. O título principal (`<h1>`) é invisível e lido só pelos leitores de tela. Falta testar com leitor de tela. |
-| Boas práticas de programação | 4 | Módulos, comentários, Prettier, fluxo de branches e pull requests. Alguns arquivos grandes demais. |
-| Peso e desempenho | 3 | 870 KB e primeira pintura em 0,55 s. São 9.086 elementos na página e ainda não há compressão. |
-| Segurança e privacidade | 3 | Sem rastreadores nem serviços de fora, e há verificação de segredos. A CSP e os cabeçalhos de segurança estão prontos no `_headers` e passam a valer quando o site for para a Cloudflare. |
-| Navegabilidade e UX | 3 | Cinco caminhos até cada lugar. O caminho pelo teclado é longo e há lugares "em breve". |
-| Padronização e design | 3 | Botões, pontos clicáveis e fontes seguem um padrão. A interface usa uma paleta em variáveis, com versão de dia e de noite; as cores escritas à mão ficaram nas ilustrações. Há um guia de estilo interno. |
-| Infraestrutura e publicação | 2 | Repositório público, com proteção contra senhas e alertas do Dependabot. Publicação suspensa. Hospedagem e domínio ainda não foram escolhidos. |
-| Qualidade dos testes | 2 | Há verificações de estrutura e de acessibilidade. Nada testa o comportamento do código nem os dados. |
+| Acessibilidade | 4 | Teste automático em 25 situações, sem problemas, inclusive os moderados. Cuidado com movimento, som e contraste; o jogo funciona pelo teclado. Falta testar com leitor de tela. |
+| Boas práticas de programação | 4 | Módulos comentados, Prettier, branches e pull requests com 6 verificações obrigatórias. O arquivo do jogo voltou a passar da meta de tamanho. |
+| Peso e desempenho | 3 | Compressão Brotli e cache no ar, e o jogo só é baixado quando o Quintal aparece. Mas a página cresceu: 1,1 MB sem compressão e quase 20 mil elementos, a maioria retângulos dos desenhos. |
+| Segurança e privacidade | 3 | Sem rastreadores nem serviços de fora. CSP e cabeçalhos de segurança valendo no ar, proteção contra senhas e Dependabot no repositório público. Falta fechar a revisão do que é privado (#2). |
+| Navegabilidade e UX | 3 | Cinco caminhos até cada lugar, selo "em breve" e plano de páginas próprias. O caminho pelo teclado no mapa ainda é longo. |
+| Padronização e design | 4 | Pontos clicáveis, cartões de espécie e botões seguem um padrão só, conferido por testes no navegador e comparação de prints. Paleta em variáveis, de dia e de noite, e guia de estilo interno. |
+| Infraestrutura e publicação | 2 | No ar na Cloudflare Pages, com prévia de cada branch, `main` protegido por 6 verificações obrigatórias, proteção contra senhas e Dependabot. Falta registrar o domínio (#191), escolha ainda em aberto. |
+| Qualidade dos testes | 4 | Verificações de estrutura, dados, scripts, acessibilidade e formatação, 49 testes de comportamento no navegador e comparação de prints, todos obrigatórios para juntar ao `main`. Ainda sem medida de cobertura. |
 
 ## Medidas
 
-Medidas de 11/12/2026, na versão publicada (pasta `publico/`, montada por `scripts/montar_publicacao.py`), servida localmente e aberta no Chromium (Playwright). A compressão só existe na hospedagem; o peso comprimido é uma estimativa com gzip.
+Medidas de 23/12/2026, na versão publicada (pasta `publico/`, montada por `scripts/montar_publicacao.py`), servida localmente e aberta no Chromium (Playwright). No ar, a Cloudflare comprime em Brotli; o peso comprimido aqui é uma estimativa com gzip.
 
 | Medida | Valor | Meta |
 | --- | --- | --- |
-| Peso da página inicial, sem compressão | 874 KB em 83 arquivos (cerca de 314 KB comprimido) | até 1 MB |
-| Primeira pintura, conexão rápida | 0,5 s | até 1,8 s |
-| Primeira pintura, 3G lento e processador 4× mais lento | 5,1 s sem compressão, com cache desligado (400 kbit/s e 400 ms de latência). Em 05/12, 1,9 s, medido de outro jeito. Medir de novo no ar, agora com compressão Brotli | até 1,8 s |
-| Elementos na página | 8.900 (6.982 retângulos de SVG) | até 2.000 |
-| Maior arquivo | `mapa.svg`, 260 KB | — |
-| Cores escritas à mão no CSS | 341 diferentes, quase todas das ilustrações (eram 389); paleta com 19 cores, cada uma de dia e de noite | interface toda na paleta |
-| `!important` no CSS | 0 (eram 6 em 05/12) | 0 |
-| Maior arquivo de JavaScript (sem contar os dados) | `banho-de-mangueira.js`, 617 linhas (eram 1.491 em 05/12) | até 600 linhas |
+| Peso da página inicial, sem compressão | 1.141 KB em 102 arquivos (cerca de 367 KB comprimido). Eram 874 KB em 11/12 | até 1 MB |
+| Primeira pintura, conexão rápida | 0,4 s | até 1,8 s |
+| Primeira pintura, 3G lento e processador 4× mais lento | Medir de novo no ar, com compressão Brotli (em 11/12, 5,1 s sem compressão) | até 1,8 s |
+| Elementos na página | 19.834 (16.632 retângulos de SVG). Eram 8.900 em 11/12 | até 2.000 |
+| Maior arquivo | `mapa.svg`, 371 KB | — |
+| Cores escritas à mão no CSS | 398 diferentes, quase todas das ilustrações; paleta com 20 variáveis, cada uma de dia e de noite | interface toda na paleta (#266) |
+| `!important` no CSS | 0 | 0 |
+| Maior arquivo de JavaScript (sem contar os dados) | `banho-de-mangueira.js`, 662 linhas | até 600 linhas (#267) |
 | `<h1>` na página | 1 (invisível, só para leitores de tela) | 1 |
-| Situações no teste de acessibilidade | 25, sem nenhum problema; desde 11/12, o teste falha também com problemas moderados | sem problemas moderados também (atingida) |
+| Situações no teste de acessibilidade | 25, sem nenhum problema, inclusive moderados | sem problemas moderados (atingida) |
+| Testes de comportamento no navegador | 49, obrigatórios para juntar ao `main` | — |
 
 ## Pendências por área
 
+Cada área tem sempre o caminho até a próxima nota: as pendências P1 e P2 travam a nota atual de subir; as P3 e P4 são o que falta para a nota seguinte.
+
 ### Infraestrutura e publicação
+
+**Próxima nota (3):** registrar o domínio (a escolha ainda está em aberto).
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
@@ -59,6 +64,8 @@ Medidas de 11/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 
 ### Peso e desempenho
 
+**Próxima nota (4):** aliviar o mapa (#88) e ter a meta de desempenho na verificação automática (#103), voltando para baixo de 1 MB.
+
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
 | ~~Ligar compressão e cache na hospedagem~~ (conferido no ar em 18/12/2026: HTML, CSS, JS e SVG chegam em Brotli; fontes e ícones ficam 30 dias no navegador; HTML, CSS, JS e desenhos são guardados e reconferidos a cada visita) | #102 | P1 |
@@ -68,6 +75,8 @@ Medidas de 11/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 
 ### Segurança e privacidade
 
+**Próxima nota (4):** fechar a revisão do que é privado (#2).
+
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
 | ~~Configurar a CSP e os cabeçalhos de segurança~~ (conferido no ar em 18/12/2026: CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy e Permissions-Policy em todas as páginas, sem bloqueios no console; a gravação do xeno-canto toca) | #93 | P1 |
@@ -75,14 +84,19 @@ Medidas de 11/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 
 ### Navegabilidade e UX
 
+**Próxima nota (4):** encurtar o caminho pelo teclado no mapa (#89) e separar o site em páginas com endereço curto (#244).
+
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
 | ~~Validar a prévia no celular e no computador, observando pessoas usando o site~~ (feito) | #4 | P1 |
 | Caminho mais curto pelo teclado no mapa | #89 | P2 |
 | ~~Decidir o que mostrar nos lugares em breve~~ (feito: selo "em breve", placa tracejada, desenho com menos cor e só o resumo na versão publicada) | #96 | P2 |
 | ~~Planejar a migração para o Astro, com endereço próprio para cada lugar~~ (plano feito) | #14 | P3 |
+| Separar o site em páginas com endereço curto | #244 | P3 |
 
 ### Acessibilidade
+
+**Próxima nota (5):** testar com leitor de tela (#106) e repetir a rodada a cada versão (#268).
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
@@ -90,26 +104,36 @@ Medidas de 11/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 | ~~Incluir as regras moderadas no teste de acessibilidade~~ (feito) | #99 | P1 |
 | Testar o site com leitor de tela | #106 | P2 |
 | ~~Jogar o Banho de Mangueira só pelo teclado~~ (feito em 23/12/2026: teclas escritas no Quintal, descrição da cena e aviso de onde está a mira; falta o teste com leitor de tela, na #106) | #100 | P2 |
+| Rodada com leitor de tela a cada versão | #268 | P3 |
 
 ### Padronização e design
+
+**Próxima nota (5):** avisar automaticamente quando entra cor fora da paleta (#266) e trocar os desenhos provisórios pelas ilustrações definitivas.
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
 | ~~Juntar as cores do site numa paleta em variáveis~~ (feito) | #101 | P2 |
 | ~~Tirar os remendos de especificidade do CSS~~ (feito) | #110 | P3 |
 | ~~Criar um guia de estilo interno~~ (feito) | #95 | P3 |
+| ~~Padronizar as miniaturas de espécies~~ (feito em 23/12/2026: o mesmo cartão em todos os lugares) | #242 | P3 |
+| Avisar quando entrar cor fora da paleta | #266 | P3 |
 | Ilustrações definitivas, feitas por um artista | #16 (item da entrega JD-15) | P4 |
 
 ### Boas práticas de programação
+
+**Próxima nota (5):** dividir de novo o jogo e conferir o tamanho dos arquivos automaticamente (#267).
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
 | ~~Dividir o jogo Banho de Mangueira em módulos~~ (feito) | #37 | P3 |
 | ~~Dividir o `especies.js` em módulos~~ (feito) | #98 | P3 |
-| Gerar as fichas de espécies a partir do Obsidian | #68 | P3 |
+| ~~Gerar as fichas de espécies a partir do Obsidian~~ (feito) | #68 | P3 |
+| Dividir de novo o Banho de Mangueira e conferir o tamanho dos arquivos | #267 | P3 |
 | ~~Conferir as issues citadas nos pull requests~~ (feito) | #92 | P3 |
 
 ### Qualidade dos testes
+
+**Próxima nota (5):** medir a cobertura com uma meta (#264) e rodar o percurso também no celular (#265).
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
@@ -118,15 +142,19 @@ Medidas de 11/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 | ~~Testes de comportamento com o Playwright~~ (feito) | #109 | P2 |
 | ~~Testar os scripts em Python~~ (feito) | #108 | P2 |
 | ~~Comparar prints para achar mudanças sem querer~~ (feito) | #91 | P3 |
+| Medir a cobertura dos testes, com uma meta | #264 | P3 |
+| Rodar o teste de percurso também no tamanho de celular | #265 | P3 |
 
 ## Como manter esta avaliação em dia
 
 1. **Ao fechar uma issue desta lista**, o pull request atualiza a linha da pendência (riscando-a ou tirando-a) e, se for o caso, a medida correspondente. Cada uma dessas issues já traz esse passo no checklist.
-2. **Pendência nova** encontrada no caminho vira uma nota no backlog do Obsidian com a tag `sitio/maturidade` e a propriedade `area_maturidade`, e entra aqui com o número da issue. A issue nasce com o prefixo da área no título (por exemplo, `[Testes]`) e o rótulo `área: …`, o que permite filtrar as issues de cada área no GitHub. Para criar a issue, rode `scripts/sincronizar_backlog.py --criar`.
-3. **A cada versão nova do CHANGELOG**, as notas e as medidas são revistas e uma linha entra no histórico abaixo, com o número da versão na coluna "Versão". O `verificar_site.py` falha enquanto a versão mais nova do CHANGELOG não tiver essa linha. Uma nota só sobe quando todas as pendências P1 e P2 da área estiverem resolvidas.
+2. **Toda área tem um caminho até a próxima nota.** Quando a última pendência de uma área é resolvida, a nota é revista e entram as pendências da nota seguinte, cada uma com a sua issue.
+3. **Pendência nova** encontrada no caminho vira uma nota no backlog do Obsidian com a tag `sitio/maturidade` e a propriedade `area_maturidade`, e entra aqui com o número da issue. A issue nasce com o prefixo da área no título (por exemplo, `[Testes]`) e o rótulo `área: …`, o que permite filtrar as issues de cada área no GitHub. Para criar a issue, rode `scripts/sincronizar_backlog.py --criar`.
+4. **A cada versão nova do CHANGELOG**, as notas e as medidas são revistas e uma linha entra no histórico abaixo, com o número da versão na coluna "Versão". O `verificar_site.py` falha enquanto a versão mais nova do CHANGELOG não tiver essa linha. Uma nota só sobe quando todas as pendências P1 e P2 da área estiverem resolvidas.
 
 ## Histórico
 
 | Data | Versão | Média | Infra | Peso | Segurança | Navegação | Acessibilidade | Design | Programação | Testes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 05/12/2026 | Não lançado (depois da 0.1.0) | 3,0 | 2 | 3 | 3 | 3 | 4 | 3 | 4 | 2 |
+| 23/12/2026 | Não lançado (revisão pedida pela Gabriela) | 3,4 | 2 | 3 | 3 | 3 | 4 | 4 | 4 | 4 |
