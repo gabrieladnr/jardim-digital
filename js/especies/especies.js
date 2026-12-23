@@ -211,10 +211,7 @@ export function iniciarEspecies() {
     for (const li of library.querySelectorAll('li[data-nome]')) {
       if (noQuintal[biome].includes(li.dataset.nome)) {
         const nota = document.createElement('small');
-        const apelido = apelidos[li.dataset.nome];
-        nota.textContent = apelido
-          ? ` · no Quintal da Matilde, atende por ${apelido[0]}`
-          : ' · também no Quintal da Matilde';
+        nota.textContent = ' · também no Quintal da Matilde';
         li.append(nota);
       }
     }

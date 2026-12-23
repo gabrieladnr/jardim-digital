@@ -73,6 +73,8 @@ class TestesDoAmbiente(SiteNoNavegador):
         for sem_nome in ('Pequizeiro', 'Jataí'):
             self.assertNotIn(sem_nome, lista)
         self.assertTrue(self.pagina.locator('#catalogo-bioma a[href="#caderno-de-achados"]').count())
+        # #241: só o nome e a espécie, sem repetir "atende por".
+        self.assertNotIn('atende por', lista)
 
     def test_trocar_de_bioma_muda_o_mapa_e_fica_guardado(self):
         self.abrir()
