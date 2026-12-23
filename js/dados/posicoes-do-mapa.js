@@ -15,7 +15,8 @@
  */
 export const posicoesNoMapa = [
   [70.5, 73.5],
-  [73.6, 95.4],
+  // A 2ª pista fica longe da margem do lago, para não tirar o destaque dos bichos de lá.
+  [71.11, 96.62],
   [77.8, 24.6],
   [16.7, 43.1],
   [6.92, 63.31],

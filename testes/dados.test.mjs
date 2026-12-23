@@ -251,7 +251,7 @@ test('a Estufa tem duas borboletas por bioma, todas com desenho', () => {
 });
 
 test('as galinhas do Galinheiro têm apelido, curiosidade e fonte', () => {
-  // 3 galinhas-d'angola, 3 galinhas comuns (Pipeta, Mary e Jane) e o Galão da Massa.
+  // 3 galinhas-d'angola, 3 galinhas comuns (Mary, Jane e Pipeta) e o Galão da Massa.
   assert.equal(galinhasDoGalinheiro.length, 7);
   for (const galinha of galinhasDoGalinheiro) {
     assert.ok(

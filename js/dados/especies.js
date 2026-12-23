@@ -1708,7 +1708,7 @@ export const galinhasDoGalinheiro = [
   },
   // Galinhas comuns e o Galão da Massa, o galo (#222): mesma espécie, Gallus gallus domesticus.
   {
-    apelido: 'Pipeta',
+    apelido: 'Mary',
     nome: 'Galinha',
     cientifico: 'Gallus gallus domesticus',
     rotulo: 'Galinheiro · ave doméstica de origem asiática',
@@ -1718,7 +1718,7 @@ export const galinhasDoGalinheiro = [
     url: 'https://repositorio.ufmg.br/bitstream/1843/76324/2/Domestica%c3%a7%c3%a3o%20e%20comportamento%20do%20gallus%20gallus%20domesticus.pdf',
   },
   {
-    apelido: 'Mary',
+    apelido: 'Jane',
     nome: 'Galinha',
     cientifico: 'Gallus gallus domesticus',
     rotulo: 'Galinheiro · ave doméstica de origem asiática',
@@ -1728,7 +1728,7 @@ export const galinhasDoGalinheiro = [
     url: 'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1122469/1/SPOCriacaoGalinhasCaipiras2018.pdf',
   },
   {
-    apelido: 'Jane',
+    apelido: 'Pipeta',
     nome: 'Galinha',
     cientifico: 'Gallus gallus domesticus',
     rotulo: 'Galinheiro · ave doméstica de origem asiática',
