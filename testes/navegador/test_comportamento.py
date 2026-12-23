@@ -67,10 +67,10 @@ class TestesDoAmbiente(SiteNoNavegador):
         self.abrir()
         self.pagina.select_option('#bioma-sitio', 'cerrado')
         lista = self.pagina.locator('#lista-especies-bioma').text_content()
-        for nome in ('Matilde', 'Nhanã', 'Molenga', 'Galão da Massa', 'Pipeta'):
+        for nome in ('Matilde', 'Nhanã', 'Molenga', 'Galão da Massa', 'Pipeta', 'Gal, a irerê', 'Bandida, a traíra', 'Milton, o gavião-caboclo'):
             self.assertIn(nome, lista)
         # Plantas, abelhas e bichos sem nome ficam no Caderno de achados.
-        for sem_nome in ('Pequizeiro', 'Jataí', 'Irerê', 'Gavião-caboclo'):
+        for sem_nome in ('Pequizeiro', 'Jataí'):
             self.assertNotIn(sem_nome, lista)
         self.assertTrue(self.pagina.locator('#catalogo-bioma a[href="#caderno-de-achados"]').count())
 

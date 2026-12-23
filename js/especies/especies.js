@@ -25,7 +25,7 @@ import {
   galinhasDoGalinheiro,
 } from '../dados/especies.js';
 import { desenhosDePlantas } from '../dados/plantas-pixel.js';
-import { nhana } from '../dados/lago.js';
+import { nhana, irere, porBioma, nomeDoMorador } from '../dados/lago.js';
 import { formasDasFrutas, miniaturasDaHorta } from '../dados/pomar-e-horta.js';
 import { desenharArvore, desenharFileira, desenharFileiraDeitada } from './desenho-pomar-horta.js';
 import { miniaturasDasErvas, avisoDasErvas, rotuloDaErva } from '../dados/canteiro-de-ervas.js';
@@ -242,7 +242,8 @@ export function iniciarEspecies() {
   /**
    * A lista de Moradores do Guia: só os bichos com nome próprio. As outras espécies
    * ficam registradas no Caderno de achados. Grupos: personagens (nos três biomas),
-   * aves do Poleiro com apelido (lidas dos cartões do próprio HTML) e bichos do mapa.
+   * aves do Poleiro com apelido (lidas dos cartões do próprio HTML), bichos do lago
+   * e bichos do mapa.
    */
   function moradoresComNome(biome, bichosDoMapa) {
     const grupo = (titulo, itens) => {
@@ -291,6 +292,15 @@ export function iniciarEspecies() {
       ]),
     ];
     if (aves.length) grupos.push(grupo('Aves do Poleiro', aves));
+    const { peixe, dia, noite } = porBioma[biome];
+    grupos.push(
+      grupo('Bichos do lago', [
+        botaoDoLago(irere, nomeDoMorador(irere), ' · nadando no lago'),
+        botaoDoLago(peixe, nomeDoMorador(peixe), ' · escondido, pula se clicar na água'),
+        botaoDoLago(dia, nomeDoMorador(dia), ' · na margem, de dia'),
+        botaoDoLago(noite, nomeDoMorador(noite), ' · na margem, à noite'),
+      ])
+    );
     if (bichosDoMapa.length) grupos.push(grupo('Bichos do mapa', bichosDoMapa));
     return grupos;
   }

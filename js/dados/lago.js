@@ -10,7 +10,8 @@
  *   alguém clica na ondinha da água, um réptil de `dia` e um anfíbio de `noite`, perto
  *   da margem (trocam com o modo Diurno/Noturno, como as aves do Poleiro).
  *
- * Cada morador tem `nome`, `cientifico`, `curiosidade`, `fonte` e `link` (a ficha),
+ * Cada morador tem `nome`, `apelido` (o nome próprio no Sítio), `artigo` (só quando é
+ * "o"; sem ele, vale "a"), `cientifico`, `curiosidade`, `fonte` e `link` (a ficha),
  * `x`, `y`, `largura` e `altura` (centro e tamanho em unidades do mapa, 900 × 650) e
  * `desenho` (16 × 16 letras, no mesmo formato de js/dados/plantas-pixel.js).
  *
@@ -69,6 +70,7 @@ export const nhana = {
 
 export const irere = {
   nome: 'Irerê',
+  apelido: 'Gal',
   cientifico: 'Dendrocygna viduata',
   curiosidade:
     'Marreca nativa de cara branca, muito social: vive em bandos e conversa com assobios, de dia e de noite.',
@@ -171,6 +173,8 @@ export const porBioma = {
   caatinga: {
     peixe: {
       nome: 'Curimatã',
+      apelido: 'Gonzagão',
+      artigo: 'o',
       cientifico: 'Prochilodus brevis',
       curiosidade:
         'Peixe endêmico do semiárido, o curimatã dos açudes do Nordeste. Na seca, desce o rio para se alimentar; nas chuvas, sobe de volta para desovar.',
@@ -180,6 +184,8 @@ export const porBioma = {
     },
     dia: {
       nome: 'Cágado-do-nordeste',
+      apelido: 'Cascudo',
+      artigo: 'o',
       cientifico: 'Mesoclemmys tuberculata',
       curiosidade:
         'Cágado de água doce de tamanho médio, ligado à bacia do rio São Francisco. Vive principalmente na Caatinga, e quase nada se sabe sobre a sua ecologia.',
@@ -217,6 +223,7 @@ export const porBioma = {
     },
     noite: {
       nome: 'Rã-pimenta',
+      apelido: 'Pimentinha',
       cientifico: 'Leptodactylus vastus',
       curiosidade:
         'Rã grande, endêmica do Brasil, que vive na Caatinga e no Cerrado, perto de lagoas e açudes.',
@@ -249,6 +256,7 @@ export const porBioma = {
   cerrado: {
     peixe: {
       nome: 'Traíra',
+      apelido: 'Bandida',
       cientifico: 'Hoplias malabaricus',
       curiosidade:
         'Peixe predador, de dentes fortes, bem adaptado à água parada de lagoas e veredas. É uma das traíras de maior distribuição na América do Sul.',
@@ -258,6 +266,8 @@ export const porBioma = {
     },
     dia: {
       nome: 'Jacaré-de-papo-amarelo',
+      apelido: 'Amarelo',
+      artigo: 'o',
       cientifico: 'Caiman latirostris',
       curiosidade:
         'Vive naturalmente no Cerrado, na Caatinga, na Mata Atlântica e no Pampa, em lagoas, brejos e pântanos. Na avaliação do ICMBio, está na categoria "menos preocupante".',
@@ -289,6 +299,8 @@ export const porBioma = {
     },
     noite: {
       nome: 'Sapo-cururu',
+      apelido: 'Cururuzito',
+      artigo: 'o',
       cientifico: 'Rhinella diptycha',
       curiosidade:
         'Sapo grande e muito comum no Cerrado. As glândulas atrás dos olhos soltam uma substância tóxica que o protege.',
@@ -321,6 +333,8 @@ export const porBioma = {
   mata: {
     peixe: {
       nome: 'Lambari',
+      apelido: 'Prata',
+      artigo: 'o',
       cientifico: 'Deuterodon giton',
       curiosidade:
         'Peixinho onívoro, endêmico do Brasil, frequente e abundante nos rios da Mata Atlântica, como o Paraíba do Sul.',
@@ -330,6 +344,8 @@ export const porBioma = {
     },
     dia: {
       nome: 'Cágado-pescoço-de-cobra',
+      apelido: 'Beto',
+      artigo: 'o',
       cientifico: 'Hydromedusa maximiliani',
       curiosidade:
         'Cágado endêmico da Mata Atlântica, que vive nos riachos dentro da mata, nas serras. Para se proteger, dobra o pescoço comprido de lado, para baixo do casco.',
@@ -367,6 +383,8 @@ export const porBioma = {
     },
     noite: {
       nome: 'Sapo-ferreiro',
+      apelido: 'Bigorna',
+      artigo: 'o',
       cientifico: 'Boana faber',
       curiosidade:
         'Perereca grande, de hábitos noturnos. O canto lembra um martelo batendo numa lata: por isso também é chamada de sapo-martelo e bate-lata.',
@@ -411,3 +429,8 @@ export const desenhosDoLago = Object.fromEntries(
     m.desenho,
   ])
 );
+
+/** "Gonzagão, o curimatã": o nome próprio com a espécie, para listas e rótulos. */
+export function nomeDoMorador(m) {
+  return `${m.apelido}, ${m.artigo || 'a'} ${m.nome.toLowerCase()}`;
+}

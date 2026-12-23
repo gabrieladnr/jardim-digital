@@ -1536,9 +1536,13 @@ export const apelidos = {
   'Tatu-bola': ['Bolotinha', 'o'],
   'Lobo-guará': ['Guaraná', 'o'],
   'Mico-leão-dourado': ['Juba', 'o'],
+  'Tamanduá-bandeira': ['Seu Tatá', 'o'],
+  'Muriqui-do-sul': ['Sossego', 'o'],
   // Poleiro, de dia
   Carcará: ['Bacurau', 'o'],
   Harpia: ['Rainha', 'a'],
+  // Milton, em homenagem a Milton Nascimento
+  'Gavião-caboclo': ['Milton', 'o'],
   // Poleiro, à noite
   Caburé: ['Miúda', 'o'],
   'Coruja-buraqueira': ['Soneca', 'a'],
