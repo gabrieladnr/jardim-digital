@@ -4,6 +4,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
+- Ficha da palma: a fonte da Embrapa tinha mudado de endereço e agora aponta para o livro completo do sistema de produção (#129).
 - Sobre o Sítio: o texto de bastidores agora diz que o código fica num repositório público no GitHub. A documentação (README, AGENTS e MATURIDADE) também passou a tratar o repositório como público, com as regras do que pode entrar nele (#2).
 - Botão das placas: o emoji 🪧, que aparecia como um quadradinho vazio no Windows e em outros sistemas, virou uma plaquinha de madeira em pixel art, nas cores do botão (que trocam à noite).
 - Cabana Mística: o Esotericon saiu de "em breve" e ganhou link para o site (esotericon.com.br), com uma frase sobre o que há lá. Na Casinha, a lista de projetos de que participo também leva ao Esotericon (#22).
