@@ -51,9 +51,9 @@
   transform: translate(-50%, -50%);
   filter: none;
 }
-/* Fileira deitada do Canteiro de Ervas: 64 × 22, centrada no ponto marcado. 7,11% da
-   largura do mapa; são duas colunas de quatro fileiras coladas (23 unidades uma da outra),
-   como num canteiro de verdade. Quando a fileira fica mais baixa que 24px (tela pequena),
+/* Fileira deitada do Canteiro de Ervas: 64 × 16, centrada no ponto marcado. 7,11% da
+   largura do mapa; são duas colunas de quatro fileiras, a 23 unidades uma da outra: sobra
+   uma faixa de terra escura entre elas, como as divisões entre as fileiras da Horta. Quando a fileira fica mais baixa que 24px (tela pequena),
    js/especies/especies.js marca a camada com data-ervas-so-desenho: as fileiras viram só
    desenho e o toque passa para o canteiro, que leva à página com os cartões (#204). */
 .map .especie-marca[data-desenho='fileira-deitada'] {
@@ -62,7 +62,7 @@
   /* Sem isto, a altura mínima vem do desenho de dentro, e a fileira cobre a vizinha. */
   min-height: 0;
   overflow: hidden;
-  aspect-ratio: 64 / 22;
+  aspect-ratio: 64 / 16;
   padding: 0;
   border-radius: 2px;
   transform: translate(-50%, -50%);
