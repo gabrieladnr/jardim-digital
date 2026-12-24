@@ -93,6 +93,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/componentes/especies-e-fichas.css` | Marcadores de espécies no mapa (desenhados só com CSS), catálogo do bioma e janela da ficha. |
 | `css/componentes/paisagem-clicavel.css` | Botões transparentes sobre a paisagem de cada bioma que abre ficha (mínimo de 24 × 24 px). |
 | `css/componentes/lago.css` | Moradores do lago: o peixe escondido na ondinha e o pulo dele (só sem "reduzir movimento"). |
+| `css/lugares/cabana-mistica.css` | Miniaturas em pixel art dos sites indicados na Cabana Mística (Esotericon e Almanaque da Noite). |
 | `css/componentes/fichario.css` | Grade de cartões de espécie com miniatura, igual em todos os lugares (Pomar, Horta, Canteiro, Jardim Seco, Banco de Sementes, Orquidário, Borboletário e Apiário). |
 | `css/componentes/mapa-moldura.css` | Borda, sombra e legibilidade das placas sobre o desenho. |
 | `css/componentes/placas-discretas.css` | Plaquinhas de madeira, menores e integradas ao desenho. |
