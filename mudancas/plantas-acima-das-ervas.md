@@ -1,0 +1,1 @@
+- Nove plantas novas na grama acima do Canteiro de Ervas, três por bioma: macambira, melosa e alecrim-de-vaqueiro (Caatinga); canela-de-ema, capim-dourado e cipó-de-são-joão (Cerrado); lanterninha, pariparoba e maracujá-doce (Mata Atlântica).
