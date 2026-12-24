@@ -138,3 +138,30 @@
     transition: none;
   }
 }
+
+/* Cintilar ao abrir o mapa (#162): tudo o que dá para tocar brilha junto, uma vez.
+   O js/mapa/cintilar.js põe a classe .cintilando no mapa por um instante. Só há
+   animação sem "reduzir movimento". O quadro de 40% é o único: antes e depois vale o
+   filtro de sempre de cada ponto (à noite, o escurecimento dos que abrem ficha). */
+@media (prefers-reduced-motion: no-preference) {
+  .map.cintilando
+    :is(
+      .pin,
+      .especie-marca,
+      .paisagem-ponto,
+      #poleiro-mapa,
+      #poleiro-ave-mapa,
+      #poleiro-carta,
+      #matilde-burrow,
+      svg [data-lugar],
+      svg a.mangueira-link > g,
+      svg a.galinha-link > g
+    ) {
+    animation: cintilar 1.2s ease-in-out 0.3s 1;
+  }
+}
+@keyframes cintilar {
+  40% {
+    filter: var(--brilho-hover) brightness(1.12);
+  }
+}

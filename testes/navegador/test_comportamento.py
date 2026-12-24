@@ -83,6 +83,23 @@ class TestesDoCalendario(SiteNoNavegador):
         self.assertNotIn('Lua cheia', texto)
 
 
+class TestesDoCintilar(SiteNoNavegador):
+    def test_mapa_cintila_uma_vez(self):
+        """Ao abrir, o mapa ganha a classe .cintilando por um instante (#162), e ela sai."""
+        self.pagina.emulate_media(reduced_motion='no-preference')
+        self.abrir()
+        self.pagina.wait_for_selector('.map.cintilando', state='attached', timeout=3000)
+        animacao = self.pagina.evaluate("getComputedStyle(document.querySelector('.map .especie-marca')).animationName")
+        self.assertEqual(animacao, 'cintilar')
+        self.pagina.wait_for_selector('.map:not(.cintilando)', state='attached', timeout=4000)
+
+    def test_sem_cintilar_com_menos_movimento(self):
+        self.pagina.emulate_media(reduced_motion='reduce')
+        self.abrir()
+        self.pagina.wait_for_timeout(500)
+        self.assertFalse(self.pagina.evaluate("document.querySelector('.map').classList.contains('cintilando')"))
+
+
 class TestesDaBiblioteca(SiteNoNavegador):
     def test_estante_com_as_15_partes_e_ficha(self):
         self.abrir()
