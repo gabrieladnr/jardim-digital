@@ -83,6 +83,33 @@ class TestesDoCalendario(SiteNoNavegador):
         self.assertNotIn('Lua cheia', texto)
 
 
+class TestesDaPagina404(SiteNoNavegador):
+    def abrir_404(self, movimento, bioma='cerrado', modo='day'):
+        from urllib.parse import urljoin
+        self.pagina.emulate_media(reduced_motion=movimento)
+        self.pagina.goto(self.base + 'index.html')
+        self.pagina.evaluate(f"localStorage.setItem('sitio-bioma', '{bioma}'); localStorage.setItem('sitio-modo', '{modo}')")
+        self.pagina.goto(urljoin(self.base, '/404.html'))
+
+    def test_ave_sobrevoa_com_movimento(self):
+        """A ave do Poleiro sobrevoa a 404 (#178), escondida do leitor de tela."""
+        self.abrir_404('no-preference')
+        ave = self.pagina.locator('.ave-voando')
+        self.assertEqual(ave.get_attribute('aria-hidden'), 'true')
+        self.assertEqual(ave.evaluate('e => getComputedStyle(e).animationName'), 'ave-sobrevoo')
+        # A cor das asas é a do gavião-caboclo, a ave do Cerrado de dia.
+        asa = self.pagina.locator('.ave-voando .pW').first.evaluate('e => getComputedStyle(e).fill')
+        self.assertEqual(asa, 'rgb(168, 90, 50)')
+
+    def test_ave_parada_com_menos_movimento_e_coruja_a_noite(self):
+        self.abrir_404('reduce', 'caatinga', 'night')
+        ave = self.pagina.locator('.ave-voando')
+        self.assertEqual(ave.evaluate('e => getComputedStyle(e).animationName'), 'none')
+        self.assertTrue(ave.is_visible())
+        olho = self.pagina.locator('.ave-voando .pE').first.evaluate('e => getComputedStyle(e).fill')
+        self.assertEqual(olho, 'rgb(244, 208, 58)')  # olho amarelo do caburé
+
+
 class TestesDaBiblioteca(SiteNoNavegador):
     def test_estante_com_as_15_partes_e_ficha(self):
         self.abrir()

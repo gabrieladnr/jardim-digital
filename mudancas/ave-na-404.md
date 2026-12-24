@@ -1,0 +1,1 @@
+- Página 404: a ave do Poleiro sobrevoa o Sítio procurando o caminho perdido, com a ave de rapina do bioma de dia e a coruja à noite. Com "reduzir movimento", ela fica parada.
