@@ -1,0 +1,2 @@
+- Plantas acima do Canteiro de Ervas: agora são duas por bioma, sem repetir espécies que já estavam no mapa. Entram o caroá (Caatinga) e o assa-peixe (Cerrado); saem a macambira, o capim-dourado e a canela-de-ema, que já moravam na paisagem e no Jardim Seco, e o alecrim-de-vaqueiro e a pariparoba.
+- A canela-de-ema do Jardim Seco voltou a ter o desenho dela.
