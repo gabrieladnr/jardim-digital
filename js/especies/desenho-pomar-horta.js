@@ -150,19 +150,26 @@ export function desenharArvore(cor, forma = 'redonda') {
 }
 
 /** Desenha uma miniatura de 8 × 12 (js/dados/pomar-e-horta.js) dentro de um grupo, na posição dada. */
-function miniatura({ cores, linhas }, x0, y0, escala = 1) {
-  const transform = `translate(${x0} ${y0})` + (escala === 1 ? '' : ` scale(${escala})`);
-  const grupo = elemento('g', { transform });
+function miniatura(desenho, x0, y0) {
+  const grupo = elemento('g', { transform: `translate(${x0} ${y0})` });
+  grupo.append(...blocosDaMiniatura(desenho, 0, 0));
+  return grupo;
+}
+
+/** Os blocos de uma miniatura, já no lugar (x0, y0), sem grupo próprio: várias miniaturas
+ * num grupo só deixam o juntarBlocos() unir as cores iguais de todas e aliviam o mapa. */
+function blocosDaMiniatura({ cores, linhas }, x0, y0) {
+  const blocos = [];
   linhas.forEach((linha, y) => {
     for (let x = 0; x < linha.length;) {
       const letra = linha[x];
       let fim = x + 1;
       while (linha[fim] === letra) fim++;
-      if (letra !== '.') grupo.append(bloco(x, y, fim - x, 1, cores[letra]));
+      if (letra !== '.') blocos.push(bloco(x0 + x, y0 + y, fim - x, 1, cores[letra]));
       x = fim;
     }
   });
-  return grupo;
+  return blocos;
 }
 
 /**
@@ -195,6 +202,8 @@ export function desenharFileiraDeitada(desenho, cor) {
   // 56 × 24: a leira enche quase toda a fileira do canteiro (56 × 30), e as plantas são
   // desenhadas 1,25 vez maiores, para não sobrar terra em volta.
   const [svg, g] = svgVazio(56, 24);
+  const plantas = elemento('g', { transform: 'translate(9.5 4.5) scale(1.25)' });
+  plantas.append(...[0, 9.2, 18.4, 27.6].flatMap((x) => blocosDaMiniatura(desenho, x, 0)));
   g.append(
     bloco(0, 1, 6, 22, '#e9d4a6'),
     bloco(1.5, 4, 3, 16, cor),
@@ -204,7 +213,8 @@ export function desenharFileiraDeitada(desenho, cor) {
     bloco(8, 0, 48, 1, '#9a6e4e'),
     bloco(8, 23, 48, 1, '#5a3c2a'),
     bloco(55, 1, 1, 22, '#5a3c2a'),
-    ...[9.5, 21, 32.5, 44].map((x) => miniatura(desenho, x, 4.5, 1.25))
+    // As quatro plantas num grupo só, 1,25 vez maiores (9,2 = 11,5 ÷ 1,25 entre elas).
+    plantas
   );
   return aliviar(svg);
 }

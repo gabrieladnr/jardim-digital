@@ -80,6 +80,10 @@ export const posicoesNoMapa = [
   [30.56, 44.31],
   [42.78, 44.31],
   [68.89, 91.08],
+  // Três plantas na grama entre o caminho e o Canteiro de Ervas, uma de cada bioma em cada lugar.
+  [15.56, 83.85],
+  [20.56, 83.08],
+  [32.22, 82.77],
 ];
 
 /** Tipos que moram no Orquidário, no Banco de Sementes e no jogo, e não no mapa principal. */
