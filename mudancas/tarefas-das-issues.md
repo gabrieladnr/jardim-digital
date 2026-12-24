@@ -1,0 +1,1 @@
+- Tarefas do Sítio: o mural da Casinha agora acompanha as tarefas do projeto que mudam o que se vê no Sítio (conteúdo, desenho e navegação), com o que está em obra, o que vem pela frente e o que ficou pronto há pouco. Os post-its marcáveis no navegador saíram.

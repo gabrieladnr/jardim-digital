@@ -155,6 +155,7 @@ flowchart LR
 | **GitHub Issues** | As tarefas que vão ser feitas: 19 entregas (JD-01 a JD-19), com checklist, e tarefas soltas, organizadas por marco e rótulo. |
 | **Quadro "jardim digital"** (GitHub Projects) | Visão em colunas e roteiro das issues. |
 | **`scripts/espelhar_site.py`** | Leva o site para o Obsidian: escreve na pasta `Sítio Tapiti` uma nota para cada endereço (lugares e espécies), com o texto que o site mostra. O site é a fonte; nas notas, o que muda é escrito na seção **Correções**, que o script nunca apaga, assim como as propriedades `revisao` e `revisado_em`. Roda em simulação e depois com `--aplicar`. |
+| **`scripts/gerar_tarefas.py`** | Gera as Tarefas do Sítio (`js/dados/tarefas.js`) a partir das issues de Conteúdo, Design e Navegação. Roda junto com a sincronização do backlog: primeiro em simulação, depois com `--aplicar`, e a mudança entra num pull request. |
 | **`scripts/gerar_biblioteca.py`** e **`scripts/obsidian_para_site.py`** | Levam conteúdo aprovado do Obsidian para o site: as páginas da Biblioteca da Matilde e as fichas de espécies marcadas com `publico: true`. Rodam em simulação e depois com `--aplicar`. |
 | **`scripts/sincronizar_backlog.py`** | Mantém o status das tarefas igual nas notas e nas issues. Roda manualmente, quando pedido. |
 
@@ -196,6 +197,12 @@ Para sincronizar, rode o comando abaixo. Sem `--aplicar`, ele só mostra o que m
 
 ```
 python scripts/sincronizar_backlog.py --cofre "C:/Users/Home/Desktop/obsidian cofre"
+```
+
+Depois, atualize as Tarefas do Sítio (o mural da Casinha), que mostram as issues de Conteúdo, Design e Navegação, e leve a mudança num pull request:
+
+```
+python scripts/gerar_tarefas.py --aplicar
 ```
 
 Também dá para pedir ao Claude: "sincroniza o backlog". Os detalhes estão no [`BACKLOG.md`](BACKLOG.md).
