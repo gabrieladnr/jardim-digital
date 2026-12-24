@@ -150,8 +150,9 @@ export function desenharArvore(cor, forma = 'redonda') {
 }
 
 /** Desenha uma miniatura de 8 × 12 (js/dados/pomar-e-horta.js) dentro de um grupo, na posição dada. */
-function miniatura({ cores, linhas }, x0, y0) {
-  const grupo = elemento('g', { transform: `translate(${x0} ${y0})` });
+function miniatura({ cores, linhas }, x0, y0, escala = 1) {
+  const transform = `translate(${x0} ${y0})` + (escala === 1 ? '' : ` scale(${escala})`);
+  const grupo = elemento('g', { transform });
   linhas.forEach((linha, y) => {
     for (let x = 0; x < linha.length;) {
       const letra = linha[x];
@@ -191,17 +192,19 @@ export function desenharFileira(desenho, cor) {
  * escura do canteiro entre elas: as divisões, como entre as fileiras da Horta.
  */
 export function desenharFileiraDeitada(desenho, cor) {
-  const [svg, g] = svgVazio(64, 14);
+  // 56 × 24: a leira enche quase toda a fileira do canteiro (56 × 30), e as plantas são
+  // desenhadas 1,25 vez maiores, para não sobrar terra em volta.
+  const [svg, g] = svgVazio(56, 24);
   g.append(
-    bloco(0, 0, 7, 14, '#e9d4a6'),
-    bloco(2, 2, 3, 10, cor),
-    bloco(7, 6, 3, 2, '#8a6a45'),
-    bloco(10, 0, 54, 14, '#77503a', 'fileira-terra'),
+    bloco(0, 1, 6, 22, '#e9d4a6'),
+    bloco(1.5, 4, 3, 16, cor),
+    bloco(6, 11, 2, 2, '#8a6a45'),
+    bloco(8, 0, 48, 24, '#77503a', 'fileira-terra'),
     // Leira um pouco mais alta que o canteiro: borda clara em cima e sombra à direita e embaixo.
-    bloco(10, 0, 54, 1, '#9a6e4e'),
-    bloco(10, 13, 54, 1, '#5a3c2a'),
-    bloco(62, 1, 2, 12, '#5a3c2a'),
-    ...[13, 26, 39, 52].map((x) => miniatura(desenho, x, 1))
+    bloco(8, 0, 48, 1, '#9a6e4e'),
+    bloco(8, 23, 48, 1, '#5a3c2a'),
+    bloco(55, 1, 1, 22, '#5a3c2a'),
+    ...[9.5, 21, 32.5, 44].map((x) => miniatura(desenho, x, 4.5, 1.25))
   );
   return aliviar(svg);
 }

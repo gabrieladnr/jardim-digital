@@ -1,0 +1,1 @@
+- Canteiro de Ervas mais largo e mais baixo: as oito fileiras ficam em quatro colunas de duas, e o caminho até a Estufa volta a aparecer inteiro.
