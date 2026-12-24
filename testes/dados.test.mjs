@@ -278,3 +278,31 @@ test('os links da Wikipédia apontam para verbetes', () => {
     assert.match(link, /^https:\/\/[a-z]{2}\.wikipedia\.org\/wiki\//, `${nome}: link estranho`);
   }
 });
+
+test('nenhum desenho de planta aparece duas vezes em js/dados/plantas-pixel.js', async () => {
+  // Num objeto do JavaScript, a chave repetida apaga a primeira sem avisar: o teste lê o texto.
+  const { readFile } = await import('node:fs/promises');
+  const texto = await readFile(new URL('../js/dados/plantas-pixel.js', import.meta.url), 'utf8');
+  const chaves = [...texto.matchAll(/^ {2}'([^']+)': \{/gm)].map(([, chave]) => chave);
+  const repetidas = chaves.filter((chave, i) => chaves.indexOf(chave) !== i);
+  assert.deepEqual(repetidas, [], 'desenhos repetidos (o segundo apaga o primeiro)');
+});
+
+test('as plantas da grama não repetem espécies que já estão no mapa do mesmo bioma', async () => {
+  // Arbustos e flores enchem os espaços vazios: não devem repetir uma planta da paisagem
+  // clicável nem uma espécie que já mora em outro lugar do mapa (Jardim Seco, Pomar…).
+  const { paisagemClicavel } = await import('../js/dados/paisagem-clicavel.js');
+  for (const bioma of BIOMAS) {
+    const daPaisagem = (paisagemClicavel[bioma] || [])
+      .map((p) => p.cientifico || p.especie)
+      .filter(Boolean);
+    const grama = speciesByBiome[bioma].filter(([tipo]) => tipo === 'arbusto' || tipo === 'flor');
+    const outros = speciesByBiome[bioma]
+      .filter(([tipo]) => tipo !== 'arbusto' && tipo !== 'flor' && !tiposForaDoMapa.includes(tipo))
+      .map(([, , cientifico]) => cientifico);
+    const repetidas = grama
+      .map(([, , cientifico]) => cientifico)
+      .filter((cientifico) => daPaisagem.includes(cientifico) || outros.includes(cientifico));
+    assert.deepEqual(repetidas, [], `${bioma}: plantas da grama que já estão no mapa`);
+  }
+});
