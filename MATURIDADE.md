@@ -21,6 +21,8 @@ Avaliação de como o site está em oito áreas, com uma nota de 1 a 5 para cada
 | Acessibilidade | 4 | Teste automático em 25 situações, sem problemas, inclusive os moderados. Cuidado com movimento, som e contraste; o jogo funciona pelo teclado. Falta testar com leitor de tela. |
 | Boas práticas de programação | 4 | Módulos comentados, Prettier, branches e pull requests com 6 verificações obrigatórias, e o tamanho dos arquivos de JavaScript conferido automaticamente (até 600 linhas). |
 | Peso e desempenho | 3 | Compressão Brotli e cache no ar, e o jogo só é baixado quando o Quintal aparece. Mas a página cresceu: 1,1 MB sem compressão e quase 20 mil elementos, a maioria retângulos dos desenhos. |
+| Boas práticas de programação | 4 | Módulos comentados, Prettier, branches e pull requests com 6 verificações obrigatórias. O arquivo do jogo voltou a passar da meta de tamanho. |
+| Peso e desempenho | 3 | Compressão Brotli e cache no ar, o jogo só é baixado quando o Quintal aparece, e os desenhos juntam os blocos de cada cor num só elemento: a página voltou para menos de 900 KB e caiu de 20 mil para cerca de 5.900 elementos (o mapa, abaixo de 2.000). Falta pôr a meta de desempenho na verificação automática. |
 | Segurança e privacidade | 3 | Sem rastreadores nem serviços de fora. CSP e cabeçalhos de segurança valendo no ar, proteção contra senhas e Dependabot no repositório público. Falta fechar a revisão do que é privado (#2). |
 | Navegabilidade e UX | 3 | Cinco caminhos até cada lugar, selo "em breve" e plano de páginas próprias. O caminho pelo teclado no mapa ainda é longo. |
 | Padronização e design | 4 | Pontos clicáveis, cartões de espécie e botões seguem um padrão só, conferido por testes no navegador e comparação de prints. Paleta em variáveis, de dia e de noite, e guia de estilo interno. |
@@ -33,11 +35,11 @@ Medidas de 23/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 
 | Medida | Valor | Meta |
 | --- | --- | --- |
-| Peso da página inicial, sem compressão | 1.141 KB em 102 arquivos (cerca de 367 KB comprimido). Eram 874 KB em 11/12 | até 1 MB |
+| Peso da página inicial, sem compressão | 879 KB em 102 arquivos (cerca de 364 KB comprimido), medido em 24/12/2026 depois da #88. Em 23/12 eram 1.141 KB | até 1 MB |
 | Primeira pintura, conexão rápida | 0,4 s | até 1,8 s |
 | Primeira pintura, 3G lento e processador 4× mais lento | Medir de novo no ar, com compressão Brotli (em 11/12, 5,1 s sem compressão) | até 1,8 s |
-| Elementos na página | 19.834 (16.632 retângulos de SVG). Eram 8.900 em 11/12 | até 2.000 |
-| Maior arquivo | `mapa.svg`, 371 KB | — |
+| Elementos na página | 5.897, sendo 1.969 no mapa (medido em 24/12/2026 depois da #88; em 23/12 eram 19.834, com 16.632 retângulos) | até 2.000 no mapa (atingida) |
+| Maior arquivo | `mapa.svg`, 371 KB no repositório e 136 KB na versão publicada (blocos juntados) | — |
 | Cores escritas à mão no CSS | 398 diferentes, quase todas das ilustrações; paleta com 20 variáveis, cada uma de dia e de noite | interface toda na paleta (#266) |
 | `!important` no CSS | 0 | 0 |
 | Maior arquivo de JavaScript (sem contar os dados) | `banho-de-mangueira.js`, 563 linhas (24/12/2026, depois da #267), conferido pelo `verificar_site.py` | até 600 linhas (atingida) |
@@ -64,12 +66,12 @@ Cada área tem sempre o caminho até a próxima nota: as pendências P1 e P2 tra
 
 ### Peso e desempenho
 
-**Próxima nota (4):** aliviar o mapa (#88) e ter a meta de desempenho na verificação automática (#103), voltando para baixo de 1 MB.
+**Próxima nota (4):** ter a meta de desempenho na verificação automática (#103).
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
 | ~~Ligar compressão e cache na hospedagem~~ (conferido no ar em 18/12/2026: HTML, CSS, JS e SVG chegam em Brotli; fontes e ícones ficam 30 dias no navegador; HTML, CSS, JS e desenhos são guardados e reconferidos a cada visita) | #102 | P1 |
-| Aliviar o mapa juntando os retângulos de cada cor | #88 | P2 |
+| ~~Aliviar o mapa juntando os retângulos de cada cor~~ (feito em 24/12/2026: o mapa tem 1.969 elementos) | #88 | P2 |
 | ~~Carregar o jogo só quando o Quintal for aberto~~ (feito em 23/12/2026: os 65 KB de `js/jogo/` só são baixados quando o Quintal aparece) | #90 | P2 |
 | Meta de desempenho na verificação automática | #103 | P3 |
 

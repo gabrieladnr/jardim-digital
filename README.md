@@ -327,6 +327,7 @@ As issues de cada marco estão em **Issues → Milestones**.
 | `scripts/sincronizar_backlog.py` | Sincronização entre o Obsidian e as issues |
 | `scripts/preparar_issues.py` | Cria as issues das entregas a partir do catálogo (usado pela automação "Preparar Issues do Jardim") |
 | `scripts/verificar_documentacao.py` | Confere se a documentação acompanha o código: mapa dos arquivos, cabeçalhos, este README, maturidade por versão e mudança registrada |
+| `scripts/juntar_blocos_svg.py` | Na versão publicada, junta os retângulos de mesma cor dos desenhos das cenas num `<path>` só (#88); usado pelo `montar_publicacao.py` |
 | `scripts/juntar_mudancas.py` | Mostra as mudanças ainda não lançadas e, ao lançar uma versão, leva os arquivos de `mudancas/` para o `CHANGELOG.md` |
 | `scripts/tirar_prints.py` e `scripts/comparar_prints.py` | Prints do site em várias situações e a comparação com os do `main` |
 | `scripts/gerar_biblioteca.py` e `scripts/obsidian_para_site.py` | Levam conteúdo aprovado do Obsidian para o site |
