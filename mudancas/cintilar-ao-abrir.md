@@ -1,0 +1,1 @@
+- Mapa: ao abrir, tudo o que dá para tocar brilha junto uma vez, para mostrar onde clicar. Com "reduzir movimento" ligado, não há brilho.

@@ -7,9 +7,9 @@
        caixa nem borda, para não esconder o mapa.
      - Foco pelo teclado (:focus-visible): um contorno bem visível, porque
        quem navega com Tab precisa saber exatamente onde está.
-   As placas têm só 17 a 20 px de altura. A WCAG 2.2 pede alvos de pelo
-   menos 24 px, então cada placa ganha uma área de toque invisível maior
-   (::after), sem mudar o desenho. As galinhas do mapa fazem o mesmo com um
+   As placas têm 28 px de altura e letra de 14 px (#157). Cada uma ganha
+   ainda uma área de toque invisível maior (::after), de 44 px no celular,
+   sem mudar o desenho. As galinhas do mapa fazem o mesmo com um
    retângulo transparente dentro do desenho (assets/cenas/mapa.svg).
    O teste testes/navegador/test_pontos_do_mapa.py confere tamanho, teclado
    e toque de todos os pontos, no computador e no celular.
@@ -68,11 +68,17 @@
   filter: var(--brilho-hover);
 }
 
-/* Área de toque de pelo menos 24 px nas placas (invisível) */
+/* Área de toque invisível em volta das placas: 36 px de altura com mouse e 44 px no
+   toque (#157), sem mudar o desenho. */
 .map .pin::after {
   content: '';
   position: absolute;
   inset: -4px -2px;
+}
+@media (pointer: coarse) {
+  .map .pin::after {
+    inset: -8px -4px;
+  }
 }
 
 /* Legenda dos pontos do mapa (js/mapa/legendas.js): uma plaquinha clara com o nome,
@@ -122,8 +128,8 @@
   /* A placa do lugar é maior e tem mais sombra que a legenda das espécies (.mapa-legenda),
      para ficar claro que ali é um lugar inteiro, e não uma planta ou um bicho. */
   .map .pin {
-    padding: 3px 10px;
-    font-size: clamp(11px, 1.05vw, 16px);
+    padding: 4px 10px;
+    font-size: clamp(14px, 1.05vw, 16px);
     box-shadow: 0 3px 8px #2a1a0a66;
   }
   .map.sobre-lugar {
@@ -136,5 +142,32 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
   .map .pin {
     transition: none;
+  }
+}
+
+/* Cintilar ao abrir o mapa (#162): tudo o que dá para tocar brilha junto, uma vez.
+   O js/mapa/cintilar.js põe a classe .cintilando no mapa por um instante. Só há
+   animação sem "reduzir movimento". O quadro de 40% é o único: antes e depois vale o
+   filtro de sempre de cada ponto (à noite, o escurecimento dos que abrem ficha). */
+@media (prefers-reduced-motion: no-preference) {
+  .map.cintilando
+    :is(
+      .pin,
+      .especie-marca,
+      .paisagem-ponto,
+      #poleiro-mapa,
+      #poleiro-ave-mapa,
+      #poleiro-carta,
+      #matilde-burrow,
+      svg [data-lugar],
+      svg a.mangueira-link > g,
+      svg a.galinha-link > g
+    ) {
+    animation: cintilar 1.2s ease-in-out 0.3s 1;
+  }
+}
+@keyframes cintilar {
+  40% {
+    filter: var(--brilho-hover) brightness(1.12);
   }
 }

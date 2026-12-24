@@ -178,6 +178,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/mapa/lago.js` | Põe no lago a Nhanã, a irerê, o réptil de dia ou o anfíbio de noite e a ondinha onde o peixe do bioma pula. |
 | `js/mapa/teclado-no-mapa.js` | O mapa pelo teclado (#89): uma parada só do Tab, setas para ir ao ponto mais perto em cada direção, Home e End. |
 | `js/mapa/legendas.js` | Legenda com o nome de cada ponto clicável do mapa, no hover e no foco; placas dos lugares escondidas até o mouse passar pelo desenho. |
+| `js/mapa/cintilar.js` | Cintilar ao abrir o mapa (#162): liga por um instante a classe que faz tudo o que dá para tocar brilhar junto, uma vez; nada acontece com "reduzir movimento". |
 | `js/mapa/toca-no-mapa.js` | Chama a Matilde para fora da toca sem sair do mapa. |
 
 ### `js/especies/`
@@ -204,6 +205,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/dados/areas-dos-lugares.js` | Área do desenho de cada lugar no mapa, para mostrar a placa ao passar o mouse e levar ao lugar no clique. |
 | `js/dados/especies.js` | Plantas, bichos e abelhas de cada bioma. |
 | `js/dados/notas.js` | Fichas de espécies vindas do Obsidian. Arquivo gerado por `scripts/obsidian_para_site.py`. |
+| `js/dados/tarefas.js` | Tarefas do Sítio (o mural da Casinha), vindas das issues do GitHub das áreas Conteúdo, Design e Navegação. Arquivo gerado por `scripts/gerar_tarefas.py`. |
 | `js/dados/leitura-da-matilde.js` | Quanto a Matilde já leu de cada livro da biblioteca. Arquivo gerado por `scripts/gerar_biblioteca.py`. |
 | `js/dados/caderno-pixel.js` | Desenhos provisórios de 16 × 16 pixels para o Caderno de achados: bichos do mapa, aves do Poleiro, abelhas, cogumelos, gato, tapiti, aves do Galinheiro e três pontos da paisagem. |
 | `js/dados/plantas-pixel.js` | Desenhos de 16 × 16 pixels das plantas e das borboletas. |
@@ -221,7 +223,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/lugares/datas-do-calendario.js` | Feriados nacionais e pontos facultativos (com Carnaval, Paixão e Corpus Christi calculados a partir da Páscoa) e fases da lua, calculadas no próprio site para o calendário do Mural. |
 | `js/lugares/biblioteca.js` | Biblioteca por dentro: põe os 15 livros de Genealogias na estante da cena, abre a ficha de cada parte e monta a lista em texto. |
 | `js/lugares/biblioteca-da-matilde.js` | Os dez livros da toca são links para as páginas de biblioteca-da-matilde/. |
-| `js/lugares/mural-obras.js` | Lista de tarefas marcáveis do bloco "Obras no Sítio" (#progresso), na página Tarefas do Sítio. |
+| `js/lugares/mural-obras.js` | Bloco "Obras no Sítio" (#progresso), na página Tarefas do Sítio: em obra, próximas e prontas há pouco, a partir de `js/dados/tarefas.js`. |
 | `js/lugares/caderno-de-achados.js` | Monta o Caderno de achados da Biblioteca: todas as espécies do bioma da aba, por tipo, com contador; silhueta para o que não foi achado e o botão "Ver todas as espécies". |
 | `js/lugares/mural.js` | Preenche a folha de calendário do mural da Casinha com o mês atual (horário de Brasília), o dia de hoje e as datas com evento. |
 | `js/lugares/poleiro.js` | A ave pousada no mapa abre a ficha (lida do cartão do Poleiro); à noite, a coruja. |

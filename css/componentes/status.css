@@ -45,16 +45,37 @@
   color: var(--cor-folha);
 }
 
-/* ----- Placa do mapa de um lugar futuro: tracejada e em itálico ----- */
+/* ----- Placa do mapa de um lugar futuro: tracejada, com o selo "em breve" (#157) -----
+   O selo é escrito pelo CSS; o leitor de tela já ouve "(em breve)" no aria-label da placa,
+   por isso o texto do selo tem um texto alternativo vazio (depois da barra). */
 .map .pin[data-status='futuro'] {
   border-style: dashed;
   border-left-style: solid;
   color: #6a5a4a;
-  font-style: italic;
   box-shadow: 0 2px #0002;
 }
 :root[data-mode='night'] .map .pin[data-status='futuro'] {
   color: #d6ccb8;
+}
+.map .pin[data-status='futuro']::before {
+  content: 'em breve' / '';
+  order: 2;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: var(--cor-madeira);
+  color: var(--cor-madeira-tinta);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+/* ----- Placa de um lugar em andamento: um pontinho verde antes do nome ----- */
+.map .pin[data-status='andamento']::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cor-folha);
 }
 
 /* ----- Desenho de um lugar futuro, com menos cor -----

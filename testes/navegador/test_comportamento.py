@@ -62,6 +62,19 @@ class SiteNoNavegador(unittest.TestCase):
         return self.pagina.evaluate("document.getElementById('ficha-especie').open")
 
 
+class TestesDoMural(SiteNoNavegador):
+    def test_tarefas_vem_das_issues(self):
+        """O mural mostra as áreas Conteúdo, Design e Navegação, com link para cada issue."""
+        self.abrir()
+        self.pagina.evaluate("location.hash = '#tarefas-do-sitio'")
+        areas = self.pagina.locator('#tarefas details.mural-area summary').all_text_contents()
+        self.assertEqual([a.split(' · ')[0] for a in areas], ['Conteúdo', 'Design', 'Navegação'])
+        self.assertIn('tarefas concluídas', self.pagina.locator('#placar').text_content())
+        self.assertIn('Atualizado em', self.pagina.locator('#tarefas-atualizado').text_content())
+        link = self.pagina.locator('#tarefas a').first.get_attribute('href')
+        self.assertRegex(link, r'^https://github\.com/gabrieladnr/jardim-digital/issues/\d+$')
+        self.assertEqual(self.pagina.locator('#tarefas input[type=checkbox]').count(), 0)
+        
 class TestesDoCalendario(SiteNoNavegador):
     def test_dezembro_mostra_natal_e_lua_cheia(self):
         self.abrir()
@@ -108,6 +121,22 @@ class TestesDaPagina404(SiteNoNavegador):
         self.assertTrue(ave.is_visible())
         olho = self.pagina.locator('.ave-voando .pE').first.evaluate('e => getComputedStyle(e).fill')
         self.assertEqual(olho, 'rgb(244, 208, 58)')  # olho amarelo do caburé
+        
+class TestesDoCintilar(SiteNoNavegador):
+    def test_mapa_cintila_uma_vez(self):
+        """Ao abrir, o mapa ganha a classe .cintilando por um instante (#162), e ela sai."""
+        self.pagina.emulate_media(reduced_motion='no-preference')
+        self.abrir()
+        self.pagina.wait_for_selector('.map.cintilando', state='attached', timeout=3000)
+        animacao = self.pagina.evaluate("getComputedStyle(document.querySelector('.map .especie-marca')).animationName")
+        self.assertEqual(animacao, 'cintilar')
+        self.pagina.wait_for_selector('.map:not(.cintilando)', state='attached', timeout=4000)
+
+    def test_sem_cintilar_com_menos_movimento(self):
+        self.pagina.emulate_media(reduced_motion='reduce')
+        self.abrir()
+        self.pagina.wait_for_timeout(500)
+        self.assertFalse(self.pagina.evaluate("document.querySelector('.map').classList.contains('cintilando')"))
 
 
 class TestesDaBiblioteca(SiteNoNavegador):
