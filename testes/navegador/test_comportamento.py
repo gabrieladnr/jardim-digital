@@ -62,6 +62,30 @@ class SiteNoNavegador(unittest.TestCase):
         return self.pagina.evaluate("document.getElementById('ficha-especie').open")
 
 
+class TestesDaBiblioteca(SiteNoNavegador):
+    def test_estante_com_as_15_partes_e_ficha(self):
+        self.abrir()
+        self.pagina.evaluate("location.hash = '#biblioteca'")
+        livros = self.pagina.locator('svg.biblioteca-cena .livro-parte')
+        self.assertEqual(livros.count(), 15)
+        livros.nth(11).focus()
+        self.pagina.keyboard.press('Enter')
+        ficha = self.pagina.locator('#ficha-livro')
+        self.assertTrue(ficha.is_visible())
+        self.assertIn('Tecnologias', self.pagina.locator('#ficha-livro-titulo').text_content())
+        self.assertEqual(self.pagina.locator('#ficha-livro-capitulos li').count(), 8)
+        self.assertEqual(self.pagina.locator('#ficha-livro-capitulos').get_attribute('start'), '74')
+        self.pagina.keyboard.press('Escape')
+        self.assertTrue(self.pagina.evaluate("document.activeElement.classList.contains('livro-parte')"))
+        self.assertEqual(self.pagina.locator('#genealogias-partes details').count(), 15)
+        self.assertEqual(self.pagina.locator('svg.biblioteca-cena a[href="#caderno-de-achados"]').count(), 1)
+
+    def test_caderno_em_cima_da_estante_da_casinha(self):
+        self.abrir()
+        self.pagina.evaluate("location.hash = '#casinha'")
+        self.assertEqual(self.pagina.locator('svg.casa-cena:not(.biblioteca-cena) a[href="#caderno-de-achados"]').count(), 1)
+
+
 class TestesDoAmbiente(SiteNoNavegador):
     def test_ficha_mostra_a_miniatura_do_caderno(self):
         self.abrir()

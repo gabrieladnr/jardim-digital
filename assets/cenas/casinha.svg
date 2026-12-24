@@ -1,4 +1,4 @@
-<!-- Casinha por dentro: Sala, retrato, relógio cuco, estante, o mural (tarefas e calendário) e o canto do Escritório.
+<!-- Casinha por dentro: Sala, retrato, relógio cuco, estante (com o Caderno de achados em cima), o mural (tarefas e calendário) e o canto do Escritório.
      Pixel art provisória: cada <rect> é um bloco de cor. x e y são a posição; width e height, o tamanho.
      Este arquivo é inserido na página por js/cenas.js. -->
 <svg xmlns="http://www.w3.org/2000/svg" class="casa-cena" viewBox="0 0 320 180" aria-labelledby="casa-cena-titulo" shape-rendering="crispEdges"><title id="casa-cena-titulo">Dentro da Casinha: uma sala com janela, sofá e o Molenga, um gato-do-mato-pequeno, dormindo; na parede, meu retrato em pixel art feito pelo Paulo (Kiyorox) (Quem sou eu) e um relógio cuco, com uma estantezinha de livros embaixo; acima do computador, bilhetes das tarefas e uma folha de calendário; no canto, o Escritório, com mesa, computador, abajur e uma xícara de café.</title>
@@ -190,7 +190,7 @@
 </g>
 </a>
 <!-- Estantezinha de chão embaixo do relógio cuco: leva à Biblioteca. -->
-<a href="#biblioteca" class="casa-alvo" aria-label="Biblioteca (em breve)">
+<a href="#biblioteca" class="casa-alvo" aria-label="Biblioteca">
 <g>
 <rect x="152" y="132" width="40" height="2" fill="#0000001f"/>
 <rect x="150" y="98" width="40" height="34" fill="#7a5236"/>
@@ -235,6 +235,19 @@
 <rect x="181" y="92" width="5" height="4" fill="#b96f64"/><rect x="182" y="88" width="3" height="4" fill="#5f9a5a"/>
 <rect x="150" y="142" width="40" height="8" fill="#6c5139"/>
 <text x="170" y="148.2" text-anchor="middle" font-size="5" font-family="sans-serif" font-weight="700" fill="#fff4d6">Biblioteca</text>
+</g>
+</a>
+<!-- Em cima da estantezinha, deitado ao lado do vasinho: o exemplar do Caderno de achados. -->
+<a href="#caderno-de-achados" class="casa-alvo" aria-label="Caderno de achados">
+<g>
+<rect x="150" y="82" width="29" height="14" fill="transparent"/>
+<rect x="154" y="95" width="23" height="1" fill="#0000001f"/>
+<rect x="153" y="89" width="24" height="6" fill="#4f7a3e"/>
+<rect x="153" y="89" width="24" height="1" fill="#6f9e55"/>
+<rect x="154" y="93" width="22" height="2" fill="#fff4d6"/>
+<rect x="154" y="94" width="22" height="1" fill="#e8c289"/>
+<rect x="161" y="90" width="7" height="2" fill="#e0a03a"/>
+<rect x="163" y="90" width="2" height="1" fill="#6f9e55"/>
 </g>
 </a>
 <a href="#escritorio" class="casa-alvo" aria-label="Entrar no Escritório (em breve)">

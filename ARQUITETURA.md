@@ -43,7 +43,7 @@ js/
   jogo/banho-de-mangueira.js   o jogo do Quintal da Matilde
   lugares/                 comportamento de cada lugar (Toca, Tarefas e Calendário, Poleiro, Agenda...)
   layout/                  cabeçalho e contagem para a abertura
-assets/cenas/              mapa.svg, estufa.svg, casinha.svg, toca.svg
+assets/cenas/              mapa.svg, estufa.svg, casinha.svg, biblioteca.svg, toca.svg
 assets/fontes/             Gelasio, Atkinson Hyperlegible e Silkscreen, com as licenças
 assets/imagens/            retrato-gabriela.png: retrato em pixel art de 58 × 58 pixels feito pelo Paulo (Kiyorox), no quadro "Quem sou eu" da Casinha
 assets/icones/             ícone da aba: a Matilde pequena (favicon.svg) e o ícone do celular
@@ -93,6 +93,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/componentes/especies-e-fichas.css` | Marcadores de espécies no mapa (desenhados só com CSS), catálogo do bioma e janela da ficha. |
 | `css/componentes/paisagem-clicavel.css` | Botões transparentes sobre a paisagem de cada bioma que abre ficha (mínimo de 24 × 24 px). |
 | `css/componentes/lago.css` | Moradores do lago: o peixe escondido na ondinha e o pulo dele (só sem "reduzir movimento"). |
+| `css/lugares/biblioteca.css` | Biblioteca por dentro: os livros de Genealogias na estante, a lista em texto e a ficha de cada parte (`#ficha-livro`). |
 | `css/lugares/cabana-mistica.css` | Miniaturas em pixel art dos sites indicados na Cabana Mística (Esotericon e Almanaque da Noite). |
 | `css/componentes/fichario.css` | Grade de cartões de espécie com miniatura, igual em todos os lugares (Pomar, Horta, Canteiro, Jardim Seco, Banco de Sementes, Orquidário, Borboletário e Apiário). |
 | `css/componentes/mapa-moldura.css` | Borda, sombra e legibilidade das placas sobre o desenho. |
@@ -207,6 +208,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/dados/plantas-pixel.js` | Desenhos de 16 × 16 pixels das plantas e das borboletas. |
 | `js/dados/pomar-e-horta.js` | Formas das frutas do Pomar e miniaturas de 8 × 12 pixels das hortaliças. |
 | `js/dados/paisagem-clicavel.js` | Pontos de paisagem de cada bioma que abrem ficha: posição, tamanho e ficha (própria ou de uma espécie que já existe). |
+| `js/dados/genealogias.js` | Genealogias Críticas do Conhecimento: as 15 partes (título, cor da lombada) e os 95 capítulos. |
 | `js/dados/lago.js` | Moradores do lago: a Nhanã (jaçanã), a irerê e, por bioma, o peixe, o réptil de dia e o anfíbio de noite, com ficha, posição e desenho. |
 | `js/dados/posicoes-do-mapa.js` | Posição de cada espécie no mapa e os tipos que não aparecem nele. |
 
@@ -215,6 +217,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | Arquivo | O que faz |
 | --- | --- |
 | `js/lugares/agenda.js` | Datas públicas e a navegação por mês do calendário. |
+| `js/lugares/biblioteca.js` | Biblioteca por dentro: põe os 15 livros de Genealogias na estante da cena, abre a ficha de cada parte e monta a lista em texto. |
 | `js/lugares/biblioteca-da-matilde.js` | Os dez livros da toca são links para as páginas de biblioteca-da-matilde/. |
 | `js/lugares/mural-obras.js` | Lista de tarefas marcáveis do bloco "Obras no Sítio" (#progresso), na página Tarefas do Sítio. |
 | `js/lugares/caderno-de-achados.js` | Monta o Caderno de achados da Biblioteca: todas as espécies do bioma da aba, por tipo, com contador; silhueta para o que não foi achado e o botão "Ver todas as espécies". |
@@ -486,6 +489,8 @@ O Pomar de Pixels, a Horta de Bits e o Canteiro de Ervas não guardam um desenho
 - **Fileira do Canteiro de Ervas:** `desenharFileiraDeitada(miniatura, cor)` é a fileira da Horta deitada (64 × 14, num botão de 64 × 30), em duas colunas de quatro, com uma faixa de terra escura entre as fileiras, como as divisões da Horta. As ervas (tipo `erva`) são oito por bioma: seis cultivadas, iguais nos três biomas, e duas nativas. As miniaturas ficam em `miniaturasDasErvas`, em `js/dados/canteiro-de-ervas.js`. As cultivadas vieram de outros continentes e não são de bioma nenhum, então a ficha delas troca "bioma · categoria" por "Cultivada · veio de: …" (`rotuloDaErva()`). Toda ficha de erva mostra um aviso: é saber popular, não receita. As fileiras ficam a 30 unidades uma da outra, menos que a distância mínima das outras plantas, e o teste de distância abre essa exceção só entre ervas. Cada fileira é um botão de 30 unidades de altura (o canteiro foi aumentado para isso), então tem pelo menos 24 px de toque, o mínimo da WCAG 2.2, em mapas a partir de 720 px de largura. Só em telas muito pequenas (como celulares de 320 px), quando a fileira fica com menos de 24 px, `ajustarFileirasDeErvas()` transforma as fileiras em só desenho: o toque vai para o canteiro, que leva à página com os cartões, e o Guia continua listando as ervas. Um `ResizeObserver` (um vigia que avisa quando o tamanho de um elemento muda) refaz a conta quando a tela muda de tamanho.
 
 As folhas da copa e a terra das fileiras têm classes (`copa-1`, `copa-2`, `copa-3`, `fileira-terra`), e o `css/temas/detalhes-do-mapa.css` troca as cores delas conforme o bioma. Nas páginas dos três lugares, `js/especies/pomar-e-horta.js` monta um cartão para cada espécie do bioma, com o mesmo desenho, e o cartão abre a mesma ficha do mapa.
+
+**Biblioteca por dentro.** A cena `assets/cenas/biblioteca.svg` tem a mesma parede, o mesmo chão e a mesma moldura da Casinha (classe `casa-cena`), e traz só os móveis: janela, tapete, almofadas, mesinha e a estante vazia. Os 15 livros de Genealogias são colocados na estante pelo `js/lugares/biblioteca.js`, a partir de `js/dados/genealogias.js`, porque assim a lista de partes e capítulos fica num lugar só: a mesma lista desenha os livros, enche a ficha de cada parte (`<dialog id="ficha-livro">`) e monta a lista em texto embaixo da cena. Cada livro é um botão em SVG (`botaoSvg()`), com 16 de largura e 10 de folga para o vizinho, para ter área de toque suficiente.
 
 **Fichário (#242).** Todo lugar que mostra espécies em grade usa o mesmo cartão, de `js/especies/fichario.js`: miniatura em pixel art, nome, nome científico e, às vezes, uma legenda (no Orquidário, o bioma de origem). Uma lista com `data-fichario="cacto suculenta"` mostra os tipos indicados no bioma escolhido; o Orquidário e o Borboletário mostram sempre as espécies dos três biomas; o Apiário usa as miniaturas das abelhas do Caderno de achados.
 

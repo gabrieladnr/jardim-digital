@@ -914,11 +914,15 @@ que é a ordem do leitor de tela (#89). Placa nova entra no lugar certo dessa or
 <section class="card" data-area="casa" id="biblioteca" tabindex="-1">
 <p class="trilha" data-area="casa"><a href="#mapa">Casa</a> › <strong>Biblioteca</strong> <span class="trilha-sub">· textos longos e livros</span></p>
 <h2>Biblioteca</h2>
+<figure class="casa-figura">
+<div class="cena" data-cena="biblioteca"></div>
+<figcaption>Na estante, os 15 livros de <a href="#genealogias">Genealogias Críticas do Conhecimento</a>, um por parte. Toque num livro para ver os capítulos.</figcaption>
+</figure>
 <p data-resumo>Textos mais trabalhados, livros e o Caderno de achados. Gênero, tecnologia, direito, moda e cultura se encontram pelas conexões entre as páginas.</p>
 <ul>
 <li><a href="#caderno-de-achados">Caderno de achados →</a> · Todas as espécies do Sítio, para ir achando.</li>
 <li><a href="#banco-de-sementes">Banco de Sementes →</a> · Referências e favoritos comentados.</li>
-<li><a href="#genealogias">Genealogias →</a> · Acervo em preparação.</li>
+<li><a href="#genealogias">Genealogias →</a> · 95 capítulos em 15 partes, em preparação.</li>
 <li>
 <a href="#cafe-virtual">Ouvir Café Virtual →</a>
 </li>
@@ -959,8 +963,9 @@ que é a ordem do leitor de tela (#89). Placa nova entra no lugar certo dessa or
 <article id="genealogias" class="garden-note" data-status="futuro">
 <small>ACERVO DIGITAL</small>
 <h3>Genealogias <span class="selo" data-selo="futuro">em breve</span></h3>
-<p data-resumo>A Biblioteca vai abrigar o HTML de genealogias, com sua apresentação e um caminho para abrir e explorar o material.</p>
-<p>O arquivo ainda precisa ser vinculado aqui. Quando estiver disponível, esta ficha indicará como navegar, as fontes utilizadas e a data da última atualização.</p>
+<p data-resumo><i>Genealogias Críticas do Conhecimento</i> tem 95 capítulos em 15 partes. Cada parte é um livro na estante da Biblioteca.</p>
+<p>Os capítulos ainda estão em preparação. Quando estiverem prontos, cada um vai ter a sua página, com as fontes usadas e a data da última atualização.</p>
+<div class="genealogias-partes" id="genealogias-partes"></div>
 </article>
 </section>
 <!-- ESPAÇO: tarefas-do-sitio | Os post-its do mural da Casinha: obras, mudanças e próximas atividades. A âncora antiga #mural leva para cá. Preserve os ids para manter os links. -->
@@ -1273,6 +1278,13 @@ que é a ordem do leitor de tela (#89). Placa nova entra no lugar certo dessa or
 <li><a href="#fale-comigo">Contato</a></li>
 </ul>
 </footer>
+<dialog id="ficha-livro" aria-labelledby="ficha-livro-titulo">
+<form method="dialog"><button type="submit" id="ficha-livro-fechar" autofocus>Fechar</button></form>
+<p><small id="ficha-livro-obra"></small></p>
+<h2 id="ficha-livro-titulo"></h2>
+<p><span class="selo" data-selo="futuro">em breve</span> Os capítulos desta parte ainda estão em preparação.</p>
+<ol id="ficha-livro-capitulos"></ol>
+</dialog>
 <dialog id="ficha-especie" aria-labelledby="ficha-nome">
 <form method="dialog"><button type="submit" id="ficha-fechar" autofocus>Fechar</button></form>
 <div class="ficha-desenho" id="ficha-desenho" aria-hidden="true" hidden></div>

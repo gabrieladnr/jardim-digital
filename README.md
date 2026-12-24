@@ -110,7 +110,7 @@ flowchart LR
 **Como a página carrega:**
 
 1. Um script pequeno no `<head>` aplica o bioma e o modo salvos antes de a página aparecer, para as cores não piscarem.
-2. O `css/main.css` importa 41 arquivos de estilo, na ordem da cascata.
+2. O `css/main.css` importa 42 arquivos de estilo, na ordem da cascata.
 3. O `js/main.js` busca os desenhos grandes em `assets/cenas/` e os coloca na página.
 4. Em seguida, ele inicia cada parte do site em ordem: navegação, jogo, busca, Poleiro, tema, espécies, e assim por diante. Se uma parte falhar, as outras continuam.
 
@@ -121,7 +121,7 @@ index.html          conteúdo (um <section class="card" id="…"> por lugar)
 css/                visual: base, layout, componentes, lugares, temas
 js/                 comportamento em módulos; main.js é o ponto de partida
 js/dados/           dados puros (espécies, desenhos em pixel art e posições no mapa)
-assets/cenas/       mapa, Estufa, Casinha e Toca em SVG
+assets/cenas/       mapa, Estufa, Casinha, Biblioteca e Toca em SVG
 assets/imagens/     retrato da Gabriela em pixel art, feito pelo Paulo (Kiyorox, behance.net/Kiyorox), no quadro "Quem sou eu" da Casinha
 assets/fontes/      Gelasio, Atkinson Hyperlegible e Silkscreen (licença SIL OFL)
 scripts/            ferramentas de manutenção em Python
