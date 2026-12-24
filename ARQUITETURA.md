@@ -184,6 +184,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/especies/especies.js` | Põe no mapa as plantas e os bichos do bioma escolhido, monta a lista de moradores do Guia e conta as pistas. Inicia os módulos vizinhos abaixo. |
 | `js/especies/achados.js` | Registro de achados por bioma, guardado no navegador: o que a pessoa achou no mapa, nos lugares e no jogo (#74, #76). |
 | `js/especies/ficha.js` | A janela da ficha (`abrirFicha()`), usada por todas as partes que mostram espécies. Abrir a ficha conta como achado. |
+| `js/especies/miniatura.js` | A miniatura em pixel art de cada espécie (`miniatura()`, `miniaturaDaEspecie()`), a mesma no Caderno de achados e na ficha. |
 | `js/especies/desenho-pixel.js` | Funções de desenho em pixel art (`desenharPlanta()`, `juntarBlocos()`, `botaoSvg()`). Só funções auxiliares, sem `iniciar…()`. |
 | `js/especies/desenho-pomar-horta.js` | Desenha em SVG a árvore do Pomar (`desenharArvore()`), a fileira da Horta (`desenharFileira()`) e a fileira deitada do Canteiro de Ervas (`desenharFileiraDeitada()`). Só funções auxiliares, sem `iniciar…()`. |
 | `js/especies/fichario.js` | O cartão de espécie com miniatura (`cartaoDeEspecie`) e o preenchimento das listas (`preencherFichario`), usados por todos os fichários. |

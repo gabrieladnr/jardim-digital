@@ -63,6 +63,17 @@ class SiteNoNavegador(unittest.TestCase):
 
 
 class TestesDoAmbiente(SiteNoNavegador):
+    def test_ficha_mostra_a_miniatura_do_caderno(self):
+        self.abrir()
+        self.pagina.select_option('#bioma-sitio', 'cerrado')
+        for alvo in (".map .especie-marca[data-tipo='frutifera']", '.map .lago-morador'):
+            self.pagina.locator(alvo).first.click(force=True)
+            desenho = self.pagina.locator('#ficha-desenho')
+            self.assertTrue(desenho.is_visible(), alvo)
+            self.assertEqual(desenho.locator('svg').count(), 1, alvo)
+            self.assertEqual(desenho.get_attribute('aria-hidden'), 'true')
+            self.pagina.keyboard.press('Escape')
+
     def test_moradores_tem_so_bichos_com_nome(self):
         self.abrir()
         self.pagina.select_option('#bioma-sitio', 'cerrado')
