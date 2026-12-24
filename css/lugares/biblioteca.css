@@ -1,0 +1,46 @@
+/* ========================================================================
+   Biblioteca por dentro
+   ------------------------------------------------------------------------
+   A cena usa a moldura e o modo noturno da Casinha (.casa-cena). Aqui ficam
+   os livros de Genealogias na estante (js/lugares/biblioteca.js), a lista em
+   texto embaixo da cena e a ficha de cada parte (<dialog id="ficha-livro">).
+   ======================================================================== */
+.biblioteca-cena .livro-parte {
+  cursor: pointer;
+}
+.biblioteca-cena .livro-parte:focus {
+  outline: none;
+}
+/* No mouse e no teclado, o livro brilha e sobe um pouquinho da prateleira. */
+.biblioteca-cena .livro-parte:is(:hover, :focus-visible) {
+  filter: drop-shadow(0 0 2px #fff7c2) drop-shadow(0 0 1px #fff7c2);
+}
+.biblioteca-cena .livro-parte:focus-visible .livro-fundo {
+  stroke: #fff4d6;
+  stroke-width: 1.5;
+}
+.genealogias-partes details {
+  margin: 4px 0;
+}
+.genealogias-partes summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+#ficha-livro {
+  max-width: min(560px, calc(100vw - 28px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px;
+  background: var(--cor-papel);
+  color: var(--cor-terra-tinta);
+  border: 2px solid var(--garden-accent);
+  border-radius: 14px;
+}
+#ficha-livro::backdrop {
+  background: #111b15a6;
+}
+#ficha-livro h2 {
+  margin: 8px 0 4px;
+}
+#ficha-livro-fechar {
+  float: right;
+}

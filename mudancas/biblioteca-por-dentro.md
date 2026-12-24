@@ -1,0 +1,2 @@
+- Biblioteca por dentro: uma cena nova, um cantinho de leitura com a estante dos 15 livros de Genealogias Críticas do Conhecimento, um por parte, e o Caderno de achados em cima da estante. Cada livro abre a lista dos capítulos (em breve), e a lista completa também aparece em texto.
+- Casinha: o Caderno de achados ganhou um exemplar deitado em cima da estantezinha, ao lado do vasinho, que leva ao Caderno.
