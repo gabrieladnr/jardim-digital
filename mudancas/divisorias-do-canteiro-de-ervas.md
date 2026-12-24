@@ -1,0 +1,1 @@
+- Canteiro de Ervas: tábuas de madeira entre as fileiras e entre as duas colunas, para as divisões aparecerem bem em qualquer tamanho de tela.
