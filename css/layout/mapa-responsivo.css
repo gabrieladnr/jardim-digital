@@ -53,7 +53,7 @@ body:not(.in-place) .map-tela {
     border-radius: 0;
   }
   .map .pin {
-    font-size: clamp(10px, 1.6vw, 13px);
+    font-size: 14px;
   }
   .ambiente-topo {
     display: none;

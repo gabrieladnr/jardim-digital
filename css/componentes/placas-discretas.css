@@ -13,9 +13,15 @@
   color: var(--cor-terra);
   font-weight: 700;
   border-radius: 3px;
-  padding: 2px 7px;
-  font-size: clamp(9px, 0.85vw, 13.5px);
-  line-height: 1.25;
+  /* Placa legível (#157): letra de 14 px e pelo menos 28 px de altura. O selo "em breve"
+     e o ponto de "em andamento" (status.css) ficam ao lado do nome, na mesma linha. */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 9px;
+  font-size: 14px;
+  line-height: 1;
   letter-spacing: 0.01em;
 }
 .map .pin:hover,

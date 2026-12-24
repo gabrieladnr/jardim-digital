@@ -1,0 +1,1 @@
+- Placas do mapa mais legíveis: letra de 14 px, placa de 28 px de altura e área de toque maior no celular. "Em breve" virou um selo escrito, no lugar do itálico, e os lugares em andamento ganharam um pontinho verde.
