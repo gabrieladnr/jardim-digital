@@ -1,0 +1,1 @@
+- Fichas: a ficha que abre ao clicar numa planta ou num bicho mostra a miniatura em pixel art, a mesma do Caderno de achados.

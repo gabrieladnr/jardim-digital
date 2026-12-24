@@ -246,6 +246,28 @@
 #ficha-fechar {
   float: right;
 }
+/* Miniatura em pixel art da espécie, a mesma do Caderno de achados, num quadro de papel:
+   no canto superior direito, logo abaixo do botão Fechar, com o nome e o texto ao lado. */
+#ficha-especie .ficha-desenho {
+  display: grid;
+  float: right;
+  clear: right;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: 10px 0 8px 14px;
+  background: var(--cor-papel-fundo);
+  border: 2px solid var(--garden-accent);
+  border-radius: 10px;
+}
+#ficha-especie .ficha-desenho[hidden] {
+  display: none;
+}
+#ficha-especie .ficha-desenho svg {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+}
 /* Aviso de segurança na ficha (cogumelos): caixa com borda, para não passar despercebido. */
 #ficha-especie .ficha-aviso {
   padding: 8px 12px;

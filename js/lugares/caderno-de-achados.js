@@ -20,19 +20,15 @@ import {
   borboletasDaEstufa,
   galinhasDoGalinheiro,
 } from '../dados/especies.js';
-import { desenhosDePlantas, desenhosDeBorboletas } from '../dados/plantas-pixel.js';
-import { desenhosDoCaderno } from '../dados/caderno-pixel.js';
-import { moradoresDoLago, desenhosDoLago } from '../dados/lago.js';
-import { formasDasFrutas, miniaturasDaHorta } from '../dados/pomar-e-horta.js';
-import { miniaturasDasErvas, avisoDasErvas, rotuloDaErva } from '../dados/canteiro-de-ervas.js';
+import { moradoresDoLago } from '../dados/lago.js';
+import { avisoDasErvas, rotuloDaErva } from '../dados/canteiro-de-ervas.js';
 import { paisagemClicavel } from '../dados/paisagem-clicavel.js';
 import { notas } from '../dados/notas.js';
 import { abelhasDoBioma } from '../especies/apiario.js';
 import { abrirFicha, nomesDosBiomas } from '../especies/ficha.js';
 import { abrirNota } from '../especies/outras-fichas.js';
 import { achadosDoBioma, biomaDoSitio } from '../especies/achados.js';
-import { desenharPlanta } from '../especies/desenho-pixel.js';
-import { desenharArvore, desenharHortalica } from '../especies/desenho-pomar-horta.js';
+import { miniatura } from '../especies/miniatura.js';
 import { fichaDoCartao } from './poleiro.js';
 
 const BIOMAS = ['caatinga', 'cerrado', 'mata'];
@@ -61,17 +57,9 @@ const TIPOS_DAS_PLANTAS = [
   ['flor', 'Flores do chão', 'Flores do chão'],
 ];
 
-/** A miniatura de uma espécie, conforme o tipo: árvore do Pomar, fileira da Horta ou 16 × 16. */
-function miniatura(tipo, cientifico, cor) {
-  if (tipo === 'frutifera') return desenharArvore(cor, formasDasFrutas[cientifico]);
-  if (tipo === 'hortalica') return desenharHortalica(miniaturasDaHorta[cientifico]);
-  if (tipo === 'erva') return desenharHortalica(miniaturasDasErvas[cientifico]);
-  const desenho =
-    desenhosDePlantas[cientifico] ||
-    desenhosDeBorboletas[cientifico] ||
-    desenhosDoCaderno[cientifico] ||
-    desenhosDoLago[cientifico];
-  return desenho ? desenharPlanta(desenho) : document.createElement('span');
+/** A miniatura de uma espécie (js/especies/miniatura.js), ou um espaço vazio se não houver. */
+function miniaturaOuVazio(tipo, cientifico, cor) {
+  return miniatura(tipo, cientifico, cor) || document.createElement('span');
 }
 
 /** Um item do Caderno a partir de um registro [tipo, nome, científico, curiosidade, fonte, link, cor]. */
@@ -80,7 +68,7 @@ function doRegistro(registro, categoria) {
   return {
     nome: name,
     cientifico: scientific,
-    desenho: () => miniatura(tipo, scientific, cor),
+    desenho: () => miniaturaOuVazio(tipo, scientific, cor),
     abrir: (button) =>
       abrirFicha({
         name,
@@ -104,7 +92,7 @@ function doBicho(ficha) {
   return {
     nome: ficha.name,
     cientifico: ficha.scientific,
-    desenho: () => miniatura('', ficha.scientific),
+    desenho: () => miniaturaOuVazio('', ficha.scientific),
     abrir: (button) => abrirFicha({ ...ficha, button, semAchado: true }),
   };
 }
@@ -134,7 +122,7 @@ function tiposDoBioma(bioma) {
   const daNota = (cientifico) => ({
     nome: notas[cientifico].nome,
     cientifico,
-    desenho: () => miniatura('', cientifico),
+    desenho: () => miniaturaOuVazio('', cientifico),
     abrir: (button) => abrirNota(cientifico, button, { semAchado: true }),
   });
   const cogumelos = Object.entries(notas)

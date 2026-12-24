@@ -1,7 +1,8 @@
 /**
  * Ficha de espécie
  * ----------------
- * A janela (<dialog id="ficha-especie">) que mostra nome, nome científico, curiosidade,
+ * A janela (<dialog id="ficha-especie">) que mostra a miniatura em pixel art (a mesma do
+ * Caderno de achados, js/especies/miniatura.js), nome, nome científico, curiosidade,
  * fonte, situação de ameaça e Wikipédia de uma espécie. Todas as partes do site que
  * abrem fichas (mapa, Guia, Apiário, Estufa, Galinheiro, jogo) usam `abrirFicha()`.
  * Ao fechar, o foco volta para quem abriu a ficha. Abrir a ficha também marca a espécie
@@ -11,6 +12,7 @@
 
 import { conservacao, categorias, listasOficiais, apelidos, wikipedia } from '../dados/especies.js';
 import { registrarAchado } from './achados.js';
+import { miniaturaDaEspecie } from './miniatura.js';
 
 export const nomesDosBiomas = { caatinga: 'Caatinga', cerrado: 'Cerrado', mata: 'Mata Atlântica' };
 
@@ -44,6 +46,11 @@ export function abrirFicha({
   document.getElementById('ficha-categoria').textContent =
     rotulo || nomesDosBiomas[biomaAtual()] + ' · ' + category;
   document.getElementById('ficha-nome').textContent = name;
+  // A miniatura em pixel art, a mesma do Caderno de achados. Decorativa: o nome já diz quem é.
+  const desenho = document.getElementById('ficha-desenho');
+  const svg = miniaturaDaEspecie(scientific);
+  desenho.replaceChildren(...(svg ? [svg] : []));
+  desenho.hidden = !svg;
   document.getElementById('ficha-cientifico').textContent = scientific;
   document.getElementById('ficha-curiosidade').textContent = fact;
   // Apelido: só os bichos fixos do Sítio têm um (ver `apelidos` em js/dados/especies.js).
