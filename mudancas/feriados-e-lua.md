@@ -1,0 +1,1 @@
+- Calendário do Mural: agora mostra os feriados nacionais e os pontos facultativos federais e, nas visões de semana, mês e estação, as fases da lua, no horário de Brasília.

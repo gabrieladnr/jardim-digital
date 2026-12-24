@@ -1,8 +1,10 @@
 /**
  * Agenda do Sítio
  * ---------------
- * Datas públicas e a navegação por mês do calendário.
+ * Datas públicas e a navegação por mês do calendário. Junto com as datas do Sítio
+ * aparecem os feriados nacionais e as fases da lua (js/lugares/datas-do-calendario.js).
  */
+import { feriadosDoAno, fasesDaLua } from './datas-do-calendario.js';
 
 export function iniciarAgenda() {
   const view = document.querySelector('#visao-cal'),
@@ -51,13 +53,22 @@ export function iniciarAgenda() {
     heading.textContent =
       label + ' · ' + fmt.format(start) + ' a ' + fmt.format(new Date(end - 86400000));
     const list = document.createElement('ul');
-    for (const [day, type, title] of events
+    // Feriados dos anos que o período toca e, fora da visão anual (que ficaria longa
+    // demais), as fases da lua. Cada marca tem texto: o tipo vem escrito antes do nome.
+    const anos = [start.getUTCFullYear(), new Date(end - 86400000).getUTCFullYear()];
+    const doPeriodo = [
+      ...events,
+      ...[...new Set(anos)].flatMap(feriadosDoAno),
+      ...(view.value === 'year' ? [] : fasesDaLua(start, end)),
+    ];
+    for (const [day, type, title] of doPeriodo
       .filter(([day]) => day >= iso(start) && day < iso(end))
       .sort((a, b) => a[0].localeCompare(b[0]))) {
       const row = document.createElement('li'),
         time = document.createElement('time');
       time.dateTime = day;
       time.textContent = fmt.format(new Date(day + 'T00:00:00Z'));
+      row.dataset.tipo = type;
       row.append(time, ' · ' + type + ' · ' + title);
       list.append(row);
     }
