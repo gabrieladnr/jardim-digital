@@ -1,0 +1,1 @@
+- Site mais leve: os desenhos em pixel art juntam os blocos de cada cor num só elemento. A página caiu de 20 mil para cerca de 5.900 elementos e de 1,1 MB para 879 KB, com a mesma aparência.
