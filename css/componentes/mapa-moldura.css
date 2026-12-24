@@ -33,6 +33,6 @@
 }
 @media (max-width: 600px) {
   .map .pin {
-    font-size: 11px;
+    font-size: 14px;
   }
 }
