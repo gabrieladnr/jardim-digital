@@ -35,7 +35,7 @@ Medidas de 23/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 
 | Medida | Valor | Meta |
 | --- | --- | --- |
-| Peso da página inicial, sem compressão | 879 KB em 102 arquivos (cerca de 364 KB comprimido), medido em 24/12/2026 depois da #88. Em 23/12 eram 1.141 KB | até 1 MB |
+| Peso da página inicial, sem compressão | 916 KB em 109 arquivos, medido em 24/12/2026 (depois da #88 eram 879 KB; em 23/12, 1.141 KB). Conferido em cada pull request pelo `testes/navegador/test_meta_de_desempenho.py` (#103) | até 1 MB |
 | Primeira pintura, conexão rápida | 0,4 s | até 1,8 s |
 | Primeira pintura, 3G lento e processador 4× mais lento | Medir de novo no ar, com compressão Brotli (em 11/12, 5,1 s sem compressão) | até 1,8 s |
 | Elementos na página | 5.897, sendo 1.969 no mapa (medido em 24/12/2026 depois da #88; em 23/12 eram 19.834, com 16.632 retângulos) | até 2.000 no mapa (atingida) |
@@ -66,14 +66,14 @@ Cada área tem sempre o caminho até a próxima nota: as pendências P1 e P2 tra
 
 ### Peso e desempenho
 
-**Próxima nota (4):** ter a meta de desempenho na verificação automática (#103).
+**Próxima nota (4):** medir de novo no ar, com a compressão Brotli, a primeira pintura no 3G lento. A meta de peso e de elementos já está na verificação automática (#103).
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
 | ~~Ligar compressão e cache na hospedagem~~ (conferido no ar em 18/12/2026: HTML, CSS, JS e SVG chegam em Brotli; fontes e ícones ficam 30 dias no navegador; HTML, CSS, JS e desenhos são guardados e reconferidos a cada visita) | #102 | P1 |
 | ~~Aliviar o mapa juntando os retângulos de cada cor~~ (feito em 24/12/2026: o mapa tem 1.969 elementos) | #88 | P2 |
 | ~~Carregar o jogo só quando o Quintal for aberto~~ (feito em 23/12/2026: os 65 KB de `js/jogo/` só são baixados quando o Quintal aparece) | #90 | P2 |
-| Meta de desempenho na verificação automática | #103 | P3 |
+| ~~Meta de desempenho na verificação automática~~ (feito em 24/12/2026: o teste falha se a página inicial passar de 1 MB ou o mapa de 2.000 elementos) | #103 | P3 |
 
 ### Segurança e privacidade
 
