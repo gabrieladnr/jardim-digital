@@ -62,6 +62,20 @@ class SiteNoNavegador(unittest.TestCase):
         return self.pagina.evaluate("document.getElementById('ficha-especie').open")
 
 
+class TestesDoMural(SiteNoNavegador):
+    def test_tarefas_vem_das_issues(self):
+        """O mural mostra as áreas Conteúdo, Design e Navegação, com link para cada issue."""
+        self.abrir()
+        self.pagina.evaluate("location.hash = '#tarefas-do-sitio'")
+        areas = self.pagina.locator('#tarefas details.mural-area summary').all_text_contents()
+        self.assertEqual([a.split(' · ')[0] for a in areas], ['Conteúdo', 'Design', 'Navegação'])
+        self.assertIn('tarefas concluídas', self.pagina.locator('#placar').text_content())
+        self.assertIn('Atualizado em', self.pagina.locator('#tarefas-atualizado').text_content())
+        link = self.pagina.locator('#tarefas a').first.get_attribute('href')
+        self.assertRegex(link, r'^https://github\.com/gabrieladnr/jardim-digital/issues/\d+$')
+        self.assertEqual(self.pagina.locator('#tarefas input[type=checkbox]').count(), 0)
+
+
 class TestesDaBiblioteca(SiteNoNavegador):
     def test_estante_com_as_15_partes_e_ficha(self):
         self.abrir()
