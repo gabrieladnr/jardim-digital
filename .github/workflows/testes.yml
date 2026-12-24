@@ -61,9 +61,10 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      # O Pillow compara a foto do mapa publicado com a do repositório (test_publicacao_leve.py).
       - name: Instalar o navegador de teste
         run: |
-          pip install playwright
+          pip install playwright pillow
           python -m playwright install --with-deps chromium
       - name: Testar o comportamento do site no navegador
         run: python -m unittest discover -s testes/navegador -v

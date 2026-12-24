@@ -17,6 +17,8 @@
  * Este arquivo só exporta funções: não tem `iniciar…()`, porque não age sozinho na página.
  */
 
+import { juntarBlocos } from './desenho-pixel.js';
+
 const SVG = 'http://www.w3.org/2000/svg';
 
 /** Cria um elemento SVG com os atributos dados. */
@@ -24,6 +26,12 @@ function elemento(nome, atributos) {
   const el = document.createElementNS(SVG, nome);
   for (const [chave, valor] of Object.entries(atributos)) el.setAttribute(chave, valor);
   return el;
+}
+
+/** Junta os blocos de cada grupo do desenho em paths, um por cor (#88), e devolve o svg. */
+function aliviar(svg) {
+  for (const grupo of svg.querySelectorAll('g')) juntarBlocos(grupo);
+  return svg;
 }
 
 /** Um <svg> vazio, decorativo e com pixels nítidos, com um <g> para os desenhos dentro. */
@@ -138,7 +146,7 @@ export function desenharArvore(cor, forma = 'redonda') {
     bloco(15, 14, 22, 10, '#719954', 'copa-3'),
     ...frutas(forma, cor)
   );
-  return svg;
+  return aliviar(svg);
 }
 
 /** Desenha uma miniatura de 8 × 12 (js/dados/pomar-e-horta.js) dentro de um grupo, na posição dada. */
@@ -173,7 +181,7 @@ export function desenharFileira(desenho, cor) {
     bloco(0, 78, 22, 2, '#5a3c2a'),
     ...[12, 29, 46, 63].map((y) => miniatura(desenho, 7, y))
   );
-  return svg;
+  return aliviar(svg);
 }
 
 /**
@@ -195,12 +203,12 @@ export function desenharFileiraDeitada(desenho, cor) {
     bloco(62, 1, 2, 12, '#5a3c2a'),
     ...[13, 26, 39, 52].map((x) => miniatura(desenho, x, 1))
   );
-  return svg;
+  return aliviar(svg);
 }
 
 /** Só a miniatura da hortaliça (ou da erva), maior, para o cartão da página da Horta e do Canteiro. */
 export function desenharHortalica(desenho) {
   const [svg, g] = svgVazio(8, 12);
   g.append(miniatura(desenho, 0, 0));
-  return svg;
+  return aliviar(svg);
 }

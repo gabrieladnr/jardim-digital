@@ -19,7 +19,9 @@ de dentro e ficam só com o título, o selo "em breve" e uma linha de resumo
 (ver scripts/limpar_futuros.py). No repositório, o rascunho continua inteiro.
 
 Os comentários (<!-- … -->) das páginas e dos desenhos SVG também saem da cópia
-publicada: são notas para quem mexe no código, não para quem visita.
+publicada: são notas para quem mexe no código, não para quem visita. E, nos desenhos
+das cenas (assets/cenas/), os retângulos da mesma cor viram um <path> só
+(scripts/juntar_blocos_svg.py, #88): o desenho é o mesmo, com muito menos elementos.
 
 Depois de copiar, o script confere a pasta montada: cada arquivo que uma página,
 um CSS ou o js/cenas.js pede precisa estar dentro dela. Se faltar algo, ele falha,
@@ -46,6 +48,7 @@ import shutil
 import sys
 from pathlib import Path
 
+from juntar_blocos_svg import juntar_blocos
 from limpar_futuros import limpar, problemas_dos_futuros
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -107,6 +110,9 @@ def montar(destino, dev=False):
     pagina.write_text(limpar(pagina.read_text(encoding='utf-8')), encoding='utf-8')
     for arquivo in [*destino.rglob('*.html'), *destino.rglob('*.svg')]:
         arquivo.write_text(sem_comentarios(arquivo.read_text(encoding='utf-8')), encoding='utf-8')
+    # Os desenhos das cenas: blocos da mesma cor viram um <path> só (#88, juntar_blocos_svg.py).
+    for arquivo in (destino / 'assets' / 'cenas').glob('*.svg'):
+        arquivo.write_text(juntar_blocos(arquivo.read_text(encoding='utf-8')), encoding='utf-8')
     preencher_cabecalhos(destino)
 
 
@@ -212,7 +218,8 @@ def principal():
             print(' -', p)
         return 1
     versao = 'dev (com as faixas de revisão)' if dev else 'publicada'
-    print(f'Pasta {pasta.relative_to(RAIZ)}/ pronta, versão {versao}: {len(arquivos)} arquivos, {tamanho:.1f} MB.')
+    nome = pasta.relative_to(RAIZ) if pasta.is_relative_to(RAIZ) else pasta  # --pasta pode ficar fora do repositório
+    print(f'Pasta {nome}/ pronta, versão {versao}: {len(arquivos)} arquivos, {tamanho:.1f} MB.')
     return 0
 
 

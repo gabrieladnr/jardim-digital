@@ -183,7 +183,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/especies/especies.js` | Põe no mapa as plantas e os bichos do bioma escolhido, monta a lista de moradores do Guia e conta as pistas. Inicia os módulos vizinhos abaixo. |
 | `js/especies/achados.js` | Registro de achados por bioma, guardado no navegador: o que a pessoa achou no mapa, nos lugares e no jogo (#74, #76). |
 | `js/especies/ficha.js` | A janela da ficha (`abrirFicha()`), usada por todas as partes que mostram espécies. Abrir a ficha conta como achado. |
-| `js/especies/desenho-pixel.js` | Funções de desenho em pixel art (`desenharPlanta()`, `botaoSvg()`). Só funções auxiliares, sem `iniciar…()`. |
+| `js/especies/desenho-pixel.js` | Funções de desenho em pixel art (`desenharPlanta()`, `juntarBlocos()`, `botaoSvg()`). Só funções auxiliares, sem `iniciar…()`. |
 | `js/especies/desenho-pomar-horta.js` | Desenha em SVG a árvore do Pomar (`desenharArvore()`), a fileira da Horta (`desenharFileira()`) e a fileira deitada do Canteiro de Ervas (`desenharFileiraDeitada()`). Só funções auxiliares, sem `iniciar…()`. |
 | `js/especies/fichario.js` | O cartão de espécie com miniatura (`cartaoDeEspecie`) e o preenchimento das listas (`preencherFichario`), usados por todos os fichários. |
 | `js/especies/pomar-e-horta.js` | Fichários por bioma: cartões das espécies nas páginas do Pomar, da Horta, do Canteiro de Ervas, do Jardim Seco e do Banco de Sementes (`data-fichario`). |
@@ -577,6 +577,12 @@ Cada lugar e projeto do Sítio está numa de três situações:
 O atributo `data-status` vai no lugar (`<section>`, sublugar ou cartão), na placa do mapa (`.pin`) e no link do menu. O visual fica no `css/componentes/status.css`.
 
 **Desenho com menos cor.** No `assets/cenas/mapa.svg`, cada parte do desenho de um lugar (a construção, as árvores do Pomar, a caixa de correio) tem o atributo `data-lugar` com o id dele. O `js/mapa/lugares-futuros.js` procura as placas com `data-status="futuro"` e põe a classe `apagado` nas partes do desenho daquele lugar. O CSS aplica um filtro SVG (`feColorMatrix`, que mexe na saturação das cores), definido no próprio mapa, e um pouco de transparência, mas só quando o `<html>` tem `data-veu="tirado"`. Por padrão o Sítio aparece todo colorido. O botão do olho (👁️, "Ver o Sítio de verdade"), no cabeçalho, liga e desliga esse atributo (`aria-pressed` diz se o véu está tirado) e guarda a escolha no navegador (`localStorage`, chave `sitio-veu`). Só o desenho do lugar muda; o chão em volta continua igual. Desenho novo de um lugar ganha `data-lugar` também.
+
+**Desenhos leves: um `<path>` por cor (#88).** Pixel art em SVG costuma ser um `<rect>` por bloco, e a página chegou a ter 20 mil elementos, o que pesa no celular. Hoje, cada desenho junta os blocos da mesma cor num `<path>` só (um caminho com vários quadradinhos, `M x y h… v… h… z`):
+- Nos desenhos feitos no navegador, `desenharPlanta()` já monta um path por cor, e `juntarBlocos()` faz o mesmo com as árvores e fileiras do Pomar, da Horta e do Canteiro (js/especies/desenho-pomar-horta.js).
+- Nas cenas (`assets/cenas/*.svg`), o repositório continua com os `<rect>`, fáceis de editar à mão, e só a versão publicada é juntada, pelo `scripts/juntar_blocos_svg.py`, chamado pelo `montar_publicacao.py`.
+- Quando blocos se sobrepõem, a ordem de desenho importa: um bloco só entra num path anterior da mesma cor se nada desenhado entre os dois encostar nele. `<rect>` com id, transform ou outros atributos especiais ficam como estão, e o primeiro `<rect>` do mapa também (o CSS pinta esse com a cor do chão).
+- O teste `testes/navegador/test_publicacao_leve.py` fotografa o mapa publicado e o do repositório nos três biomas e confere que são iguais.
 
 **Rascunho no repositório, resumo na web.** O texto de dentro de um lugar futuro é rascunho: ajuda a planejar, mas não vai ao ar. O `scripts/limpar_futuros.py`, chamado pelo `montar_publicacao.py`, mantém só a trilha, as âncoras antigas, o título com o selo, o que tem `data-resumo` e os sublugares futuros (limpos do mesmo jeito). Cada id que estava no texto retirado vira uma âncora vazia, para nenhum link quebrar. Todo lugar futuro precisa de um título com selo e de uma linha com `data-resumo`; a montagem falha se faltar.
 
