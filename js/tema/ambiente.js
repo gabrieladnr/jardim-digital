@@ -5,6 +5,8 @@
  * avisa o resto do site com o evento "sitio-ambiente".
  */
 
+import { feriadosDoAno, fasesDaLua } from '../lugares/datas-do-calendario.js';
+
 export function iniciarAmbiente() {
   const root = document.documentElement;
   const biome = document.getElementById('bioma-sitio');
@@ -108,6 +110,11 @@ export function iniciarAmbiente() {
           `Início de ${name.toLowerCase()}${year === 2026 ? '' : ' · data aproximada'}`,
         ])
       )
+      // Feriados nacionais, pontos facultativos e fases da lua do mês (#43), sempre por escrito.
+      .concat(
+        feriadosDoAno(year).map(([day, tipo, nome]) => [day, `${nome} · ${tipo.toLowerCase()}`])
+      )
+      .concat(fasesDaLua(active, date(year, month + 1, 1)).map(([day, , texto]) => [day, texto]))
       .filter(([day]) => day.startsWith(period))
       .sort(([a], [b]) => a.localeCompare(b));
     document.getElementById('agenda-periodo').textContent = formatMonth.format(active);

@@ -74,6 +74,25 @@ class TestesDoMural(SiteNoNavegador):
         link = self.pagina.locator('#tarefas a').first.get_attribute('href')
         self.assertRegex(link, r'^https://github\.com/gabrieladnr/jardim-digital/issues/\d+$')
         self.assertEqual(self.pagina.locator('#tarefas input[type=checkbox]').count(), 0)
+class TestesDoCalendario(SiteNoNavegador):
+    def test_dezembro_mostra_natal_e_lua_cheia(self):
+        self.abrir()
+        self.pagina.evaluate("location.hash = '#agenda-do-sitio'")
+        self.pagina.select_option('#visao-cal', 'month')
+        self.pagina.fill('#data-cal', '2026-12-10')
+        self.pagina.dispatch_event('#data-cal', 'change')
+        texto = self.pagina.locator('#resultado-cal').inner_text()
+        self.assertIn('Feriado nacional · Natal', texto)
+        self.assertIn('Lua · Lua cheia', texto)
+        self.assertIn('Ponto facultativo · Véspera de Natal', texto)
+
+    def test_visao_anual_sem_fases_da_lua(self):
+        self.abrir()
+        self.pagina.evaluate("location.hash = '#agenda-do-sitio'")
+        self.pagina.select_option('#visao-cal', 'year')
+        texto = self.pagina.locator('#resultado-cal').inner_text()
+        self.assertIn('Tiradentes', texto)
+        self.assertNotIn('Lua cheia', texto)
 
 
 class TestesDaBiblioteca(SiteNoNavegador):

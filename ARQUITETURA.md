@@ -218,6 +218,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | Arquivo | O que faz |
 | --- | --- |
 | `js/lugares/agenda.js` | Datas públicas e a navegação por mês do calendário. |
+| `js/lugares/datas-do-calendario.js` | Feriados nacionais e pontos facultativos (com Carnaval, Paixão e Corpus Christi calculados a partir da Páscoa) e fases da lua, calculadas no próprio site para o calendário do Mural. |
 | `js/lugares/biblioteca.js` | Biblioteca por dentro: põe os 15 livros de Genealogias na estante da cena, abre a ficha de cada parte e monta a lista em texto. |
 | `js/lugares/biblioteca-da-matilde.js` | Os dez livros da toca são links para as páginas de biblioteca-da-matilde/. |
 | `js/lugares/mural-obras.js` | Bloco "Obras no Sítio" (#progresso), na página Tarefas do Sítio: em obra, próximas e prontas há pouco, a partir de `js/dados/tarefas.js`. |
@@ -522,6 +523,14 @@ O `css/temas/detalhes-do-mapa.css` cuida de três coisas:
 2. **Noite:** acende `.janela-noite` e `.estufa-brilho`. O mapa inteiro escurece à noite com `filter: brightness()`, por isso a cor da janela acesa já é um amarelo forte.
 3. **Movimento:** anima `.fumaca` e `.folha-balanca` com `@keyframes`, e os dois param com `prefers-reduced-motion`.
 
+## Feriados e fases da lua no calendário (#43)
+
+O calendário do Mural (a lista por período, em `js/lugares/agenda.js`, e a grade do mês da Agenda do Sítio, em `js/tema/ambiente.js`) calcula sozinho, sem serviço externo, duas coisas (`js/lugares/datas-do-calendario.js`):
+- **Feriados:** as datas fixas seguem o calendário oficial do governo federal (Portaria MGI nº 11.460/2025, para 2026). As datas móveis dependem da **Páscoa**, que tem uma conta conhecida (o algoritmo de Meeus/Jones/Butcher): o Carnaval é 47 e 48 dias antes, a Paixão de Cristo é 2 dias antes e o Corpus Christi, 60 dias depois. As "emendas" que o governo decide a cada ano não entram.
+- **Fases da lua:** o método de Jean Meeus ("Astronomical Algorithms", cap. 49) dá o instante de cada lua nova, quarto crescente, cheia e quarto minguante com erro de poucos minutos. O dia mostrado é o de Brasília (UTC−3). O teste `testes/calendario.test.mjs` compara dezembro de 2026 com o calendário do Inmet.
+
+Cada marca vem escrita (por exemplo, "Lua · Lua cheia (22h29, horário de Brasília)"), e não só como ícone ou cor. Na visão anual, as fases da lua ficam de fora, para a lista não ficar longa demais.
+
 ## Paleta de cores
 
 As cores da interface ficam em `css/base/paleta.css`, como **variáveis do CSS** (nomes como `--cor-papel`, que guardam uma cor e são usados com `var(--cor-papel)`). São cinco famílias com nomes do sítio:
@@ -537,6 +546,8 @@ As cores da interface ficam em `css/base/paleta.css`, como **variáveis do CSS**
 Cada variável tem um valor de dia (em `:root`) e um de noite (em `:root[data-mode='night']`). Uma regra que usa `var(--cor-papel)` troca de cor sozinha quando o modo muda, sem precisar de uma regra noturna só para ela. Por isso algumas regras noturnas foram tiradas.
 
 Ficam fora da paleta, de propósito: as cores das ilustrações (paisagens, bichos, construções do mapa), que fazem parte do desenho e vão mudar com a arte do ilustrador, e as cores de cada canto (`cores-dos-cantos.css`), que já têm sistema próprio. O `testes/test_css.py` confere que toda cor da paleta tem as duas versões.
+
+**Aviso de cor fora da paleta (#266).** O `scripts/verificar_cores.py`, chamado pelo `verificar_site.py`, separa os arquivos de CSS em dois grupos. Os de ilustração dizem isso no cabeçalho, com a linha `Cores: ilustração`, e podem ter cor própria. Nos outros, as cores escritas à mão que já existiam ficam guardadas em `scripts/cores_conhecidas.json`, como uma **lista de dívida conhecida** (o que ainda falta levar para a paleta). Uma cor nova que não está na lista faz a verificação falhar e diz como resolver: usar uma variável da paleta, criar uma nova ou marcar o arquivo como ilustração. A lista só é atualizada (`python scripts/verificar_cores.py --atualizar`) com o aval da Gabriela.
 
 ## O que vai para a web
 
@@ -594,6 +605,7 @@ O atributo `data-status` vai no lugar (`<section>`, sublugar ou cartão), na pla
 - Nas cenas (`assets/cenas/*.svg`), o repositório continua com os `<rect>`, fáceis de editar à mão, e só a versão publicada é juntada, pelo `scripts/juntar_blocos_svg.py`, chamado pelo `montar_publicacao.py`.
 - Quando blocos se sobrepõem, a ordem de desenho importa: um bloco só entra num path anterior da mesma cor se nada desenhado entre os dois encostar nele. `<rect>` com id, transform ou outros atributos especiais ficam como estão, e o primeiro `<rect>` do mapa também (o CSS pinta esse com a cor do chão).
 - O teste `testes/navegador/test_publicacao_leve.py` fotografa o mapa publicado e o do repositório nos três biomas e confere que são iguais.
+- **Meta de desempenho (#103).** O `testes/navegador/test_meta_de_desempenho.py` abre a página inicial da versão publicada e soma o tamanho de cada arquivo baixado, com a API `performance.getEntriesByType` do navegador, que lista tudo o que a página carregou. Falha se passar de 1 MB (sem compressão) ou se o mapa passar de 2.000 elementos, e diz quais são os maiores arquivos. Também confere que o jogo não foi baixado antes da hora.
 
 **Rascunho no repositório, resumo na web.** O texto de dentro de um lugar futuro é rascunho: ajuda a planejar, mas não vai ao ar. O `scripts/limpar_futuros.py`, chamado pelo `montar_publicacao.py`, mantém só a trilha, as âncoras antigas, o título com o selo, o que tem `data-resumo` e os sublugares futuros (limpos do mesmo jeito). Cada id que estava no texto retirado vira uma âncora vazia, para nenhum link quebrar. Todo lugar futuro precisa de um título com selo e de uma linha com `data-resumo`; a montagem falha se faltar.
 

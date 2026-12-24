@@ -162,6 +162,10 @@ def verificar():
         if not (RAIZ / pagina.split('#')[0]).exists():
             problemas.append(f'Link para página que não existe: {pagina}')
     problemas += arquivos_compridos()
+    # Cores: a interface usa a paleta; cor nova escrita à mão só nas ilustrações (#266).
+    import verificar_cores
+
+    problemas += verificar_cores.conferir()
     problemas += verificar_biblioteca(set(leitor.ids))
     problemas += verificar_404_e_robots(set(leitor.ids))
     # Documentação: cada arquivo citado no ARQUITETURA.md e com comentário de cabeçalho.
