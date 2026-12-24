@@ -2,15 +2,16 @@
  * Jogo Banho de Mangueira
  * -----------------------
  * Liga as partes do jogo do Quintal da Matilde: o estado compartilhado, os controles
- * (mouse, toque e teclado), a física das gotas, as
- * descobertas e avisos, e o laço de animação. O som só liga por escolha da pessoa.
+ * (mouse, toque e teclado), a física das gotas, as dicas e o laço de animação. O som
+ * só liga por escolha da pessoa.
  *
  * As outras partes ficam em módulos vizinhos de js/jogo/:
  * - paisagens.js: nomes, cores e bichos de cada bioma, pontos do quintal e descobertas;
  * - pincel.js: as peças básicas da pixel art;
  * - cenario.js: céu, chão, árvores, bichos e torneira;
  * - quintal.js: rede, café, plantas, Matilde e as reações à água;
- * - som.js: o chiado da água, feito com a Web Audio API.
+ * - som.js: o chiado da água, feito com a Web Audio API;
+ * - descobertas.js: o painel de descobertas, os avisos e a descrição em texto (#100, #267).
  */
 
 import { apelidos, nomeComApelido } from '../dados/especies.js';
@@ -19,7 +20,7 @@ import { criarPincel } from './pincel.js';
 import { criarCenario } from './cenario.js';
 import { criarQuintal } from './quintal.js';
 import { criarSomDaAgua } from './som.js';
-import { registrarAchado, foiAchado } from '../especies/achados.js';
+import { criarDescobertas } from './descobertas.js';
 
 export function iniciarBanhoDeMangueira() {
   // ===== ESTADO DO JOGO =====
@@ -60,112 +61,12 @@ export function iniciarBanhoDeMangueira() {
   const discovery = document.getElementById('garden-discovery');
 
   let lastNote = '';
-  const found = new Set(),
-    hints = { on: false, aimed: false },
-    // O total é o tamanho da lista de descobertas (antes era 14 fixo, com 13 itens na lista).
-    TOTAL = Object.keys(FOUND).length;
+  const hints = { on: false, aimed: false },
+    hintBtn = document.getElementById('hint-btn');
   // Nome curto para as dicas do desenho e os avisos: o apelido, se o bicho tiver um.
   const apelido = (b) => apelidos[b.nome]?.[0];
-  const foundList = document.getElementById('found-list'),
-    hintBtn = document.getElementById('hint-btn');
-  document.getElementById('found-bar').max = TOTAL;
-  for (const [id, [e, n]] of Object.entries(FOUND)) {
-    const li = document.createElement('li');
-    li.id = 'found-' + id;
-    const label = document.createElement('span');
-    label.className = 'found-name';
-    label.textContent = e + ' ' + n + ' ';
-    li.append(label);
-    const s = document.createElement('span');
-    s.className = 'sr';
-    s.textContent = '(ainda não descoberto)';
-    li.append(s);
-    foundList.append(li);
-  }
-  let toastT = 0;
-  // ===== DESCOBERTAS E AVISOS =====
-  /** Mostra um aviso curto que some sozinho. */
-  function toast(m) {
-    const el = document.getElementById('found-toast');
-    el.textContent = m;
-    el.hidden = false;
-    clearTimeout(toastT);
-    toastT = setTimeout(() => {
-      el.hidden = true;
-    }, 2600);
-  }
-  /**
-   * A chave da descoberta no registro de achados: o nome científico, quando é uma espécie
-   * do mapa (árvore, cacto, orquídea, semente, florífera, bichos, Matilde), ou
-   * "jogo:<id>" para o resto (fruto, flores do canteiro, arco-íris, rede, café).
-   */
-  const chaveDoAchado = (id) => estado.landscape.especies[id] || 'jogo:' + id;
-  // ===== DESCRIÇÃO EM TEXTO (#100) =====
-  // Quem não enxerga o desenho ouve, ao chegar nele, o que há no quintal e onde,
-  // e, ao mirar com as setas, em que ponto a mira está.
-  const cena = document.getElementById('jogo-cena'),
-    mira = document.getElementById('jogo-mira');
-  let ultimaMira = '';
-  /** Nome de um ponto do quintal para ler em voz alta. */
-  const nomeDoPonto = (id) => (id === 'tap' ? 'Torneira' : FOUND[id][1]);
-  /** Escreve a descrição da cena: cada ponto, da esquerda para a direita, e se já foi achado. */
-  function descreverCena() {
-    const lado = (x) => (x < 0.33 ? 'à esquerda' : x < 0.66 ? 'no meio' : 'à direita');
-    const pontos = Object.entries(spots)
-      .sort(([, a], [, b]) => a[0] - b[0])
-      .map(
-        ([id, [x]]) => `${nomeDoPonto(id)} (${lado(x)}${found.has(id) ? ', já descoberto' : ''})`
-      );
-    cena.textContent =
-      'No quintal: torneira (no canto de baixo, à esquerda); ' + pontos.join('; ') + '.';
-  }
-  /** Diz onde a mira está, só quando ela muda de ponto (para não repetir a cada tecla). */
-  function anunciarMira(id) {
-    const chave = id || 'nada';
-    if (chave === ultimaMira) return;
-    ultimaMira = chave;
-    mira.textContent = id
-      ? `Mira: ${nomeDoPonto(id)}. Enter para interagir.`
-      : 'Mira: nenhum ponto aqui.';
-  }
-  /** Pinta um item do painel como descoberto e atualiza a contagem (sem aviso). */
-  function marcar(id) {
-    found.add(id);
-    const li = document.getElementById('found-' + id);
-    li.classList.add('on');
-    li.querySelector('.sr').textContent = '(descoberto)';
-    document.getElementById('found-count').textContent =
-      'Descobertas: ' + found.size + ' de ' + TOTAL;
-    document.getElementById('found-bar').value = found.size;
-    descreverCena();
-  }
-  /**
-   * Monta o painel com o que já foi achado neste bioma (#76): cada bioma tem as próprias
-   * descobertas, guardadas no navegador, e o painel muda quando o bioma muda.
-   */
-  function restaurarDescobertas() {
-    found.clear();
-    for (const li of foundList.children) {
-      li.classList.remove('on');
-      li.querySelector('.sr').textContent = '(ainda não descoberto)';
-    }
-    for (const id of Object.keys(FOUND)) if (foiAchado(chaveDoAchado(id))) marcar(id);
-    descreverCena();
-    document.getElementById('found-count').textContent =
-      'Descobertas: ' + found.size + ' de ' + TOTAL;
-    document.getElementById('found-bar').value = found.size;
-  }
-  /** Marca uma descoberta no painel, guarda no registro de achados e anuncia o total. */
-  function discover(id) {
-    if (!id || found.has(id)) return;
-    marcar(id);
-    registrarAchado(chaveDoAchado(id));
-    toast(
-      found.size === TOTAL
-        ? '🎉 Quintal completo! Você descobriu tudo.'
-        : '✨ Descoberta: ' + FOUND[id][1] + '!'
-    );
-  }
+  // Painel de descobertas, avisos e descrição em texto: js/jogo/descobertas.js.
+  const { discover, restaurarDescobertas, anunciarMira } = criarDescobertas(estado);
   restaurarDescobertas();
   function setHintBtn() {
     hintBtn.setAttribute('aria-pressed', String(hints.on));

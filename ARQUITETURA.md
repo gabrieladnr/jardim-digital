@@ -225,7 +225,8 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 
 | Arquivo | O que faz |
 | --- | --- |
-| `js/jogo/banho-de-mangueira.js` | Liga as partes do jogo: estado compartilhado, controles, gotas, descobertas e laço de animação. |
+| `js/jogo/banho-de-mangueira.js` | Liga as partes do jogo: estado compartilhado, controles, gotas, dicas e laço de animação. |
+| `js/jogo/descobertas.js` | O painel de descobertas do jogo, os avisos de cada achado e a descrição em texto da cena e da mira (`criarDescobertas`). |
 | `js/jogo/paisagens.js` | Dados do jogo: cores, fruto e bichos de cada bioma (os nomes das espécies vêm da lista do mapa), pontos do quintal, descobertas e paletas. |
 | `js/jogo/pincel.js` | Peças básicas da pixel art no canvas (retângulo, círculo, copas, folhas). Só funções auxiliares. |
 | `js/jogo/cenario.js` | Céu, chão, árvores, bichos e torneira do jogo. |
@@ -673,9 +674,11 @@ As quatro primeiras fazem a verificação falhar. A quinta é só um aviso, porq
 
 ## O jogo em módulos e o objeto `estado`
 
-O Banho de Mangueira era um arquivo só, com 1.491 linhas. Hoje são seis módulos em `js/jogo/` (veja o "Mapa dos arquivos").
+O Banho de Mangueira era um arquivo só, com 1.491 linhas. Hoje são sete módulos em `js/jogo/` (veja o "Mapa dos arquivos"). Em 24/12/2026 (#267), o painel de descobertas, os avisos e a descrição em texto saíram para `descobertas.js`, porque o arquivo principal tinha voltado a passar de 600 linhas.
 
-As partes do desenho precisam ler e mudar os mesmos valores que os controles: o tamanho do canvas, a mira, se a torneira está aberta, quem já floriu. Por isso esses valores ficam num objeto só, `estado`, criado em `banho-de-mangueira.js` e entregue a `criarCenario()` e a `criarQuintal()`.
+**Limite de tamanho.** Nenhum arquivo de JavaScript passa de 600 linhas, fora os dados de `js/dados/`. O `scripts/verificar_site.py` confere isso sozinho e falha quando um arquivo passa: é o sinal para dividir em módulos.
+
+As partes do desenho precisam ler e mudar os mesmos valores que os controles: o tamanho do canvas, a mira, se a torneira está aberta, quem já floriu. Por isso esses valores ficam num objeto só, `estado`, criado em `banho-de-mangueira.js` e entregue a `criarCenario()`, a `criarQuintal()` e a `criarDescobertas()`.
 
 Um objeto passado para outra função continua sendo o mesmo objeto. Quando um módulo faz `estado.bloom = 1`, o outro vê o valor novo no quadro seguinte. Com variáveis soltas (`let bloom`), cada módulo teria a sua cópia.
 

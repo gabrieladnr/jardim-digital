@@ -19,6 +19,8 @@ Avaliação de como o site está em oito áreas, com uma nota de 1 a 5 para cada
 | Área | Nota | Resumo |
 | --- | --- | --- |
 | Acessibilidade | 4 | Teste automático em 25 situações, sem problemas, inclusive os moderados. Cuidado com movimento, som e contraste; o jogo funciona pelo teclado. Falta testar com leitor de tela. |
+| Boas práticas de programação | 4 | Módulos comentados, Prettier, branches e pull requests com 6 verificações obrigatórias, e o tamanho dos arquivos de JavaScript conferido automaticamente (até 600 linhas). |
+| Peso e desempenho | 3 | Compressão Brotli e cache no ar, e o jogo só é baixado quando o Quintal aparece. Mas a página cresceu: 1,1 MB sem compressão e quase 20 mil elementos, a maioria retângulos dos desenhos. |
 | Boas práticas de programação | 4 | Módulos comentados, Prettier, branches e pull requests com 6 verificações obrigatórias. O arquivo do jogo voltou a passar da meta de tamanho. |
 | Peso e desempenho | 3 | Compressão Brotli e cache no ar, o jogo só é baixado quando o Quintal aparece, e os desenhos juntam os blocos de cada cor num só elemento: a página voltou para menos de 900 KB e caiu de 20 mil para cerca de 5.900 elementos (o mapa, abaixo de 2.000). Falta pôr a meta de desempenho na verificação automática. |
 | Segurança e privacidade | 3 | Sem rastreadores nem serviços de fora. CSP e cabeçalhos de segurança valendo no ar, proteção contra senhas e Dependabot no repositório público. Falta fechar a revisão do que é privado (#2). |
@@ -40,7 +42,7 @@ Medidas de 23/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 | Maior arquivo | `mapa.svg`, 371 KB no repositório e 136 KB na versão publicada (blocos juntados) | — |
 | Cores escritas à mão no CSS | 398 diferentes, quase todas das ilustrações; paleta com 20 variáveis, cada uma de dia e de noite | interface toda na paleta (#266) |
 | `!important` no CSS | 0 | 0 |
-| Maior arquivo de JavaScript (sem contar os dados) | `banho-de-mangueira.js`, 662 linhas | até 600 linhas (#267) |
+| Maior arquivo de JavaScript (sem contar os dados) | `banho-de-mangueira.js`, 563 linhas (24/12/2026, depois da #267), conferido pelo `verificar_site.py` | até 600 linhas (atingida) |
 | `<h1>` na página | 1 (invisível, só para leitores de tela) | 1 |
 | Situações no teste de acessibilidade | 25, sem nenhum problema, inclusive moderados | sem problemas moderados (atingida) |
 | Testes de comportamento no navegador | 49, obrigatórios para juntar ao `main` | — |
@@ -121,14 +123,14 @@ Cada área tem sempre o caminho até a próxima nota: as pendências P1 e P2 tra
 
 ### Boas práticas de programação
 
-**Próxima nota (5):** dividir de novo o jogo e conferir o tamanho dos arquivos automaticamente (#267).
+**Próxima nota (5):** as pendências desta área estão todas feitas (a #267 em 24/12/2026). A nota é revista na próxima avaliação, junto com o que ainda faltar para o 5.
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
 | ~~Dividir o jogo Banho de Mangueira em módulos~~ (feito) | #37 | P3 |
 | ~~Dividir o `especies.js` em módulos~~ (feito) | #98 | P3 |
 | ~~Gerar as fichas de espécies a partir do Obsidian~~ (feito) | #68 | P3 |
-| Dividir de novo o Banho de Mangueira e conferir o tamanho dos arquivos | #267 | P3 |
+| ~~Dividir de novo o Banho de Mangueira e conferir o tamanho dos arquivos~~ (feito em 24/12/2026) | #267 | P3 |
 | ~~Conferir as issues citadas nos pull requests~~ (feito) | #92 | P3 |
 
 ### Qualidade dos testes

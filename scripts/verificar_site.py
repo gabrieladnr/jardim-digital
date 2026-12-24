@@ -11,7 +11,9 @@ O que confere:
   5. páginas da Biblioteca da Matilde (biblioteca-da-matilde/): links para arquivos que
      não existem e âncoras sem destino, inclusive as que voltam para o index.html;
   6. a página 404.html (links que começam na raiz do site, "/") e o robots.txt;
-  7. os @import do CSS apontam para arquivos que existem.
+  7. os @import do CSS apontam para arquivos que existem;
+  8. nenhum arquivo de JavaScript (fora de js/dados/, que só guarda dados) passa de
+     600 linhas: acima disso, divida em módulos (#267).
 """
 from collections import Counter
 from html.parser import HTMLParser
@@ -23,6 +25,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 SEGREDOS = re.compile(
     r'(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|sk-[A-Za-z0-9]{20,}'
 )
+LIMITE_DE_LINHAS = 600  # por arquivo de JavaScript, fora de js/dados/ (#267)
 CAMINHOS_LOCAIS = re.compile(r'file://|[A-Z]:\\\\Users\\\\', re.IGNORECASE)
 
 
@@ -116,6 +119,21 @@ def verificar_404_e_robots(ids_do_index):
     return problemas
 
 
+def arquivos_compridos(raiz=RAIZ):
+    """Arquivos de JavaScript com mais de LIMITE_DE_LINHAS linhas (os de js/dados/ não contam)."""
+    problemas = []
+    for arquivo in sorted((raiz / 'js').rglob('*.js')):
+        if 'dados' in arquivo.relative_to(raiz / 'js').parts[:1]:
+            continue
+        linhas = len(arquivo.read_text(encoding='utf-8').splitlines())
+        if linhas > LIMITE_DE_LINHAS:
+            problemas.append(
+                f'{arquivo.relative_to(raiz).as_posix()}: {linhas} linhas, acima do limite de '
+                f'{LIMITE_DE_LINHAS}. Divida em módulos menores (veja o ARQUITETURA.md).'
+            )
+    return problemas
+
+
 def verificar():
     problemas = []
     leitor = Leitor()
@@ -143,6 +161,7 @@ def verificar():
     for pagina in leitor.paginas:
         if not (RAIZ / pagina.split('#')[0]).exists():
             problemas.append(f'Link para página que não existe: {pagina}')
+    problemas += arquivos_compridos()
     problemas += verificar_biblioteca(set(leitor.ids))
     problemas += verificar_404_e_robots(set(leitor.ids))
     # Documentação: cada arquivo citado no ARQUITETURA.md e com comentário de cabeçalho.
