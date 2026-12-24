@@ -1,0 +1,1 @@
+- Poleiro: na ficha do caburé, saiu o link do estudo de Paulo Afonso (BA), porque o site que o guarda está com o certificado de segurança vencido. Fica a pesquisa da UFPB sobre o mesmo assunto.
