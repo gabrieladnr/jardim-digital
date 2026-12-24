@@ -12,7 +12,7 @@
  *
  * Cada morador tem `nome`, `apelido` (o nome próprio no Sítio), `artigo` (só quando é
  * "o"; sem ele, vale "a"), `cientifico`, `curiosidade`, `fonte` e `link` (a ficha),
- * `x`, `y`, `largura` e `altura` (centro e tamanho em unidades do mapa, 900 × 650) e
+ * `x`, `y`, `largura` e `altura` (centro e tamanho em unidades do mapa, 900 × 650; os bichos têm 24 × 24) e
  * `desenho` (16 × 16 letras, no mesmo formato de js/dados/plantas-pixel.js).
  *
  * Situação de ameaça: nenhum está na Lista Nacional Oficial (Portarias MMA 148/2022 e
@@ -35,8 +35,8 @@ export const nhana = {
   link: 'https://portalamazonia.com/meio-ambiente/jacana-ave-que-anda-sobre-as-aguas/',
   x: 861,
   y: 538,
-  largura: 16,
-  altura: 16,
+  largura: 24,
+  altura: 24,
   desenho: {
     cores: {
       R: '#c8382e',
@@ -78,8 +78,8 @@ export const irere = {
   link: 'https://www.ecoregistros.org/sheet/Dendrocygna-viduata',
   x: 873,
   y: 578,
-  largura: 16,
-  altura: 16,
+  largura: 24,
+  altura: 24,
   desenho: {
     cores: {
       K: '#1f1a17',
@@ -116,8 +116,8 @@ export const irere = {
 export const ondinha = {
   x: 838,
   y: 600,
-  largura: 18,
-  altura: 12,
+  largura: 26,
+  altura: 18,
   desenho: {
     cores: { '~': AGUA },
     linhas: [
@@ -167,7 +167,7 @@ function peixe(cores, rabo = 'S') {
 }
 
 // Posição do réptil de dia e do anfíbio de noite: na margem esquerda, junto da taboa.
-const MARGEM = { x: 686, y: 600, largura: 16, altura: 16 };
+const MARGEM = { x: 686, y: 600, largura: 24, altura: 24 };
 
 export const porBioma = {
   caatinga: {
