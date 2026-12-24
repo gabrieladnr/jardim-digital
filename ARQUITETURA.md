@@ -177,6 +177,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/mapa/lago.js` | Põe no lago a Nhanã, a irerê, o réptil de dia ou o anfíbio de noite e a ondinha onde o peixe do bioma pula. |
 | `js/mapa/teclado-no-mapa.js` | O mapa pelo teclado (#89): uma parada só do Tab, setas para ir ao ponto mais perto em cada direção, Home e End. |
 | `js/mapa/legendas.js` | Legenda com o nome de cada ponto clicável do mapa, no hover e no foco; placas dos lugares escondidas até o mouse passar pelo desenho. |
+| `js/mapa/cintilar.js` | Cintilar ao abrir o mapa (#162): liga por um instante a classe que faz tudo o que dá para tocar brilhar junto, uma vez; nada acontece com "reduzir movimento". |
 | `js/mapa/toca-no-mapa.js` | Chama a Matilde para fora da toca sem sair do mapa. |
 
 ### `js/especies/`

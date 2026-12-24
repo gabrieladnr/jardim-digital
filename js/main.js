@@ -35,6 +35,7 @@ import { iniciarCadernoDeAchados } from './lugares/caderno-de-achados.js';
 import { iniciarLegendasDoMapa } from './mapa/legendas.js';
 import { iniciarTecladoNoMapa } from './mapa/teclado-no-mapa.js';
 import { iniciarPlacasDoMapa } from './mapa/placas.js';
+import { iniciarCintilar } from './mapa/cintilar.js';
 
 /** Roda uma parte do site; se der erro, mostra no console e segue. */
 function iniciar(parte, funcao) {
@@ -107,3 +108,5 @@ iniciar('mapa/placas.js', iniciarPlacasDoMapa);
 iniciar('mapa/legendas.js', iniciarLegendasDoMapa);
 // Por último: organiza o Tab do mapa depois que todos os pontos clicáveis já existem.
 iniciar('mapa/teclado-no-mapa.js', iniciarTecladoNoMapa);
+// E, com tudo no lugar, o mapa cintila uma vez para mostrar o que dá para tocar.
+iniciar('mapa/cintilar.js', iniciarCintilar);
