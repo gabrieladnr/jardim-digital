@@ -1,0 +1,1 @@
+- Cabana Mística: entrou o Almanaque da Noite · Casa Nyx, feito pela Gabriela, ao lado do Esotericon, que passa a aparecer como site indicado. Os dois ganharam uma miniatura em pixel art. Na Rede de Conexões, o Almanaque ocupa o lugar do Esotericon em "Projetos de que participo".
