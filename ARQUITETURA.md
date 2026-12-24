@@ -135,6 +135,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | --- | --- |
 | `css/paginas/livro.css` | Usado só pelas páginas de biblioteca-da-matilde/ (geradas por scripts/gerar_biblioteca.py). |
 | `css/paginas/nao-encontrada.css` | Arruma o cartão da página 404 (404.html). |
+| `css/paginas/ave-da-404.css` | A ave do Poleiro que sobrevoa a página 404 (#178): ave de rapina do bioma de dia, coruja à noite, parada com "reduzir movimento". |
 | `css/paginas/guia-de-estilo.css` | Arruma a página do guia de estilo interno (bastidores/guia-de-estilo.html). |
 | `css/paginas/kit-de-pixel-art.css` | Página do kit de pixel art (bastidores/kit-de-pixel-art.html): exemplos, amostras de cor e moldes. |
 

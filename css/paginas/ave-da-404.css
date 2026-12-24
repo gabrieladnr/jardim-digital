@@ -1,0 +1,143 @@
+/* ========================================================================
+   Ave da página 404 (404.html)
+   ------------------------------------------------------------------------
+   A ave do Poleiro sobrevoa o Sítio procurando o caminho perdido (#178). De dia
+   é a ave de rapina do bioma escolhido (carcará na Caatinga, gavião-caboclo no
+   Cerrado, harpia na Mata Atlântica); à noite, a coruja do bioma (caburé,
+   coruja-buraqueira e murucututu). O bioma e o modo vêm do script do <head>,
+   que lê a escolha guardada no navegador, como no resto do site.
+   O desenho tem dois quadros (asas em cima e asas embaixo), trocados em
+   degraus para bater as asas. A ave atravessa a tela devagar, acima do
+   cartão. Com "reduzir movimento", ela fica parada, de asas abertas.
+   Cores: ilustração (desenho do mapa, das cenas ou do jogo; pode ter cor
+   própria, fora da paleta. Veja scripts/verificar_cores.py).
+   ======================================================================== */
+.ave-voando {
+  /* W: asas · B: corpo · H: cabeça · E: olho · T: cauda */
+  --ave-w: #5b4a3c;
+  --ave-b: #e8e6e0;
+  --ave-h: #8a8a90;
+  --ave-e: #1e1712;
+  --ave-t: #3a3a40;
+  position: fixed;
+  top: 9vh;
+  left: calc(50% - 45px);
+  width: 90px;
+  pointer-events: none;
+}
+.ave-voando-desenho {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ave-voando .pW {
+  fill: var(--ave-w);
+}
+.ave-voando .pB {
+  fill: var(--ave-b);
+}
+.ave-voando .pH {
+  fill: var(--ave-h);
+}
+.ave-voando .pE {
+  fill: var(--ave-e);
+}
+.ave-voando .pT {
+  fill: var(--ave-t);
+}
+/* Parada, aparece só o quadro de asas abertas. */
+.ave-voando .asas-embaixo {
+  visibility: hidden;
+}
+
+/* De dia: as aves de rapina do Poleiro. */
+:root[data-biome='caatinga'] .ave-voando {
+  /* carcará: asas escuras, peito claro e boné preto */
+  --ave-w: #3b2a20;
+  --ave-b: #e4d6b8;
+  --ave-h: #241912;
+  --ave-e: #f0b23a;
+  --ave-t: #c9b58c;
+}
+:root[data-biome='cerrado'] .ave-voando {
+  /* gavião-caboclo: ferrugem, com a cauda escura */
+  --ave-w: #a85a32;
+  --ave-b: #c8875a;
+  --ave-h: #8e4f2e;
+  --ave-e: #f0c23a;
+  --ave-t: #2b2420;
+}
+/* (Mata Atlântica, de dia: a harpia, com os valores do começo do arquivo.) */
+
+/* À noite: as corujas. */
+:root[data-mode='night'] .ave-voando {
+  /* murucututu-de-barriga-amarela (Mata Atlântica); mais claro, para aparecer no escuro */
+  --ave-w: #7a5a3c;
+  --ave-b: #e8c870;
+  --ave-h: #7a5a3c;
+  --ave-e: #f4d03a;
+  --ave-t: #6a4a30;
+}
+:root[data-mode='night'][data-biome='caatinga'] .ave-voando {
+  /* caburé */
+  --ave-w: #8a5a3a;
+  --ave-b: #f2e6cc;
+  --ave-h: #8a5a3a;
+  --ave-e: #f4d03a;
+  --ave-t: #8a5a3a;
+}
+:root[data-mode='night'][data-biome='cerrado'] .ave-voando {
+  /* coruja-buraqueira */
+  --ave-w: #8b6a46;
+  --ave-b: #f4ecd8;
+  --ave-h: #8b6a46;
+  --ave-e: #f6d84a;
+  --ave-t: #8b6a46;
+}
+
+/* Com movimento: atravessa a tela devagar, batendo as asas de vez em quando. */
+@media (prefers-reduced-motion: no-preference) {
+  .ave-voando {
+    left: -100px;
+    animation: ave-sobrevoo 16s linear infinite;
+  }
+  .ave-voando .asas-em-cima {
+    animation: ave-asa-cima 0.6s steps(1) infinite;
+  }
+  .ave-voando .asas-embaixo {
+    animation: ave-asa-baixo 0.6s steps(1) infinite;
+  }
+}
+@keyframes ave-sobrevoo {
+  0% {
+    transform: translate(0, 4vh);
+  }
+  25% {
+    transform: translate(30vw, 0);
+  }
+  50% {
+    transform: translate(60vw, 5vh);
+  }
+  75% {
+    transform: translate(90vw, 1vh);
+  }
+  100% {
+    transform: translate(calc(100vw + 200px), 4vh);
+  }
+}
+@keyframes ave-asa-cima {
+  0% {
+    visibility: visible;
+  }
+  50% {
+    visibility: hidden;
+  }
+}
+@keyframes ave-asa-baixo {
+  0% {
+    visibility: hidden;
+  }
+  50% {
+    visibility: visible;
+  }
+}
