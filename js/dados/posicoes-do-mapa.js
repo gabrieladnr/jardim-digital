@@ -48,15 +48,16 @@ export const posicoesNoMapa = [
   [90.19, 11.54],
   [93.81, 11.54],
   [97.43, 11.54],
-  // Ervas: as oito fileiras deitadas do Canteiro de Ervas, em duas colunas de quatro.
-  [22.44, 84.0],
-  [22.44, 87.54],
-  [22.44, 91.08],
-  [22.44, 94.62],
-  [30.0, 84.0],
-  [30.0, 87.54],
-  [30.0, 91.08],
-  [30.0, 94.62],
+  // Ervas: as oito fileiras deitadas do Canteiro de Ervas, em duas colunas de quatro, a 30
+  // unidades uma da outra (cada fileira é um alvo de toque dessa altura, como na Horta).
+  [22.44, 79.85],
+  [22.44, 84.46],
+  [22.44, 89.08],
+  [22.44, 93.69],
+  [30.0, 79.85],
+  [30.0, 84.46],
+  [30.0, 89.08],
+  [30.0, 93.69],
   // Arbustos e flores dos biomas: espalhados pela grama do mapa (2 arbustos e 4 flores).
   [66.44, 74.62],
   [79.56, 25.85],
