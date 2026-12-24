@@ -61,6 +61,11 @@ a:hover {
 .skip:focus {
   top: 10px;
 }
+/* O atalho antes do mapa ("Pular para a lista de lugares", #89) espera mais acima que o
+   primeiro, para os dois não ficarem um em cima do outro fora da tela. */
+.skip-mapa {
+  top: -160px;
+}
 header h1 {
   letter-spacing: -0.02em;
 }

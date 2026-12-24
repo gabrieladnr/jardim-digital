@@ -1,0 +1,1 @@
+- Mapa pelo teclado: o mapa vale uma parada só do Tab, e as setas levam de um ponto ao outro (Home e End vão ao primeiro e ao último). Antes do mapa, um atalho "Pular para a lista de lugares" leva ao Guia dos lugares.

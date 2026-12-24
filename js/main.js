@@ -32,6 +32,7 @@ import { iniciarBibliotecaDaMatilde } from './lugares/biblioteca-da-matilde.js';
 import { iniciarMural } from './lugares/mural.js';
 import { iniciarCadernoDeAchados } from './lugares/caderno-de-achados.js';
 import { iniciarLegendasDoMapa } from './mapa/legendas.js';
+import { iniciarTecladoNoMapa } from './mapa/teclado-no-mapa.js';
 import { iniciarPlacasDoMapa } from './mapa/placas.js';
 
 /** Roda uma parte do site; se der erro, mostra no console e segue. */
@@ -102,3 +103,5 @@ iniciar('lugares/mural.js', iniciarMural);
 iniciar('lugares/caderno-de-achados.js', iniciarCadernoDeAchados);
 iniciar('mapa/placas.js', iniciarPlacasDoMapa);
 iniciar('mapa/legendas.js', iniciarLegendasDoMapa);
+// Por último: organiza o Tab do mapa depois que todos os pontos clicáveis já existem.
+iniciar('mapa/teclado-no-mapa.js', iniciarTecladoNoMapa);
