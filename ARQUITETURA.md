@@ -537,6 +537,8 @@ Cada variável tem um valor de dia (em `:root`) e um de noite (em `:root[data-mo
 
 Ficam fora da paleta, de propósito: as cores das ilustrações (paisagens, bichos, construções do mapa), que fazem parte do desenho e vão mudar com a arte do ilustrador, e as cores de cada canto (`cores-dos-cantos.css`), que já têm sistema próprio. O `testes/test_css.py` confere que toda cor da paleta tem as duas versões.
 
+**Aviso de cor fora da paleta (#266).** O `scripts/verificar_cores.py`, chamado pelo `verificar_site.py`, separa os arquivos de CSS em dois grupos. Os de ilustração dizem isso no cabeçalho, com a linha `Cores: ilustração`, e podem ter cor própria. Nos outros, as cores escritas à mão que já existiam ficam guardadas em `scripts/cores_conhecidas.json`, como uma **lista de dívida conhecida** (o que ainda falta levar para a paleta). Uma cor nova que não está na lista faz a verificação falhar e diz como resolver: usar uma variável da paleta, criar uma nova ou marcar o arquivo como ilustração. A lista só é atualizada (`python scripts/verificar_cores.py --atualizar`) com o aval da Gabriela.
+
 ## O que vai para a web
 
 O repositório guarda o site e também os bastidores: scripts, testes, backlog, documentos `.md` e o guia de estilo (`bastidores/`). Para só o site ir para a web, o `scripts/montar_publicacao.py` copia uma lista fixa para a pasta `publico/`:

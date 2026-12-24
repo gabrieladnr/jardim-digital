@@ -3,6 +3,8 @@
    ------------------------------------------------------------------------
    Só arruma a página do kit: largura, grade de exemplos, amostras de cor e
    lista de moldes. O resto vem do CSS do site (css/main.css).
+   Cores: ilustração (desenho do mapa, das cenas ou do jogo; pode ter cor
+   própria, fora da paleta. Veja scripts/verificar_cores.py).
    ======================================================================== */
 .kit-pixel main {
   max-width: 1100px;

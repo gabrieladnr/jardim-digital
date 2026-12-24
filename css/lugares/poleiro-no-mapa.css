@@ -2,6 +2,8 @@
    Poleiro no mapa
    ------------------------------------------------------------------------
    Pena que leva ao Poleiro e cartões das aves.
+   Cores: ilustração (desenho do mapa, das cenas ou do jogo; pode ter cor
+   própria, fora da paleta. Veja scripts/verificar_cores.py).
    ======================================================================== */
 /* A ave pousada no galho de cima: um botão que abre a ficha.
    O desenho é o mesmo nos três biomas; só as cores mudam (variáveis abaixo). */
