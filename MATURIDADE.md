@@ -22,7 +22,7 @@ Avaliação de como o site está em oito áreas, com uma nota de 1 a 5 para cada
 | Boas práticas de programação | 4 | Módulos comentados, Prettier, branches e pull requests com 6 verificações obrigatórias. O arquivo do jogo voltou a passar da meta de tamanho. |
 | Peso e desempenho | 3 | Compressão Brotli e cache no ar, o jogo só é baixado quando o Quintal aparece, e os desenhos juntam os blocos de cada cor num só elemento: a página voltou para menos de 900 KB e caiu de 20 mil para cerca de 5.900 elementos (o mapa, abaixo de 2.000). Falta pôr a meta de desempenho na verificação automática. |
 | Segurança e privacidade | 3 | Sem rastreadores nem serviços de fora. CSP e cabeçalhos de segurança valendo no ar, proteção contra senhas e Dependabot no repositório público. Falta fechar a revisão do que é privado (#2). |
-| Navegabilidade e UX | 3 | Cinco caminhos até cada lugar, selo "em breve" e plano de páginas próprias. O caminho pelo teclado no mapa ainda é longo. |
+| Navegabilidade e UX | 3 | Cinco caminhos até cada lugar, selo "em breve" e plano de páginas próprias. No teclado, o mapa é uma parada só do Tab, com setas e um atalho para a lista de lugares. |
 | Padronização e design | 4 | Pontos clicáveis, cartões de espécie e botões seguem um padrão só, conferido por testes no navegador e comparação de prints. Paleta em variáveis, de dia e de noite, e guia de estilo interno. |
 | Infraestrutura e publicação | 2 | No ar na Cloudflare Pages, com prévia de cada branch, `main` protegido por 6 verificações obrigatórias, proteção contra senhas e Dependabot. Falta registrar o domínio (#191), escolha ainda em aberto. |
 | Qualidade dos testes | 4 | Verificações de estrutura, dados, scripts, acessibilidade e formatação, 49 testes de comportamento no navegador e comparação de prints, todos obrigatórios para juntar ao `main`. Ainda sem medida de cobertura. |
@@ -84,12 +84,12 @@ Cada área tem sempre o caminho até a próxima nota: as pendências P1 e P2 tra
 
 ### Navegabilidade e UX
 
-**Próxima nota (4):** encurtar o caminho pelo teclado no mapa (#89) e separar o site em páginas com endereço curto (#244).
+**Próxima nota (4):** separar o site em páginas com endereço curto (#244). O caminho pelo teclado no mapa (#89) foi resolvido em 24/12/2026.
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
 | ~~Validar a prévia no celular e no computador, observando pessoas usando o site~~ (feito) | #4 | P1 |
-| Caminho mais curto pelo teclado no mapa | #89 | P2 |
+| ~~Caminho mais curto pelo teclado no mapa~~ (feito em 24/12/2026: o mapa é uma parada só do Tab, com setas, atalho para a lista de lugares e placas na ordem de leitura) | #89 | P2 |
 | ~~Decidir o que mostrar nos lugares em breve~~ (feito: selo "em breve", placa tracejada, desenho com menos cor e só o resumo na versão publicada) | #96 | P2 |
 | ~~Planejar a migração para o Astro, com endereço próprio para cada lugar~~ (plano feito) | #14 | P3 |
 | Separar o site em páginas com endereço curto | #244 | P3 |

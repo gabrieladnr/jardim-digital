@@ -60,7 +60,9 @@ class TestesDosPontosDoMapa(SiteNoNavegador):
                 with self.subTest(tela=tela, ponto=ponto['nome']):
                     self.assertGreaterEqual(round(ponto['largura']), 24)
                     self.assertGreaterEqual(round(ponto['altura']), 24)
-                    self.assertGreaterEqual(ponto['tab'], 0)
+                    # No teclado, o mapa é uma parada só do Tab (#89): cada ponto tem tabindex 0 ou -1
+                    # e é alcançado pelas setas (testes/navegador/test_teclado_no_mapa.py).
+                    self.assertIn(ponto['tab'], (0, -1))
                     self.assertTrue(ponto['tocado'], 'outro desenho está por cima do meio do ponto')
 
     def test_fileiras_de_ervas_so_sao_clicaveis_com_24_px(self):
@@ -80,7 +82,7 @@ class TestesDosPontosDoMapa(SiteNoNavegador):
                     if altura < 24:
                         self.assertEqual((tab, escondida, toque), (-1, True, 'none'))
                     else:
-                        self.assertEqual((tab >= 0, escondida, toque), (True, False, 'auto'))
+                        self.assertEqual((tab in (0, -1), escondida, toque), (True, False, 'auto'))
 
     def test_foco_pelo_teclado_mostra_contorno(self):
         self.abrir()
