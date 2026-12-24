@@ -1,0 +1,1 @@
+- Canteiro de Ervas: o canteiro ficou mais alto, e cada fileira de ervas tem clique e legenda próprios, como na Horta de Bits, em quase todas as telas (só nos celulares muito pequenos o toque vai para o canteiro inteiro).

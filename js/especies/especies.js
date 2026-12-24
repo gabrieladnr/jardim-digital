@@ -136,7 +136,9 @@ export function iniciarEspecies() {
     const pequenas = fileiras.length > 0 && fileiras[0].getBoundingClientRect().height < 24;
     layer.toggleAttribute('data-ervas-so-desenho', pequenas);
     for (const fileira of fileiras) {
-      fileira.tabIndex = pequenas ? -1 : 0;
+      // Clicável, ela entra no mapa pelo teclado como os outros pontos: pelas setas, com o
+      // Tab móvel de js/mapa/teclado-no-mapa.js (que decide qual ponto fica com tabindex 0).
+      fileira.tabIndex = -1;
       fileira.toggleAttribute('aria-hidden', pequenas);
     }
   }
