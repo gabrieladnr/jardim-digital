@@ -217,6 +217,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | Arquivo | O que faz |
 | --- | --- |
 | `js/lugares/agenda.js` | Datas públicas e a navegação por mês do calendário. |
+| `js/lugares/datas-do-calendario.js` | Feriados nacionais e pontos facultativos (com Carnaval, Paixão e Corpus Christi calculados a partir da Páscoa) e fases da lua, calculadas no próprio site para o calendário do Mural. |
 | `js/lugares/biblioteca.js` | Biblioteca por dentro: põe os 15 livros de Genealogias na estante da cena, abre a ficha de cada parte e monta a lista em texto. |
 | `js/lugares/biblioteca-da-matilde.js` | Os dez livros da toca são links para as páginas de biblioteca-da-matilde/. |
 | `js/lugares/mural-obras.js` | Lista de tarefas marcáveis do bloco "Obras no Sítio" (#progresso), na página Tarefas do Sítio. |
@@ -520,6 +521,14 @@ O `css/temas/detalhes-do-mapa.css` cuida de três coisas:
 1. **Cores do bioma:** troca o atributo `fill` dentro de `#horta-mapa`, `#horta-ramas` e `#pomar-mapa`, do mesmo jeito que em `paisagem-por-bioma.css`.
 2. **Noite:** acende `.janela-noite` e `.estufa-brilho`. O mapa inteiro escurece à noite com `filter: brightness()`, por isso a cor da janela acesa já é um amarelo forte.
 3. **Movimento:** anima `.fumaca` e `.folha-balanca` com `@keyframes`, e os dois param com `prefers-reduced-motion`.
+
+## Feriados e fases da lua no calendário (#43)
+
+O calendário do Mural (a lista por período, em `js/lugares/agenda.js`, e a grade do mês da Agenda do Sítio, em `js/tema/ambiente.js`) calcula sozinho, sem serviço externo, duas coisas (`js/lugares/datas-do-calendario.js`):
+- **Feriados:** as datas fixas seguem o calendário oficial do governo federal (Portaria MGI nº 11.460/2025, para 2026). As datas móveis dependem da **Páscoa**, que tem uma conta conhecida (o algoritmo de Meeus/Jones/Butcher): o Carnaval é 47 e 48 dias antes, a Paixão de Cristo é 2 dias antes e o Corpus Christi, 60 dias depois. As "emendas" que o governo decide a cada ano não entram.
+- **Fases da lua:** o método de Jean Meeus ("Astronomical Algorithms", cap. 49) dá o instante de cada lua nova, quarto crescente, cheia e quarto minguante com erro de poucos minutos. O dia mostrado é o de Brasília (UTC−3). O teste `testes/calendario.test.mjs` compara dezembro de 2026 com o calendário do Inmet.
+
+Cada marca vem escrita (por exemplo, "Lua · Lua cheia (22h29, horário de Brasília)"), e não só como ícone ou cor. Na visão anual, as fases da lua ficam de fora, para a lista não ficar longa demais.
 
 ## Paleta de cores
 
