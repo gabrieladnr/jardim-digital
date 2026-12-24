@@ -323,6 +323,7 @@ As issues de cada marco estão em **Issues → Milestones**.
 | [`CHANGELOG.md`](CHANGELOG.md) | O que mudou em cada versão |
 | `backlog/entregas.json` e `backlog/INVENTARIO.md` | Catálogo das 19 entregas e a origem de cada item na planilha antiga |
 | `scripts/verificar_site.py` | Verificação automática do site |
+| `scripts/verificar_cores.py` | Confere se a interface usa só as cores da paleta; cor nova escrita à mão só nas ilustrações (chamado pelo `verificar_site.py`) |
 | `scripts/verificar_acessibilidade.py` | Teste de acessibilidade com o axe-core, nos três biomas e nos dois modos |
 | `scripts/sincronizar_backlog.py` | Sincronização entre o Obsidian e as issues |
 | `scripts/preparar_issues.py` | Cria as issues das entregas a partir do catálogo (usado pela automação "Preparar Issues do Jardim") |

@@ -2,6 +2,8 @@
    A toca da Matilde
    ------------------------------------------------------------------------
    Animações da cena da toca. Com movimento reduzido, tudo fica parado.
+   Cores: ilustração (desenho do mapa, das cenas ou do jogo; pode ter cor
+   própria, fora da paleta. Veja scripts/verificar_cores.py).
    ======================================================================== */
 /* ===== A TOCA DA MATILDE: cena animada ===== */
 .toca-figura {

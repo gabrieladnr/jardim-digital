@@ -2,6 +2,8 @@
    Banho de Mangueira
    ------------------------------------------------------------------------
    Painel do jogo, descobertas e avisos.
+   Cores: ilustração (desenho do mapa, das cenas ou do jogo; pode ter cor
+   própria, fora da paleta. Veja scripts/verificar_cores.py).
    ======================================================================== */
 /* ===== BANHO DE MANGUEIRA ===== */
 .card > .back-link {

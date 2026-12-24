@@ -5,6 +5,8 @@
    mesmo desenho por cima, brilho no hover, contorno no foco e área de toque
    mínima. Aqui fica só o que é do lago: o peixe escondido na ondinha, que
    aparece pulando quando alguém clica nela.
+   Cores: ilustração (desenho do mapa, das cenas ou do jogo; pode ter cor
+   própria, fora da paleta. Veja scripts/verificar_cores.py).
    ======================================================================== */
 
 /* A ondinha guarda dois desenhos: a própria ondinha e o peixe, por cima dela. */

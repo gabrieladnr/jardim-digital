@@ -2,6 +2,8 @@
    Corujas do Poleiro
    ------------------------------------------------------------------------
    À noite, a coruja do bioma aparece no tronco do Poleiro.
+   Cores: ilustração (desenho do mapa, das cenas ou do jogo; pode ter cor
+   própria, fora da paleta. Veja scripts/verificar_cores.py).
    ======================================================================== */
 /* ===== CORUJAS DA NOITE NO POLEIRO ===== */
 .poleiro-coruja {

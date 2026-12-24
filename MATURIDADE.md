@@ -40,7 +40,7 @@ Medidas de 23/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 | Primeira pintura, 3G lento e processador 4× mais lento | Medir de novo no ar, com compressão Brotli (em 11/12, 5,1 s sem compressão) | até 1,8 s |
 | Elementos na página | 5.897, sendo 1.969 no mapa (medido em 24/12/2026 depois da #88; em 23/12 eram 19.834, com 16.632 retângulos) | até 2.000 no mapa (atingida) |
 | Maior arquivo | `mapa.svg`, 371 KB no repositório e 136 KB na versão publicada (blocos juntados) | — |
-| Cores escritas à mão no CSS | 398 diferentes, quase todas das ilustrações; paleta com 20 variáveis, cada uma de dia e de noite | interface toda na paleta (#266) |
+| Cores escritas à mão no CSS | 398 diferentes, quase todas das ilustrações; paleta com 20 variáveis, cada uma de dia e de noite. Na interface, 300 cores antigas em 22 arquivos ficam como dívida conhecida, e o `verificar_cores.py` barra cor nova fora da paleta (24/12/2026, #266) | interface toda na paleta |
 | `!important` no CSS | 0 | 0 |
 | Maior arquivo de JavaScript (sem contar os dados) | `banho-de-mangueira.js`, 563 linhas (24/12/2026, depois da #267), conferido pelo `verificar_site.py` | até 600 linhas (atingida) |
 | `<h1>` na página | 1 (invisível, só para leitores de tela) | 1 |
@@ -110,7 +110,7 @@ Cada área tem sempre o caminho até a próxima nota: as pendências P1 e P2 tra
 
 ### Padronização e design
 
-**Próxima nota (5):** avisar automaticamente quando entra cor fora da paleta (#266) e trocar os desenhos provisórios pelas ilustrações definitivas.
+**Próxima nota (5):** trocar os desenhos provisórios pelas ilustrações definitivas e levar para a paleta as cores antigas da interface. O aviso de cor nova fora da paleta já existe (#266).
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ Cada área tem sempre o caminho até a próxima nota: as pendências P1 e P2 tra
 | ~~Tirar os remendos de especificidade do CSS~~ (feito) | #110 | P3 |
 | ~~Criar um guia de estilo interno~~ (feito) | #95 | P3 |
 | ~~Padronizar as miniaturas de espécies~~ (feito em 23/12/2026: o mesmo cartão em todos os lugares) | #242 | P3 |
-| Avisar quando entrar cor fora da paleta | #266 | P3 |
+| ~~Avisar quando entrar cor fora da paleta~~ (feito em 24/12/2026: `scripts/verificar_cores.py`, chamado pelo `verificar_site.py`) | #266 | P3 |
 | Ilustrações definitivas, feitas por um artista | #16 (item da entrega JD-15) | P4 |
 
 ### Boas práticas de programação

@@ -12,6 +12,8 @@
      do lago, cupinzeiros e capim (grupos com a classe paisagem-cerrado no mapa).
    As cores do desenho original são trocadas pelo atributo fill de cada bloco,
    do mesmo jeito que o chão do mapa em biomas-e-modo-noturno.css.
+   Cores: ilustração (desenho do mapa, das cenas ou do jogo; pode ter cor
+   própria, fora da paleta. Veja scripts/verificar_cores.py).
    ======================================================================== */
 
 /* Os grupos extras só aparecem no bioma deles. */

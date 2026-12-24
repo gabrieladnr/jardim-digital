@@ -3,6 +3,8 @@
    ------------------------------------------------------------------------
    Variáveis de cor de cada bioma (atributo data-biome no <html>) e as cores do
    modo noturno (data-mode="night").
+   Cores: ilustração (desenho do mapa, das cenas ou do jogo; pode ter cor
+   própria, fora da paleta. Veja scripts/verificar_cores.py).
    ======================================================================== */
 :root {
   --garden-ground: #88aa68;
