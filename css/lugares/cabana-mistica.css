@@ -1,0 +1,14 @@
+/* ========================================================================
+   Cabana Mística
+   ------------------------------------------------------------------------
+   Os sites indicados na Cabana (Esotericon e Almanaque da Noite) ganham uma
+   miniatura em pixel art, no canto de cima do cartão, ao lado do título.
+   ======================================================================== */
+.site-indicado .site-indicado-desenho {
+  float: right;
+  width: 56px;
+  height: 56px;
+  margin: 0 0 8px 12px;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
