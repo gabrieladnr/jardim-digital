@@ -1,0 +1,1 @@
+- Praça central: os passarinhos do Banho dos passarinhos ganharam nome próprio: Dominga, Picuí e Sofrê na Caatinga; Chapinha, Fubá e Chatão no Cerrado; Setinha, Tapiranga e Dançarino na Mata Atlântica. Eles aparecem na ficha e na lista de Moradores do Sítio.

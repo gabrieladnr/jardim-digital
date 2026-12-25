@@ -1,8 +1,8 @@
 /**
  * Testes dos passarinhos da praça (dados)
  * ---------------------------------------
- * Confere os passarinhos do chafariz (js/dados/praca.js): três por bioma, cada um com ficha
- * completa (nome científico, curiosidade e fonte com endereço), um desenho de 16 × 16 que
+ * Confere os passarinhos do chafariz (js/dados/praca.js): três por bioma, cada um com apelido,
+ * ficha completa (nome científico, curiosidade e fonte com endereço), um desenho de 16 × 16 que
  * só usa as cores que declara e um lugar dentro da cena, que mede 240 × 120.
  */
 import test from 'node:test';
@@ -15,7 +15,7 @@ test('cada bioma tem três passarinhos diferentes, com ficha completa', () => {
     assert.equal(lista.length, 3, `${bioma}: três passarinhos`);
     assert.equal(new Set(lista.map((p) => p.cientifico)).size, 3, `${bioma}: sem repetir`);
     for (const p of lista) {
-      for (const campo of ['nome', 'cientifico', 'curiosidade', 'fonte'])
+      for (const campo of ['nome', 'apelido', 'cientifico', 'curiosidade', 'fonte'])
         assert.ok(p[campo], `${p.nome}: falta ${campo}`);
       assert.match(p.link, /^https:\/\//, `${p.nome}: a fonte precisa de endereço`);
       assert.ok(

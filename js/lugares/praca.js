@@ -11,6 +11,7 @@
  */
 
 import { passarinhosDaPraca } from '../dados/praca.js';
+import { nomeDoMorador } from '../dados/lago.js';
 import { abrirFicha, biomaAtual } from '../especies/ficha.js';
 import { botaoSvg, fundoDeClique, grupoDoDesenho } from '../especies/desenho-pixel.js';
 
@@ -40,8 +41,8 @@ function montarPassarinhos() {
         classe: 'praca-passarinho',
         x: passarinho.x,
         y: passarinho.y,
-        rotulo: `${passarinho.nome} (${passarinho.cientifico}). Abrir a ficha.`,
-        titulo: passarinho.nome,
+        rotulo: `${nomeDoMorador(passarinho)} (${passarinho.cientifico}). Abrir a ficha.`,
+        titulo: nomeDoMorador(passarinho),
         conteudo: [desenhoDoPassarinho(passarinho, i)],
         abrir: (botao) =>
           abrirFicha({
@@ -50,6 +51,7 @@ function montarPassarinhos() {
             fact: passarinho.curiosidade,
             source: passarinho.fonte,
             url: passarinho.link,
+            apelido: passarinho.apelido,
             button: botao,
             category: 'Passarinho da praça',
           }),

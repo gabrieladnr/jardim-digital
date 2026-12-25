@@ -26,6 +26,7 @@ import {
 } from '../dados/especies.js';
 import { desenhosDePlantas } from '../dados/plantas-pixel.js';
 import { nhana, irere, porBioma, nomeDoMorador } from '../dados/lago.js';
+import { passarinhosDaPraca } from '../dados/praca.js';
 import { raposas } from '../dados/raposas.js';
 import { formasDasFrutas, miniaturasDaHorta } from '../dados/pomar-e-horta.js';
 import { desenharArvore, desenharFileira, desenharFileiraDeitada } from './desenho-pomar-horta.js';
@@ -235,7 +236,7 @@ export function iniciarEspecies() {
     count();
   }
   /** Um item da lista do Guia que abre a ficha de um morador do lago. */
-  function botaoDoLago(m, texto = m.nome, extra = '') {
+  function botaoDoLago(m, texto = m.nome, extra = '', categoria = 'Bicho da lagoa') {
     const li = document.createElement('li'),
       b = createButton(texto);
     b.addEventListener('click', () =>
@@ -247,7 +248,7 @@ export function iniciarEspecies() {
         url: m.link,
         apelido: m.apelido,
         button: b,
-        category: 'Bicho da lagoa',
+        category: categoria,
       })
     );
     li.append(b, extra);
@@ -256,8 +257,8 @@ export function iniciarEspecies() {
   /**
    * A lista de Moradores do Guia: só os bichos com nome próprio. As outras espécies
    * ficam registradas no Caderno de achados. Grupos: personagens (nos três biomas),
-   * aves do Poleiro com apelido (lidas dos cartões do próprio HTML), bichos do lago
-   * e bichos do mapa.
+   * aves do Poleiro com apelido (lidas dos cartões do próprio HTML), bichos do lago,
+   * a raposa, os passarinhos da Praça central e os bichos do mapa.
    */
   function moradoresComNome(biome, bichosDoMapa) {
     const grupo = (titulo, itens) => {
@@ -320,6 +321,14 @@ export function iniciarEspecies() {
       grupo('Visita da noite', [
         botaoDoLago(raposa, nomeDoMorador(raposa), ' · fora do Galinheiro, só à noite'),
       ])
+    );
+    grupos.push(
+      grupo(
+        'Passarinhos da praça',
+        passarinhosDaPraca[biome].map((p) =>
+          botaoDoLago(p, nomeDoMorador(p), ' · no chafariz da Praça central', 'Passarinho da praça')
+        )
+      )
     );
     if (bichosDoMapa.length) grupos.push(grupo('Bichos do mapa', bichosDoMapa));
     return grupos;

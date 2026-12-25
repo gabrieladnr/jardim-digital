@@ -156,6 +156,7 @@ function tiposDoBioma(bioma) {
           fact: p.curiosidade,
           source: p.fonte,
           url: p.link,
+          apelido: p.apelido,
           category: 'Passarinho da praça',
         })
       ),
