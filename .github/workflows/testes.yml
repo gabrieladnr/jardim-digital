@@ -66,5 +66,7 @@ jobs:
         run: |
           pip install playwright pillow
           python -m playwright install --with-deps chromium
-      - name: Testar o comportamento do site no navegador
-        run: python -m unittest discover -s testes/navegador -v
+      # Roda os testes do navegador e, junto, mede a cobertura do JavaScript (#264).
+      # Falha se algum teste falhar ou se a cobertura ficar abaixo da meta de 90%.
+      - name: Testar o comportamento do site no navegador e medir a cobertura
+        run: python scripts/medir_cobertura.py --meta 90
