@@ -81,7 +81,7 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | **Cafezinho** | Café Virtual (`#cafe-virtual`) | Podcast · em breve |
 | | Cesta da Estação (`#cesta-da-estacao`) | Newsletter, uma carta por estação (nome em definição), e os textos por tema, com o Canteiro de Cultura Pop e o Canteiro Delas |
 | | Varanda (`#varanda`) | Sites que recomendo |
-| | Galinheiro (`#galinheiro`) | A casa das galinhas-d'angola Capote, Guiné e Tôfraco |
+| | Galinheiro (`#galinheiro`) | A casa das galinhas-d'angola (Capote, Guiné e Tôfraco), das galinhas caipiras (Mary, Jane e Pipeta) e do galo, o Galão da Massa |
 
 O menu lateral organiza os mesmos lugares por **categoria**: Começar (Guia dos lugares, Sobre o Sítio, Termos de uso e Política de privacidade), Sobre mim, Textos, Projetos meus, Recomendações, Newsletter, Explorar, Jogos, Redes, Lojinha, Apoiar e Bastidores. Cada categoria começa fechada e abre ao clicar no nome.
 
