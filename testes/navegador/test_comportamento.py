@@ -141,11 +141,11 @@ class TestesDoCintilar(SiteNoNavegador):
 
 class TestesDasPegadasDaMatilde(SiteNoNavegador):
     def test_trilha_de_pegadas_ate_a_toca(self):
-        """Cinco pulos de tapiti (4 marquinhas cada) descem da rua até a toca, escondidos do leitor de tela."""
+        """Cinco marcas de pata (6 blocos cada) vão pela rua e descem até a toca, escondidos do leitor de tela."""
         self.abrir()
         trilha = self.pagina.locator('.map .pegadas-matilde[aria-hidden="true"]')
         self.assertEqual(trilha.count(), 1)
-        self.assertEqual(trilha.locator('rect').count(), 20)
+        self.assertEqual(trilha.locator('rect').count(), 30)
         self.assertTrue(trilha.is_visible())
 
 

@@ -1,1 +1,1 @@
-- Mapa: a trilha de pegadas da Matilde desce da rua até a toca. São cinco pulos de tapiti, com as patinhas da frente atrás e as de trás, compridas, na frente.
+- Mapa: pegadas da Matilde. São cinco marcas de pata, cada uma com almofada e três dedinhos: duas seguem pela rua de cima e três descem pela grama até a toca.
