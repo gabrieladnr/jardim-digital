@@ -667,7 +667,7 @@ Os testes de navegador "reduzir movimento para as cenas" e "impressão esconde a
 
 ## Testes automáticos
 
-Os testes ficam na pasta `testes/` e rodam no workflow `testes.yml`.
+Os testes ficam na pasta `testes/` e rodam no workflow `testes.yml`. O teste de percurso (`testes/navegador/test_percurso.py`) abre todos os lugares em 18 combinações de tela, bioma e modo e, desde a #265, também num celular de 390 × 844 com toque (`is_mobile` e `has_touch` do Playwright, que fazem o navegador se comportar como um celular). Nesse caso, o teste usa o dedo (`tap`) para abrir o menu, uma categoria e um lugar, os atalhos da barra de baixo e o desenho da Casinha no mapa.
 
 - **Jogo (`testes/jogo.test.mjs`):** confere que cada espécie do Banho de Mangueira existe no mapa do mesmo bioma, com o mesmo nome.
 - **Dados (`testes/dados.test.mjs`):** usa o executor de testes que já vem com o Node (`node:test` e `node:assert`), sem instalar nada. Cada `test('…', () => { … })` é uma conferência com nome em português. Dentro dela, `assert` para tudo se algo estiver errado e mostra a mensagem. O teste importa os mesmos módulos de `js/dados/` que o site usa, então confere exatamente o que vai para a tela.
