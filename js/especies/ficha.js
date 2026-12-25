@@ -13,6 +13,7 @@
 import { conservacao, categorias, listasOficiais, apelidos, wikipedia } from '../dados/especies.js';
 import { registrarAchado } from './achados.js';
 import { miniaturaDaEspecie } from './miniatura.js';
+import { desenharPlanta } from './desenho-pixel.js';
 
 export const nomesDosBiomas = { caatinga: 'Caatinga', cerrado: 'Cerrado', mata: 'Mata Atlântica' };
 
@@ -39,6 +40,7 @@ export function abrirFicha({
   apelido: apelidoProprio,
   biomasDoAchado,
   semAchado = false,
+  desenhoProprio,
 }) {
   // Conta como achado no bioma escolhido (ou nos biomas próprios da espécie, como os cogumelos).
   if (!semAchado) registrarAchado(scientific, biomasDoAchado);
@@ -48,7 +50,8 @@ export function abrirFicha({
   document.getElementById('ficha-nome').textContent = name;
   // A miniatura em pixel art, a mesma do Caderno de achados. Decorativa: o nome já diz quem é.
   const desenho = document.getElementById('ficha-desenho');
-  const svg = miniaturaDaEspecie(scientific);
+  // `desenhoProprio` serve a quem não pode usar o da espécie (o galo, que é da espécie das galinhas).
+  const svg = desenhoProprio ? desenharPlanta(desenhoProprio) : miniaturaDaEspecie(scientific);
   desenho.replaceChildren(...(svg ? [svg] : []));
   desenho.hidden = !svg;
   document.getElementById('ficha-cientifico').textContent = scientific;
