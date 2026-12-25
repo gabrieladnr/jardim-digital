@@ -28,6 +28,7 @@ export const areasDosLugares = {
   'rede-de-descanso': { desenho: '#rede-mapa' },
   'canteiro-de-ervas': { desenho: '#canteiro-de-ervas-mapa' },
   praca: { desenho: '#praca-mapa' },
+  galinheiro: { desenho: '#galinheiro-mapa' },
   'lagoa-jacana': { desenho: '.lago-mapa' },
   'cabana-mistica': { desenho: '#cabana-mistica-mapa' },
   'fale-comigo': { desenho: '[data-lugar="fale-comigo"]' },

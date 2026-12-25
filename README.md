@@ -83,7 +83,7 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | **Cafezinho** | Café Virtual (`#cafe-virtual`) | Podcast · em breve |
 | | Cesta da Estação (`#cesta-da-estacao`) | Correio da Matilde, a newsletter: a cada estação, uma Cesta da Estação, na voz da Matilde, com tudo o que mudou no Sítio; e os textos por tema, com o Canteiro de Cultura Pop e o Canteiro Delas |
 | | Varanda (`#varanda`) | Sites que recomendo |
-| | Galinheiro (`#galinheiro`) | A casa das galinhas-d'angola (Capote, Guiné e Tôfraco), das galinhas caipiras (Mary, Jane e Pipeta) e do galo, o Galão da Massa |
+| | Galinheiro (`#galinheiro`) | A casa das galinhas-d'angola (Capote, Guiné e Tôfraco), das galinhas caipiras (Mary, Jane e Pipeta) e do galo, o Galão da Massa, com a cena da noite, a rixa antiga com a raposinha-do-campo e as raposas de cada bioma |
 
 O menu lateral organiza os mesmos lugares por **categoria**: Começar (Guia dos lugares, Sobre o Sítio, Termos de uso e Política de privacidade), Sobre mim, Textos, Projetos meus, Recomendações, Newsletter, Explorar, Jogos, Redes, Lojinha, Apoiar e Bastidores. Cada categoria começa fechada e abre ao clicar no nome. Em Projetos meus, além dos lugares, ficam os links para dois projetos com endereço próprio: o Almanaque da Noite · Casa Nyx e o Carta Animada.
 
@@ -112,7 +112,7 @@ flowchart LR
 **Como a página carrega:**
 
 1. Um script pequeno no `<head>` aplica o bioma e o modo salvos antes de a página aparecer, para as cores não piscarem.
-2. O `css/main.css` importa 45 arquivos de estilo, na ordem da cascata.
+2. O `css/main.css` importa 46 arquivos de estilo, na ordem da cascata.
 3. O `js/main.js` busca os desenhos grandes em `assets/cenas/` e os coloca na página.
 4. Em seguida, ele inicia cada parte do site em ordem: navegação, jogo, busca, Poleiro, tema, espécies, e assim por diante. Se uma parte falhar, as outras continuam.
 

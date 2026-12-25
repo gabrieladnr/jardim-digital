@@ -1,0 +1,2 @@
+- Galinheiro: virou um lugar clicável no mapa, com placa, e ganhou uma cena de noite de lua, com as galinhas dormindo no poleiro, o Galão da Massa de vigia e, do lado de fora, a raposinha-do-campo do Cerrado comendo cupins.
+- Galinheiro: a página conta a rixa antiga entre o galo e a raposa (a raposinha-do-campo come sobretudo insetos, não galinhas) e mostra as miniaturas das aves e das raposas de cada bioma.
