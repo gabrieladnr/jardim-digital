@@ -53,6 +53,7 @@
 @import url('componentes/status.css'); /* Status dos lugares: selos, placas tracejadas e desenhos apagados */
 @import url('componentes/rodape.css'); /* Rodapé: nome, Sobre, Termos, Privacidade e Contato */
 @import url('componentes/pontos-clicaveis.css'); /* Padrão de hover, foco e área de toque do mapa */
+@import url('componentes/cartao-do-lugar.css'); /* Balão do lugar e "Ver como lista" no celular */
 @import url('componentes/opcoes-do-mapa.css'); /* Botões do olho e das placas no cabeçalho */
 @import url('temas/modo.css'); /* Modo Sistema, Diurno e Noturno */
 @import url('componentes/botoes.css'); /* Botões de madeira (quase por último: vale sobre os outros) */

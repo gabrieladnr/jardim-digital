@@ -35,6 +35,7 @@ import { iniciarMural } from './lugares/mural.js';
 import { iniciarCadernoDeAchados } from './lugares/caderno-de-achados.js';
 import { iniciarPraca } from './lugares/praca.js';
 import { iniciarLegendasDoMapa } from './mapa/legendas.js';
+import { iniciarCartaoDoLugar } from './mapa/cartao-do-lugar.js';
 import { iniciarTecladoNoMapa } from './mapa/teclado-no-mapa.js';
 import { iniciarPlacasDoMapa } from './mapa/placas.js';
 import { iniciarCintilar } from './mapa/cintilar.js';
@@ -110,6 +111,7 @@ iniciar('lugares/praca.js', iniciarPraca);
 iniciar('lugares/caderno-de-achados.js', iniciarCadernoDeAchados);
 iniciar('mapa/placas.js', iniciarPlacasDoMapa);
 iniciar('mapa/legendas.js', iniciarLegendasDoMapa);
+iniciar('mapa/cartao-do-lugar.js', iniciarCartaoDoLugar);
 // Por último: organiza o Tab do mapa depois que todos os pontos clicáveis já existem.
 iniciar('mapa/teclado-no-mapa.js', iniciarTecladoNoMapa);
 // E, com tudo no lugar, o mapa cintila uma vez para mostrar o que dá para tocar.

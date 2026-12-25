@@ -1,0 +1,2 @@
+- Mapa no celular: tocar numa placa ou no desenho de um lugar abre um balão com o nome, a frase e o botão "Entrar", em vez de sair do mapa na hora.
+- Mapa no celular: o mapa abre com a Casinha na tela e ganhou o atalho "Ver como lista", que leva ao Guia com todos os lugares.

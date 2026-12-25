@@ -1,0 +1,87 @@
+/* ========================================================================
+   Cartão do lugar no celular
+   ------------------------------------------------------------------------
+   Balão que abre junto do lugar quando se toca numa placa ou num desenho do mapa no
+   celular (js/mapa/cartao-do-lugar.js), com o nome, a frase e o botão "Entrar". Também
+   o atalho "Ver como lista", no canto do mapa (js/mapa/mapa-celular.js).
+   ======================================================================== */
+.mapa-cartao {
+  position: absolute;
+  z-index: 8;
+  width: min(250px, 78vw);
+  padding: 10px 12px 12px;
+  background: var(--cor-papel);
+  border: 2px solid var(--cor-terra-moldura);
+  border-radius: 10px;
+  box-shadow: 0 3px 0 var(--cor-madeira-sombra);
+  color: var(--cor-terra-tinta);
+  scroll-margin: 12px;
+}
+.mapa-cartao[hidden] {
+  display: none;
+}
+.mapa-cartao-nome {
+  /* A linha do nome tem a altura do botão de fechar: a frase começa abaixo dele. */
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  margin: -6px 40px 4px 0;
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+.mapa-cartao-frase {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.mapa-cartao-entrar {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+/* O botão de fechar tem 40 × 40 px, acima dos 24 px mínimos da WCAG 2.2 para toque. */
+.mapa-cartao-fechar {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cor-terra-tinta);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.mapa-cartao-fechar:focus-visible {
+  outline: 3px solid var(--cor-folha);
+  outline-offset: -6px;
+}
+/* "Ver como lista": só no celular e no tablet em pé, no canto de cima do mapa. */
+.mapa-ver-lista {
+  display: none;
+}
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1100px) {
+  .mapa-ver-lista {
+    display: inline-flex;
+    align-items: center;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 4;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 2px solid var(--cor-terra-moldura);
+    border-radius: 999px;
+    background: var(--cor-papel);
+    color: var(--cor-folha);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .mapa-ver-lista:focus-visible {
+    outline: 3px solid var(--cor-folha);
+    outline-offset: 2px;
+  }
+}

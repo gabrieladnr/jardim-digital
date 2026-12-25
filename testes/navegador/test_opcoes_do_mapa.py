@@ -53,7 +53,7 @@ class TestesDasOpcoesDoMapa(SiteNoNavegador):
                 self.pagina.keyboard.press('Shift')
                 self.assertEqual(self.pagina.evaluate(OPACIDADE, f'{seletor} .opcao-legenda'), '1')
 
-    def test_celular_esconde_placas_e_toque_mostra_o_nome(self):
+    def test_celular_esconde_placas_e_toque_mostra_o_balao(self):
         self.contexto.close()
         self.contexto = self.navegador.new_context(
             viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, reduced_motion='reduce'
@@ -73,7 +73,7 @@ class TestesDasOpcoesDoMapa(SiteNoNavegador):
         self.assertEqual(self.html('placas'), 'escondidas')
         self.pagina.locator('#toggle-menu').tap()
         self.assertEqual(self.pagina.evaluate(OPACIDADE, '.map .pin'), '0')
-        # Primeiro toque no desenho da Oficina: mostra a placa, sem sair do mapa.
+        # Toque no desenho da Oficina: mostra a placa e o balão do lugar (#164), sem sair do mapa.
         oficina = self.pagina.locator('#oficina-mapa')
         oficina.scroll_into_view_if_needed()
         caixa = oficina.bounding_box()
@@ -82,9 +82,12 @@ class TestesDasOpcoesDoMapa(SiteNoNavegador):
         ativas = self.pagina.evaluate("() => [...document.querySelectorAll('.pin-ativa')].map((p) => p.textContent)")
         self.assertEqual(ativas, ['Oficina'])
         self.assertNotEqual(self.pagina.evaluate('() => location.hash'), '#oficina')
-        # Segundo toque no mesmo lugar: entra.
-        self.pagina.touchscreen.tap(x, y)
-        self.assertEqual(self.pagina.evaluate('() => location.hash'), '#oficina')
+        cartao = self.pagina.locator('.mapa-cartao')
+        self.assertTrue(cartao.is_visible())
+        self.assertEqual(cartao.locator('.mapa-cartao-nome').inner_text(), 'Oficina')
+        # O "Entrar" do balão leva ao lugar.
+        cartao.locator('.mapa-cartao-entrar').tap()
+        self.pagina.wait_for_function('() => location.hash === "#oficina"')
 
 
 if __name__ == '__main__':
