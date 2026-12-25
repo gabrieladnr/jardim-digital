@@ -15,6 +15,8 @@ Rode na pasta do repositório:
     python -m unittest discover -s testes/navegador -v
 """
 import contextlib
+import json
+import os
 import re
 import sys
 import unittest
@@ -46,8 +48,21 @@ class SiteNoNavegador(unittest.TestCase):
         self.pagina = self.contexto.new_page()
         self.erros = []
         self.pagina.on('pageerror', lambda erro: self.erros.append(str(erro)))
+        # Medição de cobertura (scripts/medir_cobertura.py): só quando a variável COBERTURA
+        # aponta para um arquivo. O Chromium anota quais trechos do JavaScript rodaram.
+        self._cobertura = None
+        if os.environ.get('COBERTURA'):
+            self._cobertura = self.contexto.new_cdp_session(self.pagina)
+            self._cobertura.send('Profiler.enable')
+            self._cobertura.send('Profiler.startPreciseCoverage', {'callCount': False, 'detailed': True})
 
     def tearDown(self):
+        if self._cobertura:
+            # Alguns testes fecham a página antes do fim; aí a medição deles fica de fora.
+            with contextlib.suppress(Exception):
+                resultado = self._cobertura.send('Profiler.takePreciseCoverage')['result']
+                with open(os.environ['COBERTURA'], 'a', encoding='utf-8') as arquivo:
+                    arquivo.write(json.dumps([s for s in resultado if '/js/' in s['url']]) + '\n')
         self.contexto.close()
         self.assertEqual(self.erros, [], 'apareceram erros de JavaScript durante o teste')
 
