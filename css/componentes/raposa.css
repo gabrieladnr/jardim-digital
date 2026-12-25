@@ -1,0 +1,27 @@
+/* ========================================================================
+   Cruzeiro-do-Sul, a raposa da noite (js/mapa/raposa.js)
+   ------------------------------------------------------------------------
+   O botão da raposa usa a classe .paisagem-ponto (paisagem-clicavel.css):
+   mesmo desenho por cima, brilho no hover, contorno no foco e área de toque
+   mínima. Aqui fica só a provocação: de tempos em tempos, a raposa dá dois
+   pulinhos na direção do Galão da Massa e volta. Para quem pediu menos
+   movimento, ela fica parada.
+   ======================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .map .raposa-da-noite svg {
+    animation: raposa-provoca 4s steps(1, end) infinite;
+  }
+  @keyframes raposa-provoca {
+    0%,
+    70%,
+    80%,
+    90% {
+      transform: none;
+    }
+    75%,
+    85% {
+      transform: translate(-8%, -8%);
+    }
+  }
+}

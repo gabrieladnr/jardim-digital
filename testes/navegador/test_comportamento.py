@@ -149,6 +149,26 @@ class TestesDasPegadasDaMatilde(SiteNoNavegador):
         self.assertTrue(trilha.is_visible())
 
 
+class TestesDaRaposa(SiteNoNavegador):
+    def test_raposa_so_aparece_a_noite_e_abre_a_ficha(self):
+        """A Cruzeiro-do-Sul fica fora do mapa de dia e aparece à noite, com a espécie do bioma."""
+        self.abrir()
+        self.pagina.select_option('#modo-sitio', 'day')
+        self.assertEqual(self.pagina.locator('.map .raposa-da-noite').count(), 0)
+        for bioma, especie in (('caatinga', 'Cerdocyon thous'), ('cerrado', 'Lycalopex vetulus'), ('mata', 'Lycalopex gymnocercus')):
+            self.pagina.select_option('#bioma-sitio', bioma)
+            self.pagina.select_option('#modo-sitio', 'night')
+            raposa = self.pagina.locator('.map .raposa-da-noite')
+            self.assertEqual(raposa.count(), 1)
+            self.assertIn('Cruzeiro-do-Sul', raposa.get_attribute('aria-label'))
+            raposa.click()
+            ficha = self.pagina.locator('#ficha-especie')
+            ficha.wait_for(state='visible')
+            self.assertIn(especie, ficha.inner_text())
+            self.pagina.keyboard.press('Escape')
+            self.pagina.select_option('#modo-sitio', 'day')
+
+
 class TestesDoPoleiro(SiteNoNavegador):
     def test_cada_ave_tem_miniatura(self):
         """As seis aves do Poleiro (de dia e de noite) ganham a miniatura em pixel art do Caderno."""

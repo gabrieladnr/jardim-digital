@@ -11,6 +11,7 @@ import { speciesByBiome, especiesDoOrquidario, borboletasDaEstufa } from '../dad
 import { desenhosDePlantas, desenhosDeBorboletas } from '../dados/plantas-pixel.js';
 import { desenhosDoCaderno } from '../dados/caderno-pixel.js';
 import { desenhosDoLago } from '../dados/lago.js';
+import { desenhosDasRaposas } from '../dados/raposas.js';
 import { formasDasFrutas, miniaturasDaHorta } from '../dados/pomar-e-horta.js';
 import { miniaturasDasErvas } from '../dados/canteiro-de-ervas.js';
 import { desenharPlanta } from './desenho-pixel.js';
@@ -29,7 +30,8 @@ export function miniatura(tipo, cientifico, cor) {
     desenhosDePlantas[cientifico] ||
     desenhosDeBorboletas[cientifico] ||
     desenhosDoCaderno[cientifico] ||
-    desenhosDoLago[cientifico];
+    desenhosDoLago[cientifico] ||
+    desenhosDasRaposas[cientifico];
   return desenho ? desenharPlanta(desenho) : null;
 }
 
