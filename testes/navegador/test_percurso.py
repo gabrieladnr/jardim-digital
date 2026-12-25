@@ -21,6 +21,7 @@ import re
 import unittest
 from pathlib import Path
 
+from playwright.sync_api import TimeoutError as PlaywrightTimeout  # noqa: E402
 from test_comportamento import SiteNoNavegador
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -109,7 +110,11 @@ class TestePercursoCompleto(SiteNoNavegador):
 
         def chegou(id_):
             pagina.wait_for_function('(id) => location.hash === "#" + id', arg=id_, timeout=3000)
-            if not pagina.locator('#' + id_).is_visible():
+            # Espera o lugar aparecer, em vez de olhar uma vez só: no GitHub Actions a máquina
+            # é mais lenta, e o lugar pode levar um instante para ser mostrado depois do toque.
+            try:
+                pagina.locator('#' + id_).wait_for(state='visible', timeout=3000)
+            except PlaywrightTimeout:
                 problemas.append(f'o toque não mostrou #{id_}')
 
         pagina.evaluate("location.hash = ''; window.scrollTo(0, 0)")
