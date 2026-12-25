@@ -1,0 +1,1 @@
+- Praça central: abaixo da cena do Banho dos passarinhos, as miniaturas dos três passarinhos do bioma, com o apelido de cada um. Cada cartão abre a ficha.

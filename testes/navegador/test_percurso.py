@@ -139,6 +139,11 @@ class TestePercursoCompleto(SiteNoNavegador):
             problemas.append('o desenho da Casinha no mapa não é clicável')
         else:
             desenho.first.tap()
+            # No celular, o toque pode cair na placa e abrir o balão do lugar (#164):
+            # aí o caminho continua pelo botão "Entrar".
+            cartao = pagina.locator('.mapa-cartao')
+            if cartao.is_visible():
+                cartao.locator('.mapa-cartao-entrar').tap()
             chegou('casinha')
         return problemas
 
