@@ -1,0 +1,73 @@
+/* ========================================================================
+   Cruzeiro-do-Sul, a raposa da noite (js/mapa/raposa.js)
+   ------------------------------------------------------------------------
+   O botão da raposa usa a classe .paisagem-ponto (paisagem-clicavel.css):
+   mesmo desenho por cima, brilho no hover, contorno no foco e área de toque
+   mínima. Aqui fica a provocação:
+   - a raposa dá dois pulinhos na direção do galinheiro e volta;
+   - no mesmo ritmo, o Galão da Massa arrepia as penas e mostra um "!".
+   Os desenhos do galo (.galo-arrepio e .galo-alerta) ficam no mapa
+   (assets/cenas/mapa.svg) e só aparecem quando a raposa está por perto
+   (classe .raposa-por-perto, posta pelo JS). Para quem pediu menos
+   movimento, nada pula nem pisca: a raposa fica parada e o galo, assustado.
+   ======================================================================== */
+
+/* O galo só se assusta com a raposa no mapa. */
+.map .galo-arrepio,
+.map .galo-alerta {
+  display: none;
+}
+.map .raposa-por-perto .galo-arrepio,
+.map .raposa-por-perto .galo-alerta {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Pulinhos na direção do galinheiro: para a esquerda, ou para a direita quando virada. */
+  .map .raposa-da-noite svg {
+    animation: raposa-provoca 4s steps(1, end) infinite;
+  }
+  .map .raposa-da-noite[data-virada] svg {
+    animation-name: raposa-provoca-virada;
+  }
+  @keyframes raposa-provoca {
+    0%,
+    70%,
+    80%,
+    90% {
+      transform: none;
+    }
+    75%,
+    85% {
+      transform: translate(-8%, -8%);
+    }
+  }
+  @keyframes raposa-provoca-virada {
+    0%,
+    70%,
+    80%,
+    90% {
+      transform: none;
+    }
+    75%,
+    85% {
+      transform: translate(8%, -8%);
+    }
+  }
+
+  /* O susto do galo: aparece logo antes dos pulinhos e some um pouco depois. */
+  .map .raposa-por-perto .galo-arrepio,
+  .map .raposa-por-perto .galo-alerta {
+    animation: galo-susto 4s steps(1, end) infinite;
+  }
+  @keyframes galo-susto {
+    0%,
+    95% {
+      opacity: 0;
+    }
+    72%,
+    92% {
+      opacity: 1;
+    }
+  }
+}

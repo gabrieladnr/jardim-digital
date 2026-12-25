@@ -32,6 +32,7 @@
 @import url('componentes/especies-e-fichas.css'); /* Espécies e fichas */
 @import url('componentes/paisagem-clicavel.css'); /* Paisagem de cada bioma que abre ficha */
 @import url('componentes/lago.css'); /* Moradores do lago: Nhanã, irerê, margem e peixe que pula */
+@import url('componentes/raposa.css'); /* Cruzeiro-do-Sul, a raposa da noite no Galinheiro */
 @import url('lugares/cabana-mistica.css'); /* Miniaturas dos sites indicados na Cabana Mística */
 @import url('componentes/fichario.css'); /* Cartões de espécie com miniatura, iguais em todos os lugares */
 @import url('lugares/pomar-e-horta.css'); /* Árvores do Pomar, fileiras da Horta e cartões das espécies */

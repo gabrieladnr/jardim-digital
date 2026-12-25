@@ -1,0 +1,1 @@
+- Galinheiro: a ficha do Galão da Massa mostra a miniatura de um galo, com crista, barbela e cauda em foice, e não mais a de uma galinha.

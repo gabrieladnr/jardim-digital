@@ -1,0 +1,1 @@
+- Galinheiro: o texto agora apresenta todos os moradores, as três galinhas-d'angola, as três galinhas caipiras e o Galão da Massa, o galo. A explicação no menu e no Guia dos lugares também foi atualizada.

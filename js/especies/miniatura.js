@@ -2,7 +2,7 @@
  * Miniatura de uma espécie em pixel art
  * -------------------------------------
  * O desenho pequeno de cada espécie, o mesmo no Caderno de achados e na ficha que abre ao
- * clicar no mapa: a árvore do Pomar, a fileira da Horta ou do Canteiro de Ervas, ou o
+ * clicar no mapa: a fruta do Pomar, a fileira da Horta ou do Canteiro de Ervas, ou o
  * desenho 16 × 16 (plantas, borboletas, bichos, aves, abelhas, moradores do lago).
  * Só funções auxiliares, sem `iniciar…()`.
  */
@@ -11,6 +11,7 @@ import { speciesByBiome, especiesDoOrquidario, borboletasDaEstufa } from '../dad
 import { desenhosDePlantas, desenhosDeBorboletas } from '../dados/plantas-pixel.js';
 import { desenhosDoCaderno } from '../dados/caderno-pixel.js';
 import { desenhosDoLago } from '../dados/lago.js';
+import { desenhosDasRaposas } from '../dados/raposas.js';
 import { frutasPixel, miniaturasDaHorta } from '../dados/pomar-e-horta.js';
 import { miniaturasDasErvas } from '../dados/canteiro-de-ervas.js';
 import { desenharPlanta } from './desenho-pixel.js';
@@ -30,7 +31,8 @@ export function miniatura(tipo, cientifico) {
     desenhosDePlantas[cientifico] ||
     desenhosDeBorboletas[cientifico] ||
     desenhosDoCaderno[cientifico] ||
-    desenhosDoLago[cientifico];
+    desenhosDoLago[cientifico] ||
+    desenhosDasRaposas[cientifico];
   return desenho ? desenharPlanta(desenho) : null;
 }
 

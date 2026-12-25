@@ -64,3 +64,13 @@ test('todo bicho, cogumelo e ponto de paisagem do Caderno tem miniatura', () => 
     []
   );
 });
+
+test('o Galão da Massa tem desenho de galo, diferente do das galinhas', async () => {
+  const { desenhoDoGalo, desenhosDoCaderno } = await import('../js/dados/caderno-pixel.js');
+  assert.equal(desenhoDoGalo.linhas.length, 16);
+  for (const linha of desenhoDoGalo.linhas) {
+    assert.equal(linha.length, 16);
+    for (const letra of linha.replaceAll('.', '')) assert.ok(desenhoDoGalo.cores[letra]);
+  }
+  assert.notDeepEqual(desenhoDoGalo, desenhosDoCaderno['Gallus gallus domesticus']);
+});

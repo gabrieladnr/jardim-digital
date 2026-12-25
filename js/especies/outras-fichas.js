@@ -8,6 +8,7 @@
  */
 
 import { galinhasDoGalinheiro } from '../dados/especies.js';
+import { desenhoDoGalo } from '../dados/caderno-pixel.js';
 import { notas } from '../dados/notas.js';
 import { abrirFicha } from './ficha.js';
 
@@ -71,6 +72,7 @@ function abrirGalinha(alvo) {
     button: alvo,
     rotulo: galinha.rotulo || 'Galinheiro · ave de origem africana',
     apelido: galinha.apelido,
+    desenhoProprio: galinha.galo ? desenhoDoGalo : undefined,
   });
 }
 
