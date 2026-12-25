@@ -1,1 +1,1 @@
-- Mapa: pegadas da Matilde. São cinco marcas de pata, cada uma com almofada e três dedinhos: duas seguem pela rua de cima e três descem pela grama até a toca.
+- Mapa: pegadas da Matilde. São cinco pares de patas, cada pata com almofada e três dedinhos. Dois pares seguem pela rua de cima, mais apagados, e três descem pela grama até a toca.
