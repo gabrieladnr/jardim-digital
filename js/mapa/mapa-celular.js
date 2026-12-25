@@ -1,7 +1,8 @@
 /**
  * Mapa no celular
  * ---------------
- * No celular em pé, o mapa começa centralizado e mostra a dica de arrastar.
+ * No celular em pé, o mapa começa com a Casinha no meio da tela (#164) e mostra a dica de
+ * arrastar e o atalho "Ver como lista", que leva ao Guia com todos os lugares.
  * Para sobrar espaço para o mapa, os controles do cabeçalho (Bioma, Modo, o olho e
  * as placas) vão para uma faixa presa no alto do menu lateral (.menu-faixa), que não
  * rola junto com as categorias; no computador, voltam para o cabeçalho.
@@ -20,12 +21,24 @@ export function iniciarMapaCelular() {
   dica.className = 'arraste-dica';
   dica.textContent = '↔ arraste para explorar o mapa';
   dica.setAttribute('aria-hidden', 'true');
-  box.after(dica);
+  const lista = Object.assign(document.createElement('a'), {
+    className: 'mapa-ver-lista',
+    href: '#guia',
+    textContent: 'Ver como lista',
+  });
+  box.after(dica, lista);
+  /** Rola o mapa para deixar a Casinha (a porta de entrada do Sítio) no meio da tela. */
+  function centrarNaCasinha() {
+    const casinha = box.querySelector('.pin[href="#casinha"]');
+    if (!casinha) return;
+    const centro = casinha.offsetLeft + casinha.offsetWidth / 2;
+    box.scrollLeft = Math.max(0, centro - box.clientWidth / 2);
+  }
   function arrumar() {
     if (mq.matches) {
       if (faixa.parentElement !== menu) menu.prepend(faixa);
       if (topo.parentElement !== faixa) faixa.append(topo, opcoes);
-      box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
+      centrarNaCasinha();
     } else if (topo.parentElement !== header) {
       header.append(topo, opcoes);
       faixa.remove();

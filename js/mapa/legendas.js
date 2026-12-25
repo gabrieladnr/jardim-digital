@@ -20,6 +20,7 @@
 
 import { areasDosLugares } from '../dados/areas-dos-lugares.js';
 import { placasEscondidas } from './placas.js';
+import { toqueAbreCartao } from './cartao-do-lugar.js';
 
 const PONTOS =
   '.map .especie-marca, .map .paisagem-ponto, #poleiro-ave-mapa, #poleiro-mapa, #poleiro-carta, ' +
@@ -181,13 +182,20 @@ function iniciarPlacasEscondidas(mapa) {
   });
   // Clique no desenho: vai para o lugar, como se a placa tivesse sido clicada.
   // No toque, com as placas escondidas (js/mapa/placas.js), o primeiro toque mostra
-  // a placa com o nome e o segundo, no mesmo lugar, entra.
+  // a placa com o nome e o segundo, no mesmo lugar, entra. No celular, quem faz esse papel
+  // é o balão do lugar (js/mapa/cartao-do-lugar.js): o toque vai direto para a placa.
   mapa.addEventListener('click', (e) => {
     if (e.target.closest(INTERATIVOS)) return;
     const caixa = svg.getBoundingClientRect();
     const area = lugarEm(e.clientX - caixa.left, e.clientY - caixa.top);
     if (!area) return ativar(null);
-    if (tipoDoToque !== 'mouse' && placasEscondidas() && ativo?.id !== area.id) return ativar(area);
+    if (
+      tipoDoToque !== 'mouse' &&
+      placasEscondidas() &&
+      !toqueAbreCartao() &&
+      ativo?.id !== area.id
+    )
+      return ativar(area);
     placas.get(area.id)?.click();
   });
   medir();
