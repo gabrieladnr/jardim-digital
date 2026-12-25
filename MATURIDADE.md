@@ -135,7 +135,7 @@ Cada área tem sempre o caminho até a próxima nota: as pendências P1 e P2 tra
 
 ### Qualidade dos testes
 
-**Próxima nota (5):** medir a cobertura com uma meta (#264) e rodar o percurso também no celular (#265).
+**Próxima nota (5):** a cobertura é medida em cada pull request, com meta de 90% (#264); falta rodar o percurso também no celular (#265).
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
