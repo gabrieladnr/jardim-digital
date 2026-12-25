@@ -1,0 +1,1 @@
+- Menu: a categoria Projetos meus ganhou o Almanaque da Noite · Casa Nyx e o Carta Animada, que abrem em outra aba. O Carta Animada também entrou na lista de projetos em Meus perfis.
