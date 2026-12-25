@@ -11,6 +11,7 @@
 
 import { apelidos } from '../dados/especies.js';
 import { abrirFicha } from '../especies/ficha.js';
+import { miniaturaDaEspecie } from '../especies/miniatura.js';
 
 /**
  * Lê do cartão o que a ficha mostra: nome, nome científico, curiosidade e links. Também é
@@ -39,6 +40,17 @@ export function iniciarPoleiro() {
   const audio = document.getElementById('harpia-audio');
   const recording = document.getElementById('poleiro-gravacao-extra');
   const feedback = document.getElementById('harpia-status');
+  // Cada cartão ganha a miniatura em pixel art da ave, a mesma do Caderno de achados e da
+  // ficha, no canto de cima à direita. É enfeite: o nome já está escrito no cartão.
+  for (const card of cards) {
+    const desenho = miniaturaDaEspecie(card.querySelector('h3 + p i')?.textContent.trim());
+    if (!desenho) continue;
+    const canto = document.createElement('span');
+    canto.className = 'ave-miniatura';
+    canto.setAttribute('aria-hidden', 'true');
+    canto.append(desenho);
+    card.prepend(canto);
+  }
   // Cada ave tem um apelido no Sítio; ele entra no cartão logo abaixo do nome científico.
   for (const card of cards) {
     const apelido = apelidos[card.querySelector('h3').textContent];

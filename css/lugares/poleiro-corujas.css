@@ -154,6 +154,19 @@
   font-style: italic;
 }
 
+/* Miniatura em pixel art de cada ave, no canto de cima à direita do cartão da página do
+   Poleiro (a mesma do Caderno de achados e da ficha). O texto contorna o desenho. */
+#poleiro .garden-note .ave-miniatura {
+  float: right;
+  margin: 0 0 6px 10px;
+}
+#poleiro .garden-note .ave-miniatura svg {
+  display: block;
+  width: auto;
+  height: 64px;
+  image-rendering: pixelated;
+}
+
 /* Caatinga e Cerrado: corujas em pixel art (SVG no index.html, dentro de
    .poleiro-coruja), mais fiéis às espécies: o caburé é pequeno e ruivo, de
    peito riscado; a coruja-buraqueira tem pintas, colar branco, peito barrado

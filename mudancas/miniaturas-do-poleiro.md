@@ -1,0 +1,1 @@
+- Poleiro: cada uma das seis aves ganhou a miniatura em pixel art, a mesma do Caderno de achados, no canto do cartão.

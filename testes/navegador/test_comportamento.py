@@ -139,6 +139,16 @@ class TestesDoCintilar(SiteNoNavegador):
         self.assertFalse(self.pagina.evaluate("document.querySelector('.map').classList.contains('cintilando')"))
 
 
+class TestesDoPoleiro(SiteNoNavegador):
+    def test_cada_ave_tem_miniatura(self):
+        """As seis aves do Poleiro (de dia e de noite) ganham a miniatura em pixel art do Caderno."""
+        self.abrir('#poleiro')
+        cartoes = self.pagina.locator('#poleiro [data-ave-bioma]')
+        self.assertEqual(cartoes.count(), 6)
+        self.assertEqual(self.pagina.locator('#poleiro [data-ave-bioma] .ave-miniatura svg').count(), 6)
+        self.assertEqual(self.pagina.locator('#poleiro .ave-miniatura[aria-hidden="true"]').count(), 6)
+
+
 class TestesDaBiblioteca(SiteNoNavegador):
     def test_estante_com_as_15_partes_e_ficha(self):
         self.abrir()
