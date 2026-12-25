@@ -876,3 +876,40 @@ export const desenhosDoCaderno = {
     ],
   },
 };
+
+/**
+ * O Galão da Massa tem desenho próprio: ele é da mesma espécie das galinhas (Gallus gallus
+ * domesticus), então a miniatura pelo nome científico seria a de uma galinha. Crista e
+ * barbela grandes, pescoço dourado, corpo vermelho e cauda verde-escura em foice.
+ */
+export const desenhoDoGalo = {
+  cores: {
+    T: '#1f2a22',
+    t: '#3f6a52',
+    r: '#d9533e',
+    N: '#e0a03a',
+    e: '#1e1a18',
+    b: '#f0c060',
+    B: '#b8432a',
+    w: '#8a2e1e',
+    l: '#e0a03a',
+  },
+  linhas: [
+    '................',
+    '..TT.......r.r..',
+    '.TttT.....rrrr..',
+    'TtTTtT....rrr...',
+    'TtTttTT..NNNN...',
+    'TTtTTtT.NNNeNb..',
+    'TtTtTTtTNNNNNbb.',
+    'TTtTtTtTNNNNr...',
+    '.TtTTTTBNNNNrr..',
+    '.TTtTTBBBNNN....',
+    '..TTBBBBBBBB....',
+    '...BBBwwwwBB....',
+    '....BBwwwBBB....',
+    '.....BBBBBB.....',
+    '......l..l......',
+    '.....ll.lll.....',
+  ],
+};

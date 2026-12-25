@@ -1797,6 +1797,7 @@ export const galinhasDoGalinheiro = [
     cientifico: 'Gallus gallus domesticus',
     rotulo: 'Galinheiro · ave doméstica de origem asiática',
     descricao: 'o galo',
+    galo: true,
     fact: 'O galo canta antes de o dia clarear guiado por um relógio interno, e não só pela luz: foi o que mostrou um estudo da Universidade de Nagoya, no Japão, em 2013.',
     source: 'Universidade de Nagoya',
     url: 'https://en.nagoya-u.ac.jp/?p=2918',
