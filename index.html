@@ -120,6 +120,7 @@
 <a href="#apiario"><span>Apiário</span><small class="side-sub">abelhas nativas</small></a>
 <a href="#poleiro"><span>Poleiro</span><small class="side-sub">aves de rapina e corujas</small></a>
 <a href="#cabana-mistica"><span>Cabana Mística</span><small class="side-sub">tarô, astrologia e magia de quintal</small></a>
+<a href="#praca"><span>Praça central</span><small class="side-sub">o Banho dos passarinhos e as plantas do mapa</small></a>
 <a href="#lagoa-jacana"><span>Lagoa Jaçanã</span><small class="side-sub">plantas e algas de beira d’água</small></a>
 <a href="#canteiro-de-ervas" data-status="andamento"><span>Canteiro de Ervas</span><small class="side-sub">plantas medicinais e chás <em>· em andamento</em></small></a>
 <a href="#jardim-seco"><span>Jardim Seco</span><small class="side-sub">cactos, floríferas e suculentas de cada bioma</small></a>
@@ -184,6 +185,7 @@ que é a ordem do leitor de tela (#89). Placa nova entra no lugar certo dessa or
 <a class="pin" data-area="casa" style="left:4.14%;top:48.61%" href="#fale-comigo" title="Fale comigo — contato" aria-label="Fale comigo — contato">Fale comigo</a>
 <a class="pin" data-area="cafezinho" style="left:19.56%;top:45.08%" data-status="futuro" href="#cesta-da-estacao" title="Cesta da Estação — cartas e textos por estação (em breve)" aria-label="Cesta da Estação — cartas e textos por estação (em breve)">Cesta da Estação</a>
 <a class="pin" data-area="colheitas" style="left:36.71%;top:42.74%" data-status="futuro" href="#lojinha" title="Lojinha — comprar e apoiar (em breve)" aria-label="Lojinha — comprar e apoiar (em breve)">Lojinha</a>
+<a class="pin" data-area="arlivre" style="left:50%;top:57.5%" href="#praca" title="Praça central — o Banho dos passarinhos e as plantas do mapa" aria-label="Praça central — o Banho dos passarinhos e as plantas do mapa">Praça central</a>
 <a class="pin" data-area="arlivre" style="left:90.74%;top:47.15%" href="#apiario" title="Apiário — abelhas nativas sem ferrão" aria-label="Apiário — abelhas nativas sem ferrão">Apiário</a>
 <a class="pin" data-area="arlivre" style="left:82.22%;top:54.04%" href="#quintal-da-matilde" title="Quintal da Matilde — brincadeira e a toca" aria-label="Quintal da Matilde — brincadeira e a toca">Quintal da Matilde</a>
 <a class="pin" data-area="cafezinho" style="left:66.67%;top:63.38%" data-status="futuro" href="#cafe-virtual" title="Café Virtual — podcast (em breve)" aria-label="Café Virtual — podcast (em breve)">Café Virtual</a>
@@ -466,6 +468,29 @@ que é a ordem do leitor de tela (#89). Placa nova entra no lugar certo dessa or
 </article>
 </div>
 <p><a href="#quintal-da-matilde">Visitar o Quintal da Matilde →</a> · <a href="#mapa">Voltar ao mapa →</a></p>
+</section>
+<!-- ESPAÇO: praca | A praça central do mapa: o Banho dos passarinhos (o chafariz com três passarinhos de cada bioma) e as miniaturas das árvores, dos arbustos e das flores do mapa. Preserve o id para manter os links. -->
+<section class="card" data-area="arlivre" id="praca" tabindex="-1">
+<p class="trilha" data-area="arlivre"><a href="#mapa">Ao ar livre</a> › <strong>Praça central</strong> <span class="trilha-sub">· o Banho dos passarinhos e as plantas do mapa</span></p>
+<h2>Praça central</h2>
+<h3 id="banho-dos-passarinhos">Banho dos passarinhos</h3>
+<figure class="praca-figura">
+<div class="cena" data-cena="praca"></div>
+<figcaption>Toque num passarinho para abrir a ficha. Ao trocar de bioma, chegam outros.</figcaption>
+</figure>
+<p class="place-subtitle">
+<strong>O chafariz no meio do Sítio, com os passarinhos do bioma escolhido</strong>
+</p>
+<p>No cruzamento das ruas, o chafariz junta quem passa: três passarinhos de cada bioma vêm beber e se banhar na beirada. Em volta, os canteiros das estações estão sempre floridos.</p>
+<ul>
+<li><strong>Caatinga:</strong> galo-de-campina, rolinha-picuí e corrupião.</li>
+<li><strong>Cerrado:</strong> canário-da-terra, tico-tico e bem-te-vi.</li>
+<li><strong>Mata Atlântica:</strong> saíra-sete-cores, tiê-sangue e sanhaço-cinzento.</li>
+</ul>
+<h3>Árvores, arbustos e flores do mapa</h3>
+<p>As árvores nativas floridas, os arbustos e as flores do chão que crescem pela grama do mapa, no bioma escolhido. Cada cartão abre a ficha. As frutíferas ficam no <a href="#pomar-de-pixels">Pomar de Pixels</a>.</p>
+<ul class="fichario" data-fichario="florifera arbusto flor" aria-label="Árvores, arbustos e flores do mapa no bioma escolhido"></ul>
+<p><a href="#caderno-de-achados">Ver todas as espécies no Caderno de achados →</a></p>
 </section>
 <!-- ESPAÇO: lagoa-jacana | A lagoa do mapa, com as plantas e as algas de beira d’água de cada bioma (#307). Preserve o id para manter os links. -->
 <section class="card" data-area="arlivre" id="lagoa-jacana" tabindex="-1">
@@ -1162,6 +1187,7 @@ que é a ordem do leitor de tela (#89). Placa nova entra no lugar certo dessa or
 <tr><th scope="row"><a href="#apiario">Apiário</a></th><td>abelhas nativas sem ferrão</td><td>Explorar</td></tr>
 <tr><th scope="row"><a href="#poleiro">Poleiro</a></th><td>aves de rapina de dia e corujas à noite, uma de cada bioma, e a carta do Carta Animada</td><td>Explorar</td></tr>
 <tr><th scope="row"><a href="#cabana-mistica">Cabana Mística</a></th><td>casinha de fada com toques de cigana e de bruxa: tarô e astrologia</td><td>Explorar</td></tr>
+<tr><th scope="row"><a href="#praca">Praça central</a></th><td>o Banho dos passarinhos, com três passarinhos de cada bioma no chafariz, e as miniaturas das árvores, dos arbustos e das flores do mapa</td><td>Explorar</td></tr>
 <tr><th scope="row"><a href="#lagoa-jacana">Lagoa Jaçanã</a></th><td>a lagoa da Nhanã, com plantas e algas de beira d’água de cada bioma</td><td>Explorar</td></tr>
 <tr><th scope="row"><a href="#canteiro-de-ervas">Canteiro de Ervas</a></th><td>plantas medicinais, fichas, receitas de chás e links (em andamento)</td><td>Explorar</td></tr>
 

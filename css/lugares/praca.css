@@ -1,0 +1,65 @@
+/* ========================================================================
+   Praça central: Banho dos passarinhos
+   ------------------------------------------------------------------------
+   Cena da praça (assets/cenas/praca.svg) e os passarinhos do bioma, que são botões
+   (js/lugares/praca.js). O céu e a grama pegam as cores do bioma e da noite.
+   Cores: ilustração (desenho da cena; pode ter cor própria, fora da paleta).
+   ======================================================================== */
+.praca-figura {
+  margin: 12px 0 18px;
+}
+.praca-cena {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  border: 4px solid #8a857a;
+  border-radius: 10px;
+}
+.praca-cena .praca-ceu {
+  fill: var(--garden-sky);
+}
+.praca-cena .praca-grama {
+  fill: var(--garden-ground);
+}
+:root[data-mode='night'] .praca-cena {
+  filter: brightness(0.72) saturate(0.85);
+}
+/* Cada passarinho é um botão: brilha no hover e ganha contorno no foco do teclado. */
+.praca-cena .praca-passarinho {
+  cursor: pointer;
+  outline: none;
+}
+.praca-cena .orquidario-fundo {
+  fill: transparent;
+}
+.praca-cena .praca-passarinho:is(:hover, :focus-visible) {
+  filter: drop-shadow(0 0 2px #fff7c2) brightness(1.08);
+}
+.praca-cena .praca-passarinho:focus-visible .orquidario-fundo {
+  fill: #fff7c255;
+  stroke: #283d30;
+  stroke-width: 1;
+}
+/* Os passarinhos dão um pulinho de vez em quando, como quem bebe água e olha em volta.
+   Parados para quem pede menos movimento. */
+@media (prefers-reduced-motion: no-preference) {
+  .praca-cena .praca-passarinho-corpo {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: praca-pulinho 5s ease-in-out infinite;
+  }
+}
+@keyframes praca-pulinho {
+  0%,
+  86%,
+  100% {
+    transform: translateY(0);
+  }
+  90% {
+    transform: translateY(-2px);
+  }
+  94% {
+    transform: translateY(0) scaleY(0.94);
+  }
+}

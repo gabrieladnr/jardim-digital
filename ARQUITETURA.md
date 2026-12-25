@@ -43,7 +43,7 @@ js/
   jogo/banho-de-mangueira.js   o jogo do Quintal da Matilde
   lugares/                 comportamento de cada lugar (Toca, Tarefas e Calendário, Poleiro, Agenda...)
   layout/                  cabeçalho e contagem para a abertura
-assets/cenas/              mapa.svg, estufa.svg, casinha.svg, biblioteca.svg, toca.svg
+assets/cenas/              mapa.svg, estufa.svg, praca.svg, casinha.svg, biblioteca.svg, toca.svg
 assets/fontes/             Gelasio, Atkinson Hyperlegible e Silkscreen, com as licenças
 assets/imagens/            retrato-gabriela.png: retrato em pixel art de 58 × 58 pixels feito pelo Paulo (Kiyorox), no quadro "Quem sou eu" da Casinha
 assets/icones/             ícone da aba: a Matilde pequena (favicon.svg) e o ícone do celular
@@ -114,6 +114,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/lugares/banho-de-mangueira.css` | Painel do jogo, descobertas e avisos. |
 | `css/lugares/casinha-e-mural.css` | Cena interna da Casinha, com o mural da parede (post-its e folha de calendário), e os blocos das páginas Tarefas e Calendário do Sítio. |
 | `css/lugares/estufa.css` | Cena da Estufa e as portas para o Orquidário e o Banco de Sementes. |
+| `css/lugares/praca.css` | Cena da praça: céu e grama com as cores do bioma, os passarinhos como botões e o pulinho deles. |
 | `css/lugares/caderno-de-achados.css` | Caderno de achados, na Biblioteca: abas por bioma, contadores, grade de miniaturas e silhuetas. |
 | `css/lugares/pomar-e-horta.css` | Árvores do Pomar, fileiras da Horta e fileiras deitadas do Canteiro de Ervas no mapa. |
 | `css/lugares/poleiro-corujas.css` | À noite, a coruja do bioma aparece no tronco do Poleiro. |
@@ -215,6 +216,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/dados/paisagem-clicavel.js` | Pontos de paisagem de cada bioma que abrem ficha: posição, tamanho e ficha (própria ou de uma espécie que já existe). |
 | `js/dados/genealogias.js` | Genealogias Críticas do Conhecimento: as 15 partes (título, cor da lombada) e os 95 capítulos. |
 | `js/dados/lago.js` | Moradores do lago: a Nhanã (jaçanã), a irerê e, por bioma, o peixe, o réptil de dia e o anfíbio de noite, com ficha, posição e desenho. |
+| `js/dados/praca.js` | Passarinhos da praça: três por bioma, com ficha, lugar na cena e desenho 16 × 16. |
 | `js/dados/raposas.js` | A Cruzeiro-do-Sul em cada bioma (cachorro-do-mato, raposinha-do-campo e graxaim-do-campo), com ficha e desenho, e os cantos em volta do Galinheiro onde ela aparece. |
 | `js/dados/posicoes-do-mapa.js` | Posição de cada espécie no mapa e os tipos que não aparecem nele. |
 
@@ -230,6 +232,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/lugares/caderno-de-achados.js` | Monta o Caderno de achados da Biblioteca: todas as espécies do bioma da aba, por tipo, com contador; silhueta para o que não foi achado e o botão "Ver todas as espécies". |
 | `js/lugares/mural.js` | Preenche a folha de calendário do mural da Casinha com o mês atual (horário de Brasília), o dia de hoje e as datas com evento. |
 | `js/lugares/poleiro.js` | A ave pousada no mapa abre a ficha (lida do cartão do Poleiro); à noite, a coruja. |
+| `js/lugares/praca.js` | Põe na cena do chafariz os passarinhos do bioma, cada um um botão que abre a ficha. |
 | `js/lugares/toca.js` | Botão "Chegar mais perto": a Matilde esconde o livro secreto. |
 | `js/lugares/abaco-da-matilde.js` | Ábaco de sementes na parede da Toca: move as sementes do que a Matilde já leu e escreve o resumo da leitura. |
 
@@ -477,6 +480,8 @@ Cada planta clicável do mapa tem um desenho de 16 × 16 pixels em `js/dados/pla
 **Moradores do lago.** O lago tem uma personagem, a Nhanã, uma jaçanã que fica sempre em cima das folhas que boiam, e a irerê, uma marreca nativa, nos três biomas. Cada bioma tem mais três moradores (`js/dados/lago.js`): um réptil que fica na margem de dia e um anfíbio que toma o lugar dele à noite, como as aves do Poleiro, e um peixe escondido. O `js/mapa/lago.js` refaz a camada a cada aviso `sitio-ambiente`, porque o modo também decide quem aparece. O peixe mora dentro do botão da ondinha, invisível: o clique marca o botão com `data-pulando`, o CSS faz o peixe aparecer e pular num arco (`@keyframes`, só sem "reduzir movimento"), e a ficha abre quando o pulo termina, depois de um `setTimeout` com o mesmo tempo da animação. Os botões usam a classe `.paisagem-ponto`, então herdam o brilho, o foco, a legenda e a área de toque mínima. Os moradores entram também no Caderno de achados e na lista de Moradores do Guia.
 
 **Lagoa Jaçanã (#307).** O lago do mapa virou um lugar, a Lagoa Jaçanã (`#lagoa-jacana`), com o nome da Nhanã. O desenho inteiro da lagoa abre a página (`areasDosLugares`, pelo grupo `.lago-mapa`), e a página tem um fichário (`data-fichario="lagoa"`) com cinco espécies por bioma: quatro plantas de beira d’água e uma alga. Elas ficam em `speciesByBiome` com o tipo `lagoa`, que está em `tiposForaDoMapa`: têm ficha, aparecem no Caderno de achados, mas não ganham ponto próprio no mapa. Para quem visita, o nome é sempre "lagoa"; os arquivos de código continuam com `lago` no nome (`js/mapa/lago.js`, `js/dados/lago.js`), para não mexer em tudo de uma vez.
+
+**Praça central e o Banho dos passarinhos.** A praça do mapa virou um lugar (`#praca`): o desenho inteiro abre a página (`areasDosLugares`, pelo grupo `#praca-mapa`). A página tem uma cena pequena, o Banho dos passarinhos (`assets/cenas/praca.svg`, 240 × 120), com o chafariz visto de frente. O céu e a grama da cena são retângulos com as classes `.praca-ceu` e `.praca-grama`, e o CSS pinta os dois com `var(--garden-sky)` e `var(--garden-ground)`: assim a cena acompanha o bioma e a noite sem um desenho para cada um. O `js/lugares/praca.js` põe na cena os três passarinhos do bioma (`js/dados/praca.js`) como botões SVG (`botaoSvg()`, o mesmo das borboletas da Estufa). O passarinho que olha para a esquerda é o mesmo desenho espelhado (`scale(-1 1)`), sem precisar de um segundo desenho. Os passarinhos entram também no Caderno de achados (grupo "Passarinhos da praça"). Abaixo da cena, o fichário `data-fichario="florifera arbusto flor"` mostra as miniaturas das árvores nativas floridas, dos arbustos e das flores do mapa do bioma escolhido.
 
 **Arbustos e flores dos biomas.** Cada bioma tem dois arbustos floridos (tipo `arbusto`) e quatro flores do chão (tipo `flor`), espalhados pela grama do mapa em vez de num canteiro só. As seis posições são as mesmas nos três biomas, como as das outras plantas, e foram escolhidas em pontos livres de grama, longe das placas, das ruas e das outras plantas. Os desenhos saem de poucos moldes (arbusto, pompom, trombeta, flor de três e de cinco pétalas, chuveirinho e bola), com as cores de cada espécie. São provisórios.
 

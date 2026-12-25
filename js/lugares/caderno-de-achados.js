@@ -2,7 +2,8 @@
  * Caderno de achados
  * ------------------
  * Seção da Biblioteca (#163): um catálogo com a miniatura de todas as espécies do Sítio,
- * separado por bioma (abas) e, dentro de cada bioma, por tipo (bichos, aves, abelhas,
+ * separado por bioma (abas) e, dentro de cada bioma, por tipo (bichos, aves, passarinhos
+ * da praça, abelhas,
  * borboletas, orquídeas, cactos, árvores, Pomar, Horta, Canteiro, sementes, arbustos,
  * flores, paisagem e cogumelos). Mostra só a espécie, sem o apelido dos bichos do Sítio.
  *
@@ -22,6 +23,7 @@ import {
 } from '../dados/especies.js';
 import { moradoresDoLago } from '../dados/lago.js';
 import { raposas } from '../dados/raposas.js';
+import { passarinhosDaPraca } from '../dados/praca.js';
 import { avisoDasErvas, rotuloDaErva } from '../dados/canteiro-de-ervas.js';
 import { paisagemClicavel } from '../dados/paisagem-clicavel.js';
 import { notas } from '../dados/notas.js';
@@ -145,6 +147,19 @@ function tiposDoBioma(bioma) {
   return [
     ['Bichos do mapa', doTipo('animal').map((r) => doRegistro(r, 'Animal encontrado'))],
     ['Aves do Poleiro', aves],
+    [
+      'Passarinhos da praça',
+      passarinhosDaPraca[bioma].map((p) =>
+        doBicho({
+          name: p.nome,
+          scientific: p.cientifico,
+          fact: p.curiosidade,
+          source: p.fonte,
+          url: p.link,
+          category: 'Passarinho da praça',
+        })
+      ),
+    ],
     ['Abelhas do Apiário', abelhas],
     [
       'Borboletas da Estufa',

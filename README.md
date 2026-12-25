@@ -77,6 +77,7 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | | Apiário (`#apiario`) | Abelhas nativas sem ferrão |
 | | Poleiro (`#poleiro`) | Aves de rapina de dia, corujas à noite; as seis aves listadas e, na base, a carta que leva ao Carta Animada |
 | | Cabana Mística (`#cabana-mistica`; âncora antiga `#tenda-mistica`) | Casinha de fada com toques de cigana e de bruxa: tarô e astrologia |
+| | Praça central (`#praca`) | O Banho dos passarinhos (o chafariz com três passarinhos de cada bioma) e as miniaturas das árvores, dos arbustos e das flores do mapa |
 | | Lagoa Jaçanã (`#lagoa-jacana`) | A lagoa da Nhanã: plantas e algas de beira d’água de cada bioma |
 | | Canteiro de Ervas (`#canteiro-de-ervas`) | Plantas medicinais: fichas, receitas de chás e links (em andamento) |
 | **Cafezinho** | Café Virtual (`#cafe-virtual`) | Podcast · em breve |
@@ -111,7 +112,7 @@ flowchart LR
 **Como a página carrega:**
 
 1. Um script pequeno no `<head>` aplica o bioma e o modo salvos antes de a página aparecer, para as cores não piscarem.
-2. O `css/main.css` importa 43 arquivos de estilo, na ordem da cascata.
+2. O `css/main.css` importa 44 arquivos de estilo, na ordem da cascata.
 3. O `js/main.js` busca os desenhos grandes em `assets/cenas/` e os coloca na página.
 4. Em seguida, ele inicia cada parte do site em ordem: navegação, jogo, busca, Poleiro, tema, espécies, e assim por diante. Se uma parte falhar, as outras continuam.
 
