@@ -13,6 +13,12 @@ on:
 permissions:
   contents: read
 
+# Um commit novo no mesmo pull request cancela a rodada antiga, que já não vale mais
+# (no main, cada rodada vai até o fim).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   axe:
     runs-on: ubuntu-latest
@@ -26,10 +32,26 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
-      - name: Instalar o axe-core e o navegador de teste
+      - name: Instalar o axe-core e o Playwright
         run: |
           npm install --no-save axe-core@4
           pip install playwright
-          python -m playwright install --with-deps chromium
+      # O navegador de teste (uns 150 MB) fica guardado entre as rodadas, pela versão do Playwright.
+      # Quando já está guardado, só faltam as bibliotecas do sistema.
+      - name: Descobrir a versão do Playwright
+        id: playwright
+        run: echo "versao=$(python -c 'import importlib.metadata as m; print(m.version("playwright"))')" >> "$GITHUB_OUTPUT"
+      - name: Reaproveitar o navegador baixado
+        id: cache-navegador
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.versao }}
+      - name: Baixar o navegador de teste
+        if: steps.cache-navegador.outputs.cache-hit != 'true'
+        run: python -m playwright install --with-deps chromium
+      - name: Instalar só as bibliotecas do sistema
+        if: steps.cache-navegador.outputs.cache-hit == 'true'
+        run: python -m playwright install-deps chromium
       - name: Rodar o axe nos três biomas, nos dois modos e em alguns lugares
         run: python scripts/verificar_acessibilidade.py --rigoroso

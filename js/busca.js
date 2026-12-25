@@ -21,7 +21,9 @@ export function iniciarBusca() {
   }));
   const menuLinks = [...menu.querySelectorAll('a')];
   for (const link of menuLinks) {
-    const section = document.getElementById(link.hash.slice(1));
+    // Links para fora do Sítio (como o Almanaque e o Carta Animada) não têm seção nem cor de lugar.
+    const section = link.hash && document.getElementById(link.hash.slice(1));
+    if (!section) continue;
     link.style.setProperty(
       '--place-color',
       getComputedStyle(section).getPropertyValue('--place-color')
