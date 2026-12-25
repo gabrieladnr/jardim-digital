@@ -69,5 +69,4 @@ Também dá para pedir ao Claude: "sincroniza o backlog".
 
 ## Decisões pendentes
 
-- Nome da newsletter (Cesta da Estação ou Colheita do Sítio).
 - Onde e quando publicar: GitHub Pro, repositório público ou outra hospedagem.

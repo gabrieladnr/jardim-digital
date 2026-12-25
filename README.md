@@ -81,7 +81,7 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | | Lagoa Jaçanã (`#lagoa-jacana`) | A lagoa da Nhanã: plantas e algas de beira d’água de cada bioma |
 | | Canteiro de Ervas (`#canteiro-de-ervas`) | Plantas medicinais: fichas, receitas de chás e links (em andamento) |
 | **Cafezinho** | Café Virtual (`#cafe-virtual`) | Podcast · em breve |
-| | Cesta da Estação (`#cesta-da-estacao`) | Newsletter, uma carta por estação (nome em definição), e os textos por tema, com o Canteiro de Cultura Pop e o Canteiro Delas |
+| | Cesta da Estação (`#cesta-da-estacao`) | Correio da Matilde, a newsletter: a cada estação, uma Cesta da Estação, na voz da Matilde, com tudo o que mudou no Sítio; e os textos por tema, com o Canteiro de Cultura Pop e o Canteiro Delas |
 | | Varanda (`#varanda`) | Sites que recomendo |
 | | Galinheiro (`#galinheiro`) | A casa das galinhas-d'angola (Capote, Guiné e Tôfraco), das galinhas caipiras (Mary, Jane e Pipeta) e do galo, o Galão da Massa |
 
@@ -317,7 +317,7 @@ Detalhes em [`ARQUITETURA.md`](ARQUITETURA.md), "Versão dev e status de revisã
 
 As issues de cada marco estão em **Issues → Milestones**.
 
-**Decisões pendentes:** o nome da newsletter (Cesta da Estação ou Colheita do Sítio) e onde publicar (GitHub Pro, repositório público ou outra hospedagem).
+**Decisões pendentes:** onde publicar (GitHub Pro, repositório público ou outra hospedagem). A newsletter se chama Correio da Matilde (decidido em 25/12/2026).
 
 ---
 
