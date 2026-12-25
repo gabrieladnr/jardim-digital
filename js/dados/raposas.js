@@ -10,17 +10,14 @@
  * - Mata Atlântica: o graxaim-do-campo (Lycalopex gymnocercus), dos campos do Sul, que
  *   entra na Mata Atlântica pelos Campos Gerais do Paraná.
  *
- * Cada raposa tem os mesmos campos dos moradores do lago (js/dados/lago.js): `nome`,
- * `apelido`, `artigo`, `cientifico`, `curiosidade`, `fonte`, `link`, `x`, `y`, `largura`,
- * `altura` (unidades do mapa, 900 × 650) e `desenho` (16 × 16, como js/dados/plantas-pixel.js).
+ * Cada raposa tem os mesmos campos de ficha dos moradores do lago (js/dados/lago.js): `nome`,
+ * `apelido`, `artigo`, `cientifico`, `curiosidade`, `fonte`, `link` e `desenho` (16 × 16, como
+ * js/dados/plantas-pixel.js). Os lugares onde ela aparece ficam em `cantosDaRaposa`.
  *
  * Situação de ameaça, conferida em 25/12/2026 nas avaliações do ICMBio: a raposinha-do-campo
  * é Vulnerável na Lista Nacional; as outras duas não estão ameaçadas. Nenhum ponto indica
  * lugar real. Desenhos provisórios, feitos com IA (Claude), até as ilustrações definitivas.
  */
-
-/** Onde a raposa fica no mapa: na rua, colada na cerca do Galinheiro, de frente para o galo. */
-const PONTO = { x: 664, y: 196, largura: 24, altura: 24 };
 
 export const raposas = {
   caatinga: {
@@ -32,7 +29,6 @@ export const raposas = {
       'No sertão, é chamado de raposa. Vive em todos os biomas do Brasil, come de frutas a pequenos bichos e se adapta bem a lugares mudados pelas pessoas. No Sítio, aparece à noite do lado de fora do Galinheiro e vive provocando o Galão da Massa.',
     fonte: 'ICMBio · Avaliação do risco de extinção do cachorro-do-mato',
     link: 'https://revistaeletronica.icmbio.gov.br/BioBR/article/download/380/287/1539',
-    ...PONTO,
     desenho: {
       cores: {
         A: '#4e3e30',
@@ -76,7 +72,6 @@ export const raposas = {
       'É o menor canídeo do Brasil e o único que só existe aqui, nos campos do Cerrado. Está na Lista Nacional de espécies ameaçadas, como Vulnerável. No Sítio, aparece à noite do lado de fora do Galinheiro e vive provocando o Galão da Massa.',
     fonte: 'ICMBio · Avaliação do risco de extinção da raposa-do-campo',
     link: 'https://revistaeletronica.icmbio.gov.br/BioBR/article/download/382/289/1550',
-    ...PONTO,
     desenho: {
       cores: {
         A: '#8a6a40',
@@ -121,7 +116,6 @@ export const raposas = {
       'É um bicho dos campos abertos do Sul. Vive no Pampa e nos Campos Gerais do Paraná, dentro da Mata Atlântica, e vem ocupando áreas onde a mata foi derrubada. No Sítio, aparece à noite do lado de fora do Galinheiro e vive provocando o Galão da Massa.',
     fonte: 'ICMBio · Avaliação do risco de extinção do graxaim-do-campo',
     link: 'https://revistaeletronica.icmbio.gov.br/BioBR/article/download/383/290/1554',
-    ...PONTO,
     desenho: {
       cores: {
         A: '#8a5a36',
@@ -158,6 +152,17 @@ export const raposas = {
     },
   },
 };
+
+/**
+ * Os cantos em volta da cerca do Galinheiro onde a raposa aparece, um por noite, em unidades
+ * do mapa (900 × 650). `virada` indica que ela olha para a direita (fica à esquerda da cerca).
+ */
+export const cantosDaRaposa = [
+  { x: 664, y: 196, largura: 24, altura: 24 },
+  { x: 612, y: 150, largura: 24, altura: 24 },
+  { x: 515, y: 236, largura: 24, altura: 24, virada: true },
+  { x: 600, y: 298, largura: 24, altura: 24 },
+];
 
 /** O desenho de cada raposa, pelo nome científico (para as miniaturas do Caderno). */
 export const desenhosDasRaposas = Object.fromEntries(

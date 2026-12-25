@@ -151,16 +151,20 @@ class TestesDasPegadasDaMatilde(SiteNoNavegador):
 
 class TestesDaRaposa(SiteNoNavegador):
     def test_raposa_so_aparece_a_noite_e_abre_a_ficha(self):
-        """A Cruzeiro-do-Sul fica fora do mapa de dia e aparece à noite, com a espécie do bioma."""
+        """A Cruzeiro-do-Sul some de dia e aparece à noite, com a espécie do bioma, e o galo se assusta."""
         self.abrir()
         self.pagina.select_option('#modo-sitio', 'day')
         self.assertEqual(self.pagina.locator('.map .raposa-da-noite').count(), 0)
+        self.assertFalse(self.pagina.locator('.map .galo-alerta').is_visible())
         for bioma, especie in (('caatinga', 'Cerdocyon thous'), ('cerrado', 'Lycalopex vetulus'), ('mata', 'Lycalopex gymnocercus')):
             self.pagina.select_option('#bioma-sitio', bioma)
             self.pagina.select_option('#modo-sitio', 'night')
             raposa = self.pagina.locator('.map .raposa-da-noite')
             self.assertEqual(raposa.count(), 1)
             self.assertIn('Cruzeiro-do-Sul', raposa.get_attribute('aria-label'))
+            # O galo se assusta: penas arrepiadas e "!" só com a raposa por perto.
+            self.pagina.locator('#galinhas-mapa.raposa-por-perto').wait_for()
+            self.assertEqual(self.pagina.locator('.map .galo-alerta').count(), 1)
             raposa.click()
             ficha = self.pagina.locator('#ficha-especie')
             ficha.wait_for(state='visible')

@@ -93,7 +93,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/componentes/especies-e-fichas.css` | Marcadores de espécies no mapa (desenhados só com CSS), catálogo do bioma e janela da ficha. |
 | `css/componentes/paisagem-clicavel.css` | Botões transparentes sobre a paisagem de cada bioma que abre ficha (mínimo de 24 × 24 px). |
 | `css/componentes/lago.css` | Moradores do lago: o peixe escondido na ondinha e o pulo dele (só sem "reduzir movimento"). |
-| `css/componentes/raposa.css` | Os pulinhos da raposa na direção do galo, só para quem não pediu menos movimento. |
+| `css/componentes/raposa.css` | Os pulinhos da raposa e o susto do galo (penas arrepiadas e "!"), no mesmo ritmo, só para quem não pediu menos movimento. |
 | `css/lugares/biblioteca.css` | Biblioteca por dentro: os livros de Genealogias na estante, a lista em texto e a ficha de cada parte (`#ficha-livro`). |
 | `css/lugares/cabana-mistica.css` | Miniaturas em pixel art dos sites indicados na Cabana Mística (Esotericon e Almanaque da Noite). |
 | `css/componentes/fichario.css` | Grade de cartões de espécie com miniatura, igual em todos os lugares (Pomar, Horta, Canteiro, Jardim Seco, Banco de Sementes, Orquidário, Borboletário e Apiário). |
@@ -177,7 +177,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/mapa/mapa-celular.js` | No celular em pé, o mapa começa centralizado e mostra a dica de arrastar. |
 | `js/mapa/paisagem-clicavel.js` | Põe um botão sobre cada ponto de paisagem do bioma escolhido e abre a ficha dele. |
 | `js/mapa/lago.js` | Põe no lago a Nhanã, a irerê, o réptil de dia ou o anfíbio de noite e a ondinha onde o peixe do bioma pula. |
-| `js/mapa/raposa.js` | Põe, só à noite, a Cruzeiro-do-Sul, raposa do bioma, na rua junto da cerca do Galinheiro, provocando o Galão da Massa. |
+| `js/mapa/raposa.js` | Põe, só à noite, a Cruzeiro-do-Sul, raposa do bioma, num canto em volta da cerca do Galinheiro (um por dia), e liga o susto do Galão da Massa. |
 | `js/mapa/teclado-no-mapa.js` | O mapa pelo teclado (#89): uma parada só do Tab, setas para ir ao ponto mais perto em cada direção, Home e End. |
 | `js/mapa/legendas.js` | Legenda com o nome de cada ponto clicável do mapa, no hover e no foco; placas dos lugares escondidas até o mouse passar pelo desenho. |
 | `js/mapa/cintilar.js` | Cintilar ao abrir o mapa (#162): liga por um instante a classe que faz tudo o que dá para tocar brilhar junto, uma vez; nada acontece com "reduzir movimento". |
@@ -215,7 +215,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/dados/paisagem-clicavel.js` | Pontos de paisagem de cada bioma que abrem ficha: posição, tamanho e ficha (própria ou de uma espécie que já existe). |
 | `js/dados/genealogias.js` | Genealogias Críticas do Conhecimento: as 15 partes (título, cor da lombada) e os 95 capítulos. |
 | `js/dados/lago.js` | Moradores do lago: a Nhanã (jaçanã), a irerê e, por bioma, o peixe, o réptil de dia e o anfíbio de noite, com ficha, posição e desenho. |
-| `js/dados/raposas.js` | A Cruzeiro-do-Sul em cada bioma (cachorro-do-mato, raposinha-do-campo e graxaim-do-campo), com ficha, posição e desenho. |
+| `js/dados/raposas.js` | A Cruzeiro-do-Sul em cada bioma (cachorro-do-mato, raposinha-do-campo e graxaim-do-campo), com ficha e desenho, e os cantos em volta do Galinheiro onde ela aparece. |
 | `js/dados/posicoes-do-mapa.js` | Posição de cada espécie no mapa e os tipos que não aparecem nele. |
 
 ### `js/lugares/`
