@@ -72,3 +72,21 @@
   color: var(--cor-folha-musgo);
   font-weight: 700;
 }
+
+/* "Ver todas as espécies": a espécie ainda não achada neste bioma aparece com nome, mas
+   com o desenho clarinho e o selo "ainda não achada", para não se confundir com as que
+   já foram achadas. (A borda é a dos botões, que fica só em botoes.css.) */
+.caderno-ainda svg {
+  opacity: 0.45;
+}
+.cartao-especie .caderno-selo {
+  justify-self: center;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--cor-papel-borda);
+  color: var(--cor-terra-tinta);
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+}

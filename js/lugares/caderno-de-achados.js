@@ -207,13 +207,17 @@ export function iniciarCadernoDeAchados() {
   let bioma = biomaDoSitio();
   let todas = false;
 
-  /** Um cartão do catálogo: a miniatura com nome (achada) ou a silhueta sem nome. */
+  /**
+   * Um cartão do catálogo: a miniatura com nome (achada) ou a silhueta sem nome. Com
+   * "Ver todas as espécies", a que ainda não foi achada neste bioma aparece com nome, mas
+   * clarinha e com o selo "ainda não achada", para não parecer que já foi achada.
+   */
   function cartao(item, achado) {
     const li = document.createElement('li');
     const figura = document.createElement('span');
     figura.className = 'caderno-desenho';
     figura.append(item.desenho());
-    if (!achado) {
+    if (!achado && !todas) {
       li.className = 'caderno-silhueta';
       const nome = Object.assign(document.createElement('span'), {
         className: 'caderno-nome',
@@ -234,6 +238,15 @@ export function iniciarCadernoDeAchados() {
       }),
       Object.assign(document.createElement('i'), { textContent: item.cientifico })
     );
+    if (!achado) {
+      botao.classList.add('caderno-ainda');
+      botao.append(
+        Object.assign(document.createElement('small'), {
+          className: 'caderno-selo',
+          textContent: 'ainda não achada',
+        })
+      );
+    }
     botao.addEventListener('click', () => item.abrir(botao));
     li.append(botao);
     return li;
@@ -259,7 +272,7 @@ export function iniciarCadernoDeAchados() {
       );
       const ul = document.createElement('ul');
       ul.className = 'caderno-lista';
-      ul.append(...itens.map((item) => cartao(item, todas || achados.has(item.cientifico))));
+      ul.append(...itens.map((item) => cartao(item, achados.has(item.cientifico))));
       grupo.append(h, ul);
       return grupo;
     });

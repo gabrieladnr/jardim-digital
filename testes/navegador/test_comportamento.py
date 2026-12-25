@@ -387,6 +387,34 @@ class TestesDoCaderno(SiteNoNavegador):
         # Outra aba, outro bioma.
         self.pagina.click('[data-caderno-bioma="caatinga"]')
         self.assertIn('Caatinga: 0 de', resumo.text_content())
+        # Com "Ver todas", a que não foi achada neste bioma tem o selo "ainda não achada".
+        self.assertEqual(
+            self.pagina.locator('#caderno-catalogo .caderno-ainda').count(),
+            self.pagina.locator('#caderno-catalogo .caderno-cartao').count(),
+        )
+        self.assertIn('ainda não achada', self.pagina.locator('.caderno-ainda').first.text_content())
+
+    def test_pegada_achada_vale_so_no_bioma_e_fica_guardada(self):
+        """Achar uma pegada na Caatinga não marca nada na Mata, e continua achada depois de recarregar."""
+        self.abrir()
+        self.pagina.evaluate("localStorage.removeItem('sitio-achados')")
+        self.pagina.reload()
+        self.pagina.select_option('#bioma-sitio', 'caatinga')
+        pegada = self.pagina.locator('.map .especie-marca[data-tipo="animal"]').first
+        pegada.click()
+        self.pagina.keyboard.press('Escape')
+        self.assertEqual(pegada.get_attribute('data-descoberta'), 'true')
+        self.pagina.reload()
+        self.pagina.select_option('#bioma-sitio', 'caatinga')
+        self.assertEqual(self.pagina.locator('.map .especie-marca[data-descoberta="true"]').count(), 1)
+        self.assertIn('1 de', self.pagina.locator('#pistas-do-bioma').text_content())
+        self.pagina.select_option('#bioma-sitio', 'mata')
+        self.assertEqual(self.pagina.locator('.map .especie-marca[data-descoberta="true"]').count(), 0)
+        self.pagina.goto(self.pagina.url.split('#')[0] + '#caderno-de-achados')
+        self.assertIn('Mata Atlântica: 0 de', self.pagina.locator('#caderno-resumo').text_content())
+        self.assertEqual(self.pagina.locator('#caderno-catalogo .caderno-cartao').count(), 0)
+        self.pagina.click('[data-caderno-bioma="caatinga"]')
+        self.assertEqual(self.pagina.locator('#caderno-catalogo .caderno-cartao').count(), 1)
 
 
 if __name__ == '__main__':
