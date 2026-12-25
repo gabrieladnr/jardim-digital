@@ -34,6 +34,7 @@ import { posicoesNoMapa, tiposForaDoMapa } from '../dados/posicoes-do-mapa.js';
 import { abrirFicha, biomaAtual, nomesDosBiomas, iniciarFicha } from './ficha.js';
 import { desenharPlanta } from './desenho-pixel.js';
 import { iniciarApiario } from './apiario.js';
+import { foiAchado } from './achados.js';
 import { botaoNota, iniciarOutrasFichas } from './outras-fichas.js';
 import { iniciarEstufaEspecies } from './estufa-especies.js';
 
@@ -58,7 +59,9 @@ export function iniciarEspecies() {
   map.append(layer);
   const library = document.getElementById('lista-especies-bioma');
   const counter = document.getElementById('pistas-do-bioma');
-  const found = new Set();
+  // Pegada achada: vem do registro de achados (js/especies/achados.js), que é separado por
+  // bioma e fica guardado no navegador. Assim o mapa, o jogo e o Caderno sempre batem.
+  const achadoAqui = (scientific) => foiAchado(scientific, activeBiome);
   let activeBiome;
   // As posições e os tipos que ficam fora do mapa estão em js/dados/posicoes-do-mapa.js.
   const positions = { caatinga: posicoesNoMapa, cerrado: posicoesNoMapa, mata: posicoesNoMapa };
@@ -79,16 +82,7 @@ export function iniciarEspecies() {
   /** Marca a espécie como vista e abre a ficha. */
   function discover(record, button, index) {
     const [kind, name, scientific, fact, source, url] = record;
-    if (kind === 'animal') {
-      found.add(scientific);
-      const marker = layer.querySelector(`[data-especie="${index}"]`);
-      marker.dataset.descoberta = 'true';
-      marker.setAttribute('aria-label', name);
-      marker.title = name;
-      const naLista = library.querySelector(`[data-especie="${index}"]`);
-      if (naLista) naLista.textContent = nomeComApelido(name);
-      count();
-    }
+    if (kind === 'animal') revelar(index, name);
     abrirFicha({
       name,
       scientific,
@@ -120,9 +114,29 @@ export function iniciarEspecies() {
     }
   });
   /** Atualiza o contador de espécies vistas no bioma. */
+  /** Mostra o nome de uma pegada achada, no mapa e na lista de Moradores. */
+  function revelar(index, name) {
+    const marker = layer.querySelector(`[data-especie="${index}"]`);
+    if (marker) {
+      marker.dataset.descoberta = 'true';
+      marker.setAttribute('aria-label', name);
+      marker.title = name;
+    }
+    const naLista = library.querySelector(`[data-especie="${index}"]`);
+    if (naLista) naLista.textContent = nomeComApelido(name);
+  }
+  // Um achado novo (no mapa, no jogo ou numa ficha de outro lugar) revela a pegada do
+  // bioma em que foi achado e atualiza o contador.
+  document.addEventListener('sitio-achado', (e) => {
+    if (!activeBiome) return;
+    for (const [index, [kind, name, scientific]] of speciesByBiome[activeBiome].entries())
+      if (kind === 'animal' && scientific === e.detail.chave && achadoAqui(scientific))
+        revelar(index, name);
+    count();
+  });
   function count() {
     const animals = speciesByBiome[activeBiome].filter(([kind]) => kind === 'animal');
-    const total = animals.filter(([, , scientific]) => found.has(scientific)).length;
+    const total = animals.filter(([, , scientific]) => achadoAqui(scientific)).length;
     counter.textContent = `${nomesDosBiomas[activeBiome]} · ${total} de ${animals.length} animais descobertos pelas pegadas`;
   }
   /**
@@ -153,7 +167,7 @@ export function iniciarEspecies() {
     const marks = [];
     for (const [index, record] of speciesByBiome[biome].entries()) {
       const [kind, name, scientific, , , , detail] = record;
-      const isHidden = kind === 'animal' && !found.has(scientific);
+      const isHidden = kind === 'animal' && !achadoAqui(scientific);
       const label = isHidden ? `Pista ${index + 1}. ${detail}` : name;
       const marker = createButton('');
       marker.className = 'especie-marca';

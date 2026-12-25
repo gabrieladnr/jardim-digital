@@ -1,0 +1,2 @@
+- Pegadas do mapa: a pegada achada fica guardada no navegador, separada por bioma, e continua revelada depois de recarregar, como no Caderno de achados e no jogo.
+- Caderno de achados: com "Ver todas as espécies" ligado, a espécie que ainda não foi achada no bioma aparece clarinha e com o selo "ainda não achada", para não parecer achada.
