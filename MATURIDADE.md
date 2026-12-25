@@ -135,7 +135,7 @@ Cada área tem sempre o caminho até a próxima nota: as pendências P1 e P2 tra
 
 ### Qualidade dos testes
 
-**Próxima nota (5):** medir a cobertura com uma meta (#264) e rodar o percurso também no celular (#265).
+**Próxima nota (5):** medir a cobertura com uma meta (#264). O percurso no celular, com toque, já roda (#265).
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
@@ -144,6 +144,8 @@ Cada área tem sempre o caminho até a próxima nota: as pendências P1 e P2 tra
 | ~~Testes de comportamento com o Playwright~~ (feito) | #109 | P2 |
 | ~~Testar os scripts em Python~~ (feito) | #108 | P2 |
 | ~~Comparar prints para achar mudanças sem querer~~ (feito) | #91 | P3 |
+| Medir a cobertura dos testes, com uma meta | #264 | P3 |
+| ~~Rodar o teste de percurso também no tamanho de celular~~ (feito em 25/12/2026) | #265 | P3 |
 | Medir a cobertura dos testes, com uma meta (medida em 25/12/2026: 94,5% do JavaScript, sem `js/dados/`; falta combinar a meta) | #264 | P3 |
 | Rodar o teste de percurso também no tamanho de celular | #265 | P3 |
 

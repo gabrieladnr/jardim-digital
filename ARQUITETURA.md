@@ -672,7 +672,7 @@ Os testes de navegador "reduzir movimento para as cenas" e "impressão esconde a
 
 ## Testes automáticos
 
-Os testes ficam na pasta `testes/` e rodam no workflow `testes.yml`.
+Os testes ficam na pasta `testes/` e rodam no workflow `testes.yml`. O teste de percurso (`testes/navegador/test_percurso.py`) abre todos os lugares em 18 combinações de tela, bioma e modo e, desde a #265, também num celular de 390 × 844 com toque (`is_mobile` e `has_touch` do Playwright, que fazem o navegador se comportar como um celular). Nesse caso, o teste usa o dedo (`tap`) para abrir o menu, uma categoria e um lugar, os atalhos da barra de baixo e o desenho da Casinha no mapa.
 
 **Cobertura dos testes (#264).** `scripts/medir_cobertura.py` roda os testes do navegador pedindo ao Chromium a cobertura precisa (*precise coverage*), pelo protocolo de depuração (CDP). Para cada arquivo de `js/`, o Chromium diz quais trechos rodaram pelo menos uma vez. O script junta os testes e conta os caracteres que rodaram. Os arquivos de `js/dados/` aparecem na tabela, mas ficam fora do total, porque são só listas e "rodam" inteiros assim que o site abre. A medição só liga quando a variável `COBERTURA` aponta para um arquivo, então os testes normais não mudam. Em 25/12/2026, o total era de 94,5%.
 

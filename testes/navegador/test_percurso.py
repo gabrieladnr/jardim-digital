@@ -9,13 +9,19 @@ Atlântica) e cada modo (Diurno e Noturno), o teste:
 - percorre os primeiros itens com a tecla Tab e confere que o foco aparece (contorno).
 
 São 18 combinações; o navegador visita os lugares sem recarregar a página, então o
-teste todo leva cerca de um minuto. Rode na pasta do repositório:
+teste todo leva cerca de um minuto.
+
+Há também um percurso num celular de verdade (#265): tela de 390 × 844, com toque e
+o modo "celular" do navegador ligado. Nele, além de visitar os lugares, o teste toca no
+botão do menu, abre uma categoria, toca num lugar, toca nos atalhos da barra de baixo e
+toca num lugar do mapa, conferindo que cada toque leva ao lugar certo. Rode na pasta do repositório:
     python -m unittest testes/navegador/test_percurso.py -v
 """
 import re
 import unittest
 from pathlib import Path
 
+from playwright.sync_api import TimeoutError as PlaywrightTimeout  # noqa: E402
 from test_comportamento import SiteNoNavegador
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -61,8 +67,13 @@ FOCO = """() => {
 
 
 class TestePercursoCompleto(SiteNoNavegador):
-    def combinacao(self, largura, bioma, modo):
-        contexto = self.navegador.new_context(viewport={'width': largura, 'height': 900})
+    def combinacao(self, largura, bioma, modo, celular=False):
+        if celular:
+            contexto = self.navegador.new_context(
+                viewport={'width': largura, 'height': 844}, is_mobile=True, has_touch=True, device_scale_factor=3
+            )
+        else:
+            contexto = self.navegador.new_context(viewport={'width': largura, 'height': 900})
         pagina = contexto.new_page()
         erros = []
         pagina.on('pageerror', lambda erro: erros.append(f'JS: {erro}'))
@@ -79,6 +90,10 @@ class TestePercursoCompleto(SiteNoNavegador):
                 problemas.append(f'#{id_} não aparece')
             if r['largura'] > r['tela'] + 1:
                 problemas.append(f'#{id_} mais larga que a tela ({r["largura"]} px em {r["tela"]} px)')
+        if celular:
+            problemas += self.toques(pagina)
+            contexto.close()
+            return problemas + erros
         # Foco visível: volta ao começo e percorre os primeiros itens com o Tab.
         pagina.evaluate("location.hash = ''; window.scrollTo(0, 0); document.activeElement.blur()")
         for _ in range(TABS):
@@ -88,6 +103,50 @@ class TestePercursoCompleto(SiteNoNavegador):
                 problemas.append(f'foco sem contorno em {foco["nome"]}')
         contexto.close()
         return problemas + erros
+
+    def toques(self, pagina):
+        """O caminho de quem usa o dedo: menu, categoria, lugar, barra de baixo e mapa."""
+        problemas = []
+
+        def chegou(id_):
+            pagina.wait_for_function('(id) => location.hash === "#" + id', arg=id_, timeout=3000)
+            # Espera o lugar aparecer, em vez de olhar uma vez só: no GitHub Actions a máquina
+            # é mais lenta, e o lugar pode levar um instante para ser mostrado depois do toque.
+            try:
+                pagina.locator('#' + id_).wait_for(state='visible', timeout=3000)
+            except PlaywrightTimeout:
+                problemas.append(f'o toque não mostrou #{id_}')
+
+        pagina.evaluate("location.hash = ''; window.scrollTo(0, 0)")
+        # Menu: abre, abre a categoria Explorar e toca na Lagoa Jaçanã.
+        pagina.tap('#toggle-menu')
+        if 'open' not in (pagina.get_attribute('#site-menu', 'class') or ''):
+            problemas.append('o toque no botão do menu não abriu o menu')
+        pagina.locator('#site-menu summary', has_text='Explorar').tap()
+        pagina.locator('#site-menu a[href="#lagoa-jacana"]').tap()
+        chegou('lagoa-jacana')
+        if 'open' in (pagina.get_attribute('#site-menu', 'class') or ''):
+            problemas.append('o menu continuou aberto depois de tocar num lugar')
+        # Barra de baixo: os atalhos internos levam aos lugares.
+        for alvo in ('guia', 'tarefas-do-sitio', 'fale-comigo'):
+            pagina.locator(f'.site-bottom a[href="#{alvo}"]').tap()
+            chegou(alvo)
+        # Mapa: tocar num lugar do desenho abre o lugar.
+        pagina.evaluate("location.hash = ''; window.scrollTo(0, 0)")
+        # O desenho da Casinha no mapa é um link do SVG que leva à Casinha.
+        desenho = pagina.locator('.map svg a[href="#casinha"]')
+        if not desenho.count():
+            problemas.append('o desenho da Casinha no mapa não é clicável')
+        else:
+            desenho.first.tap()
+            chegou('casinha')
+        return problemas
+
+    def test_percurso_num_celular_com_toque(self):
+        for bioma in BIOMAS:
+            for modo in MODOS:
+                with self.subTest(bioma=bioma, modo=modo):
+                    self.assertEqual(self.combinacao(390, bioma, modo, celular=True), [])
 
     def test_todos_os_lugares_em_todas_as_combinacoes(self):
         self.assertGreater(len(lugares()), 30)
