@@ -139,6 +139,16 @@ class TestesDoCintilar(SiteNoNavegador):
         self.assertFalse(self.pagina.evaluate("document.querySelector('.map').classList.contains('cintilando')"))
 
 
+class TestesDasPegadasDaMatilde(SiteNoNavegador):
+    def test_trilha_de_pegadas_ate_a_toca(self):
+        """Cinco pulos de tapiti (4 marquinhas cada) descem da rua até a toca, escondidos do leitor de tela."""
+        self.abrir()
+        trilha = self.pagina.locator('.map .pegadas-matilde[aria-hidden="true"]')
+        self.assertEqual(trilha.count(), 1)
+        self.assertEqual(trilha.locator('rect').count(), 20)
+        self.assertTrue(trilha.is_visible())
+
+
 class TestesDoPoleiro(SiteNoNavegador):
     def test_cada_ave_tem_miniatura(self):
         """As seis aves do Poleiro (de dia e de noite) ganham a miniatura em pixel art do Caderno."""
