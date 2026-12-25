@@ -3,7 +3,8 @@
  * -------------------------------------
  * O desenho pequeno de cada espécie, o mesmo no Caderno de achados e na ficha que abre ao
  * clicar no mapa: a fruta do Pomar, a fileira da Horta ou do Canteiro de Ervas, ou o
- * desenho 16 × 16 (plantas, borboletas, bichos, aves, abelhas, moradores do lago).
+ * desenho 16 × 16 (plantas, borboletas, bichos, aves, abelhas, moradores do lago,
+ * passarinhos da praça).
  * Só funções auxiliares, sem `iniciar…()`.
  */
 
@@ -12,6 +13,7 @@ import { desenhosDePlantas, desenhosDeBorboletas } from '../dados/plantas-pixel.
 import { desenhosDoCaderno } from '../dados/caderno-pixel.js';
 import { desenhosDoLago } from '../dados/lago.js';
 import { desenhosDasRaposas } from '../dados/raposas.js';
+import { desenhosDaPraca } from '../dados/praca.js';
 import { frutasPixel, miniaturasDaHorta } from '../dados/pomar-e-horta.js';
 import { miniaturasDasErvas } from '../dados/canteiro-de-ervas.js';
 import { desenharPlanta } from './desenho-pixel.js';
@@ -32,7 +34,8 @@ export function miniatura(tipo, cientifico) {
     desenhosDeBorboletas[cientifico] ||
     desenhosDoCaderno[cientifico] ||
     desenhosDoLago[cientifico] ||
-    desenhosDasRaposas[cientifico];
+    desenhosDasRaposas[cientifico] ||
+    desenhosDaPraca[cientifico];
   return desenho ? desenharPlanta(desenho) : null;
 }
 

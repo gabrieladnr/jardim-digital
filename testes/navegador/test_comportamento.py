@@ -203,6 +203,34 @@ class TestesDaLagoaJacana(SiteNoNavegador):
             self.assertIn(especie, self.pagina.locator('#lagoa-jacana .fichario').inner_text())
 
 
+class TestesDaPraca(SiteNoNavegador):
+    def test_praca_tem_passarinhos_do_bioma_e_flores_do_mapa(self):
+        """A Praça central tem placa, três passarinhos do bioma no Banho dos passarinhos e o fichário com as duas árvores floridas, os arbustos e as flores."""
+        self.abrir()
+        self.assertEqual(self.pagina.locator('.map .pin[href="#praca"]').count(), 1)
+        for bioma, ave in (('caatinga', 'Galo-de-campina'), ('cerrado', 'Bem-te-vi'), ('mata', 'Tiê-sangue')):
+            self.pagina.select_option('#bioma-sitio', bioma)
+            self.pagina.goto(self.base + 'index.html#praca')
+            passarinhos = self.pagina.locator('#praca .praca-passarinho')
+            passarinhos.first.wait_for()
+            self.assertEqual(passarinhos.count(), 3)
+            rotulos = ' '.join(passarinhos.nth(i).get_attribute('aria-label') for i in range(3))
+            self.assertIn(ave, rotulos)
+            self.assertEqual(self.pagina.locator('#praca .fichario > li').count(), 21)
+
+    def test_passarinho_abre_a_ficha_pelo_teclado(self):
+        """Um passarinho da praça recebe foco e abre a ficha com Enter."""
+        self.abrir()
+        self.pagina.select_option('#bioma-sitio', 'cerrado')
+        self.pagina.goto(self.base + 'index.html#praca')
+        passarinho = self.pagina.locator('#praca .praca-passarinho').first
+        passarinho.wait_for()
+        passarinho.focus()
+        self.pagina.keyboard.press('Enter')
+        self.pagina.locator('#ficha-nome').wait_for(state='visible')
+        self.assertEqual(self.pagina.locator('#ficha-nome').inner_text(), 'Canário-da-terra')
+
+
 class TestesDoPoleiro(SiteNoNavegador):
     def test_cada_ave_tem_miniatura(self):
         """As seis aves do Poleiro (de dia e de noite) ganham a miniatura em pixel art do Caderno."""

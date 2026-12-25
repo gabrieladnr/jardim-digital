@@ -29,6 +29,9 @@ const CATEGORIAS = {
   suculenta: 'Floríferas e suculentas',
   semente: 'Banco de Sementes',
   lagoa: 'Plantas e algas da Lagoa Jaçanã',
+  florifera: 'Árvores floríferas',
+  arbusto: 'Arbustos floridos',
+  flor: 'Flores do chão',
 };
 
 /** O desenho do cartão: a fruta no Pomar (#306), a miniatura nos outros lugares. */

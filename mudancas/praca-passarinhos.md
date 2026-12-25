@@ -1,0 +1,2 @@
+- Praça central: a praça do mapa ganhou uma página, com a cena Banho dos passarinhos, em que três passarinhos de cada bioma bebem e se banham no chafariz (Caatinga: galo-de-campina, rolinha-picuí e corrupião; Cerrado: canário-da-terra, tico-tico e bem-te-vi; Mata Atlântica: saíra-sete-cores, tiê-sangue e sanhaço-cinzento). Cada passarinho abre a ficha e entra no Caderno de achados.
+- Praça central: abaixo da cena, as miniaturas das árvores nativas floridas, dos arbustos e das flores do mapa do bioma escolhido, cada uma com a sua ficha.
