@@ -20,6 +20,12 @@ on:
 permissions:
   contents: read
 
+# Um commit novo no mesmo pull request cancela a rodada antiga, que já não vale mais
+# (no main, cada rodada vai até o fim).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   formatacao-e-sintaxe:
     runs-on: ubuntu-latest
