@@ -1,0 +1,1 @@
+- Praça central: no lugar do jardim com bebedouro, entrou um chafariz grande no meio, cercado por quatro canteiros das estações sempre floridos (verão, outono, inverno e primavera). As trilhas em cruz continuam ligando a praça às ruas.
