@@ -26,6 +26,7 @@ import {
 } from '../dados/especies.js';
 import { desenhosDePlantas } from '../dados/plantas-pixel.js';
 import { nhana, irere, porBioma, nomeDoMorador } from '../dados/lago.js';
+import { raposas } from '../dados/raposas.js';
 import { formasDasFrutas, miniaturasDaHorta } from '../dados/pomar-e-horta.js';
 import { desenharArvore, desenharFileira, desenharFileiraDeitada } from './desenho-pomar-horta.js';
 import { miniaturasDasErvas, avisoDasErvas, rotuloDaErva } from '../dados/canteiro-de-ervas.js';
@@ -312,6 +313,12 @@ export function iniciarEspecies() {
         botaoDoLago(peixe, nomeDoMorador(peixe), ' · escondido, pula se clicar na água'),
         botaoDoLago(dia, nomeDoMorador(dia), ' · na margem, de dia'),
         botaoDoLago(noite, nomeDoMorador(noite), ' · na margem, à noite'),
+      ])
+    );
+    const raposa = raposas[biome];
+    grupos.push(
+      grupo('Visita da noite', [
+        botaoDoLago(raposa, nomeDoMorador(raposa), ' · fora do Galinheiro, só à noite'),
       ])
     );
     if (bichosDoMapa.length) grupos.push(grupo('Bichos do mapa', bichosDoMapa));

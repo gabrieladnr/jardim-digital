@@ -21,6 +21,7 @@ import {
   galinhasDoGalinheiro,
 } from '../dados/especies.js';
 import { moradoresDoLago } from '../dados/lago.js';
+import { raposas } from '../dados/raposas.js';
 import { avisoDasErvas, rotuloDaErva } from '../dados/canteiro-de-ervas.js';
 import { paisagemClicavel } from '../dados/paisagem-clicavel.js';
 import { notas } from '../dados/notas.js';
@@ -182,6 +183,20 @@ function tiposDoBioma(bioma) {
           url: m.link,
           apelido: m.apelido,
           category: 'Bicho do lago',
+        })
+      ),
+    ],
+    [
+      'Visita da noite',
+      [raposas[bioma]].map((r) =>
+        doBicho({
+          name: r.nome,
+          scientific: r.cientifico,
+          fact: r.curiosidade,
+          source: r.fonte,
+          url: r.link,
+          apelido: r.apelido,
+          category: 'Visita da noite',
         })
       ),
     ],
