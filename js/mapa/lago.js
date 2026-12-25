@@ -27,7 +27,7 @@ function fichaDe(morador) {
     source: morador.fonte,
     url: morador.link,
     apelido: morador.apelido,
-    category: 'Bicho do lago',
+    category: 'Bicho da lagoa',
   };
 }
 
@@ -50,7 +50,7 @@ function botaoNoMapa(ponto, desenho, legenda) {
 function morador(dados, legenda = dados.apelido || dados.nome) {
   const botao = botaoNoMapa(dados, dados.desenho, legenda);
   const quem = dados.apelido ? nomeDoMorador(dados) : dados.nome;
-  botao.setAttribute('aria-label', `${quem}, no lago · abrir a ficha`);
+  botao.setAttribute('aria-label', `${quem}, na Lagoa Jaçanã · abrir a ficha`);
   botao.addEventListener('click', () => abrirFicha({ ...fichaDe(dados), button: botao }));
   return botao;
 }
@@ -88,7 +88,7 @@ export function iniciarLago() {
   const camada = document.createElement('div');
   camada.className = 'lago-moradores';
   camada.setAttribute('role', 'group');
-  camada.setAttribute('aria-label', 'Moradores do lago');
+  camada.setAttribute('aria-label', 'Moradores da Lagoa Jaçanã');
   mapa.append(camada);
   let mostrado = '';
 

@@ -36,6 +36,7 @@ const TIPOS = [
   'florifera',
   'frutifera',
   'semente',
+  'lagoa',
   'suculenta',
   'hortalica',
   'erva',

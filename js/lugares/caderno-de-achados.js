@@ -54,6 +54,7 @@ const TIPOS_DAS_PLANTAS = [
   ['hortalica', 'Hortaliças da Horta', 'Legumes, verduras e hortaliças'],
   ['erva', 'Ervas do Canteiro', 'Ervas medicinais'],
   ['semente', 'Sementes', 'Sementes'],
+  ['lagoa', 'Plantas e algas da Lagoa Jaçanã', 'Plantas e algas da lagoa'],
   ['arbusto', 'Arbustos floridos', 'Arbustos floridos'],
   ['flor', 'Flores do chão', 'Flores do chão'],
 ];
@@ -173,7 +174,7 @@ function tiposDoBioma(bioma) {
       ],
     ],
     [
-      'Bichos do lago',
+      'Bichos da lagoa',
       moradoresDoLago(bioma).map((m) =>
         doBicho({
           name: m.nome,
@@ -182,7 +183,7 @@ function tiposDoBioma(bioma) {
           source: m.fonte,
           url: m.link,
           apelido: m.apelido,
-          category: 'Bicho do lago',
+          category: 'Bicho da lagoa',
         })
       ),
     ],

@@ -77,6 +77,7 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | | Apiário (`#apiario`) | Abelhas nativas sem ferrão |
 | | Poleiro (`#poleiro`) | Aves de rapina de dia, corujas à noite; as seis aves listadas e, na base, a carta que leva ao Carta Animada |
 | | Cabana Mística (`#cabana-mistica`; âncora antiga `#tenda-mistica`) | Casinha de fada com toques de cigana e de bruxa: tarô e astrologia |
+| | Lagoa Jaçanã (`#lagoa-jacana`) | A lagoa da Nhanã: plantas e algas de beira d’água de cada bioma |
 | | Canteiro de Ervas (`#canteiro-de-ervas`) | Plantas medicinais: fichas, receitas de chás e links (em andamento) |
 | **Cafezinho** | Café Virtual (`#cafe-virtual`) | Podcast · em breve |
 | | Cesta da Estação (`#cesta-da-estacao`) | Newsletter, uma carta por estação (nome em definição), e os textos por tema, com o Canteiro de Cultura Pop e o Canteiro Delas |

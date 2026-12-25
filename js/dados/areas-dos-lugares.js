@@ -27,6 +27,7 @@ export const areasDosLugares = {
   'toca-da-matilde': { desenho: '#matilde-burrow' },
   'rede-de-descanso': { desenho: '#rede-mapa' },
   'canteiro-de-ervas': { desenho: '#canteiro-de-ervas-mapa' },
+  'lagoa-jacana': { desenho: '.lago-mapa' },
   'cabana-mistica': { desenho: '#cabana-mistica-mapa' },
   'fale-comigo': { desenho: '[data-lugar="fale-comigo"]' },
   varanda: { area: [484, 423, 78, 54] },
