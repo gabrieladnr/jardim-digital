@@ -208,7 +208,7 @@ class TestesDaPraca(SiteNoNavegador):
         """A Praça central tem placa, três passarinhos do bioma no Banho dos passarinhos e o fichário com as duas árvores floridas, os arbustos e as flores."""
         self.abrir()
         self.assertEqual(self.pagina.locator('.map .pin[href="#praca"]').count(), 1)
-        for bioma, ave in (('caatinga', 'Galo-de-campina'), ('cerrado', 'Bem-te-vi'), ('mata', 'Tiê-sangue')):
+        for bioma, ave in (('caatinga', 'Dominga, o galo-de-campina'), ('cerrado', 'Chatão, o bem-te-vi'), ('mata', 'Tapiranga, o tiê-sangue')):
             self.pagina.select_option('#bioma-sitio', bioma)
             self.pagina.goto(self.base + 'index.html#praca')
             passarinhos = self.pagina.locator('#praca .praca-passarinho')
@@ -229,6 +229,7 @@ class TestesDaPraca(SiteNoNavegador):
         self.pagina.keyboard.press('Enter')
         self.pagina.locator('#ficha-nome').wait_for(state='visible')
         self.assertEqual(self.pagina.locator('#ficha-nome').inner_text(), 'Canário-da-terra')
+        self.assertIn('Chapinha', self.pagina.locator('#ficha-apelido').inner_text())
 
 
 class TestesDoPoleiro(SiteNoNavegador):
