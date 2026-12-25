@@ -13,10 +13,10 @@
  */
 
 import { speciesByBiome } from '../dados/especies.js';
-import { formasDasFrutas, miniaturasDaHorta } from '../dados/pomar-e-horta.js';
+import { frutasPixel, miniaturasDaHorta } from '../dados/pomar-e-horta.js';
 import { desenhosDePlantas } from '../dados/plantas-pixel.js';
 import { biomaAtual } from './ficha.js';
-import { desenharArvore, desenharHortalica } from './desenho-pomar-horta.js';
+import { desenharHortalica } from './desenho-pomar-horta.js';
 import { desenharPlanta } from './desenho-pixel.js';
 import { cartaoDeEspecie, preencherFichario } from './fichario.js';
 import { miniaturasDasErvas, avisoDasErvas, rotuloDaErva } from '../dados/canteiro-de-ervas.js';
@@ -30,9 +30,10 @@ const CATEGORIAS = {
   semente: 'Banco de Sementes',
 };
 
-/** O desenho do cartão: a árvore no Pomar, a miniatura nos outros lugares. */
-function desenhoDoCartao(tipo, scientific, cor) {
-  if (tipo === 'frutifera') return desenharArvore(cor, formasDasFrutas[scientific]);
+/** O desenho do cartão: a fruta no Pomar (#306), a miniatura nos outros lugares. */
+function desenhoDoCartao(tipo, scientific) {
+  if (tipo === 'frutifera')
+    return frutasPixel[scientific] ? desenharPlanta(frutasPixel[scientific]) : null;
   if (tipo === 'erva') return desenharHortalica(miniaturasDasErvas[scientific]);
   if (tipo === 'hortalica') return desenharHortalica(miniaturasDaHorta[scientific]);
   const desenho = desenhosDePlantas[scientific];
@@ -41,10 +42,10 @@ function desenhoDoCartao(tipo, scientific, cor) {
 
 /** O cartão de um registro de js/dados/especies.js. */
 function cartao(registro) {
-  const [tipo, , scientific, , , , cor] = registro;
+  const [tipo, , scientific] = registro;
   return cartaoDeEspecie({
     registro,
-    desenho: desenhoDoCartao(tipo, scientific, cor),
+    desenho: desenhoDoCartao(tipo, scientific),
     ficha: {
       category: CATEGORIAS[tipo],
       ...(tipo === 'erva' && {
