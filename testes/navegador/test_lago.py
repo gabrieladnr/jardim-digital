@@ -49,7 +49,7 @@ class TestesDoLago(SiteNoNavegador):
         self.pagina.locator('.lago-morador[aria-label^="Nhanã"]').click()
         self.assertTrue(self.ficha_aberta())
         self.assertIn('Nhanã', self.pagina.locator('#ficha-apelido').text_content())
-        self.assertIn('Bicho do lago', self.pagina.locator('#ficha-categoria').text_content())
+        self.assertIn('Bicho da lagoa', self.pagina.locator('#ficha-categoria').text_content())
 
     def test_a_noite_tudo_que_abre_ficha_escurece_igual(self):
         """Plantas, bichos do lago e coruja usam o mesmo escurecimento noturno."""

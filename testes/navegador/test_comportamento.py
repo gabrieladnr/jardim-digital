@@ -173,6 +173,21 @@ class TestesDaRaposa(SiteNoNavegador):
             self.pagina.select_option('#modo-sitio', 'day')
 
 
+class TestesDaLagoaJacana(SiteNoNavegador):
+    def test_lagoa_mostra_cinco_especies_por_bioma(self):
+        """A Lagoa Jaçanã tem placa, item no menu e um fichário com quatro plantas e uma alga do bioma."""
+        self.abrir()
+        self.assertEqual(self.pagina.locator('.map .pin[href="#lagoa-jacana"]').count(), 1)
+        self.assertEqual(self.pagina.locator('.side-nav a[href="#lagoa-jacana"], nav a[href="#lagoa-jacana"]').count() >= 1, True)
+        for bioma, especie in (('caatinga', 'Copernicia prunifera'), ('cerrado', 'Xyris jupicai'), ('mata', 'Typha domingensis')):
+            self.pagina.select_option('#bioma-sitio', bioma)
+            self.pagina.goto(self.base + 'index.html#lagoa-jacana')
+            cartoes = self.pagina.locator('#lagoa-jacana .fichario > li')
+            cartoes.first.wait_for()
+            self.assertEqual(cartoes.count(), 5)
+            self.assertIn(especie, self.pagina.locator('#lagoa-jacana .fichario').inner_text())
+
+
 class TestesDoPoleiro(SiteNoNavegador):
     def test_cada_ave_tem_miniatura(self):
         """As seis aves do Poleiro (de dia e de noite) ganham a miniatura em pixel art do Caderno."""

@@ -83,7 +83,13 @@ export const posicoesNoMapa = [
   // Duas plantas na grama entre o caminho e o Canteiro de Ervas, uma de cada bioma em cada lugar.
   [19.44, 82.77],
   [31.67, 82.77],
+  // Lagoa Jaçanã: as cinco espécies da lagoa ficam no fichário dela, fora do mapa; as posições só guardam a ordem.
+  [88, 92],
+  [89, 92],
+  [90, 92],
+  [91, 92],
+  [92, 92],
 ];
 
 /** Tipos que moram no Orquidário, no Banco de Sementes e no jogo, e não no mapa principal. */
-export const tiposForaDoMapa = ['orquidea', 'semente'];
+export const tiposForaDoMapa = ['orquidea', 'semente', 'lagoa'];

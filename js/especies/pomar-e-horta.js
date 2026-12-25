@@ -28,6 +28,7 @@ const CATEGORIAS = {
   cacto: 'Cactáceas',
   suculenta: 'Floríferas e suculentas',
   semente: 'Banco de Sementes',
+  lagoa: 'Plantas e algas da Lagoa Jaçanã',
 };
 
 /** O desenho do cartão: a fruta no Pomar (#306), a miniatura nos outros lugares. */

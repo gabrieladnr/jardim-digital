@@ -247,7 +247,7 @@ export function iniciarEspecies() {
         url: m.link,
         apelido: m.apelido,
         button: b,
-        category: 'Bicho do lago',
+        category: 'Bicho da lagoa',
       })
     );
     li.append(b, extra);
@@ -292,7 +292,7 @@ export function iniciarEspecies() {
     const grupos = [
       grupo('Personagens', [
         link('Matilde, a tapiti', '#toca-da-matilde', ' · na toca, nos três biomas'),
-        botaoDoLago(nhana, 'Nhanã, a jaçanã', ' · nas folhas do lago, nos três biomas'),
+        botaoDoLago(nhana, 'Nhanã, a jaçanã', ' · nas folhas da lagoa, nos três biomas'),
         molenga,
         ...galinhasDoGalinheiro.map((galinha, i) => {
           const li = document.createElement('li');
@@ -308,8 +308,8 @@ export function iniciarEspecies() {
     if (aves.length) grupos.push(grupo('Aves do Poleiro', aves));
     const { peixe, dia, noite } = porBioma[biome];
     grupos.push(
-      grupo('Bichos do lago', [
-        botaoDoLago(irere, nomeDoMorador(irere), ' · nadando no lago'),
+      grupo('Bichos da lagoa', [
+        botaoDoLago(irere, nomeDoMorador(irere), ' · nadando na lagoa'),
         botaoDoLago(peixe, nomeDoMorador(peixe), ' · escondido, pula se clicar na água'),
         botaoDoLago(dia, nomeDoMorador(dia), ' · na margem, de dia'),
         botaoDoLago(noite, nomeDoMorador(noite), ' · na margem, à noite'),

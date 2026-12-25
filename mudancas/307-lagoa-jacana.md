@@ -1,0 +1,2 @@
+- Lagoa Jaçanã: o lago do mapa virou um lugar, com o nome da Nhanã. A página mostra, em cada bioma, quatro plantas de beira d’água e uma alga, cada uma com ficha: carnaúba, oiticica, craibeira e marizeiro na Caatinga; sempre-viva-do-brejo, ninfeia, junco e utriculária no Cerrado; taboa, estrela-branca, orelha-de-onça e ninfeia na Mata Atlântica. As espécies também entram no Caderno de achados.
+- O Sítio passou a chamar o lago de lagoa em todos os textos, como os "bichos da lagoa" na lista de moradores e no Caderno.
