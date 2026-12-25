@@ -237,6 +237,26 @@ class TestesDaPraca(SiteNoNavegador):
         self.assertIn('Chapinha', self.pagina.locator('#ficha-apelido').inner_text())
 
 
+class TestesDoGalinheiro(SiteNoNavegador):
+    def test_galinheiro_tem_cena_da_noite_e_fichas(self):
+        """A cena tem as sete aves e a raposinha; os fichários têm as aves e as três raposas."""
+        self.abrir()
+        self.assertEqual(self.pagina.locator('.map .pin[href="#galinheiro"]').count(), 1)
+        self.pagina.goto(self.base + 'index.html#galinheiro')
+        cena = self.pagina.locator('#galinheiro .galinheiro-cena')
+        cena.locator('.galinheiro-raposa').wait_for()
+        self.assertEqual(cena.locator('.galinheiro-ave').count(), 6)
+        self.assertEqual(cena.locator('.galinheiro-galo').count(), 1)
+        self.assertEqual(self.pagina.locator('#galinheiro-aves-fichario > li').count(), 7)
+        self.assertEqual(self.pagina.locator('#galinheiro-raposas-fichario > li').count(), 3)
+        self.assertIn('Lycalopex vetulus', self.pagina.locator('#galinheiro-raposas-fichario').inner_text())
+        # A raposinha abre a ficha pelo teclado.
+        cena.locator('.galinheiro-raposa').focus()
+        self.pagina.keyboard.press('Enter')
+        self.pagina.locator('#ficha-nome').wait_for(state='visible')
+        self.assertEqual(self.pagina.locator('#ficha-nome').inner_text(), 'Raposinha-do-campo')
+
+
 class TestesDoPoleiro(SiteNoNavegador):
     def test_cada_ave_tem_miniatura(self):
         """As seis aves do Poleiro (de dia e de noite) ganham a miniatura em pixel art do Caderno."""

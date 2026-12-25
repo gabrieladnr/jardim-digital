@@ -59,9 +59,10 @@ export function botaoNota(cientifico, nota) {
  * As aves do Galinheiro (links do mapa e botões do Guia com data-galinha) abrem a ficha de
  * cada uma. As galinhas-d'angola usam os dados padrão; as galinhas comuns e o Galo trazem
  * nome, nome científico e rótulo próprios (`galinhasDoGalinheiro`, em js/dados/especies.js).
+ * A cena do Galinheiro (js/lugares/galinheiro.js) passa o `indice` direto.
  */
-function abrirGalinha(alvo) {
-  const galinha = galinhasDoGalinheiro[Number(alvo.dataset.galinha)];
+export function abrirGalinha(alvo, indice = Number(alvo.dataset.galinha)) {
+  const galinha = galinhasDoGalinheiro[indice];
   if (!galinha) return;
   abrirFicha({
     name: galinha.nome || 'Galinha-d’angola',
