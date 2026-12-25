@@ -84,7 +84,7 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | | Varanda (`#varanda`) | Sites que recomendo |
 | | Galinheiro (`#galinheiro`) | A casa das galinhas-d'angola (Capote, Guiné e Tôfraco), das galinhas caipiras (Mary, Jane e Pipeta) e do galo, o Galão da Massa |
 
-O menu lateral organiza os mesmos lugares por **categoria**: Começar (Guia dos lugares, Sobre o Sítio, Termos de uso e Política de privacidade), Sobre mim, Textos, Projetos meus, Recomendações, Newsletter, Explorar, Jogos, Redes, Lojinha, Apoiar e Bastidores. Cada categoria começa fechada e abre ao clicar no nome.
+O menu lateral organiza os mesmos lugares por **categoria**: Começar (Guia dos lugares, Sobre o Sítio, Termos de uso e Política de privacidade), Sobre mim, Textos, Projetos meus, Recomendações, Newsletter, Explorar, Jogos, Redes, Lojinha, Apoiar e Bastidores. Cada categoria começa fechada e abre ao clicar no nome. Em Projetos meus, além dos lugares, ficam os links para dois projetos com endereço próprio: o Almanaque da Noite · Casa Nyx e o Carta Animada.
 
 ### Cenas, jogo e personagem
 
