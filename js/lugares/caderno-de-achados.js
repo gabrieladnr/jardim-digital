@@ -59,17 +59,17 @@ const TIPOS_DAS_PLANTAS = [
 ];
 
 /** A miniatura de uma espécie (js/especies/miniatura.js), ou um espaço vazio se não houver. */
-function miniaturaOuVazio(tipo, cientifico, cor) {
-  return miniatura(tipo, cientifico, cor) || document.createElement('span');
+function miniaturaOuVazio(tipo, cientifico) {
+  return miniatura(tipo, cientifico) || document.createElement('span');
 }
 
 /** Um item do Caderno a partir de um registro [tipo, nome, científico, curiosidade, fonte, link, cor]. */
 function doRegistro(registro, categoria) {
-  const [tipo, name, scientific, fact, source, url, cor] = registro;
+  const [tipo, name, scientific, fact, source, url] = registro;
   return {
     nome: name,
     cientifico: scientific,
-    desenho: () => miniaturaOuVazio(tipo, scientific, cor),
+    desenho: () => miniaturaOuVazio(tipo, scientific),
     abrir: (button) =>
       abrirFicha({
         name,

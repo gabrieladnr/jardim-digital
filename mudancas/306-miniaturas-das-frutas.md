@@ -1,0 +1,1 @@
+- Pomar de Pixels: os cartões, as fichas e o Caderno de achados mostram a fruta de cada árvore (umbu, pequi, jabuticaba...), em vez do mesmo desenho de árvore para todas. No mapa, as árvores continuam iguais.
