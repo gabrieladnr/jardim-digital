@@ -216,7 +216,12 @@ class TestesDaPraca(SiteNoNavegador):
             self.assertEqual(passarinhos.count(), 3)
             rotulos = ' '.join(passarinhos.nth(i).get_attribute('aria-label') for i in range(3))
             self.assertIn(ave, rotulos)
-            self.assertEqual(self.pagina.locator('#praca .fichario > li').count(), 21)
+            self.assertEqual(self.pagina.locator('#praca [data-fichario] > li').count(), 21)
+            # O fichário dos passarinhos: as três miniaturas, com o apelido.
+            cartoes = self.pagina.locator('#praca-passarinhos-fichario > li')
+            self.assertEqual(cartoes.count(), 3)
+            self.assertEqual(self.pagina.locator('#praca-passarinhos-fichario svg').count(), 3)
+            self.assertIn(ave.split(',')[0], self.pagina.locator('#praca-passarinhos-fichario').inner_text())
 
     def test_passarinho_abre_a_ficha_pelo_teclado(self):
         """Um passarinho da praça recebe foco e abre a ficha com Enter."""

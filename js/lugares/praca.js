@@ -6,14 +6,22 @@
  * da bacia e na taça de cima. Cada um é um botão que abre a ficha, e conta como achado no
  * Caderno de achados. Ao trocar de bioma (evento "sitio-ambiente"), os passarinhos mudam.
  *
- * As árvores floridas, os arbustos e as flores do mapa aparecem abaixo da cena, no fichário
- * `data-fichario="florifera arbusto flor"`, preenchido por js/especies/pomar-e-horta.js.
+ * Abaixo da cena, o fichário #praca-passarinhos-fichario mostra a miniatura dos mesmos três
+ * passarinhos, com o apelido, para quem prefere uma lista. As árvores floridas, os arbustos e
+ * as flores do mapa ficam no fichário `data-fichario="florifera arbusto flor"`, preenchido
+ * por js/especies/pomar-e-horta.js.
  */
 
 import { passarinhosDaPraca } from '../dados/praca.js';
 import { nomeDoMorador } from '../dados/lago.js';
 import { abrirFicha, biomaAtual } from '../especies/ficha.js';
-import { botaoSvg, fundoDeClique, grupoDoDesenho } from '../especies/desenho-pixel.js';
+import {
+  botaoSvg,
+  desenharPlanta,
+  fundoDeClique,
+  grupoDoDesenho,
+} from '../especies/desenho-pixel.js';
+import { cartaoDeEspecie, preencherFichario } from '../especies/fichario.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 
@@ -51,16 +59,46 @@ function montarPassarinhos() {
             fact: passarinho.curiosidade,
             source: passarinho.fonte,
             url: passarinho.link,
-            apelido: passarinho.apelido,
             button: botao,
-            category: 'Passarinho da praça',
+            ...fichaDoPassarinho(passarinho),
           }),
       })
     )
   );
 }
 
-export function iniciarPraca() {
+/** A ficha de um passarinho, a mesma na cena e no fichário. */
+function fichaDoPassarinho(passarinho) {
+  return {
+    apelido: passarinho.apelido,
+    category: 'Passarinho da praça',
+  };
+}
+
+/** O fichário abaixo da cena: a miniatura, o nome e o apelido de cada passarinho do bioma. */
+function montarFichario() {
+  const lista = document.getElementById('praca-passarinhos-fichario');
+  if (!lista) return;
+  preencherFichario(
+    lista,
+    (passarinhosDaPraca[biomaAtual()] || []).map((p) =>
+      cartaoDeEspecie({
+        registro: ['passarinho', p.nome, p.cientifico, p.curiosidade, p.fonte, p.link],
+        desenho: desenharPlanta(p.desenho),
+        legenda: p.apelido,
+        ficha: fichaDoPassarinho(p),
+      })
+    )
+  );
+}
+
+/** Refaz a cena e o fichário com os passarinhos do bioma escolhido. */
+function montar() {
   montarPassarinhos();
-  document.addEventListener('sitio-ambiente', montarPassarinhos);
+  montarFichario();
+}
+
+export function iniciarPraca() {
+  montar();
+  document.addEventListener('sitio-ambiente', montar);
 }
