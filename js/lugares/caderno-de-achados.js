@@ -132,18 +132,21 @@ function tiposDoBioma(bioma) {
   const cogumelos = Object.entries(notas)
     .filter(([, nota]) => nota.grupo === 'fungo' && nota.biomas.includes(nomesDosBiomas[bioma]))
     .map(([cientifico]) => daNota(cientifico));
-  const paisagem = paisagemClicavel[bioma]
-    .filter((ponto) => ponto.cientifico && !lista.some((r) => r[2] === ponto.cientifico))
-    .map((ponto) =>
-      doBicho({
-        name: ponto.nome,
-        scientific: ponto.cientifico,
-        fact: ponto.curiosidade,
-        source: ponto.fonte,
-        url: ponto.link,
-        category: 'Paisagem do bioma',
-      })
-    );
+  // semRepetir: a mesma espécie pode aparecer em dois lugares do mapa (o capim-dourado).
+  const paisagem = semRepetir(
+    paisagemClicavel[bioma]
+      .filter((ponto) => ponto.cientifico && !lista.some((r) => r[2] === ponto.cientifico))
+      .map((ponto) =>
+        doBicho({
+          name: ponto.nome,
+          scientific: ponto.cientifico,
+          fact: ponto.curiosidade,
+          source: ponto.fonte,
+          url: ponto.link,
+          category: 'Paisagem do bioma',
+        })
+      )
+  );
   return [
     ['Bichos do mapa', doTipo('animal').map((r) => doRegistro(r, 'Animal encontrado'))],
     ['Aves do Poleiro', aves],

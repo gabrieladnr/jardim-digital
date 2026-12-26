@@ -18,7 +18,8 @@ class TestesDaPaisagemClicavel(SiteNoNavegador):
     def test_cada_bioma_tem_os_seus_pontos(self):
         self.abrir()
         self.pagina.select_option('#bioma-sitio', 'cerrado')
-        self.assertEqual(self.pagina.evaluate(NOMES), ['Cupinzeiro', 'Capim-dourado', 'Buriti'])
+        # O capim-dourado aparece duas vezes: no Quintal e na beira da lagoa.
+        self.assertEqual(self.pagina.evaluate(NOMES), ['Cupinzeiro', 'Capim-dourado', 'Capim-dourado', 'Buriti'])
         self.pagina.select_option('#bioma-sitio', 'mata')
         self.assertEqual(self.pagina.evaluate(NOMES), ['Bromélia', 'Samambaiaçu'])
 

@@ -1,0 +1,2 @@
+- Mapa do Cerrado: o buriti da margem de cima da Lagoa Jaçanã, que aparecia só com uma fileira de folhas, ganhou a copa inteira, igual aos outros buritis da vereda.
+- Mapa do Cerrado: o capim-dourado ficou um pouco maior e mais fácil de achar, e ganhou um segundo tufo clicável na beira da Lagoa Jaçanã, onde ele cresce na natureza (campos úmidos e veredas).

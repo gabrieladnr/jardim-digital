@@ -105,7 +105,12 @@ function montarPaisagem() {
   const lista = document.getElementById('praca-paisagem-fichario');
   if (!lista) return;
   const bioma = biomaAtual();
+  const vistos = new Set();
   const cartoes = paisagemClicavel[bioma].flatMap((ponto) => {
+    // A mesma espécie pode estar em dois lugares do mapa (o capim-dourado): um cartão só.
+    const chave = ponto.especie || ponto.cientifico;
+    if (vistos.has(chave)) return [];
+    vistos.add(chave);
     if (ponto.especie) {
       const registro = speciesByBiome[bioma].find((r) => r[2] === ponto.especie);
       if (!registro) return [];
