@@ -197,10 +197,10 @@ class TestesDaLagoaJacana(SiteNoNavegador):
         for bioma, especie in (('caatinga', 'Copernicia prunifera'), ('cerrado', 'Xyris jupicai'), ('mata', 'Typha domingensis')):
             self.pagina.select_option('#bioma-sitio', bioma)
             self.pagina.goto(self.base + 'index.html#lagoa-jacana')
-            cartoes = self.pagina.locator('#lagoa-jacana .fichario > li')
+            cartoes = self.pagina.locator('#lagoa-jacana [data-fichario="lagoa"] > li')
             cartoes.first.wait_for()
             self.assertEqual(cartoes.count(), 5)
-            self.assertIn(especie, self.pagina.locator('#lagoa-jacana .fichario').inner_text())
+            self.assertIn(especie, self.pagina.locator('#lagoa-jacana [data-fichario="lagoa"]').inner_text())
 
 
 class TestesDaPraca(SiteNoNavegador):
