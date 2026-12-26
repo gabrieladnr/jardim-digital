@@ -9,10 +9,14 @@
  * Abaixo da cena, o fichário #praca-passarinhos-fichario mostra a miniatura dos mesmos três
  * passarinhos, com o apelido, para quem prefere uma lista. As árvores floridas, os arbustos e
  * as flores do mapa ficam no fichário `data-fichario="florifera arbusto flor"`, preenchido
- * por js/especies/pomar-e-horta.js.
+ * por js/especies/pomar-e-horta.js. Por último, o fichário da paisagem clicável do mapa
+ * (#praca-paisagem-fichario), com o cupinzeiro, o samambaiaçu e os outros desenhos que abrem ficha.
  */
 
 import { passarinhosDaPraca } from '../dados/praca.js';
+import { paisagemClicavel } from '../dados/paisagem-clicavel.js';
+import { speciesByBiome } from '../dados/especies.js';
+import { miniatura, miniaturaDaEspecie } from '../especies/miniatura.js';
 import { nomeDoMorador } from '../dados/lago.js';
 import { abrirFicha, biomaAtual } from '../especies/ficha.js';
 import {
@@ -92,10 +96,45 @@ function montarFichario() {
   );
 }
 
-/** Refaz a cena e o fichário com os passarinhos do bioma escolhido. */
+/**
+ * O fichário da paisagem: os desenhos do mapa que abrem ficha (js/dados/paisagem-clicavel.js),
+ * os mesmos do grupo "Paisagem" do Caderno de achados. Quem aponta para uma espécie que já
+ * tem ficha (como o buriti) usa o registro dela; o barro rachado, que não é espécie, fica de fora.
+ */
+function montarPaisagem() {
+  const lista = document.getElementById('praca-paisagem-fichario');
+  if (!lista) return;
+  const bioma = biomaAtual();
+  const cartoes = paisagemClicavel[bioma].flatMap((ponto) => {
+    if (ponto.especie) {
+      const registro = speciesByBiome[bioma].find((r) => r[2] === ponto.especie);
+      if (!registro) return [];
+      return [cartaoDeEspecie({ registro, desenho: miniatura(registro[0], registro[2]) })];
+    }
+    if (!ponto.cientifico) return [];
+    return [
+      cartaoDeEspecie({
+        registro: [
+          'paisagem',
+          ponto.nome,
+          ponto.cientifico,
+          ponto.curiosidade,
+          ponto.fonte,
+          ponto.link,
+        ],
+        desenho: miniaturaDaEspecie(ponto.cientifico),
+        ficha: { category: 'Paisagem do bioma', rotulo: ponto.rotulo },
+      }),
+    ];
+  });
+  preencherFichario(lista, cartoes);
+}
+
+/** Refaz a cena e os fichários com o que é do bioma escolhido. */
 function montar() {
   montarPassarinhos();
   montarFichario();
+  montarPaisagem();
 }
 
 export function iniciarPraca() {

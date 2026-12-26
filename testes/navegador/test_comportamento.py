@@ -222,6 +222,8 @@ class TestesDaPraca(SiteNoNavegador):
             self.assertEqual(cartoes.count(), 3)
             self.assertEqual(self.pagina.locator('#praca-passarinhos-fichario svg').count(), 3)
             self.assertIn(ave.split(',')[0], self.pagina.locator('#praca-passarinhos-fichario').inner_text())
+            # A paisagem clicável do mapa: 3 cartões na Caatinga e no Cerrado, 2 na Mata Atlântica.
+            self.assertEqual(self.pagina.locator('#praca-paisagem-fichario > li').count(), 2 if bioma == 'mata' else 3)
 
     def test_passarinho_abre_a_ficha_pelo_teclado(self):
         """Um passarinho da praça recebe foco e abre a ficha com Enter."""
