@@ -9,6 +9,9 @@
  * anfíbio só à noite e o peixe só pulando; aqui, todos ficam à vista, e o peixe vem com
  * um cardume da mesma espécie, só de enfeite.
  *
+ * Abaixo da cena, o fichário #lagoa-bichos-fichario mostra a miniatura dos cinco bichos, com
+ * o apelido; as plantas e a alga já têm o fichário `data-fichario="lagoa"`.
+ *
  * Cada um é um botão que abre a ficha (e conta como achado). Ao trocar de bioma (evento
  * "sitio-ambiente"), a cena é refeita.
  */
@@ -17,7 +20,13 @@ import { speciesByBiome } from '../dados/especies.js';
 import { desenhosDePlantas } from '../dados/plantas-pixel.js';
 import { moradoresDoLago, nomeDoMorador, porBioma } from '../dados/lago.js';
 import { abrirFicha, biomaAtual } from '../especies/ficha.js';
-import { botaoSvg, fundoDeClique, grupoDoDesenho } from '../especies/desenho-pixel.js';
+import {
+  botaoSvg,
+  desenharPlanta,
+  fundoDeClique,
+  grupoDoDesenho,
+} from '../especies/desenho-pixel.js';
+import { cartaoDeEspecie, preencherFichario } from '../especies/fichario.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const CATEGORIA_DAS_PLANTAS = 'Plantas e algas da Lagoa Jaçanã';
@@ -175,9 +184,32 @@ function montarCena() {
   );
 }
 
-export function iniciarLagoa() {
+/** O fichário dos bichos: a miniatura, o nome e o apelido de cada morador da lagoa do bioma. */
+function montarFichario() {
+  const lista = document.getElementById('lagoa-bichos-fichario');
+  if (!lista) return;
+  preencherFichario(
+    lista,
+    moradoresDoLago(biomaAtual()).map((m) =>
+      cartaoDeEspecie({
+        registro: ['bicho', m.nome, m.cientifico, m.curiosidade, m.fonte, m.link],
+        desenho: desenharPlanta(m.desenho),
+        legenda: m.apelido,
+        ficha: { apelido: m.apelido, category: 'Bicho da lagoa' },
+      })
+    )
+  );
+}
+
+/** Refaz a cena e o fichário dos bichos com o bioma escolhido. */
+function montar() {
   montarCena();
-  document.addEventListener('sitio-ambiente', montarCena);
+  montarFichario();
+}
+
+export function iniciarLagoa() {
+  montar();
+  document.addEventListener('sitio-ambiente', montar);
   // A cena só chega quando a Lagoa aparece na tela (js/cenas.js).
   document.addEventListener('sitio-cena', (e) => e.detail.nome === 'lagoa' && montarCena());
 }

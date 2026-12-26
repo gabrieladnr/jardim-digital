@@ -1,0 +1,1 @@
+- Lagoa Jaçanã: as miniaturas dos cinco bichos da lagoa do bioma (a jaçanã, a marreca, o peixe, o réptil e o anfíbio), com o apelido de cada um, abaixo das plantas e da alga.
