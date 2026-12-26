@@ -1,0 +1,80 @@
+/* ========================================================================
+   Lagoa Jaçanã: a cena dos achados
+   ------------------------------------------------------------------------
+   Cena da lagoa vista de lado (assets/cenas/lagoa.svg). As plantas, a alga e os bichos são
+   botões (js/lugares/lagoa.js). O céu e as margens pegam as cores do bioma e da noite.
+   Cores: ilustração (desenho da cena; pode ter cor própria, fora da paleta).
+   ======================================================================== */
+.lagoa-figura {
+  margin: 12px 0 18px;
+}
+.lagoa-cena {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  border: 4px solid #4a7a8a;
+  border-radius: 10px;
+}
+.lagoa-cena .lagoa-ceu {
+  fill: var(--garden-sky);
+}
+.lagoa-cena .lagoa-margem {
+  fill: var(--garden-ground);
+}
+:root[data-mode='night'] .lagoa-cena {
+  filter: brightness(0.72) saturate(0.85);
+}
+.lagoa-cena .lagoa-achado {
+  cursor: pointer;
+  outline: none;
+}
+.lagoa-cena .orquidario-fundo {
+  fill: transparent;
+}
+.lagoa-cena .lagoa-achado:is(:hover, :focus-visible) {
+  filter: drop-shadow(0 0 2px #fff7c2) brightness(1.08);
+}
+.lagoa-cena .lagoa-achado:focus-visible .orquidario-fundo {
+  fill: #fff7c255;
+  stroke: #283d30;
+  stroke-width: 1;
+}
+/* Quem boia balança devagar na água. Parado para quem pede menos movimento. */
+@media (prefers-reduced-motion: no-preference) {
+  .lagoa-cena .lagoa-achado-corpo {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: lagoa-boiar 4s ease-in-out infinite;
+  }
+}
+/* O cardume nada devagar para a frente e para trás. Parado para quem pede menos movimento. */
+@media (prefers-reduced-motion: no-preference) {
+  .lagoa-cena .lagoa-cardume-corpo {
+    animation: lagoa-nadar 6s ease-in-out infinite;
+  }
+  .lagoa-cena .lagoa-cardume:nth-child(2) .lagoa-cardume-corpo {
+    animation-delay: -2s;
+  }
+  .lagoa-cena .lagoa-cardume:nth-child(3) .lagoa-cardume-corpo {
+    animation-delay: -4s;
+  }
+}
+@keyframes lagoa-nadar {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+@keyframes lagoa-boiar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(1px);
+  }
+}

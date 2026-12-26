@@ -1,0 +1,1 @@
+- Lagoa Jaçanã: uma cena da lagoa vista de lado, com as plantas da margem, as que boiam, a alga do fundo e todos os bichos do bioma (a Nhanã, a irerê, o peixe com o seu cardume, o réptil e o anfíbio), cada um com a sua ficha, para achar e guardar no Caderno de achados.

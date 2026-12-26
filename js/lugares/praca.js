@@ -101,4 +101,6 @@ function montar() {
 export function iniciarPraca() {
   montar();
   document.addEventListener('sitio-ambiente', montar);
+  // A cena só chega quando a Praça aparece na tela (js/cenas.js): aí os passarinhos pousam.
+  document.addEventListener('sitio-cena', (e) => e.detail.nome === 'praca' && montarPassarinhos());
 }
