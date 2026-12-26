@@ -1,0 +1,1 @@
+- Praça central: as miniaturas da paisagem clicável do mapa, como o cupinzeiro e o buriti no Cerrado, a macambira na Caatinga e o samambaiaçu na Mata Atlântica, cada uma com a sua ficha.
