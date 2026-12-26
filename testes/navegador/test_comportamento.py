@@ -269,6 +269,9 @@ class TestesDaCenaDaLagoa(SiteNoNavegador):
             achados = self.pagina.locator('#lagoa-jacana .lagoa-achado')
             achados.first.wait_for()
             self.assertEqual(achados.count(), 10)
+            # O fichário dos bichos: as cinco miniaturas, com o apelido.
+            self.assertEqual(self.pagina.locator('#lagoa-bichos-fichario > li').count(), 5)
+            self.assertEqual(self.pagina.locator('#lagoa-bichos-fichario svg').count(), 5)
         self.pagina.select_option('#bioma-sitio', 'caatinga')
         self.pagina.goto(self.base + 'index.html#lagoa-jacana')
         peixe = self.pagina.locator('#lagoa-jacana .lagoa-achado[aria-label^="Gonzagão"]')
