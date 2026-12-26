@@ -152,5 +152,7 @@ function montarFicharios() {
 
 export function iniciarGalinheiro() {
   montarCena();
+  // A cena só chega quando o Galinheiro aparece na tela (js/cenas.js).
+  document.addEventListener('sitio-cena', (e) => e.detail.nome === 'galinheiro' && montarCena());
   montarFicharios();
 }
