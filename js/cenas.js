@@ -10,9 +10,12 @@
  * As cenas pequenas dos lugares (data-cena-quando="aparecer") só chegam quando aparecem.
  */
 
+// A pasta das cenas, a partir deste arquivo: vale para a página inicial e para /estufa/.
+const CENAS = new URL('../assets/cenas/', import.meta.url);
+
 /**
  * Busca o arquivo de uma cena e troca o marcador pelo desenho. Depois avisa o resto do
- * site com o evento "sitio-cena" (com o nome da cena), para quem enche a cena de botões.
+ * site com o evento "sitio-cena" (com o nome e o desenho), para quem enche a cena de botões.
  */
 async function buscarCena(marcador) {
   const nome = marcador.dataset.cena;
@@ -20,7 +23,7 @@ async function buscarCena(marcador) {
     // cache: 'no-cache' faz o navegador perguntar ao servidor se o desenho mudou.
     // Sem isso, ele pode mostrar uma versão antiga da cena guardada no cache,
     // mesmo depois de a página ser atualizada. Se nada mudou, a resposta é rápida (304).
-    const resposta = await fetch(`assets/cenas/${nome}.svg`, { cache: 'no-cache' });
+    const resposta = await fetch(new URL(`${nome}.svg`, CENAS), { cache: 'no-cache' });
     if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
     // <template> lê o texto com as mesmas regras do HTML, como se o SVG
     // estivesse escrito direto na página.
@@ -28,7 +31,7 @@ async function buscarCena(marcador) {
     molde.innerHTML = await resposta.text();
     const svg = molde.content.querySelector('svg');
     marcador.replaceWith(svg);
-    document.dispatchEvent(new CustomEvent('sitio-cena', { detail: { nome } }));
+    document.dispatchEvent(new CustomEvent('sitio-cena', { detail: { nome, svg } }));
   } catch (erro) {
     console.error(`Não foi possível carregar a cena "${nome}":`, erro);
   }

@@ -34,7 +34,7 @@ O site usa módulos de JavaScript, por isso precisa ser aberto por um **servidor
 
 Não há pacotes para instalar nem etapa de compilação para trabalhar no site.
 
-**Ver a versão que vai para a web.** A Cloudflare publica uma cópia mais enxuta do site, montada na pasta `publico/` (fora do Git). Nela, os lugares futuros mostram só título, selo e resumo, e os comentários do HTML, dos desenhos e do CSS saem. Para ver no computador:
+**Ver a versão que vai para a web.** A Cloudflare publica uma cópia mais enxuta do site, montada na pasta `publico/` (fora do Git). Nela, os lugares futuros mostram só título, selo e resumo, alguns lugares ganham página própria (`/estufa/` e `/estufa/orquidario/`), e os comentários do HTML, dos desenhos e do CSS saem. Para ver no computador:
 
 ```
 python scripts/montar_publicacao.py
@@ -53,7 +53,7 @@ A tela inicial é só o mapa. Ele tem três versões, uma por bioma (**Caatinga*
 
 ### Os cinco cantos e seus lugares
 
-Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` escolhe qual delas aparece. Por exemplo, `#estufa` abre a Estufa.
+Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` escolhe qual delas aparece. Por exemplo, `#casinha` abre a Casinha. No site publicado, a Estufa e o Orquidário já têm endereço próprio (`/estufa/` e `/estufa/orquidario/`), e os outros lugares vêm depois. Os endereços com `#` continuam funcionando.
 
 | Canto | Lugar (`#endereço`) | O que guarda |
 |---|---|---|
@@ -350,6 +350,7 @@ As issues de cada marco estão em **Issues → Milestones**.
 | `scripts/espelhar_site.py` e `scripts/exportar_especies.mjs` | Espelho do site no Obsidian (pasta `Sítio Tapiti`): uma nota por endereço, para revisar o conteúdo |
 | `scripts/gerar_revisao.py` e `dev/revisao.json` | Status de revisão das notas (não visto, em revisão, revisado em…), mostrado só na versão dev |
 | `scripts/montar_publicacao.py` | Monta a pasta `publico/` só com o que vai para a web (a Cloudflare Pages publica essa pasta) |
+| `scripts/paginas_dos_lugares.py` | Na versão publicada, dá página e endereço próprios aos lugares da lista `PAGINAS`, como `/estufa/`; usado pelo `montar_publicacao.py` |
 | `scripts/limpar_futuros.py` | Na versão publicada, deixa os lugares futuros só com título, selo e resumo |
 | `_headers` | Cabeçalhos de segurança (CSP) e de cache que a Cloudflare Pages manda com cada página |
 | `meu-quintal/index.html` | Meu Quintal, em andamento: hábitos, tarefas, estudo, Tempo de Cultivo e Cesta da Estação, numa página própria (scripts em `js/meu-quintal/`) |

@@ -12,12 +12,14 @@
  * navegador (localStorage, chave "sitio-veu").
  */
 
+import { lugarDoLink } from '../enderecos.js';
+
 /** Marca com a classe "apagado" as partes do desenho de cada lugar futuro. */
 export function iniciarLugaresFuturos() {
   const mapa = document.querySelector('.map');
   if (!mapa) return;
   for (const placa of mapa.querySelectorAll('.pin[data-status="futuro"]')) {
-    const lugar = placa.getAttribute('href').slice(1);
+    const lugar = lugarDoLink(placa);
     for (const parte of mapa.querySelectorAll(`[data-lugar="${lugar}"]`)) {
       parte.classList.add('apagado');
     }

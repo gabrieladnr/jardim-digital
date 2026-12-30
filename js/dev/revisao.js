@@ -82,6 +82,8 @@ function colocar(elemento, novaFaixa) {
 
 /** Endereço desta página em relação à raiz do site ("index.html", "biblioteca-da-matilde/…"). */
 function paginaAtual() {
+  // As páginas dos lugares (/estufa/) são recortes do index.html: valem as notas dele.
+  if (document.getElementById('paginas-do-sitio')) return 'index.html';
   const caminho = decodeURIComponent(location.pathname).slice(
     decodeURIComponent(RAIZ.pathname).length
   );

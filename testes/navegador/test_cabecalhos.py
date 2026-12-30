@@ -88,6 +88,8 @@ class TestesDosCabecalhos(unittest.TestCase):
             'biblioteca-da-matilde/livro-0-manuscrito-da-matilde.html',
             'biblioteca-da-matilde/vocabulario/jardim.html',
             'meu-quintal/index.html',
+            'estufa/',
+            'estufa/orquidario/',
         ]
         for endereco in paginas:
             with self.subTest(pagina=endereco):

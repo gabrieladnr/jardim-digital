@@ -1,7 +1,8 @@
 /**
  * Ponto de partida do JavaScript
  * --------------------------------
- * O index.html carrega só este arquivo, como módulo (type="module").
+ * O index.html carrega só este arquivo, como módulo (type="module"). As páginas próprias dos
+ * lugares, como /estufa/, carregam o js/lugar.js.
  * Módulos usam import/export: cada arquivo guarda suas variáveis para si e
  * entrega ao resto do site só o que exporta. Por isso o site precisa ser
  * aberto por um servidor (veja o README), e não com dois cliques.
@@ -12,13 +13,16 @@
  */
 
 import { carregarCenas } from './cenas.js';
+import { iniciarEnderecos } from './enderecos.js';
 import { iniciarNavegacao } from './navegacao.js';
 import { iniciarBusca } from './busca.js';
 import { iniciarPoleiro } from './lugares/poleiro.js';
 import { iniciarTocaNoMapa } from './mapa/toca-no-mapa.js';
 import { iniciarAgenda } from './lugares/agenda.js';
+import { iniciarAgendaDoMes } from './lugares/agenda-do-mes.js';
 import { iniciarBiblioteca } from './lugares/biblioteca.js';
 import { iniciarMuralObras } from './lugares/mural-obras.js';
+import { iniciarMenu } from './layout/menu.js';
 import { iniciarCabecalho } from './layout/cabecalho.js';
 import { iniciarContagemPortao } from './layout/contagem-portao.js';
 import { iniciarAmbiente } from './tema/ambiente.js';
@@ -86,10 +90,14 @@ function iniciarJogoQuandoAparecer() {
   observador.observe(desenho);
 }
 
+// Antes de tudo: um link antigo (#estufa) vai para a página nova do lugar.
+iniciar('enderecos.js', iniciarEnderecos);
+
 await carregarCenas();
 
 iniciar('navegacao.js', iniciarNavegacao);
 iniciar('jogo (quando o Quintal aparecer)', iniciarJogoQuandoAparecer);
+iniciar('layout/menu.js', iniciarMenu);
 iniciar('busca.js', iniciarBusca);
 iniciar('lugares/poleiro.js', iniciarPoleiro);
 iniciar('mapa/toca-no-mapa.js', iniciarTocaNoMapa);
@@ -99,6 +107,7 @@ iniciar('lugares/mural-obras.js', iniciarMuralObras);
 iniciar('layout/cabecalho.js', iniciarCabecalho);
 iniciar('layout/contagem-portao.js', iniciarContagemPortao);
 iniciar('tema/ambiente.js', iniciarAmbiente);
+iniciar('lugares/agenda-do-mes.js', iniciarAgendaDoMes);
 iniciar('especies/especies.js', iniciarEspecies);
 iniciar('mapa/paisagem-clicavel.js', iniciarPaisagemClicavel);
 iniciar('mapa/lago.js', iniciarLago);
