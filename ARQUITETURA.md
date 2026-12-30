@@ -140,6 +140,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | Arquivo | O que faz |
 | --- | --- |
 | `css/paginas/livro.css` | Usado só pelas páginas de biblioteca-da-matilde/ (geradas por scripts/gerar_biblioteca.py). |
+| `css/paginas/meu-quintal.css` | Página do Meu Quintal (meu-quintal/index.html): caixas, canteiros, relógio e cesta. |
 | `css/paginas/nao-encontrada.css` | Arruma o cartão da página 404 (404.html). |
 | `css/paginas/ave-da-404.css` | A ave do Poleiro que sobrevoa a página 404 (#178): ave de rapina do bioma de dia, coruja à noite, parada com "reduzir movimento". |
 | `css/paginas/guia-de-estilo.css` | Arruma a página do guia de estilo interno (bastidores/guia-de-estilo.html). |
@@ -261,6 +262,24 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | --- | --- |
 | `js/paginas/teia.js` | Teia do Manuscrito: grafo de links navegável na página do livro 0. |
 | `js/paginas/guia-de-estilo.js` | Guia de estilo: desenha as amostras da paleta e ajusta a altura das duas janelas. |
+
+### `js/meu-quintal/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `js/meu-quintal/inicio.js` | Liga as partes da página do Meu Quintal e o botão do modo Diurno e Noturno. Inicia-se sozinho. |
+| `js/meu-quintal/contas.js` | Datas, estações, fases das plantas, blocos de 2 horas e resumos. Só funções puras, testadas em `testes/meu-quintal.test.mjs`. |
+| `js/meu-quintal/dados.js` | O quintal guardado no navegador, a conferência de cópias e o aviso `quintal-mudou`. |
+| `js/meu-quintal/plantas.js` | Quais espécies entram em cada parte do quintal e o desenho de cada fase. |
+| `js/meu-quintal/pagina.js` | Ajudantes das telas: elementos, botões, barras, escolha da planta e avisos. |
+| `js/meu-quintal/canteiros.js` | Hábitos, tarefas e projetos de estudo: plantar, regar, pousio e tirar da lista. |
+| `js/meu-quintal/cronometro.js` | Tempo de Cultivo: sessões, pausas e o que cada sessão rega. |
+| `js/meu-quintal/colheitas.js` | Metas (orquídeas), pomar (blocos de 2 horas) e cactos (sessões curtas). |
+| `js/meu-quintal/projeto.js` | Projeto do ano: blocos planejados e feitos em cada estação. |
+| `js/meu-quintal/cesta.js` | Cesta da Estação: dias, números, cartinha e a imagem para baixar. |
+| `js/meu-quintal/guardado.js` | Cópia de segurança, planilha CSV e apagar tudo. |
+| `js/meu-quintal/planilha.js` | Ligar à planilha do Google da pessoa: o endereço, os pedidos, os avisos e o botão que copia o código. |
+| `js/meu-quintal/sincronia.js` | As contas da sincronia: quem mudou, o site ou a planilha. Só funções puras, testadas em `testes/sincronia.test.mjs`. |
 
 ### `js/dev/`
 
@@ -733,6 +752,19 @@ As partes do desenho precisam ler e mudar os mesmos valores que os controles: o 
 Um objeto passado para outra função continua sendo o mesmo objeto. Quando um módulo faz `estado.bloom = 1`, o outro vê o valor novo no quadro seguinte. Com variáveis soltas (`let bloom`), cada módulo teria a sua cópia.
 
 As funções `criar…()` são **fábricas**: recebem o que precisam (o contexto do canvas, o `estado`, o pincel) e devolvem as funções de desenho já ligadas a eles.
+
+## Meu Quintal (em construção)
+
+O Meu Quintal (#325) é a página dos hábitos, do estudo e do descanso. Ela tem endereço próprio, `/meu-quintal/`, e por enquanto não tem link no site nem lugar no mapa: isso é decisão da Gabriela. Enquanto for assim, a página pede aos buscadores para não aparecer (`noindex`).
+
+- **Um dado, várias telas.** Tudo mora num objeto só, em `js/meu-quintal/dados.js`. Quem quer mudar algo chama `mudar(função)`: os dados são gravados, e o aviso `quintal-mudou` faz cada parte se redesenhar. O foco do teclado volta para o mesmo botão.
+- **Contas separadas das telas.** `contas.js` só recebe dados e devolve resultados. Por isso as regras (pousio, mês cumprido, bloco de 2 horas) têm testes que rodam sem navegador.
+- **O cronômetro não conta segundos.** Ele guarda a hora do começo e calcula quanto passou. Dá para fechar a aba ou ir brincar no Quintal da Matilde, e a conta continua certa.
+- **Privacidade.** O quintal fica no `localStorage` (chave `sitio-meu-quintal`) e só sai do aparelho se a pessoa ligar a própria planilha. A cópia de segurança é um arquivo JSON, conferido inteiro antes de entrar no lugar do que já existe.
+- **A planilha da pessoa.** Não há servidor do Sítio no meio. A pessoa cola o `assets/modelos/meu-quintal-planilha.gs` no Apps Script (o lugar onde uma planilha do Google guarda programas) e implanta como App da Web, que é um endereço que responde a pedidos. O navegador fala direto com esse endereço, e por isso a CSP libera `script.google.com` e `script.googleusercontent.com`, para onde o Google desvia a resposta. O endereço funciona como senha: fica só no `localStorage` (chave `sitio-meu-quintal-planilha`) e não entra na cópia de segurança.
+- **Sincronia de três pontas.** O site guarda como as marcas estavam na última vez em que os dois lados ficaram iguais (a "base"). O lado que está diferente da base é o que mudou, e é ele que vale. Sem a base, não daria para saber se uma marca que falta foi apagada de um lado ou ainda não chegou do outro. Dias que ainda não chegaram e meses que a planilha não tem ficam de fora.
+- **A planilha modelo** (`assets/modelos/meu-quintal.xlsx`) é um arquivo pronto, que se edita no Google Planilhas, no Excel ou no LibreOffice. Os nomes ficam só na aba Comece aqui, e as outras abas puxam de lá por fórmula. O código procura "Data" na primeira coluna do cabeçalho de cada mês, "Observação" no fim dos nomes, e as abas "Comece aqui" e "Estudo". O `testes/test_planilha_modelo.py` avisa se algum desses sumir.
+- **O que ainda falta:** as visitas dos bichos e o aplicativo de celular (#334).
 
 ## O modelo do Sítio
 

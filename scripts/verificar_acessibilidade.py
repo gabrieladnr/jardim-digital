@@ -62,6 +62,8 @@ SITUACOES = [
     # Guia de estilo interno, num modo de cada vez (a página principal só junta as duas janelas).
     ('mata', 'day', 'bastidores/guia-de-estilo.html?modo=day'),
     ('mata', 'night', 'bastidores/guia-de-estilo.html?modo=night'),
+    # Meu Quintal, de dia e de noite.
+    ('mata', 'day', 'meu-quintal/index.html'), ('cerrado', 'night', 'meu-quintal/index.html'),
 ]
 
 

@@ -87,6 +87,7 @@ class TestesDosCabecalhos(unittest.TestCase):
             '404.html',
             'biblioteca-da-matilde/livro-0-manuscrito-da-matilde.html',
             'biblioteca-da-matilde/vocabulario/jardim.html',
+            'meu-quintal/index.html',
         ]
         for endereco in paginas:
             with self.subTest(pagina=endereco):
@@ -102,6 +103,16 @@ class TestesDosCabecalhos(unittest.TestCase):
                 self.assertEqual(bloqueios, [])
                 self.assertEqual(erros, [])
                 pagina.close()
+
+    def test_a_csp_deixa_falar_so_com_a_planilha_do_google(self):
+        pagina = self.navegador.new_page()
+        pagina.route(lambda url: url.startswith('https://'), lambda r: r.fulfill(body='ok', headers={'access-control-allow-origin': '*'}))
+        pagina.goto(self.base + 'meu-quintal/index.html')
+        chegou = lambda url: pagina.evaluate("(u) => fetch(u).then(() => true, () => false)", url)
+        self.assertTrue(chegou('https://script.google.com/macros/s/x/exec'))
+        self.assertTrue(chegou('https://script.googleusercontent.com/macros/echo'))
+        self.assertFalse(chegou('https://exemplo.com/'))
+        pagina.close()
 
     def test_cabecalhos_de_seguranca_chegam(self):
         pagina = self.navegador.new_page()
