@@ -1732,7 +1732,6 @@ const artigos = {
   Caburé: 'o',
   'Coruja-buraqueira': 'a',
   'Murucututu-de-barriga-amarela': 'o',
-  'Gato-do-mato-pequeno': 'o',
 };
 
 /**

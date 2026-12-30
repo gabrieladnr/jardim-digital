@@ -8,7 +8,6 @@
 import { meuSitio } from '../escolhas.js';
 
 export const bichosPorLugar = {
-  Casinha: ['Gato-do-mato-pequeno'],
   Quintal: [
     'Arara-azul-de-lear',
     'Tatu-bola',

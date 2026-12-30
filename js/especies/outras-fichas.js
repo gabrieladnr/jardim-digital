@@ -2,7 +2,7 @@
  * Outras fichas
  * -------------
  * Fichas que não vêm da lista de espécies do bioma:
- * - fichas de js/dados/notas.js, como o gato da Casinha e os cogumelos;
+ * - fichas de js/dados/notas.js, como os cogumelos;
  * - as três galinhas-d'angola do Galinheiro, cada uma com o nome dela, se tiver.
  * Desenhos e links com `data-ficha-nota` ou `data-galinha` abrem essas fichas.
  */
@@ -78,7 +78,7 @@ export function abrirGalinha(alvo, indice = Number(alvo.dataset.galinha)) {
 }
 
 /**
- * Desenhos e links com data-ficha-nota (como o gato da Casinha) ou data-galinha abrem a
+ * Desenhos e links com data-ficha-nota (como os cogumelos do Quintal) ou data-galinha abrem a
  * ficha em vez de seguir o link. São links com role="button": Enter já funciona, e a
  * barra de espaço é tratada aqui.
  */

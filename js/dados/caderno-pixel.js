@@ -2,7 +2,7 @@
  * Desenhos do Caderno de achados
  * ------------------------------
  * Miniaturas de 16 × 16 em pixel art das espécies que não tinham desenho pequeno: os bichos
- * do mapa, as aves do Poleiro, as abelhas do Apiário, os cogumelos da toca, o gato da Casinha,
+ * do mapa, as aves do Poleiro, as abelhas do Apiário, os cogumelos da toca,
  * as aves do Galinheiro e três pontos da paisagem (macambira, cupinzeiro
  * e capim-dourado). Mesmo formato de js/dados/plantas-pixel.js: cada
  * letra das linhas é uma cor de `cores`, e "." é vazio. Desenhos provisórios, feitos a partir
@@ -367,33 +367,6 @@ export const desenhosDoCaderno = {
       '...bBpppllppppd.',
       '.ccbppppdppppdd.',
       '.ccpppddddddddd.',
-    ],
-  },
-  'Leopardus tigrinus': {
-    cores: {
-      k: '#c8964a',
-      d: '#4a3426',
-      e: '#7ac45a',
-      b: '#d87a8a',
-      t: '#4a3426',
-    },
-    linhas: [
-      '................',
-      '...d.....d......',
-      '...dk...kd......',
-      '...kkkkkkk......',
-      '...kekkkek......',
-      '...kkkbkkk......',
-      '....kkkkk.......',
-      '....kdkdkk......',
-      '...kkkkdkkk.....',
-      '...kdkkkdkk.....',
-      '...kkkdkkkk...t.',
-      '...kkkkkkkk...t.',
-      '...kk.kk.kkttt..',
-      '................',
-      '................',
-      '................',
     ],
   },
   'Numida meleagris': {

@@ -29,9 +29,6 @@
 .casa-cena .mural-mini:has(+ .casa-alvo:is(:hover, :focus-visible)) {
   filter: drop-shadow(0 0 3px #fff7c2) brightness(1.05);
 }
-.casa-cena .casa-rabo {
-  transform-origin: right center;
-}
 .casa-cena .vapor {
   opacity: 0;
 }
@@ -56,24 +53,6 @@
 }
 .mural-mini .dia.vazio rect {
   fill: #efe6d2;
-}
-@keyframes casa-rabo {
-  0%,
-  100% {
-    transform: rotate(0);
-  }
-  50% {
-    transform: rotate(-14deg);
-  }
-}
-@keyframes casa-respira {
-  0%,
-  100% {
-    transform: scaleY(1);
-  }
-  50% {
-    transform: scaleY(1.05);
-  }
 }
 @keyframes casa-cursor {
   0% {
@@ -131,12 +110,6 @@
 /* Os movimentos da cena só existem para quem não pediu menos movimento no sistema.
    Quem pediu vê a cena parada, sem precisar desligar nada com !important. */
 @media (prefers-reduced-motion: no-preference) {
-  .casa-cena .casa-rabo {
-    animation: casa-rabo 2.4s ease-in-out infinite;
-  }
-  .casa-cena .casa-gato {
-    animation: casa-respira 3s ease-in-out infinite;
-  }
   .casa-cena .cursor {
     animation: casa-cursor 1s steps(1) infinite;
   }

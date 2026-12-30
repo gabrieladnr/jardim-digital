@@ -161,7 +161,6 @@ function tiposDoBioma(bioma) {
     [
       'Bichos da casa e do quintal',
       [
-        daNota('Leopardus tigrinus'),
         doBicho({
           name: 'Galinha-d’angola',
           scientific: 'Numida meleagris',

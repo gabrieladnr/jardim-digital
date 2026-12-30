@@ -9,7 +9,7 @@
  * - desenho-pixel.js: o desenho das plantas em pixel art;
  * - estufa-especies.js: Orquidário, borboletas e Banco de Sementes;
  * - apiario.js: as abelhas do Apiário;
- * - outras-fichas.js: fichas de js/dados/notas.js (gato, cogumelos) e as galinhas;
+ * - outras-fichas.js: fichas de js/dados/notas.js (cogumelos) e as galinhas;
  * - desenho-pomar-horta.js: as árvores do Pomar e as fileiras da Horta;
  * - pomar-e-horta.js: os cartões das frutíferas e das hortaliças nas páginas do Pomar e da Horta.
  *
@@ -277,11 +277,6 @@ export function iniciarEspecies() {
       li.append(a, extra);
       return li;
     };
-    const gato = botaoNota(
-      'Leopardus tigrinus',
-      ' · cochilando no sofá da Casinha, nos três biomas'
-    );
-    gato.querySelector('button').textContent = nomeComApelido('Gato-do-mato-pequeno');
     const aves = [...document.querySelectorAll(`[data-ave-bioma="${biome}"]`)].map((cartao) =>
       link(
         nomeComApelido(cartao.querySelector('h3').textContent),
@@ -297,7 +292,6 @@ export function iniciarEspecies() {
           ' · no Quintal, nos três biomas'
         ),
         botaoDoLago(jacana, nomeDoMorador(jacana), ' · nas folhas da lagoa, nos três biomas'),
-        gato,
         ...galinhasDoGalinheiro.map((galinha, i) => {
           const li = document.createElement('li');
           const b = document.createElement('button');

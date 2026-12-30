@@ -1,5 +1,5 @@
 /**
- * Fichas dos cogumelos e do gato da Casinha
+ * Fichas dos cogumelos
  * -----------------------------------------
  * Cada ficha tem nome, grupo, biomas, curiosidades, fonte e link.
  */
@@ -16,21 +16,6 @@ export const notas = {
     ],
     "fonte": "Silva Júnior, E. V. (2025). Potencial nutricional e tecnológico de fungos e plantas alimentícias não convencionais da Caatinga. Tese, UFPE",
     "link": "https://repositorio.ufpe.br/bitstream/123456789/66244/1/TESE%20Edvaldo%20Vieira%20da%20Silva%20J%c3%banior.pdf"
-  },
-  "Leopardus tigrinus": {
-    "nome": "Gato-do-mato-pequeno",
-    "grupo": "animal",
-    "biomas": [
-      "Caatinga",
-      "Cerrado",
-      "Mata Atlântica"
-    ],
-    "curiosidades": [
-      "Também é chamado de gato-macambira, pintadinho e mumuninha.",
-      "Estudos de DNA mostraram que os gatos-do-mato do Sul e do Sudeste são outra espécie, o gato-do-mato-do-sul (Leopardus guttulus)."
-    ],
-    "fonte": "ICMBio · Avaliação do risco de extinção do gato-do-mato (Biodiversidade Brasileira, 2013)",
-    "link": "https://revistaeletronica.icmbio.gov.br/BioBR/article/download/370/319/1650"
   },
   "Auricularia cornea": {
     "nome": "Orelha-de-pau da Mata Atlântica",
