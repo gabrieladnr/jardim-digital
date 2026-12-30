@@ -202,7 +202,7 @@ export function iniciarBanhoDeMangueira() {
     if (kind === 'florifera') note(estado.landscape.florifera + ' em flor no fundo do quintal.');
     if (kind === 'bicho0' || kind === 'bicho1') {
       const b = estado.landscape.bichos[kind === 'bicho0' ? 0 : 1];
-      // Com apelido, a frase ganha vírgula: "Guaraná, o lobo-guará, passeia…".
+      // Com apelido, a frase ganha vírgula: "Pipoca, o lobo-guará, passeia…".
       note(
         nomeComApelido(b.nome) +
           (apelido(b) ? ',' : '') +

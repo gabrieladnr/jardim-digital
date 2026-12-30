@@ -4,7 +4,7 @@
  * A cena (assets/cenas/lagoa.svg) mostra a lagoa vista de lado. Este arquivo põe nela tudo
  * o que mora na lagoa no bioma escolhido, para a pessoa achar e guardar no Caderno de
  * achados: as quatro plantas de beira d'água nas margens, a alga no fundo e os seis bichos
- * (js/dados/lago.js): a Nhanã numa folha que boia, a irerê na água, o peixe embaixo d'água,
+ * (js/dados/lago.js): a jaçanã numa folha que boia, a irerê na água, o peixe embaixo d'água,
  * o cágado na margem, o anfíbio na outra folha e o jacaré boiando. No mapa, o cágado só
  * aparece de dia, o anfíbio e o jacaré só à noite e o peixe só pulando; aqui, todos ficam à vista, e o peixe vem com
  * um cardume da mesma espécie, só de enfeite.
@@ -50,7 +50,7 @@ const LUGARES_NA_AGUA = [
 const FUNDO_DE_AGUA = 'w';
 const BOIA = 100;
 const LUGAR_DA_ALGA = [118, 96];
-// Na ordem de moradoresDoLago(): Nhanã, irerê, peixe, cágado (dia), anfíbio e jacaré (noite).
+// Na ordem de moradoresDoLago(): jaçanã, irerê, peixe, cágado (dia), anfíbio e jacaré (noite).
 // O cardume: mais peixes da mesma espécie, só de enfeite (o botão da ficha é o primeiro).
 // `virado` faz o peixe nadar para o outro lado.
 const CARDUME = [

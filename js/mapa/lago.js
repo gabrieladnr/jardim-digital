@@ -1,7 +1,7 @@
 /**
  * Moradores do lago
  * -----------------
- * Põe no lago do mapa quem mora nele (js/dados/lago.js): a Nhanã, a jaçanã que anda
+ * Põe no lago do mapa quem mora nele (js/dados/lago.js): a jaçanã, que anda
  * sobre as folhas; a irerê; na margem, o cágado do bioma de dia ou o anfíbio à noite; o
  * jacaré, que só aparece à noite, boiando; e uma ondinha na água. O peixe do bioma fica escondido: quem clica na ondinha vê o
  * peixe pular, e a ficha dele abre logo depois.
@@ -11,7 +11,7 @@
  * refeita a cada troca de bioma ou de modo (evento "sitio-ambiente").
  */
 
-import { nhana, irere, jacare, ondinha, porBioma, nomeDoMorador } from '../dados/lago.js';
+import { jacana, irere, jacare, ondinha, porBioma, nomeDoMorador } from '../dados/lago.js';
 import { desenharPlanta } from '../especies/desenho-pixel.js';
 import { abrirFicha, biomaAtual } from '../especies/ficha.js';
 
@@ -49,7 +49,7 @@ function botaoNoMapa(ponto, desenho, legenda) {
 /** Um morador que aparece no mapa e abre a ficha ao clicar. */
 function morador(dados, legenda = dados.apelido || dados.nome) {
   const botao = botaoNoMapa(dados, dados.desenho, legenda);
-  const quem = dados.apelido ? nomeDoMorador(dados) : dados.nome;
+  const quem = nomeDoMorador(dados);
   botao.setAttribute('aria-label', `${quem}, na Lagoa Jaçanã · abrir a ficha`);
   botao.addEventListener('click', () => abrirFicha({ ...fichaDe(dados), button: botao }));
   return botao;
@@ -101,7 +101,7 @@ export function iniciarLago() {
     // De dia, o cágado na margem; à noite, o anfíbio no lugar dele e o jacaré na água.
     const naMargem = noite ? doBioma.noite : doBioma.dia;
     camada.replaceChildren(
-      morador(nhana),
+      morador(jacana),
       morador(irere),
       morador(naMargem),
       ...(noite ? [morador(jacare)] : []),

@@ -2,17 +2,18 @@
  * Galinheiro: a cena da noite e os fichários
  * ------------------------------------------
  * A cena (assets/cenas/galinheiro.svg) é uma noite de lua no Galinheiro. Este arquivo põe
- * nela as seis galinhas dormindo no poleiro, o Galão da Massa acordado na ponta e, do lado
+ * nela as seis galinhas dormindo no poleiro, o galo acordado na ponta e, do lado
  * de fora da cerca, a raposinha-do-campo do Cerrado comendo cupins. Cada um é um botão que
  * abre a ficha. A raposa da cena é sempre a do Cerrado, a da rixa contada na página; no
  * mapa, à noite, aparece a raposa do bioma escolhido (js/mapa/raposa.js).
  *
  * Abaixo da cena, dois fichários com miniaturas: quem mora no Galinheiro e as três raposas,
- * uma de cada bioma, todas chamadas Cruzeiro-do-Sul.
+ * uma de cada bioma, com a ficha de cada uma.
  */
 
-import { galinhasDoGalinheiro } from '../dados/especies.js';
+import { galinhasDoGalinheiro, nomeDaAve } from '../dados/especies.js';
 import { desenhosDoCaderno, desenhoDoGalo } from '../dados/caderno-pixel.js';
+import { nomeDoMorador } from '../dados/lago.js';
 import { raposas } from '../dados/raposas.js';
 import { abrirFicha, nomesDosBiomas } from '../especies/ficha.js';
 import { abrirGalinha } from '../especies/outras-fichas.js';
@@ -25,15 +26,15 @@ import {
 import { cartaoDeEspecie, preencherFichario } from '../especies/fichario.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
-const PIPETA = 5; // a galinha pintada de marrom
+const PINTADA = 5; // a galinha pintada de marrom
 const ORIGEM_ANGOLA = 'Galinheiro · ave de origem africana';
 
-/** O desenho de cada ave do Galinheiro: d'angola, galinha (a Pipeta em marrom) ou o galo. */
+/** O desenho de cada ave do Galinheiro: d'angola, galinha (uma delas em marrom) ou o galo. */
 function desenhoDaAve(ave, i) {
   if (ave.galo) return desenhoDoGalo;
   if (!ave.cientifico) return desenhosDoCaderno['Numida meleagris'];
   const galinha = desenhosDoCaderno['Gallus gallus domesticus'];
-  if (i !== PIPETA) return galinha;
+  if (i !== PINTADA) return galinha;
   return { ...galinha, cores: { ...galinha.cores, k: '#c98f4f', d: '#a8703a' } };
 }
 
@@ -51,7 +52,7 @@ const LUGARES_NO_POLEIRO = [
   [118, 56],
   [134, 56],
   [150, 56],
-  [162, 55], // o Galão da Massa, na ponta, de olho na raposa
+  [162, 55], // o galo, na ponta, de olho na raposa
 ];
 const LUGAR_DA_RAPOSA = [190, 88];
 
@@ -70,7 +71,7 @@ function montarCena() {
   const aves = galinhasDoGalinheiro.map((ave, i) => {
     const [x, y] = LUGARES_NO_POLEIRO[i];
     const desenho = desenhoDaAve(ave, i);
-    const nome = `${ave.apelido}, ${ave.descricao || 'a galinha-d’angola'}`;
+    const nome = nomeDaAve(ave);
     return botaoDaCena({
       classe: ave.galo ? 'galinheiro-galo' : 'galinheiro-ave',
       x,
@@ -87,8 +88,8 @@ function montarCena() {
     classe: 'galinheiro-raposa',
     x,
     y,
-    rotulo: `${raposa.apelido}, a ${raposa.nome.toLowerCase()} (${raposa.cientifico}). Abrir a ficha.`,
-    titulo: `${raposa.apelido}, a ${raposa.nome.toLowerCase()}`,
+    rotulo: `${nomeDoMorador(raposa)} (${raposa.cientifico}). Abrir a ficha.`,
+    titulo: nomeDoMorador(raposa),
     desenho: raposa.desenho,
     abrir: (botao) => abrirFichaDaRaposa(raposa, botao),
   });

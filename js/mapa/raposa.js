@@ -1,8 +1,8 @@
 /**
- * Cruzeiro-do-Sul no mapa
- * -----------------------
+ * A raposa no mapa
+ * ----------------
  * À noite, a raposa do bioma escolhido (js/dados/raposas.js) aparece do lado de fora da
- * cerca do Galinheiro, provocando o Galão da Massa. A cada dia ela escolhe um canto
+ * cerca do Galinheiro, de olho no galo. A cada dia ela escolhe um canto
  * diferente em volta da cerca (`cantosDaRaposa`), e quando está à esquerda vira o desenho
  * para olhar para o galinheiro. De dia, ela some. Ao clicar, abre a ficha.
  *
@@ -39,7 +39,7 @@ function botaoDaRaposa(raposa, canto) {
   botao.type = 'button';
   botao.className = 'paisagem-ponto raposa-da-noite';
   botao.dataset.desenho = 'pixel';
-  botao.dataset.legenda = raposa.apelido;
+  botao.dataset.legenda = raposa.apelido || raposa.nome;
   if (canto.virada) botao.dataset.virada = 'sim';
   botao.style.left = (canto.x / 9).toFixed(2) + '%';
   botao.style.top = (canto.y / 6.5).toFixed(2) + '%';

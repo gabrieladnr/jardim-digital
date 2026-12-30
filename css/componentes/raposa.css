@@ -1,11 +1,11 @@
 /* ========================================================================
-   Cruzeiro-do-Sul, a raposa da noite (js/mapa/raposa.js)
+   A raposa da noite (js/mapa/raposa.js)
    ------------------------------------------------------------------------
    O botão da raposa usa a classe .paisagem-ponto (paisagem-clicavel.css):
    mesmo desenho por cima, brilho no hover, contorno no foco e área de toque
    mínima. Aqui fica a provocação:
    - a raposa dá dois pulinhos na direção do galinheiro e volta;
-   - no mesmo ritmo, o Galão da Massa arrepia as penas e mostra um "!".
+   - no mesmo ritmo, o galo arrepia as penas e mostra um "!".
    Os desenhos do galo (.galo-arrepio e .galo-alerta) ficam no mapa
    (assets/cenas/mapa.svg) e só aparecem quando a raposa está por perto
    (classe .raposa-por-perto, posta pelo JS). Para quem pediu menos

@@ -860,7 +860,7 @@ export const desenhosDoCaderno = {
 };
 
 /**
- * O Galão da Massa tem desenho próprio: ele é da mesma espécie das galinhas (Gallus gallus
+ * O galo tem desenho próprio: ele é da mesma espécie das galinhas (Gallus gallus
  * domesticus), então a miniatura pelo nome científico seria a de uma galinha. Crista e
  * barbela grandes, pescoço dourado, corpo vermelho e cauda verde-escura em foice.
  */

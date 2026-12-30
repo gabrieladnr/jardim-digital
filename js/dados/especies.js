@@ -7,6 +7,8 @@
  * confira o nome científico e a fonte antes.
  */
 
+import { nomeProprio } from './nomes-dos-bichos.js';
+
 export const speciesByBiome = {
   caatinga: [
     [
@@ -1716,34 +1718,34 @@ export const wikipedia = {
   'Pleurotus djamor': 'https://pt.wikipedia.org/wiki/Pleurotus_djamor',
 };
 
-/**
- * Apelidos dos bichos fixos do Sítio: os do Quintal e as aves do Poleiro.
- * Chave: o nome comum, igual ao do jogo (`landscapes`) ou ao título do cartão do Poleiro.
- * Valor: [apelido, artigo]. O artigo monta frases como "Guaraná, o lobo-guará".
- * Bicho sem apelido fica fora da lista e aparece só com o nome da espécie.
- */
-export const apelidos = {
-  // Quintal
-  'Arara-azul-de-lear': ['Anil', 'a'],
-  'Tatu-bola': ['Bolotinha', 'o'],
-  'Lobo-guará': ['Guaraná', 'o'],
-  'Mico-leão-dourado': ['Juba', 'o'],
-  'Tamanduá-bandeira': ['Seu Tatá', 'o'],
-  'Preguiça-de-coleira': ['Sossego', 'a'],
-  // Poleiro, de dia
-  Carcará: ['Bacurau', 'o'],
-  Harpia: ['Rainha', 'a'],
-  // Milton, em homenagem a Milton Nascimento
-  'Gavião-caboclo': ['Milton', 'o'],
-  // Poleiro, à noite
-  Caburé: ['Miúda', 'o'],
-  'Coruja-buraqueira': ['Soneca', 'a'],
-  'Murucututu-de-barriga-amarela': ['Murucutudobem', 'o'],
-  // Casinha
-  'Gato-do-mato-pequeno': ['Molenga', 'o'],
+/** O artigo de cada bicho do Quintal, do Poleiro e da Casinha, para frases como "Pipoca, o lobo-guará". */
+const artigos = {
+  'Arara-azul-de-lear': 'a',
+  'Tatu-bola': 'o',
+  'Lobo-guará': 'o',
+  'Mico-leão-dourado': 'o',
+  'Tamanduá-bandeira': 'o',
+  'Preguiça-de-coleira': 'a',
+  Carcará: 'o',
+  Harpia: 'a',
+  'Gavião-caboclo': 'o',
+  Caburé: 'o',
+  'Coruja-buraqueira': 'a',
+  'Murucututu-de-barriga-amarela': 'o',
+  'Gato-do-mato-pequeno': 'o',
 };
 
-/** "Guaraná, o lobo-guará" quando há apelido; senão, só o nome da espécie. */
+/**
+ * Os bichos que já têm nome em js/dados/nomes-dos-bichos.js: { espécie: [nome, artigo] }.
+ * Bicho sem nome fica fora da lista e aparece só com o nome da espécie.
+ */
+export const apelidos = Object.fromEntries(
+  Object.entries(artigos)
+    .filter(([especie]) => nomeProprio(especie))
+    .map(([especie, artigo]) => [especie, [nomeProprio(especie), artigo]])
+);
+
+/** "Pipoca, o lobo-guará" quando o bicho tem nome; senão, só o nome da espécie. */
 export function nomeComApelido(nome) {
   const apelido = apelidos[nome];
   return apelido ? `${apelido[0]}, ${apelido[1]} ${nome.toLowerCase()}` : nome;
@@ -1877,30 +1879,30 @@ export const orquidario = [
 
 /**
  * As três galinhas-d'angola do Galinheiro. São a mesma espécie (vinda da África,
- * não de um dos biomas), cada uma com seu nome e uma curiosidade diferente.
+ * não de um dos biomas), cada uma com uma curiosidade diferente.
  */
 export const galinhasDoGalinheiro = [
   {
-    apelido: 'Capote',
+    apelido: nomeProprio('Galinha-d’angola 1'),
     fact: 'A galinha-d’angola veio da África, ao sul do Saara, e chegou ao Brasil com os portugueses. Capote, guiné, pintada e galinha-do-mato são alguns dos seus nomes.',
     source: 'InfoEscola',
     url: 'https://www.infoescola.com/aves/galinha-angola/',
   },
   {
-    apelido: 'Guiné',
+    apelido: nomeProprio('Galinha-d’angola 2'),
     fact: 'Para os iorubás, a galinha-d’angola se chama etu e é um animal sagrado.',
     source: 'Redalyc (Universidade Federal do Tocantins)',
     url: 'https://www.redalyc.org/journal/7375/737578461018/737578461018.pdf',
   },
   {
-    apelido: 'Tôfraco',
+    apelido: nomeProprio('Galinha-d’angola 3'),
     fact: 'O famoso canto “tô-fraco” é da fêmea. O macho faz outro som, bem menos conhecido.',
     source: 'Redalyc (Universidade Federal do Tocantins)',
     url: 'https://www.redalyc.org/journal/7375/737578461018/737578461018.pdf',
   },
-  // Galinhas comuns e o Galão da Massa, o galo: mesma espécie, Gallus gallus domesticus.
+  // Galinhas comuns e o galo: mesma espécie, Gallus gallus domesticus.
   {
-    apelido: 'Mary',
+    apelido: nomeProprio('Galinha branca 1'),
     nome: 'Galinha',
     cientifico: 'Gallus gallus domesticus',
     rotulo: 'Galinheiro · ave doméstica de origem asiática',
@@ -1910,7 +1912,7 @@ export const galinhasDoGalinheiro = [
     url: 'https://repositorio.ufmg.br/bitstream/1843/76324/2/Domestica%c3%a7%c3%a3o%20e%20comportamento%20do%20gallus%20gallus%20domesticus.pdf',
   },
   {
-    apelido: 'Jane',
+    apelido: nomeProprio('Galinha branca 2'),
     nome: 'Galinha',
     cientifico: 'Gallus gallus domesticus',
     rotulo: 'Galinheiro · ave doméstica de origem asiática',
@@ -1920,7 +1922,7 @@ export const galinhasDoGalinheiro = [
     url: 'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1122469/1/SPOCriacaoGalinhasCaipiras2018.pdf',
   },
   {
-    apelido: 'Pipeta',
+    apelido: nomeProprio('Galinha pintada de marrom'),
     nome: 'Galinha',
     cientifico: 'Gallus gallus domesticus',
     rotulo: 'Galinheiro · ave doméstica de origem asiática',
@@ -1930,7 +1932,7 @@ export const galinhasDoGalinheiro = [
     url: 'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1123600/1/5253.pdf',
   },
   {
-    apelido: 'Galão da Massa',
+    apelido: nomeProprio('Galo'),
     nome: 'Galo',
     cientifico: 'Gallus gallus domesticus',
     rotulo: 'Galinheiro · ave doméstica de origem asiática',
@@ -1941,6 +1943,13 @@ export const galinhasDoGalinheiro = [
     url: 'https://en.nagoya-u.ac.jp/?p=2918',
   },
 ];
+
+/** "Pipoca, a galinha branca" quando a ave do Galinheiro tem nome; senão, "Galinha branca". */
+export function nomeDaAve(ave) {
+  const descricao = ave.descricao || 'a galinha-d’angola';
+  if (ave.apelido) return `${ave.apelido}, ${descricao}`;
+  return descricao.slice(2, 3).toUpperCase() + descricao.slice(3);
+}
 
 /**
  * Borboletas da Estufa: duas por bioma, no mesmo formato dos registros do mapa

@@ -2,17 +2,16 @@
  * Moradores do lago do mapa
  * -------------------------
  * Quem mora no lago:
- * - `nhana`: a Nhanã, uma jaçanã, personagem do lago nos três biomas, sempre em cima
- *   das folhas que boiam. O nome vem do tupi ñaha'nã ("ave muito barulhenta"), de onde
- *   vem a palavra jaçanã;
+ * - `jacana`: a jaçanã, nos três biomas, sempre em cima das folhas que boiam. O nome vem
+ *   do tupi ñaha'nã ("ave muito barulhenta");
  * - `irere`: a irerê, marreca nativa, no lugar do antigo pato doméstico;
- * - `jacare`: o Amarelo, jacaré-de-papo-amarelo, que vive nos três biomas e só aparece
+ * - `jacare`: o jacaré-de-papo-amarelo, que vive nos três biomas e só aparece
  *   à noite, boiando na água;
  * - `porBioma`: em cada bioma, um `peixe` que fica escondido e só aparece pulando quando
  *   alguém clica na ondinha da água, um cágado de `dia` e um anfíbio de `noite`, perto
  *   da margem (trocam com o modo Diurno/Noturno, como as aves do Poleiro).
  *
- * Cada morador tem `nome`, `apelido` (o nome próprio no Sítio), `artigo` (só quando é
+ * Cada morador tem `nome`, `apelido` (o nome que você deu, em nomes-dos-bichos.js), `artigo` (só quando é
  * "o"; sem ele, vale "a"), `cientifico`, `curiosidade`, `fonte` e `link` (a ficha),
  * `x`, `y`, `largura` e `altura` (centro e tamanho em unidades do mapa, 900 × 650; os bichos têm 24 × 24) e
  * `desenho` (16 × 16 letras, no mesmo formato de js/dados/plantas-pixel.js).
@@ -26,12 +25,14 @@
  * Desenhos provisórios, feitos com IA (Claude), até as ilustrações definitivas.
  */
 
+import { nomeProprio } from './nomes-dos-bichos.js';
+
 // Cores repetidas entre os desenhos.
 const AGUA = '#a8e0ec';
 
-export const nhana = {
+export const jacana = {
   nome: 'Jaçanã',
-  apelido: 'Nhanã',
+  apelido: nomeProprio('Jaçanã'),
   cientifico: 'Jacana jacana',
   curiosidade:
     'Os dedos enormes espalham o peso sobre as folhas que boiam, e ela parece andar sobre a água. Na jaçanã, a fêmea é maior e é quem domina o território.',
@@ -74,7 +75,7 @@ export const nhana = {
 
 export const irere = {
   nome: 'Irerê',
-  apelido: 'Gal',
+  apelido: nomeProprio('Irerê'),
   cientifico: 'Dendrocygna viduata',
   curiosidade:
     'Marreca nativa de cara branca, muito social: vive em bandos e conversa com assobios, de dia e de noite.',
@@ -119,7 +120,7 @@ export const irere = {
 /** O jacaré dos três biomas: de dia fica escondido; à noite, boia na lagoa do mapa. */
 export const jacare = {
   nome: 'Jacaré-de-papo-amarelo',
-  apelido: 'Amarelo',
+  apelido: nomeProprio('Jacaré-de-papo-amarelo'),
   artigo: 'o',
   cientifico: 'Caiman latirostris',
   curiosidade:
@@ -222,7 +223,7 @@ export const porBioma = {
   caatinga: {
     peixe: {
       nome: 'Curimatã',
-      apelido: 'Gonzagão',
+      apelido: nomeProprio('Curimatã'),
       artigo: 'o',
       cientifico: 'Prochilodus brevis',
       curiosidade:
@@ -233,7 +234,7 @@ export const porBioma = {
     },
     dia: {
       nome: 'Cágado-do-nordeste',
-      apelido: 'Cascudo',
+      apelido: nomeProprio('Cágado-do-nordeste'),
       artigo: 'o',
       cientifico: 'Mesoclemmys tuberculata',
       curiosidade:
@@ -272,7 +273,7 @@ export const porBioma = {
     },
     noite: {
       nome: 'Rã-pimenta',
-      apelido: 'Pimentinha',
+      apelido: nomeProprio('Rã-pimenta'),
       cientifico: 'Leptodactylus vastus',
       curiosidade:
         'Rã grande, endêmica do Brasil, que vive na Caatinga e no Cerrado, perto de lagoas e açudes.',
@@ -314,7 +315,7 @@ export const porBioma = {
   cerrado: {
     peixe: {
       nome: 'Traíra',
-      apelido: 'Bandida',
+      apelido: nomeProprio('Traíra'),
       cientifico: 'Hoplias malabaricus',
       curiosidade:
         'Peixe predador, de dentes fortes, bem adaptado à água parada de lagoas e veredas. É uma das traíras de maior distribuição na América do Sul.',
@@ -324,7 +325,7 @@ export const porBioma = {
     },
     dia: {
       nome: 'Cágado-de-barbicha',
-      apelido: 'Barbicha',
+      apelido: nomeProprio('Cágado-de-barbicha'),
       artigo: 'o',
       cientifico: 'Phrynops geoffroanus',
       curiosidade:
@@ -365,7 +366,7 @@ export const porBioma = {
     },
     noite: {
       nome: 'Sapo-cururu',
-      apelido: 'Cururuzito',
+      apelido: nomeProprio('Sapo-cururu'),
       artigo: 'o',
       cientifico: 'Rhinella diptycha',
       curiosidade:
@@ -408,7 +409,7 @@ export const porBioma = {
   mata: {
     peixe: {
       nome: 'Lambari',
-      apelido: 'Prata',
+      apelido: nomeProprio('Lambari'),
       artigo: 'o',
       cientifico: 'Deuterodon giton',
       curiosidade:
@@ -419,7 +420,7 @@ export const porBioma = {
     },
     dia: {
       nome: 'Cágado-pescoço-de-cobra',
-      apelido: 'Beto',
+      apelido: nomeProprio('Cágado-pescoço-de-cobra'),
       artigo: 'o',
       cientifico: 'Hydromedusa maximiliani',
       curiosidade:
@@ -458,7 +459,7 @@ export const porBioma = {
     },
     noite: {
       nome: 'Sapo-ferreiro',
-      apelido: 'Bigorna',
+      apelido: nomeProprio('Sapo-ferreiro'),
       artigo: 'o',
       cientifico: 'Boana faber',
       curiosidade:
@@ -504,17 +505,17 @@ export const porBioma = {
 /** Todos os moradores do lago de um bioma, na ordem do Caderno e da lista do Guia. */
 export function moradoresDoLago(bioma) {
   const { peixe: doBioma, dia, noite } = porBioma[bioma];
-  return [nhana, irere, doBioma, dia, noite, jacare];
+  return [jacana, irere, doBioma, dia, noite, jacare];
 }
 
 /** O desenho de cada morador do lago, pelo nome científico (para as miniaturas do Caderno). */
 export const desenhosDoLago = Object.fromEntries(
-  [nhana, irere, jacare, ...Object.values(porBioma).flatMap((b) => [b.peixe, b.dia, b.noite])].map(
+  [jacana, irere, jacare, ...Object.values(porBioma).flatMap((b) => [b.peixe, b.dia, b.noite])].map(
     (m) => [m.cientifico, m.desenho]
   )
 );
 
-/** "Gonzagão, o curimatã": o nome próprio com a espécie, para listas e rótulos. */
+/** "Pipoca, o curimatã" quando o bicho tem nome; senão, só a espécie. Para listas e rótulos. */
 export function nomeDoMorador(m) {
-  return `${m.apelido}, ${m.artigo || 'a'} ${m.nome.toLowerCase()}`;
+  return m.apelido ? `${m.apelido}, ${m.artigo || 'a'} ${m.nome.toLowerCase()}` : m.nome;
 }

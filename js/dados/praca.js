@@ -4,8 +4,8 @@
  * Os três passarinhos de cada bioma do Banho dos passarinhos, a cena do chafariz da
  * Praça central (#praca, desenho em assets/cenas/praca.svg).
  *
- * Cada passarinho tem `nome`, `apelido` (o nome próprio no sítio
- * em 25/12/2026), `artigo` (só quando é "o"; sem ele, vale "a"), `cientifico`,
+ * Cada passarinho tem `nome`, `apelido` (o nome que você deu, em
+ * nomes-dos-bichos.js), `artigo` (só quando é "o"; sem ele, vale "a"), `cientifico`,
  * `curiosidade`, `fonte` e `link` (a ficha),
  * `x` e `y` (canto de cima do desenho na cena, que mede 240 × 120), `virado` (true quando
  * olha para a esquerda) e `desenho` (16 × 16 letras, no mesmo formato de
@@ -17,12 +17,14 @@
  * Desenhos provisórios, feitos com IA (Claude), até as ilustrações definitivas.
  */
 
+import { nomeProprio } from './nomes-dos-bichos.js';
+
 export const passarinhosDaPraca = {
   caatinga: [
     {
       nome: 'Galo-de-campina',
       cientifico: 'Paroaria dominicana',
-      apelido: 'Dominga',
+      apelido: nomeProprio('Galo-de-campina'),
       artigo: 'o',
       curiosidade:
         'Também chamado cardeal-do-nordeste. O nome Paroaria vem do tupi e quer dizer pequena ave vermelha e cinza. É uma das aves mais visadas pelo tráfico.',
@@ -67,7 +69,7 @@ export const passarinhosDaPraca = {
     {
       nome: 'Rolinha-picuí',
       cientifico: 'Columbina picui',
-      apelido: 'Picuí',
+      apelido: nomeProprio('Rolinha-picuí'),
       curiosidade:
         'No Nordeste, é quase toda branca, e em voo mostra grandes manchas brancas nas asas e na cauda. Vive em campos, plantações e até em cidades grandes.',
       fonte: 'WikiAves',
@@ -112,7 +114,7 @@ export const passarinhosDaPraca = {
     {
       nome: 'Corrupião',
       cientifico: 'Icterus jamacaii',
-      apelido: 'Sofrê',
+      apelido: nomeProprio('Corrupião'),
       artigo: 'o',
       curiosidade:
         'Laranja e preto, também é chamado sofrê ou concriz. Canta alto, aprende outras melodias e costuma ocupar o ninho de outras aves.',
@@ -160,7 +162,7 @@ export const passarinhosDaPraca = {
     {
       nome: 'Canário-da-terra',
       cientifico: 'Sicalis flaveola',
-      apelido: 'Chapinha',
+      apelido: nomeProprio('Canário-da-terra'),
       artigo: 'o',
       curiosidade:
         'O macho é amarelo com a testa alaranjada. Por causa do canto, é uma das aves mais capturadas pelo tráfico de animais silvestres.',
@@ -205,7 +207,7 @@ export const passarinhosDaPraca = {
     {
       nome: 'Tico-tico',
       cientifico: 'Zonotrichia capensis',
-      apelido: 'Fubá',
+      apelido: nomeProprio('Tico-tico'),
       artigo: 'o',
       curiosidade:
         'Tem um topetinho e um colar cor de ferrugem. O chupim costuma pôr os ovos no ninho dele, e o tico-tico cria os filhotes do outro como se fossem seus.',
@@ -251,7 +253,7 @@ export const passarinhosDaPraca = {
     {
       nome: 'Bem-te-vi',
       cientifico: 'Pitangus sulphuratus',
-      apelido: 'Chatão',
+      apelido: nomeProprio('Bem-te-vi'),
       artigo: 'o',
       curiosidade:
         'O nome imita o canto, um “bem-ti-vi” forte que se ouve de longe. Vive bem perto das pessoas, em quintais, praças e cidades.',
@@ -299,7 +301,7 @@ export const passarinhosDaPraca = {
     {
       nome: 'Saíra-sete-cores',
       cientifico: 'Tangara seledon',
-      apelido: 'Setinha',
+      apelido: nomeProprio('Saíra-sete-cores'),
       curiosidade:
         'Só existe na Mata Atlântica. Prefere frutinhas escuras, como as das quaresmeiras e das mirtáceas, e tira as sementes com o bico para chegar à polpa.',
       fonte: 'WikiAves',
@@ -343,7 +345,7 @@ export const passarinhosDaPraca = {
     {
       nome: 'Tiê-sangue',
       cientifico: 'Ramphocelus bresilia',
-      apelido: 'Tapiranga',
+      apelido: nomeProprio('Tiê-sangue'),
       artigo: 'o',
       curiosidade:
         'Só existe na Mata Atlântica do leste do Brasil. O vermelho-vivo do macho deu o nome; a fêmea é parda. Come principalmente frutas.',
@@ -388,7 +390,7 @@ export const passarinhosDaPraca = {
     {
       nome: 'Sanhaço-cinzento',
       cientifico: 'Thraupis sayaca',
-      apelido: 'Dançarino',
+      apelido: nomeProprio('Sanhaço-cinzento'),
       artigo: 'o',
       curiosidade:
         'Uma das aves mais comuns do Brasil. Faz acrobacias nos galhos para disputar frutas com outras aves, e o nome sayaca vem do tupi.',

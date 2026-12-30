@@ -1,8 +1,8 @@
 /**
- * Cruzeiro-do-Sul, a raposa da noite
- * ----------------------------------
- * Uma raposa por bioma, sempre com o mesmo nome próprio, Cruzeiro-do-Sul. Ela só aparece
- * no modo Noturno, do lado de fora da cerca do Galinheiro, provocando o Galão da Massa
+ * A raposa da noite
+ * -----------------
+ * Uma raposa por bioma. Ela só aparece
+ * no modo Noturno, do lado de fora da cerca do Galinheiro, de olho no galo
  * (js/mapa/raposa.js). No Brasil não há raposas verdadeiras (gênero Vulpes): os bichos
  * chamados de raposa são canídeos do mato e do campo.
  * - Caatinga: o cachorro-do-mato (Cerdocyon thous), que no sertão é chamado de raposa.
@@ -19,14 +19,16 @@
  * lugar real. Desenhos provisórios, feitos com IA (Claude), até as ilustrações definitivas.
  */
 
+import { nomeProprio } from './nomes-dos-bichos.js';
+
 export const raposas = {
   caatinga: {
     nome: 'Cachorro-do-mato',
-    apelido: 'Cruzeiro-do-Sul',
+    apelido: nomeProprio('Cachorro-do-mato'),
     artigo: 'o',
     cientifico: 'Cerdocyon thous',
     curiosidade:
-      'No sertão, é chamado de raposa. Vive em todos os biomas do Brasil, come de frutas a pequenos bichos e se adapta bem a lugares mudados pelas pessoas. No Sítio, aparece à noite do lado de fora do Galinheiro e vive provocando o Galão da Massa.',
+      'No sertão, é chamado de raposa. Vive em todos os biomas do Brasil, come de frutas a pequenos bichos e se adapta bem a lugares mudados pelas pessoas. No Sítio, aparece à noite do lado de fora do Galinheiro, de olho no galo.',
     fonte: 'ICMBio · Avaliação do risco de extinção do cachorro-do-mato',
     link: 'https://revistaeletronica.icmbio.gov.br/BioBR/article/download/380/287/1539',
     desenho: {
@@ -66,10 +68,10 @@ export const raposas = {
   },
   cerrado: {
     nome: 'Raposinha-do-campo',
-    apelido: 'Cruzeiro-do-Sul',
+    apelido: nomeProprio('Raposinha-do-campo'),
     cientifico: 'Lycalopex vetulus',
     curiosidade:
-      'É o menor canídeo do Brasil e o único que só existe aqui, nos campos do Cerrado. Está na Lista Nacional de espécies ameaçadas, como Vulnerável. No Sítio, aparece à noite do lado de fora do Galinheiro e vive provocando o Galão da Massa.',
+      'É o menor canídeo do Brasil e o único que só existe aqui, nos campos do Cerrado. Está na Lista Nacional de espécies ameaçadas, como Vulnerável. No Sítio, aparece à noite do lado de fora do Galinheiro, de olho no galo.',
     fonte: 'ICMBio · Avaliação do risco de extinção da raposa-do-campo',
     link: 'https://revistaeletronica.icmbio.gov.br/BioBR/article/download/382/289/1550',
     desenho: {
@@ -109,11 +111,11 @@ export const raposas = {
   },
   mata: {
     nome: 'Graxaim-do-campo',
-    apelido: 'Cruzeiro-do-Sul',
+    apelido: nomeProprio('Graxaim-do-campo'),
     artigo: 'o',
     cientifico: 'Lycalopex gymnocercus',
     curiosidade:
-      'É um bicho dos campos abertos do Sul. Vive no Pampa e nos Campos Gerais do Paraná, dentro da Mata Atlântica, e vem ocupando áreas onde a mata foi derrubada. No Sítio, aparece à noite do lado de fora do Galinheiro e vive provocando o Galão da Massa.',
+      'É um bicho dos campos abertos do Sul. Vive no Pampa e nos Campos Gerais do Paraná, dentro da Mata Atlântica, e vem ocupando áreas onde a mata foi derrubada. No Sítio, aparece à noite do lado de fora do Galinheiro, de olho no galo.',
     fonte: 'ICMBio · Avaliação do risco de extinção do graxaim-do-campo',
     link: 'https://revistaeletronica.icmbio.gov.br/BioBR/article/download/383/290/1554',
     desenho: {

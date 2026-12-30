@@ -212,6 +212,7 @@ que é a ordem do leitor de tela. Placa nova entra no lugar certo dessa ordem. -
 <p>No mesmo arquivo ficam o nome do sítio, o seu nome, o e-mail de contato, o nome do personagem e as datas do calendário.</p>
 <h3>3. Troque os textos</h3>
 <p>Os textos dos lugares ficam no <code>index.html</code>. Procure por “Texto de exemplo” para achar o que falta trocar. Os livros da <a href="#biblioteca">Biblioteca</a> e as <a href="#tarefas-do-sitio">Tarefas</a> têm arquivos próprios, em <code>js/dados/</code>.</p>
+<p>Os bichos vêm sem nome. Se quiser batizar algum, escreva o nome em <code>js/dados/nomes-dos-bichos.js</code>.</p>
 <h3>4. Tire o que não vai usar</h3>
 <p>Para fechar um lugar, apague a placa dele no mapa, o link no menu e a seção. Para deixar um lugar para depois, use <code>data-status="futuro"</code>: ele aparece como “em breve”.</p>
 <h3>5. Publique</h3>
@@ -361,9 +362,9 @@ que é a ordem do leitor de tela. Placa nova entra no lugar certo dessa ordem. -
 </p>
 <p>No cruzamento das ruas, o chafariz junta quem passa: três passarinhos de cada bioma vêm beber e se banhar na beirada. Em volta, os canteiros das estações estão sempre floridos.</p>
 <ul>
-<li><strong>Caatinga:</strong> Dominga, o galo-de-campina; Picuí, a rolinha-picuí; e Sofrê, o corrupião.</li>
-<li><strong>Cerrado:</strong> Chapinha, o canário-da-terra; Fubá, o tico-tico; e Chatão, o bem-te-vi.</li>
-<li><strong>Mata Atlântica:</strong> Setinha, a saíra-sete-cores; Tapiranga, o tiê-sangue; e Dançarino, o sanhaço-cinzento.</li>
+<li><strong>Caatinga:</strong> galo-de-campina, rolinha-picuí e corrupião.</li>
+<li><strong>Cerrado:</strong> canário-da-terra, tico-tico e bem-te-vi.</li>
+<li><strong>Mata Atlântica:</strong> saíra-sete-cores, tiê-sangue e sanhaço-cinzento.</li>
 </ul>
 <h3>Os passarinhos deste bioma</h3>
 <ul class="fichario" id="praca-passarinhos-fichario" aria-label="Passarinhos do Banho dos passarinhos no bioma escolhido"></ul>
@@ -384,9 +385,9 @@ que é a ordem do leitor de tela. Placa nova entra no lugar certo dessa ordem. -
 <figcaption>Quem mora na lagoa do bioma escolhido: as plantas da margem, a alga do fundo e os bichos. Toque em cada um para abrir a ficha e guardar no <a href="#caderno-de-achados">Caderno de achados</a>.</figcaption>
 </figure>
 <p class="place-subtitle">
-<strong>A lagoa da Nhanã, com as plantas e as algas de beira d’água do bioma escolhido</strong>
+<strong>Uma lagoa com as plantas e as algas de beira d’água do bioma escolhido</strong>
 </p>
-<p>No canto do Sítio, a lagoa tem o nome da Nhanã, a jaçanã que anda sobre as folhas que boiam. Em volta dela crescem as plantas que gostam de pé molhado: árvores de beira de rio, plantas que boiam e algas que só se veem de perto. Cada uma abre uma ficha com o nome científico, uma curiosidade e a fonte. Ao trocar de bioma, a lagoa muda.</p>
+<p>No canto do Sítio, a lagoa tem o nome da jaçanã, a ave que anda sobre as folhas que boiam. Em volta dela crescem as plantas que gostam de pé molhado: árvores de beira de rio, plantas que boiam e algas que só se veem de perto. Cada uma abre uma ficha com o nome científico, uma curiosidade e a fonte. Ao trocar de bioma, a lagoa muda.</p>
 <ul>
 <li><strong>Caatinga:</strong> carnaúba, oiticica, craibeira e marizeiro, das matas de beira de rio do sertão, e uma alga dos açudes.</li>
 <li><strong>Cerrado:</strong> sempre-viva-do-brejo, ninfeia, junco e utriculária, das veredas, e uma alga vermelha de riacho.</li>
@@ -395,7 +396,7 @@ que é a ordem do leitor de tela. Placa nova entra no lugar certo dessa ordem. -
 <h3>A lagoa deste bioma</h3>
 <ul class="fichario" data-fichario="lagoa" aria-label="Plantas e algas da Lagoa Jaçanã no bioma escolhido"></ul>
 <h3>Os bichos da lagoa</h3>
-<p>A jaçanã, a marreca, o peixe, o cágado do dia, o anfíbio e o jacaré da noite, com o apelido de cada um.</p>
+<p>A jaçanã, a marreca, o peixe, o cágado do dia, o anfíbio e o jacaré da noite.</p>
 <ul class="fichario" id="lagoa-bichos-fichario" aria-label="Bichos da Lagoa Jaçanã no bioma escolhido"></ul>
 <p><a href="#moradores">Ver os bichos da lagoa e os outros moradores do Sítio →</a></p>
 </section>
@@ -437,17 +438,17 @@ que é a ordem do leitor de tela. Placa nova entra no lugar certo dessa ordem. -
 <figcaption>Uma noite de lua no Galinheiro. Toque numa ave ou na raposinha para abrir a ficha.</figcaption>
 </figure>
 <p class="place-subtitle">
-<strong>Onde moram as galinhas-d'angola, as galinhas e o Galão da Massa</strong>
+<strong>Onde moram as galinhas-d'angola, as galinhas e o galo</strong>
 </p>
-<p>No cercadinho ao lado da Cesta da Estação ciscam três galinhas-d'angola, a Capote, a Guiné e a Tôfraco, e três galinhas caipiras, a Mary, a Jane e a Pipeta. Quem cuida do terreiro é o Galão da Massa, o galo. No mapa, clique no galinheiro para chegar aqui, ou em cada ave para abrir a ficha dela. Nenhuma delas é de um dos três biomas: a galinha-d'angola veio da África, e a galinha doméstica descende de uma ave das florestas da Ásia. São moradoras de quintal.</p>
+<p>No cercadinho ao lado da Cesta da Estação ciscam três galinhas-d'angola e três galinhas caipiras. Quem cuida do terreiro é o galo. No mapa, clique no galinheiro para chegar aqui, ou em cada ave para abrir a ficha dela. Nenhuma delas é de um dos três biomas: a galinha-d'angola veio da África, e a galinha doméstica descende de uma ave das florestas da Ásia. São moradoras de quintal.</p>
 <h3 id="rixa-do-galo-e-da-raposa">A rixa antiga</h3>
-<p>Toda noite, a Cruzeiro-do-Sul aparece do lado de fora da cerca. O Galão da Massa arrepia as penas, grita que ela é ladra de galinha e jura que um dia ela vai pular para dentro. A briga é antiga e vem das fábulas e dos desenhos animados, em que a raposa sempre foge do galinheiro com uma galinha na boca.</p>
+<p>Toda noite, uma raposa aparece do lado de fora da cerca. O galo arrepia as penas, grita que ela é ladra de galinha e jura que um dia ela vai pular para dentro. A briga é antiga e vem das fábulas e dos desenhos animados, em que a raposa sempre foge do galinheiro com uma galinha na boca.</p>
 <p>Só que a raposinha-do-campo vem por outro motivo: o cupinzeiro ao lado da cerca. Ela come sobretudo insetos, como cupins, besouros, gafanhotos e grilos, e às vezes uma fruta ou um roedor pequeno. Pesquisadores da Universidade Federal de Uberlândia e da Universidade Federal de Goiás acompanharam essas raposas em fazendas do sul de Goiás de 2009 a 2015 e não encontraram galinha no cardápio delas, mesmo com galinheiros por perto (<a href="https://www.agenciaminas.mg.gov.br/news/pdf/107532.pdf" target="_blank" rel="noopener">Agência Minas, com apoio da Fapemig</a>).</p>
 <p>O galo não acredita. Fora do Sítio, a fama faz muita gente culpar as raposas pelo sumiço das aves sem nenhuma prova, e a raposinha-do-campo já é Vulnerável à extinção. Aqui, a rixa fica no grito: as galinhas dormem, o galo vigia e a raposinha janta os cupins. Na cena, quem aparece é sempre a raposinha do Cerrado; no mapa, à noite, chega a raposa do bioma escolhido.</p>
 <h3>Quem mora no Galinheiro</h3>
 <ul class="fichario" id="galinheiro-aves-fichario" aria-label="As aves do Galinheiro"></ul>
 <h3>As raposas de cada bioma</h3>
-<p>No Brasil não há raposas verdadeiras: os bichos chamados de raposa são canídeos do mato e do campo, um em cada bioma. No Sítio, todos atendem pelo mesmo nome, Cruzeiro-do-Sul.</p>
+<p>No Brasil não há raposas verdadeiras: os bichos chamados de raposa são canídeos do mato e do campo, um em cada bioma.</p>
 <ul class="fichario" id="galinheiro-raposas-fichario" aria-label="As raposas dos três biomas"></ul>
 <ul>
 <li><a href="#cesta-da-estacao">Visitar a Cesta da Estação →</a></li>
@@ -516,7 +517,7 @@ que é a ordem do leitor de tela. Placa nova entra no lugar certo dessa ordem. -
 </a>
 <a href="#moradores">
 <strong>Moradores do Sítio</strong>
-<span>Os bichos com nome: a Nhanã, o Molenga e outros</span>
+<span>Os bichos que vivem por aqui</span>
 </a>
 </div>
 <p>Para explorar outros cantos, volte ao <a href="#entrada">mapa do Sítio</a>.</p>
@@ -856,7 +857,7 @@ que é a ordem do leitor de tela. Placa nova entra no lugar certo dessa ordem. -
 <p class="legenda-mapa"><b>Cantos do Sítio:</b> <span data-area="casa">Casa</span> <span data-area="canteiros">Canteiros</span> <span data-area="colheitas">Colheitas</span> <span data-area="arlivre">Ao ar livre</span> <span data-area="cafezinho">Cafezinho</span> <span class="legenda-em-breve">placa tracejada e desenho apagado = em breve</span></p>
 <details id="catalogo-bioma">
 <summary>Moradores do Sítio<span id="moradores"></span></summary>
-<p>Os bichos do Sítio que têm nome próprio: a Nhanã, o Molenga da <a href="#casinha">Casinha</a>, as aves do Galinheiro e do <a href="#poleiro">Poleiro</a>, os bichos da <a href="#lagoa-jacana">Lagoa Jaçanã</a>, os passarinhos da <a href="#praca">Praça central</a> e os do mapa. Cada nome abre a ficha. Quem se esconde no mapa aparece como pista até você achar a pegada.</p>
+<p>Os bichos do sítio: o gato da <a href="#casinha">Casinha</a>, as aves do Galinheiro e do <a href="#poleiro">Poleiro</a>, os bichos da <a href="#lagoa-jacana">Lagoa Jaçanã</a>, os passarinhos da <a href="#praca">Praça central</a> e os do mapa. Toque em um para abrir a ficha. Quem se esconde no mapa aparece como pista até você achar a pegada.</p>
 <p>As outras plantas e os outros bichos do Sítio ficam registrados no <a href="#caderno-de-achados">Caderno de achados</a>, bioma por bioma.</p>
 <p id="pistas-do-bioma" role="status"></p>
 <div id="lista-especies-bioma"></div>
@@ -891,7 +892,7 @@ que é a ordem do leitor de tela. Placa nova entra no lugar certo dessa ordem. -
 <tr><th scope="row"><a href="#poleiro">Poleiro</a></th><td>aves de rapina de dia e corujas à noite, uma de cada bioma</td><td>Explorar</td></tr>
 <tr><th scope="row"><a href="#cabana-mistica">Cabana Mística</a></th><td>um cantinho para o que te encanta</td><td>Explorar</td></tr>
 <tr><th scope="row"><a href="#praca">Praça central</a></th><td>o Banho dos passarinhos, com três passarinhos de cada bioma no chafariz, e as miniaturas das árvores, dos arbustos e das flores do mapa</td><td>Explorar</td></tr>
-<tr><th scope="row"><a href="#lagoa-jacana">Lagoa Jaçanã</a></th><td>a lagoa da Nhanã, com plantas e algas de beira d’água de cada bioma</td><td>Explorar</td></tr>
+<tr><th scope="row"><a href="#lagoa-jacana">Lagoa Jaçanã</a></th><td>a lagoa, com plantas e algas de beira d’água de cada bioma</td><td>Explorar</td></tr>
 <tr><th scope="row"><a href="#canteiro-de-ervas">Canteiro de Ervas</a></th><td>plantas medicinais, fichas, receitas de chás e links (em andamento)</td><td>Explorar</td></tr>
 
 </tbody></table></div>

@@ -1,7 +1,7 @@
 /**
  * Espécies do mapa
  * ----------------
- * Põe no mapa as plantas e os bichos do bioma escolhido, monta a lista de moradores com nome
+ * Põe no mapa as plantas e os bichos do bioma escolhido, monta a lista de moradores
  * do Guia e conta as pistas de animais encontradas. Os dados ficam em js/dados/especies.js.
  *
  * As outras partes das espécies ficam em módulos vizinhos:
@@ -20,13 +20,13 @@
 import {
   speciesByBiome,
   noQuintal,
-  apelidos,
   nomeComApelido,
   galinhasDoGalinheiro,
+  nomeDaAve,
 } from '../dados/especies.js';
 import { desenhosDePlantas } from '../dados/plantas-pixel.js';
 import { personagemAtual } from '../meu-sitio.js';
-import { nhana, irere, jacare, porBioma, nomeDoMorador } from '../dados/lago.js';
+import { jacana, irere, jacare, porBioma, nomeDoMorador } from '../dados/lago.js';
 import { passarinhosDaPraca } from '../dados/praca.js';
 import { raposas } from '../dados/raposas.js';
 import { formasDasFrutas, miniaturasDaHorta } from '../dados/pomar-e-horta.js';
@@ -211,9 +211,9 @@ export function iniciarEspecies() {
       // no Banco de Sementes (dentro da Estufa) e no jogo. Continuam na lista do Guia.
       if (!tiposForaDoMapa.includes(kind)) marks.push(marker);
 
-      // Na lista de Moradores entram só os bichos do mapa que têm nome próprio.
+      // Na lista de Moradores entram os bichos do mapa.
       // Enquanto a pegada não é achada, o nome fica escondido e aparece a pista.
-      if (kind === 'animal' && apelidos[name]) {
+      if (kind === 'animal') {
         const item = document.createElement('li'),
           button = createButton(isHidden ? label : nomeComApelido(name));
         if (!isHidden) item.dataset.nome = name;
@@ -256,9 +256,9 @@ export function iniciarEspecies() {
     return li;
   }
   /**
-   * A lista de Moradores do Guia: só os bichos com nome próprio. As outras espécies
+   * A lista de Moradores do Guia: os bichos, com o nome que você deu. As outras espécies
    * ficam registradas no Caderno de achados. Grupos: personagens (nos três biomas),
-   * aves do Poleiro com apelido (lidas dos cartões do próprio HTML), bichos do lago,
+   * aves do Poleiro (lidas dos cartões do próprio HTML), bichos do lago,
    * a raposa, os passarinhos da Praça central e os bichos do mapa.
    */
   function moradoresComNome(biome, bichosDoMapa) {
@@ -277,30 +277,32 @@ export function iniciarEspecies() {
       li.append(a, extra);
       return li;
     };
-    const molenga = botaoNota(
+    const gato = botaoNota(
       'Leopardus tigrinus',
       ' · cochilando no sofá da Casinha, nos três biomas'
     );
-    molenga.querySelector('button').textContent = nomeComApelido('Gato-do-mato-pequeno');
-    const aves = [...document.querySelectorAll(`[data-ave-bioma="${biome}"]`)]
-      .filter((cartao) => apelidos[cartao.querySelector('h3').textContent])
-      .map((cartao) =>
-        link(
-          nomeComApelido(cartao.querySelector('h3').textContent),
-          '#poleiro',
-          cartao.dataset.aveTurno === 'noite' ? ' · à noite' : ' · de dia'
-        )
-      );
+    gato.querySelector('button').textContent = nomeComApelido('Gato-do-mato-pequeno');
+    const aves = [...document.querySelectorAll(`[data-ave-bioma="${biome}"]`)].map((cartao) =>
+      link(
+        nomeComApelido(cartao.querySelector('h3').textContent),
+        '#poleiro',
+        cartao.dataset.aveTurno === 'noite' ? ' · à noite' : ' · de dia'
+      )
+    );
     const grupos = [
       grupo('Personagens', [
-        link(personagemAtual().completo, '#quem-cuida', ' · no Quintal, nos três biomas'),
-        botaoDoLago(nhana, 'Nhanã, a jaçanã', ' · nas folhas da lagoa, nos três biomas'),
-        molenga,
+        link(
+          personagemAtual().completo.replace(/^./, (letra) => letra.toUpperCase()),
+          '#quem-cuida',
+          ' · no Quintal, nos três biomas'
+        ),
+        botaoDoLago(jacana, nomeDoMorador(jacana), ' · nas folhas da lagoa, nos três biomas'),
+        gato,
         ...galinhasDoGalinheiro.map((galinha, i) => {
           const li = document.createElement('li');
           const b = document.createElement('button');
           b.type = 'button';
-          b.textContent = `${galinha.apelido}, ${galinha.descricao || 'a galinha-d’angola'}`;
+          b.textContent = nomeDaAve(galinha);
           b.dataset.galinha = String(i);
           li.append(b, ' · no Galinheiro, nos três biomas');
           return li;

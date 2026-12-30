@@ -3,11 +3,11 @@
  * -------------
  * Fichas que não vêm da lista de espécies do bioma:
  * - fichas de js/dados/notas.js, como o gato da Casinha e os cogumelos;
- * - as três galinhas-d'angola do Galinheiro, cada uma com o seu apelido.
+ * - as três galinhas-d'angola do Galinheiro, cada uma com o nome dela, se tiver.
  * Desenhos e links com `data-ficha-nota` ou `data-galinha` abrem essas fichas.
  */
 
-import { galinhasDoGalinheiro } from '../dados/especies.js';
+import { galinhasDoGalinheiro, nomeDaAve } from '../dados/especies.js';
 import { desenhoDoGalo } from '../dados/caderno-pixel.js';
 import { notas } from '../dados/notas.js';
 import { abrirFicha } from './ficha.js';
@@ -83,6 +83,12 @@ export function abrirGalinha(alvo, indice = Number(alvo.dataset.galinha)) {
  * barra de espaço é tratada aqui.
  */
 export function iniciarOutrasFichas() {
+  // As aves do mapa que você batizou ganham o nome no rótulo e na legenda.
+  for (const link of document.querySelectorAll('.map [data-galinha]')) {
+    const ave = galinhasDoGalinheiro[link.dataset.galinha];
+    if (!ave?.apelido) continue;
+    link.setAttribute('aria-label', `${nomeDaAve(ave)}, no Galinheiro. Abrir a ficha.`);
+  }
   const acoes = [
     ['[data-ficha-nota]', (alvo) => abrirNota(alvo.dataset.fichaNota, alvo)],
     ['[data-galinha]', abrirGalinha],
