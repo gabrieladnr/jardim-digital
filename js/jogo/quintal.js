@@ -279,7 +279,7 @@ export function criarQuintal({
     estado.landscape.bichos.forEach((b, i) => {
       const bx = Math.round(estado.width * b.x + estado.afasta[i] * 40),
         by = b.y + (reduced ? 0 : Math.round(Math.sin(t * 0.8 + i * 2) * 1.5));
-      bicho(b.tipo, bx, by, t);
+      bicho(b.tipo, bx, by);
     });
     estado.afasta = estado.afasta.map((v) => Math.max(0, v - dt * 0.15));
     // Cesto de palha.
