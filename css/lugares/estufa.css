@@ -1,0 +1,227 @@
+/* ========================================================================
+   Estufa por dentro
+   ------------------------------------------------------------------------
+   Cena da Estufa e as portas para o Orquidário e o Banco de Sementes.
+   ======================================================================== */
+/* ===== ESTUFA POR DENTRO ===== */
+.estufa-figura {
+  margin: 12px 0 18px;
+}
+.estufa-cena {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  border: 4px solid #426957;
+  border-radius: 10px;
+  background: #dff3ec;
+}
+.estufa-cena * {
+  transform-box: fill-box;
+}
+.estufa-cena .estufa-alvo:focus-visible {
+  outline: none;
+}
+.estufa-cena .estufa-alvo:is(:hover, :focus-visible) > g {
+  filter: drop-shadow(0 0 3px #fff7c2) brightness(1.06);
+}
+.estufa-cena .orq-flor {
+  transform-origin: center bottom;
+}
+/* Orquídeas do Orquidário (js/especies/especies.js): cada uma é um botão que abre a ficha. */
+.estufa-cena .semente-banco,
+.estufa-cena .borboleta-estufa {
+  cursor: pointer;
+  outline: none;
+}
+/* As borboletas batem as asas devagar (encolhem e voltam), paradas com "reduzir movimento". */
+.estufa-cena .borboleta-asas {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes borboleta-asas {
+  50% {
+    transform: scaleX(0.55);
+  }
+}
+/* As borboletas do bioma voam pela Estufa, cada uma num caminho. O voo e as asas param
+   quando o ponteiro ou o foco do teclado chega nelas, para dar tempo de abrir a ficha. */
+@keyframes borboleta-voo-0 {
+  20% {
+    transform: translate(40px, -22px);
+  }
+  40% {
+    transform: translate(95px, 8px);
+  }
+  60% {
+    transform: translate(35px, 32px);
+  }
+  80% {
+    transform: translate(-70px, 10px);
+  }
+}
+@keyframes borboleta-voo-1 {
+  20% {
+    transform: translate(-50px, 18px);
+  }
+  45% {
+    transform: translate(-115px, -8px);
+  }
+  70% {
+    transform: translate(-60px, -26px);
+  }
+  85% {
+    transform: translate(25px, 22px);
+  }
+}
+.estufa-cena .semente-banco:is(:hover, :focus-visible),
+.estufa-cena .borboleta-estufa:is(:hover, :focus-visible) {
+  filter: drop-shadow(0 0 2px #fff7c2) brightness(1.08);
+}
+.estufa-cena .semente-banco:focus-visible .orquidario-fundo,
+.estufa-cena .borboleta-estufa:focus-visible .orquidario-fundo {
+  fill: #fff7c255;
+  stroke: #283d30;
+  stroke-width: 1;
+}
+.estufa-cena .orquidario-planta {
+  cursor: pointer;
+  outline: none;
+}
+.estufa-cena .orquidario-fundo {
+  fill: transparent;
+}
+.estufa-cena .orquidario-planta:is(:hover, :focus-visible) {
+  filter: drop-shadow(0 0 2px #fff7c2) brightness(1.08);
+}
+.estufa-cena .orquidario-planta:focus-visible .orquidario-fundo {
+  fill: #fff7c255;
+  stroke: #283d30;
+  stroke-width: 1;
+}
+.estufa-cena .orq-pendurada {
+  transform-origin: center top;
+}
+.estufa-cena .gota {
+  opacity: 0;
+}
+.estufa-portas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+@keyframes estufa-luz {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes estufa-balanco {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes estufa-gaveta {
+  0%,
+  60%,
+  100% {
+    transform: translateX(0);
+  }
+  70%,
+  90% {
+    transform: translateX(6px);
+  }
+}
+@keyframes estufa-gota {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+@keyframes estufa-voo {
+  0% {
+    transform: translate(30px, 40px);
+  }
+  25% {
+    transform: translate(140px, 22px);
+  }
+  50% {
+    transform: translate(230px, 48px);
+  }
+  75% {
+    transform: translate(120px, 70px);
+  }
+  100% {
+    transform: translate(30px, 40px);
+  }
+}
+/* Os movimentos da cena só existem para quem não pediu menos movimento no sistema.
+   Quem pediu vê a cena parada, sem precisar desligar nada com !important. */
+@media (prefers-reduced-motion: no-preference) {
+  .estufa-cena .estufa-luz {
+    animation: estufa-luz 6s ease-in-out infinite;
+  }
+  .estufa-cena .orq-flor {
+    animation: estufa-balanco 3.2s ease-in-out infinite;
+  }
+  .estufa-cena .borboleta-asas {
+    animation: borboleta-asas 1.8s ease-in-out infinite;
+  }
+  .estufa-cena .borboleta-voo {
+    animation: borboleta-voo-0 24s ease-in-out infinite;
+  }
+  .estufa-cena .borboleta-voo.voo-1 {
+    animation-name: borboleta-voo-1;
+    animation-duration: 28s;
+  }
+  .estufa-cena .borboleta-estufa:is(:hover, :focus-visible) :is(.borboleta-voo, .borboleta-asas) {
+    animation-play-state: paused;
+  }
+  .estufa-cena .orq-pendurada {
+    animation: estufa-balanco 4s ease-in-out infinite;
+  }
+  .estufa-cena .gaveta {
+    animation: estufa-gaveta 7s ease-in-out infinite;
+  }
+  .estufa-cena .gota {
+    animation: estufa-gota 1.6s linear infinite;
+  }
+  .estufa-cena .g1 {
+    animation-delay: 0.3s;
+  }
+  .estufa-cena .g2 {
+    animation-delay: 0.6s;
+  }
+  .estufa-cena .g3 {
+    animation-delay: 0.9s;
+  }
+  .estufa-cena .g4 {
+    animation-delay: 1.2s;
+  }
+  .estufa-cena .estufa-borboleta {
+    animation: estufa-voo 14s ease-in-out infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .estufa-cena .estufa-borboleta {
+    transform: translate(140px, 22px);
+  }
+}
+:root[data-mode='night'] .estufa-cena {
+  filter: brightness(0.72) saturate(0.85);
+}

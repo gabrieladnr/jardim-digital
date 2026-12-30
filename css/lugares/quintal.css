@@ -1,0 +1,30 @@
+/* ========================================================================
+   Quintal
+   ------------------------------------------------------------------------
+   Botão que começa o jogo e destaque da mangueira no mapa.
+   ======================================================================== */
+/* ===== QUINTAL = BANHO DE MANGUEIRA ===== */
+.comecar-jogo {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  /* Numa linha quando cabe; em telas estreitas, quebra em duas em vez de passar da tela. */
+  width: max-content;
+  max-width: calc(100% - 24px);
+  text-align: center;
+  z-index: 3;
+}
+.comecar-jogo[hidden] {
+  display: none;
+}
+
+.map svg a.mangueira-link {
+  cursor: pointer;
+}
+.map svg a.mangueira-link:is(:hover, :focus-visible) > g {
+  filter: drop-shadow(0 0 3px #fff7c2) brightness(1.08);
+}
+.map svg a.mangueira-link:focus-visible {
+  outline: none;
+}

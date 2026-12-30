@@ -1,0 +1,121 @@
+/* ========================================================================
+   Cartões da entrada
+   ------------------------------------------------------------------------
+   Apresentação, botões e cartões de entrada, e o topo compacto quando um lugar
+   está aberto.
+   ======================================================================== */
+/* ===== HOME: hero, botões e cartões de entrada ===== */
+header.hero {
+  margin-bottom: 22px;
+}
+.hero .tagline {
+  font-size: 1.15rem;
+  max-width: 50ch;
+  margin: 0.6em 0 0;
+  color: var(--cor-terra);
+}
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-chip {
+  display: inline-flex;
+  margin-top: 18px;
+  padding: 6px 14px;
+  border: 1px dashed #8a9f69;
+  border-radius: 999px;
+  background: #e4ecd0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #35502f;
+}
+.hero-chip:empty {
+  display: none;
+}
+.start-title {
+  margin: 22px 0 10px;
+}
+.start-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+.start-grid a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: var(--cor-papel-claro);
+  border: 1px solid #d7e0c2;
+  border-left: 6px solid var(--c);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--cor-terra-tinta);
+  box-shadow: 0 2px #00000010;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.start-grid a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px #5a43281f;
+}
+.start-grid b {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  color: var(--c);
+}
+.start-grid span {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--cor-terra);
+}
+.start-more {
+  margin-top: 18px;
+  font-size: 0.95rem;
+}
+/* Com um espaço aberto, o topo encolhe para dar lugar ao conteúdo */
+body.in-place header.hero {
+  margin-bottom: 12px;
+}
+body.in-place .hero .tagline,
+body.in-place .hero-cta,
+body.in-place .hero-chip {
+  display: none;
+}
+body.in-place h1 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+@media (max-width: 600px) {
+  .btn {
+    flex: 1 1 40%;
+    justify-content: center;
+    padding: 10px 12px;
+  }
+  .btn.primary {
+    flex-basis: 100%;
+  }
+}
+/* Os lugares recebem foco pelo script ao abrir (tabindex="-1"); esse foco não precisa de
+   contorno. Elementos que se focam pelo teclado (como o mapa, tabindex="0") mantêm o contorno. */
+section.card:focus,
+section.card:focus-visible,
+div[id][tabindex='-1']:focus {
+  outline: none;
+}
+/* O desenho do mapa cobre o contorno do próprio mapa. Por isso, quando o mapa recebe foco
+   pelo teclado, o contorno vai para a moldura em volta dele (.map-tela). */
+.map-scroll:focus-visible {
+  outline: none;
+}
+.map-tela:has(.map-scroll:focus-visible) {
+  outline: 4px solid var(--cor-folha);
+  outline-offset: 2px;
+}

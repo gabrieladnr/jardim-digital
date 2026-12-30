@@ -1,0 +1,235 @@
+/* ========================================================================
+   Casinha e Mural
+   ------------------------------------------------------------------------
+   Cena interna da Casinha, com o mural da parede (post-its das tarefas e
+   folha de calendário), e os blocos das páginas Tarefas e Calendário do Sítio.
+   ======================================================================== */
+/* ===== CASINHA POR DENTRO ===== */
+.casa-figura {
+  margin: 12px 0 18px;
+}
+.casa-cena {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  border: 4px solid #6c5139;
+  border-radius: 10px;
+  background: #f0d9b0;
+}
+.casa-cena * {
+  transform-box: fill-box;
+}
+.casa-cena .casa-alvo:focus-visible {
+  outline: none;
+}
+.casa-cena .casa-alvo:is(:hover, :focus-visible) > g,
+/* Na folha de calendário, o desenho fica fora do link (para o nome do link bater com o
+   texto visível); :has() acende o desenho que vem logo antes do link em foco. */
+.casa-cena .mural-mini:has(+ .casa-alvo:is(:hover, :focus-visible)) {
+  filter: drop-shadow(0 0 3px #fff7c2) brightness(1.05);
+}
+.casa-cena .casa-rabo {
+  transform-origin: right center;
+}
+.casa-cena .vapor {
+  opacity: 0;
+}
+.casa-cena .ponteiro {
+  transform-origin: left center;
+}
+.casa-cena .pendulo {
+  transform-origin: center top;
+}
+.casa-cena .postal {
+  transform-origin: center top;
+}
+.mural-mini .dia.hoje rect {
+  fill: #f8da8e;
+}
+.mural-mini .dia.hoje text {
+  font-weight: 800;
+  fill: #c0453a;
+}
+.mural-mini .dia.evento rect {
+  fill: #d6ecd2;
+}
+.mural-mini .dia.vazio rect {
+  fill: #efe6d2;
+}
+@keyframes casa-rabo {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+@keyframes casa-respira {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.05);
+  }
+}
+@keyframes casa-cursor {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes casa-tela {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+@keyframes casa-vapor {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes casa-relogio {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes casa-pendulo {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes casa-postal {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+/* Os movimentos da cena só existem para quem não pediu menos movimento no sistema.
+   Quem pediu vê a cena parada, sem precisar desligar nada com !important. */
+@media (prefers-reduced-motion: no-preference) {
+  .casa-cena .casa-rabo {
+    animation: casa-rabo 2.4s ease-in-out infinite;
+  }
+  .casa-cena .casa-gato {
+    animation: casa-respira 3s ease-in-out infinite;
+  }
+  .casa-cena .cursor {
+    animation: casa-cursor 1s steps(1) infinite;
+  }
+  .casa-cena .tela {
+    animation: casa-tela 5s ease-in-out infinite;
+  }
+  .casa-cena .vapor {
+    animation: casa-vapor 2.4s linear infinite;
+  }
+  .casa-cena .v1 {
+    animation-delay: 1.2s;
+  }
+  .casa-cena .ponteiro {
+    animation: casa-relogio 60s linear infinite;
+  }
+  .casa-cena .pendulo {
+    animation: casa-pendulo 2s ease-in-out infinite;
+  }
+  .casa-cena .postal {
+    animation: casa-postal 3s ease-in-out infinite;
+  }
+  .casa-cena .casa-abajur {
+    animation: estufa-luz 4s ease-in-out infinite;
+  }
+}
+:root[data-mode='night'] .casa-cena {
+  filter: brightness(0.75) saturate(0.85);
+}
+.mural-bloco {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 2px dashed #d8c39a;
+}
+:root[data-mode='night'] .mural-bloco {
+  border-top-color: var(--cor-papel-borda);
+}
+
+/* ===== VER O SÍTIO DE VERDADE =====
+   Cartão do Sobre o Sítio que explica o "véu" do mapa. O botão do olho fica no
+   cabeçalho (css/componentes/opcoes-do-mapa.css e js/mapa/lugares-futuros.js). Antes do clique, o cartão tem cara de sonho:
+   um céu de fim de tarde. Depois, fica em tons de cinza, como os lugares que
+   ainda vão abrir. */
+.veu-do-sitio {
+  margin: 18px 0 6px;
+  padding: 16px 18px;
+  border: 2px dashed #b9a0cf;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fbe9cf, #f3dcec 55%, #dfe4f6);
+  color: #3a2f28;
+}
+.veu-do-sitio p {
+  margin: 0 0 12px;
+}
+.veu-do-sitio a {
+  color: #4b3566;
+}
+:root[data-veu='tirado'] .veu-do-sitio {
+  border-color: #8f8f8a;
+  background: linear-gradient(135deg, #eeeeea, #dcdcd6);
+}
+:root[data-mode='night'] .veu-do-sitio {
+  border-color: #8a74a3;
+  background: linear-gradient(135deg, #2e2a3d, #3a2f45 55%, #26324a);
+  color: #f2ead7;
+}
+:root[data-mode='night'] .veu-do-sitio a {
+  color: #e3d2f7;
+}
+:root[data-mode='night'][data-veu='tirado'] .veu-do-sitio {
+  border-color: #8a8a85;
+  background: linear-gradient(135deg, #2f2f2d, #3a3a37);
+}
+
+/* ===== ARTE EM ASCII DO QUEM SOU EU =====
+   O desenho é feito de letras, então precisa de fonte de largura fixa e não
+   pode quebrar linha. Em telas estreitas, rola de lado em vez de desmontar. */
+.sobre-ascii {
+  margin: 16px 0;
+}
+.sobre-ascii pre {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 10px 14px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--cor-papel-claro);
+  color: var(--cor-folha);
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+.sobre-ascii figcaption {
+  margin-top: 6px;
+  font-size: 0.85rem;
+}

@@ -1,0 +1,6 @@
+# Guarda os arquivos de texto com quebra de linha LF no repositório,
+# mesmo quando editados no Windows. Evita diferenças falsas em linhas inteiras.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.mp3 binary

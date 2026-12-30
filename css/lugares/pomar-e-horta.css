@@ -1,0 +1,103 @@
+/* ========================================================================
+   Pomar e Horta
+   ------------------------------------------------------------------------
+   As árvores do Pomar, as fileiras da Horta e as fileiras deitadas do
+   Canteiro de Ervas no mapa (desenhadas por js/especies/desenho-pomar-horta.js)
+   e os cartões das espécies nas páginas dos três lugares
+   (js/especies/pomar-e-horta.js).
+   ======================================================================== */
+
+/* Desenhos próprios: sem as formas de CSS das outras plantas. */
+.especie-marca:is(
+    [data-desenho='arvore'],
+    [data-desenho='fileira'],
+    [data-desenho='fileira-deitada']
+  )
+  .especie-figura {
+  background: none;
+}
+.especie-marca:is(
+    [data-desenho='arvore'],
+    [data-desenho='fileira'],
+    [data-desenho='fileira-deitada']
+  )
+  .especie-figura::before,
+.especie-marca:is(
+    [data-desenho='arvore'],
+    [data-desenho='fileira'],
+    [data-desenho='fileira-deitada']
+  )
+  .especie-figura::after {
+  content: none;
+}
+
+/* Árvore do Pomar: o desenho tem 60 × 88, e a base fica no ponto marcado no mapa.
+   5,2% da largura do mapa (nunca menos de 42px, a área mínima de toque). */
+.map .especie-marca[data-desenho='arvore'] {
+  width: max(42px, 5.2%);
+  height: auto;
+  aspect-ratio: 60 / 88;
+  padding: 0;
+  transform: translate(-50%, -85%);
+}
+/* Fileira da Horta: 22 × 80, centrada no ponto marcado. 2,44% da largura do mapa,
+   nunca menos de 24px; as fileiras ficam a 3,62% uma da outra, sem encostar. */
+.map .especie-marca[data-desenho='fileira'] {
+  width: max(24px, 2.44%);
+  height: auto;
+  aspect-ratio: 22 / 80;
+  padding: 0;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  filter: none;
+}
+/* Fileira deitada do Canteiro de Ervas: o botão tem 56 × 30, centrado no ponto marcado, e
+   o desenho (56 × 24) fica no meio dele. 6,22% da largura do mapa; são quatro colunas de
+   duas fileiras (o canteiro é largo e baixo, para não chegar no caminho): cada fileira é
+   um alvo de toque de 30 unidades de altura (24 px num mapa de 720 px), e entre os desenhos
+   ficam a terra e as tábuas do canteiro, como as divisões da Horta. Só em telas muito pequenas a fileira fica mais baixa que 24px:
+   js/especies/especies.js marca a camada com data-ervas-so-desenho: as fileiras viram só
+   desenho e o toque passa para o canteiro, que leva à página com os cartões. */
+.map .especie-marca[data-desenho='fileira-deitada'] {
+  width: 6.22%;
+  height: auto;
+  /* Sem isto, a altura mínima vem do desenho de dentro, e a fileira cobre a vizinha. */
+  min-height: 0;
+  overflow: hidden;
+  aspect-ratio: 56 / 30;
+  display: grid;
+  align-items: center;
+  padding: 0;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  filter: none;
+}
+.map
+  .especie-marca:is(
+    [data-desenho='arvore'],
+    [data-desenho='fileira'],
+    [data-desenho='fileira-deitada']
+  )
+  .especie-figura,
+.map
+  .especie-marca:is(
+    [data-desenho='arvore'],
+    [data-desenho='fileira'],
+    [data-desenho='fileira-deitada']
+  )
+  .especie-figura
+  svg {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+/* O desenho da fileira deitada ocupa a faixa do meio do botão (24 de 30). */
+.map .especie-marca[data-desenho='fileira-deitada'] .especie-figura {
+  height: calc(100% * 24 / 30);
+}
+[data-ervas-so-desenho] .especie-marca[data-desenho='fileira-deitada'] {
+  pointer-events: none;
+}
+
+/* Os cartões das páginas do Pomar, da Horta e do Canteiro ficam em css/componentes/fichario.css. */

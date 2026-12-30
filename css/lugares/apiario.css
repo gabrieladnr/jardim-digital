@@ -1,0 +1,12 @@
+/* ========================================================================
+   Apiário
+   ------------------------------------------------------------------------
+   Botões de bioma do Apiário. Os cartões das abelhas usam o fichário.
+   ======================================================================== */
+.apiario-biomas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+/* As fichas das abelhas são cartões do fichário (css/componentes/fichario.css). */

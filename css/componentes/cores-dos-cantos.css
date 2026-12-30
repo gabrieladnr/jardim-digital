@@ -1,0 +1,146 @@
+/* ========================================================================
+   Cores dos cantos
+   ------------------------------------------------------------------------
+   Cada canto do mapa (Casa, Canteiros, Colheitas, Ao ar livre, Cafezinho) tem
+   uma cor de borda e um fundo claro.
+   ======================================================================== */
+/* IDENTIDADE DOS ESPAÇOS: cor escura na borda e fundo claro para leitura.
+Os nomes continuam visíveis: a navegação não depende apenas da cor. */
+#welcome {
+  --place-color: #57724a;
+  --place-bg: #f3f5e9;
+}
+#casinha {
+  --place-color: #89603d;
+  --place-bg: #faf0df;
+}
+#sobre {
+  --place-color: #8e6355;
+  --place-bg: #fcf0eb;
+}
+#escritorio {
+  --place-color: #506c83;
+  --place-bg: #eef4fa;
+}
+#cesta-da-estacao {
+  --place-color: #506c83;
+  --place-bg: #eef4fa;
+}
+#horta-de-bits {
+  --place-color: #467845;
+  --place-bg: #eff7e8;
+}
+#estufa {
+  --place-color: #2a7a72;
+  --place-bg: #eaf8f3;
+}
+#oficina {
+  --place-color: #7a5232;
+  --place-bg: #f7efe3;
+}
+#jardim-seco {
+  --place-color: #996131;
+  --place-bg: #fcf2df;
+}
+#pomar-de-pixels {
+  --place-color: #a84d36;
+  --place-bg: #fff0e6;
+}
+#lojinha {
+  --place-color: #98516c;
+  --place-bg: #fff0f5;
+}
+#biblioteca {
+  --place-color: #715391;
+  --place-bg: #f6f0fc;
+}
+#banco-de-sementes {
+  --place-color: #846d23;
+  --place-bg: #faf7df;
+}
+#orquidario {
+  --place-color: #a04b87;
+  --place-bg: #fceefa;
+}
+#flores {
+  --place-color: #a4415d;
+  --place-bg: #fff0f1;
+}
+#apiario {
+  --place-color: #8b6a12;
+  --place-bg: #fff8d9;
+}
+#cafe-virtual {
+  --place-color: #825235;
+  --place-bg: #f9eedf;
+}
+#transcricoes {
+  --place-color: #7d6c55;
+  --place-bg: #f8f3e9;
+}
+#rede-de-descanso {
+  --place-color: #447672;
+  --place-bg: #eaf6f5;
+}
+#quintal,
+.map .pin[href='#quintal'] {
+  --place-color: #78553c;
+  --place-bg: #fff0cb;
+}
+#banho-de-mangueira {
+  --place-color: #2f759e;
+  --place-bg: #eaf7ff;
+}
+#poleiro {
+  --place-color: #556b61;
+  --place-bg: #eef5f0;
+}
+#varanda {
+  --place-color: #647342;
+  --place-bg: #f5f6e7;
+}
+#conexoes {
+  --place-color: #4a658f;
+  --place-bg: #edf1fb;
+}
+#vizinhanca {
+  --place-color: #856191;
+  --place-bg: #f8f0fa;
+}
+#fale-comigo {
+  --place-color: #9e5e40;
+  --place-bg: #fff2ea;
+}
+#mural {
+  --place-color: #86602c; /* escurecida para o contraste de texto passar de 4,5:1 */
+  --place-bg: #fff5df;
+}
+#guia {
+  --place-color: #55684d;
+  --place-bg: #f1f5ec;
+}
+#apoie {
+  --place-color: #965d41;
+  --place-bg: #fff1e5;
+}
+#search-results {
+  --place-color: #5f6780;
+  --place-bg: #f1f3fa;
+}
+section.card {
+  background: var(--place-bg, var(--cor-papel));
+  border-top: 5px solid var(--place-color, #7b895d);
+}
+section.card h2 {
+  color: var(--place-color, var(--cor-terra-tinta));
+}
+.site-side a {
+  border-left: 4px solid var(--place-color, #8a9970);
+  line-height: 1.4;
+}
+.site-side a[aria-current] {
+  font-weight: bold;
+}
+.site-side a:focus-visible {
+  outline: 2px solid var(--cor-folha-musgo);
+}

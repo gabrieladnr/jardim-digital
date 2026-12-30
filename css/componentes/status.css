@@ -1,0 +1,92 @@
+/* ========================================================================
+   Status dos lugares
+   ------------------------------------------------------------------------
+   O Sítio usa três situações para cada lugar e projeto:
+     No ar         pronto para visitar. Não leva selo nem marca.
+     Em andamento  sendo feito agora: data-status="andamento".
+     Futuro        planejado, ainda sem conteúdo: data-status="futuro".
+
+   No HTML, a situação fica no atributo data-status do lugar (a <section>,
+   o sublugar, a placa do mapa e o link do menu). Este arquivo desenha:
+     .selo            a etiqueta "em breve" / "em andamento" ao lado do título;
+     .pin[data-status='futuro']   a placa tracejada no mapa;
+     .apagado         o desenho do lugar futuro, com menos cor no mapa, só
+                      depois do botão "Ver o Sítio de verdade".
+
+   Na versão publicada, scripts/montar_publicacao.py também tira o texto de
+   dentro dos lugares futuros.
+   ======================================================================== */
+
+/* ----- Selo ao lado do título ----- */
+.selo {
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0.05em 0.65em;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  color: var(--cor-terra);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+/* Futuro: borda tracejada, a mesma linguagem da placa do mapa. */
+.selo[data-selo='futuro'] {
+  border-style: dashed;
+}
+/* Em andamento: borda contínua e um fundo de broto. */
+.selo[data-selo='andamento'] {
+  border-color: var(--cor-folha);
+  background: var(--cor-folha-broto);
+  color: var(--cor-folha);
+}
+
+/* ----- Placa do mapa de um lugar futuro: tracejada, com o selo "em breve" -----
+   O selo é escrito pelo CSS; o leitor de tela já ouve "(em breve)" no aria-label da placa,
+   por isso o texto do selo tem um texto alternativo vazio (depois da barra). */
+.map .pin[data-status='futuro'] {
+  border-style: dashed;
+  border-left-style: solid;
+  color: #6a5a4a;
+  box-shadow: 0 2px #0002;
+}
+:root[data-mode='night'] .map .pin[data-status='futuro'] {
+  color: #d6ccb8;
+}
+.map .pin[data-status='futuro']::before {
+  content: 'em breve' / '';
+  order: 2;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: var(--cor-madeira);
+  color: var(--cor-madeira-tinta);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+/* ----- Placa de um lugar em andamento: um pontinho verde antes do nome ----- */
+.map .pin[data-status='andamento']::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cor-folha);
+}
+
+/* ----- Desenho de um lugar futuro, com menos cor -----
+   O js/mapa/lugares-futuros.js põe a classe "apagado" nas partes do desenho
+   (data-lugar no assets/cenas/mapa.svg) de cada lugar cuja placa é futura.
+   O filtro #filtro-lugar-futuro, definido no próprio mapa.svg, tira boa parte
+   da cor; a opacidade deixa o desenho um pouco mais leve. O chão em volta não
+   muda. Por padrão o Sítio fica todo colorido: o cinza só aparece quando o
+   botão "Ver o Sítio de verdade" (página Sobre o Sítio) põe
+   data-veu="tirado" no <html>. */
+:root[data-veu='tirado'] .map .apagado {
+  filter: url(#filtro-lugar-futuro);
+  opacity: 0.85;
+}

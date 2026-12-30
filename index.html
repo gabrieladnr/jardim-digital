@@ -1,0 +1,1038 @@
+<!doctype html>
+<!--
+  MEU SÍTIO · index.html
+  Este arquivo guarda o conteúdo e a estrutura (HTML) do site.
+    - O que é só seu:  js/dados/meu-sitio.js (nome, e-mail, personagem, datas)
+    - Visual:          css/main.css (e os arquivos que ele importa)
+    - Interação:       js/main.js (e os módulos que ele importa)
+    - Desenhos:        assets/cenas/*.svg, colocados na página por js/cenas.js
+  Cada lugar é um <section class="card" id="...">. O id é o endereço do lugar (#casinha,
+  #estufa...). Mude os textos à vontade e mantenha os ids, para os links não quebrarem.
+  Passo a passo: README.md
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- TEMA: este pequeno script fica aqui, e não em js/, de propósito. Ele aplica o bioma
+     e o modo salvos (ou o do aparelho) ANTES de a página aparecer, evitando um piscar de cores. -->
+<script>
+(function(){
+ var r=document.documentElement,pref='system',bioma='mata';
+ try{pref=localStorage.getItem('sitio-modo')||'system';bioma=localStorage.getItem('sitio-bioma')||'mata'}catch(e){}
+ if(pref!=='day'&&pref!=='night')pref='system';
+ if(['caatinga','cerrado','mata'].indexOf(bioma)<0)bioma='mata';
+ var escuro=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+ r.dataset.modePref=pref;
+ r.dataset.mode=pref==='system'?(escuro?'night':'day'):pref;
+ r.dataset.biome=bioma;
+})();
+</script>
+<title>Meu Sítio — Jardim Digital</title>
+<meta name="description" content="Um jardim digital em forma de sítio, com um mapa interativo dos biomas brasileiros. Troque esta frase pela descrição do seu site.">
+<meta property="og:site_name" content="Meu Sítio">
+<!-- APARÊNCIA: cores, fontes, mapa, cartões e adaptação para celular. -->
+<!-- Estilos: css/main.css importa os outros arquivos na ordem certa. -->
+<!-- Ícone da aba: um broto num vaso (assets/icones/). -->
+<link rel="icon" href="assets/icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/icones/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<noscript><p class="hint">O mapa, os desenhos e o jogo precisam de JavaScript. Os textos dos lugares continuam disponíveis no Guia dos lugares.</p></noscript>
+<a class="skip" href="#entrada">Pular para o conteúdo</a>
+<!-- TOPO: role="banner" marca a faixa de cima como "cabeçalho" para os leitores de tela.
+     É uma <div> (e não <header>) porque o CSS antigo dá margens a todo <header>. -->
+<div class="site-header" role="banner">
+<a href="#entrada"><img class="marca-do-sitio" src="assets/icones/favicon.svg" alt="" width="24" height="24"> <span class="nome-do-sitio" data-meu="nome">Meu Sítio</span></a>
+<button type="button" id="toggle-menu" aria-controls="site-menu" aria-expanded="false"><span aria-hidden="true">☰</span> <span class="rotulo-botao">Menu</span></button>
+<form class="site-search" id="site-search" role="search">
+<label for="query" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Buscar no Sítio</label>
+<input type="search" id="query" placeholder="Buscar lugares, assuntos…" autocomplete="off">
+<button type="submit"><span class="icone-busca" aria-hidden="true">🔍</span><span class="rotulo-botao">Buscar</span></button>
+</form>
+<div class="ambiente-topo" aria-label="Ambientação do mapa">
+<label for="bioma-sitio"><span class="rotulo">Bioma</span> <select id="bioma-sitio">
+<option value="caatinga">Caatinga</option><option value="cerrado">Cerrado</option><option value="mata" selected>Mata Atlântica</option>
+</select></label>
+<label for="modo-sitio"><span class="rotulo">Modo</span> <select id="modo-sitio">
+<option value="system">Sistema</option><option value="day">Diurno</option><option value="night">Noturno</option>
+</select></label>
+</div>
+<!-- OPÇÕES DO MAPA: dois botões só com ícone. A legenda com o nome aparece ao
+     passar o mouse ou focar com o teclado (css/componentes/opcoes-do-mapa.css). No celular, vão para
+     o alto do menu, junto com Bioma e Modo (js/mapa/mapa-celular.js), com o nome escrito. O véu é tratado em js/mapa/lugares-futuros.js; as placas, em js/mapa/placas.js. -->
+<div class="mapa-opcoes" role="group" aria-label="Como ver o mapa">
+<button type="button" id="veu-do-sitio" class="opcao-mapa" aria-pressed="false"><span class="opcao-icone" aria-hidden="true">👁️</span><span class="opcao-legenda">Ver o Sítio de verdade</span></button>
+<button type="button" id="placas-do-mapa" class="opcao-mapa" aria-pressed="false"><span class="opcao-icone" aria-hidden="true"><svg class="icone-placa" viewBox="0 0 16 16" width="18" height="18" focusable="false"><rect x="1" y="2" width="14" height="8"/><rect class="placa-tabua" x="2" y="3" width="12" height="6"/><rect x="4" y="5" width="8" height="1"/><rect x="4" y="7" width="5" height="1"/><rect x="7" y="10" width="2" height="5"/><rect x="5" y="15" width="6" height="1"/></svg></span><span class="opcao-legenda">Esconder placas</span></button>
+<p id="veu-status" class="opcao-aviso" role="status"></p>
+</div>
+</div>
+<nav class="site-side" id="site-menu" aria-label="Menu lateral">
+<!-- MENU POR CATEGORIAS: cada categoria é um <details> que começa fechado e abre ao clicar no nome.
+     Categorias: Começar, Sobre mim, Textos, Projetos meus, Recomendações, Newsletter, Explorar, Jogos, Redes,
+     Lojinha, Apoiar e Bastidores. -->
+<details class="side-grupo">
+<summary class="side-title">Começar</summary>
+<a href="#entrada">🗺️ Mapa do Sítio</a>
+<a href="#comece-aqui" data-comece-aqui><span>Comece aqui</span><small class="side-sub">como montar o seu sítio</small></a>
+<a href="#guia"><span>Guia dos lugares</span><small class="side-sub">lista de todos os lugares</small></a>
+<a href="#sobre-o-sitio"><span>Sobre o Sítio</span><small class="side-sub">o projeto e os direitos</small></a>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Sobre mim</summary>
+<a href="#casinha"><span>Casinha</span><small class="side-sub">quem sou eu, meus perfis, tarefas e calendário</small></a>
+<a href="#fale-comigo"><span>Fale comigo</span><small class="side-sub">contato e newsletter</small></a>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Textos</summary>
+<a href="#biblioteca"><span>Biblioteca</span><small class="side-sub">textos longos, livros e o Caderno de achados</small></a>
+<ul class="side-subplaces" aria-label="Lugares na Biblioteca">
+<li><a href="#caderno-de-achados">Caderno de achados</a></li>
+</ul>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Projetos meus</summary>
+<a href="#estufa"><span>Estufa de Protótipos</span><small class="side-sub">projetos em andamento</small></a>
+<a href="#oficina" data-status="andamento"><span>Oficina</span><small class="side-sub">ferramentas gratuitas <em>· em andamento</em></small></a>
+<a href="#cafe-virtual" data-status="futuro"><span>Café Virtual</span><small class="side-sub">podcast <em>· em breve</em></small></a>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Recomendações</summary>
+<a href="#banco-de-sementes" data-status="futuro"><span>Banco de Sementes</span><small class="side-sub">referências comentadas · na Estufa <em>· em breve</em></small></a>
+<a href="#varanda" data-status="andamento"><span>Varanda</span><small class="side-sub">sites que recomendo <em>· em andamento</em></small></a>
+<a href="#orquidario"><span>O Precioso Orquidário</span><small class="side-sub">galeria de imagens · na Estufa</small></a>
+<a href="#rede-de-descanso" data-status="andamento"><span>Rede de Descanso</span><small class="side-sub">pausa e playlists <em>· em andamento</em></small></a>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Newsletter</summary>
+<a href="#correio" data-status="futuro"><span>Correio do sítio</span><small class="side-sub">cartas para quem assina · no Fale comigo <em>· em breve</em></small></a>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Explorar</summary>
+<a href="#cesta-da-estacao" data-status="futuro"><span>Cesta da Estação</span><small class="side-sub">um resumo de cada estação <em>· em breve</em></small></a>
+<a href="#quintal"><span>Quintal</span><small class="side-sub">a brincadeira e quem cuida do sítio</small></a>
+<a href="#apiario"><span>Apiário</span><small class="side-sub">abelhas nativas</small></a>
+<a href="#poleiro"><span>Poleiro</span><small class="side-sub">aves de rapina e corujas</small></a>
+<a href="#cabana-mistica"><span>Cabana Mística</span><small class="side-sub">um cantinho para o que te encanta</small></a>
+<a href="#praca"><span>Praça central</span><small class="side-sub">o Banho dos passarinhos e as plantas do mapa</small></a>
+<a href="#lagoa-jacana"><span>Lagoa Jaçanã</span><small class="side-sub">plantas e algas de beira d’água</small></a>
+<a href="#canteiro-de-ervas" data-status="andamento"><span>Canteiro de Ervas</span><small class="side-sub">plantas medicinais e chás <em>· em andamento</em></small></a>
+<a href="#jardim-seco"><span>Jardim Seco</span><small class="side-sub">cactos, floríferas e suculentas de cada bioma</small></a>
+<a href="#pomar-de-pixels" data-status="andamento"><span>Pomar de Pixels</span><small class="side-sub">frutíferas de cada bioma <em>· em andamento</em></small></a>
+<a href="#horta-de-bits" data-status="andamento"><span>Horta de Bits</span><small class="side-sub">hortaliças de cada bioma <em>· em andamento</em></small></a>
+<a href="#galinheiro"><span>Galinheiro</span><small class="side-sub">as galinhas, o galo e a rixa com a raposa</small></a>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Jogos</summary>
+<a href="#quintal"><span>Banho de Mangueira</span><small class="side-sub">molhar as plantas e achar os bichos · no Quintal</small></a>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Redes</summary>
+<a href="#conexoes" data-status="futuro"><span>Meus perfis</span><small class="side-sub">redes e projetos, em Quem sou eu <em>· em breve</em></small></a>
+<a href="#vizinhanca" data-status="futuro"><span>Vizinhança do Sítio</span><small class="side-sub">comunidade de quem visita <em>· em breve</em></small></a>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Lojinha</summary>
+<a href="#lojinha" data-status="futuro"><span>Lojinha</span><small class="side-sub">comprar coisas do Sítio <em>· em breve</em></small></a>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Apoiar</summary>
+<a href="#apoie" data-status="futuro"><span>Apoie o Sítio</span><small class="side-sub">ajudar o Sítio a crescer · na Lojinha <em>· em breve</em></small></a>
+</details>
+<details class="side-grupo">
+<summary class="side-title">Bastidores</summary>
+<a href="#tarefas-do-sitio"><span>Tarefas do Sítio</span><small class="side-sub">obras, mudanças e próximas atividades</small></a>
+<a href="#calendario"><span>Calendário do Sítio</span><small class="side-sub">datas, publicações e estações</small></a>
+<a href="#escritorio" data-status="futuro"><span>Escritório</span><small class="side-sub">links dos bastidores · na Casinha <em>· em breve</em></small></a>
+</details>
+</nav>
+<main id="entrada">
+<div class="map-tela">
+<!-- TÍTULO INVISÍVEL: a página tem um único <h1>, lido só pelos leitores de tela.
+     Fica dentro de .map-tela porque, sem um lugar aberto, os outros filhos do <main> são escondidos. -->
+<h1 class="sr" data-meu="nome">Meu Sítio</h1>
+<a class="skip skip-mapa" href="#guia">Pular para a lista de lugares</a>
+<p class="sr" id="mapa-teclado">No mapa, use as setas para ir de um lugar a outro, e Home ou End para o primeiro ou o último. Tab sai do mapa.</p>
+<div class="map-scroll" id="mapa" role="region" aria-label="Mapa ilustrado. Em telas pequenas, deslize horizontalmente." aria-describedby="mapa-teclado">
+<nav class="map" aria-label="Mapa do sítio">
+<!-- MAPA ILUSTRADO: formas SVG. x/y são posições; fill é a cor.
+As placas clicáveis vêm depois do desenho e usam left/top em porcentagens. Ficam na ordem
+em que se lê o mapa (faixas de cima para baixo e, em cada faixa, da esquerda para a direita),
+que é a ordem do leitor de tela. Placa nova entra no lugar certo dessa ordem. -->
+<div class="cena" data-cena="mapa"></div>
+<!-- POLEIRO NO MAPA: a ave (ou a coruja, à noite) fica sempre pousada e abre a ficha;
+     a pena, no galho de baixo, leva à lista das aves; a carta, na base, leva ao Fale comigo. O nome de cada ponto aparece na legenda (js/mapa/legendas.js). -->
+<button type="button" id="poleiro-ave-mapa" aria-label="Ave do Poleiro · abrir a ficha" title="Ave do Poleiro · abrir a ficha">
+<span class="poleiro-coruja" aria-hidden="true"><svg class="coruja-sprite coruja-caatinga" viewBox="0 0 14 18" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><!-- Caburé (Caatinga): pequeno, ruivo, peito branco riscado, cauda longa: cada letra da grade vira um quadradinho (pixel) --><g class="coruja-corpo"><rect x="4" y="0" width="6" height="1" fill="#5e3b25"/><rect x="3" y="1" width="1" height="1" fill="#5e3b25"/><rect x="4" y="1" width="1" height="1" fill="#8a5a3a"/><rect x="5" y="1" width="1" height="1" fill="#e9d3ad"/><rect x="6" y="1" width="2" height="1" fill="#8a5a3a"/><rect x="8" y="1" width="1" height="1" fill="#e9d3ad"/><rect x="9" y="1" width="1" height="1" fill="#8a5a3a"/><rect x="10" y="1" width="1" height="1" fill="#5e3b25"/><rect x="2" y="2" width="1" height="1" fill="#5e3b25"/><rect x="3" y="2" width="2" height="1" fill="#8a5a3a"/><rect x="5" y="2" width="1" height="1" fill="#e9d3ad"/><rect x="6" y="2" width="3" height="1" fill="#8a5a3a"/><rect x="9" y="2" width="1" height="1" fill="#e9d3ad"/><rect x="10" y="2" width="1" height="1" fill="#8a5a3a"/><rect x="11" y="2" width="1" height="1" fill="#5e3b25"/><rect x="2" y="3" width="1" height="1" fill="#8a5a3a"/><rect x="3" y="3" width="2" height="1" fill="#f2e6cc"/><rect x="5" y="3" width="4" height="1" fill="#8a5a3a"/><rect x="9" y="3" width="2" height="1" fill="#f2e6cc"/><rect x="11" y="3" width="1" height="1" fill="#8a5a3a"/><rect x="2" y="4" width="1" height="1" fill="#8a5a3a"/><rect x="5" y="4" width="1" height="1" fill="#8a5a3a"/><rect x="6" y="4" width="2" height="1" fill="#d9c27a"/><rect x="8" y="4" width="1" height="1" fill="#8a5a3a"/><rect x="11" y="4" width="1" height="1" fill="#8a5a3a"/><rect x="2" y="5" width="1" height="1" fill="#8a5a3a"/><rect x="5" y="5" width="2" height="1" fill="#8a5a3a"/><rect x="7" y="5" width="1" height="1" fill="#d9c27a"/><rect x="8" y="5" width="1" height="1" fill="#8a5a3a"/><rect x="11" y="5" width="1" height="1" fill="#8a5a3a"/><rect x="3" y="6" width="8" height="1" fill="#8a5a3a"/><rect x="3" y="7" width="1" height="1" fill="#8a5a3a"/><rect x="4" y="7" width="1" height="1" fill="#f2e6cc"/><rect x="5" y="7" width="1" height="1" fill="#9a5f38"/><rect x="6" y="7" width="2" height="1" fill="#f2e6cc"/><rect x="8" y="7" width="1" height="1" fill="#9a5f38"/><rect x="9" y="7" width="1" height="1" fill="#f2e6cc"/><rect x="10" y="7" width="1" height="1" fill="#8a5a3a"/><rect x="2" y="8" width="1" height="1" fill="#8a5a3a"/><rect x="3" y="8" width="1" height="1" fill="#f2e6cc"/><rect x="4" y="8" width="1" height="1" fill="#9a5f38"/><rect x="5" y="8" width="1" height="1" fill="#f2e6cc"/><rect x="6" y="8" width="1" height="1" fill="#9a5f38"/><rect x="7" y="8" width="2" height="1" fill="#f2e6cc"/><rect x="9" y="8" width="1" height="1" fill="#9a5f38"/><rect x="10" y="8" width="1" height="1" fill="#f2e6cc"/><rect x="11" y="8" width="1" height="1" fill="#8a5a3a"/><rect x="2" y="9" width="1" height="1" fill="#8a5a3a"/><rect x="3" y="9" width="1" height="1" fill="#9a5f38"/><rect x="4" y="9" width="2" height="1" fill="#f2e6cc"/><rect x="6" y="9" width="1" height="1" fill="#9a5f38"/><rect x="7" y="9" width="1" height="1" fill="#f2e6cc"/><rect x="8" y="9" width="1" height="1" fill="#9a5f38"/><rect x="9" y="9" width="1" height="1" fill="#f2e6cc"/><rect x="10" y="9" width="1" height="1" fill="#9a5f38"/><rect x="11" y="9" width="1" height="1" fill="#8a5a3a"/><rect x="2" y="10" width="1" height="1" fill="#8a5a3a"/><rect x="3" y="10" width="1" height="1" fill="#f2e6cc"/><rect x="4" y="10" width="1" height="1" fill="#9a5f38"/><rect x="5" y="10" width="2" height="1" fill="#f2e6cc"/><rect x="7" y="10" width="1" height="1" fill="#9a5f38"/><rect x="8" y="10" width="2" height="1" fill="#f2e6cc"/><rect x="10" y="10" width="1" height="1" fill="#9a5f38"/><rect x="11" y="10" width="1" height="1" fill="#8a5a3a"/><rect x="3" y="11" width="1" height="1" fill="#8a5a3a"/><rect x="4" y="11" width="1" height="1" fill="#f2e6cc"/><rect x="5" y="11" width="1" height="1" fill="#9a5f38"/><rect x="6" y="11" width="1" height="1" fill="#f2e6cc"/><rect x="7" y="11" width="1" height="1" fill="#9a5f38"/><rect x="8" y="11" width="2" height="1" fill="#f2e6cc"/><rect x="10" y="11" width="1" height="1" fill="#8a5a3a"/><rect x="3" y="12" width="1" height="1" fill="#5e3b25"/><rect x="4" y="12" width="6" height="1" fill="#8a5a3a"/><rect x="10" y="12" width="1" height="1" fill="#5e3b25"/><rect x="4" y="13" width="1" height="1" fill="#5e3b25"/><rect x="5" y="13" width="1" height="1" fill="#8a5a3a"/><rect x="6" y="13" width="1" height="1" fill="#5e3b25"/><rect x="7" y="13" width="1" height="1" fill="#8a5a3a"/><rect x="8" y="13" width="2" height="1" fill="#5e3b25"/><rect x="5" y="14" width="1" height="1" fill="#5e3b25"/><rect x="6" y="14" width="1" height="1" fill="#8a5a3a"/><rect x="7" y="14" width="1" height="1" fill="#5e3b25"/><rect x="8" y="14" width="1" height="1" fill="#8a5a3a"/><rect x="5" y="15" width="1" height="1" fill="#d9c27a"/><rect x="8" y="15" width="1" height="1" fill="#d9c27a"/><rect x="0" y="16" width="14" height="1" fill="#755338"/><rect x="1" y="17" width="12" height="1" fill="#755338"/></g><g class="coruja-olhos"><rect x="3" y="4" width="1" height="1" fill="#f4d03a"/><rect x="4" y="4" width="1" height="1" fill="#1e1712"/><rect x="9" y="4" width="1" height="1" fill="#f4d03a"/><rect x="10" y="4" width="1" height="1" fill="#1e1712"/><rect x="3" y="5" width="2" height="1" fill="#f4d03a"/><rect x="9" y="5" width="2" height="1" fill="#f4d03a"/></g></svg><svg class="coruja-sprite coruja-cerrado" viewBox="0 0 16 21" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><!-- Coruja-buraqueira (Cerrado): pintas brancas, colar branco, peito barrado, pernas longas: cada letra da grade vira um quadradinho (pixel) --><g class="coruja-corpo"><rect x="4" y="0" width="8" height="1" fill="#8b6a46"/><rect x="3" y="1" width="4" height="1" fill="#8b6a46"/><rect x="7" y="1" width="1" height="1" fill="#f4ead2"/><rect x="8" y="1" width="2" height="1" fill="#8b6a46"/><rect x="10" y="1" width="1" height="1" fill="#f4ead2"/><rect x="11" y="1" width="3" height="1" fill="#8b6a46"/><rect x="2" y="2" width="2" height="1" fill="#8b6a46"/><rect x="4" y="2" width="1" height="1" fill="#f4ead2"/><rect x="5" y="2" width="7" height="1" fill="#8b6a46"/><rect x="12" y="2" width="1" height="1" fill="#f4ead2"/><rect x="13" y="2" width="1" height="1" fill="#8b6a46"/><rect x="2" y="3" width="1" height="1" fill="#8b6a46"/><rect x="3" y="3" width="3" height="1" fill="#f4ecd8"/><rect x="6" y="3" width="4" height="1" fill="#8b6a46"/><rect x="10" y="3" width="3" height="1" fill="#f4ecd8"/><rect x="13" y="3" width="1" height="1" fill="#8b6a46"/><rect x="2" y="4" width="1" height="1" fill="#8b6a46"/><rect x="6" y="4" width="1" height="1" fill="#8b6a46"/><rect x="7" y="4" width="2" height="1" fill="#c9b27a"/><rect x="9" y="4" width="1" height="1" fill="#8b6a46"/><rect x="13" y="4" width="1" height="1" fill="#8b6a46"/><rect x="2" y="5" width="1" height="1" fill="#8b6a46"/><rect x="6" y="5" width="2" height="1" fill="#8b6a46"/><rect x="8" y="5" width="1" height="1" fill="#c9b27a"/><rect x="9" y="5" width="1" height="1" fill="#8b6a46"/><rect x="13" y="5" width="1" height="1" fill="#8b6a46"/><rect x="2" y="6" width="12" height="1" fill="#8b6a46"/><rect x="3" y="7" width="10" height="1" fill="#f4ecd8"/><rect x="2" y="8" width="2" height="1" fill="#8b6a46"/><rect x="4" y="8" width="1" height="1" fill="#f4ead2"/><rect x="5" y="8" width="6" height="1" fill="#8b6a46"/><rect x="11" y="8" width="1" height="1" fill="#f4ead2"/><rect x="12" y="8" width="2" height="1" fill="#8b6a46"/><rect x="2" y="9" width="1" height="1" fill="#8b6a46"/><rect x="3" y="9" width="1" height="1" fill="#f4ecd8"/><rect x="4" y="9" width="1" height="1" fill="#8b6a46"/><rect x="5" y="9" width="2" height="1" fill="#f4ecd8"/><rect x="7" y="9" width="1" height="1" fill="#8b6a46"/><rect x="8" y="9" width="2" height="1" fill="#f4ecd8"/><rect x="10" y="9" width="1" height="1" fill="#8b6a46"/><rect x="11" y="9" width="2" height="1" fill="#f4ecd8"/><rect x="13" y="9" width="1" height="1" fill="#8b6a46"/><rect x="2" y="10" width="1" height="1" fill="#8b6a46"/><rect x="3" y="10" width="1" height="1" fill="#8b6a46"/><rect x="4" y="10" width="2" height="1" fill="#f4ecd8"/><rect x="6" y="10" width="1" height="1" fill="#8b6a46"/><rect x="7" y="10" width="2" height="1" fill="#f4ecd8"/><rect x="9" y="10" width="1" height="1" fill="#8b6a46"/><rect x="10" y="10" width="2" height="1" fill="#f4ecd8"/><rect x="12" y="10" width="1" height="1" fill="#8b6a46"/><rect x="13" y="10" width="1" height="1" fill="#8b6a46"/><rect x="2" y="11" width="1" height="1" fill="#8b6a46"/><rect x="3" y="11" width="2" height="1" fill="#f4ecd8"/><rect x="5" y="11" width="1" height="1" fill="#8b6a46"/><rect x="6" y="11" width="2" height="1" fill="#f4ecd8"/><rect x="8" y="11" width="1" height="1" fill="#8b6a46"/><rect x="9" y="11" width="2" height="1" fill="#f4ecd8"/><rect x="11" y="11" width="1" height="1" fill="#8b6a46"/><rect x="12" y="11" width="1" height="1" fill="#f4ecd8"/><rect x="13" y="11" width="1" height="1" fill="#8b6a46"/><rect x="2" y="12" width="1" height="1" fill="#8b6a46"/><rect x="3" y="12" width="1" height="1" fill="#8b6a46"/><rect x="4" y="12" width="2" height="1" fill="#f4ecd8"/><rect x="6" y="12" width="1" height="1" fill="#8b6a46"/><rect x="7" y="12" width="2" height="1" fill="#f4ecd8"/><rect x="9" y="12" width="1" height="1" fill="#8b6a46"/><rect x="10" y="12" width="2" height="1" fill="#f4ecd8"/><rect x="12" y="12" width="1" height="1" fill="#8b6a46"/><rect x="13" y="12" width="1" height="1" fill="#8b6a46"/><rect x="3" y="13" width="1" height="1" fill="#8b6a46"/><rect x="4" y="13" width="2" height="1" fill="#f4ecd8"/><rect x="6" y="13" width="1" height="1" fill="#8b6a46"/><rect x="7" y="13" width="2" height="1" fill="#f4ecd8"/><rect x="9" y="13" width="1" height="1" fill="#8b6a46"/><rect x="10" y="13" width="2" height="1" fill="#f4ecd8"/><rect x="12" y="13" width="1" height="1" fill="#8b6a46"/><rect x="4" y="14" width="8" height="1" fill="#8b6a46"/><rect x="5" y="15" width="1" height="1" fill="#b9a27a"/><rect x="10" y="15" width="1" height="1" fill="#b9a27a"/><rect x="5" y="16" width="1" height="1" fill="#b9a27a"/><rect x="10" y="16" width="1" height="1" fill="#b9a27a"/><rect x="5" y="17" width="1" height="1" fill="#b9a27a"/><rect x="10" y="17" width="1" height="1" fill="#b9a27a"/><rect x="4" y="18" width="2" height="1" fill="#b9a27a"/><rect x="9" y="18" width="2" height="1" fill="#b9a27a"/><rect x="0" y="19" width="16" height="1" fill="#755338"/><rect x="1" y="20" width="14" height="1" fill="#755338"/></g><g class="coruja-olhos"><rect x="3" y="4" width="1" height="1" fill="#f6d84a"/><rect x="4" y="4" width="1" height="1" fill="#1e1712"/><rect x="5" y="4" width="1" height="1" fill="#f6d84a"/><rect x="10" y="4" width="1" height="1" fill="#f6d84a"/><rect x="11" y="4" width="1" height="1" fill="#1e1712"/><rect x="12" y="4" width="1" height="1" fill="#f6d84a"/><rect x="3" y="5" width="3" height="1" fill="#f6d84a"/><rect x="10" y="5" width="3" height="1" fill="#f6d84a"/></g></svg><i class="cor-galho"></i><i class="cor-corpo"></i><i class="cor-barriga"></i><i class="cor-cabeca"></i><i class="cor-sobrancelha"></i><i class="cor-olho cor-e"></i><i class="cor-olho cor-d"></i><i class="cor-bico"></i><i class="cor-pes"></i></span>
+<span class="poleiro-ave" aria-hidden="true"><i class="ave-galho"></i><i class="ave-corpo"></i><i class="ave-peito"></i><i class="ave-cabeca"></i><i class="ave-topete"></i><i class="ave-bico"></i><i class="ave-pes"></i></span>
+</button>
+<a id="poleiro-mapa" href="#poleiro" aria-label="Poleiro: conhecer todas as aves" title="Poleiro: conhecer todas as aves">
+<span class="poleiro-pena" aria-hidden="true"></span>
+</a>
+<a id="poleiro-carta" data-legenda="Fale comigo" href="#fale-comigo" aria-label="Uma carta: Fale comigo" title="Uma carta: Fale comigo">
+<svg class="carta-envelope" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g><rect x="2" y="5" width="11" height="1" fill="#f6ecd2"/><rect x="2" y="6" width="1" height="1" fill="#d2bd92"/><rect x="3" y="6" width="9" height="1" fill="#f6ecd2"/><rect x="12" y="6" width="1" height="1" fill="#d2bd92"/><rect x="13" y="6" width="1" height="1" fill="#24361f" fill-opacity=".28"/><rect x="2" y="7" width="1" height="1" fill="#f6ecd2"/><rect x="3" y="7" width="1" height="1" fill="#d2bd92"/><rect x="4" y="7" width="7" height="1" fill="#f6ecd2"/><rect x="11" y="7" width="1" height="1" fill="#d2bd92"/><rect x="12" y="7" width="1" height="1" fill="#f6ecd2"/><rect x="13" y="7" width="1" height="1" fill="#24361f" fill-opacity=".28"/><rect x="2" y="8" width="2" height="1" fill="#f6ecd2"/><rect x="4" y="8" width="1" height="1" fill="#d2bd92"/><rect x="5" y="8" width="5" height="1" fill="#f6ecd2"/><rect x="10" y="8" width="1" height="1" fill="#d2bd92"/><rect x="11" y="8" width="2" height="1" fill="#f6ecd2"/><rect x="13" y="8" width="1" height="1" fill="#24361f" fill-opacity=".28"/><rect x="2" y="9" width="3" height="1" fill="#f6ecd2"/><rect x="5" y="9" width="1" height="1" fill="#d2bd92"/><rect x="6" y="9" width="3" height="1" fill="#f6ecd2"/><rect x="9" y="9" width="1" height="1" fill="#d2bd92"/><rect x="10" y="9" width="3" height="1" fill="#f6ecd2"/><rect x="13" y="9" width="1" height="1" fill="#24361f" fill-opacity=".28"/><rect x="2" y="10" width="4" height="1" fill="#f6ecd2"/><rect x="6" y="10" width="3" height="1" fill="#d2bd92"/><rect x="9" y="10" width="4" height="1" fill="#f6ecd2"/><rect x="13" y="10" width="1" height="1" fill="#24361f" fill-opacity=".28"/><rect x="2" y="11" width="11" height="1" fill="#f6ecd2"/><rect x="13" y="11" width="1" height="1" fill="#24361f" fill-opacity=".28"/><rect x="2" y="12" width="11" height="1" fill="#dcc9a0"/><rect x="13" y="12" width="1" height="1" fill="#24361f" fill-opacity=".28"/><rect x="4" y="13" width="10" height="1" fill="#24361f" fill-opacity=".28"/></g></svg>
+</a>
+<a class="pin" data-area="casa" style="left:10.88%;top:29.23%" href="#casinha" title="Casinha — quem sou eu, meus perfis, tarefas e calendário" aria-label="Casinha — quem sou eu, meus perfis, tarefas e calendário">Casinha</a>
+<a class="pin" data-area="canteiros" style="left:36.7%;top:21.26%" data-status="andamento" href="#oficina" title="Oficina — ferramentas gratuitas" aria-label="Oficina — ferramentas gratuitas">Oficina</a>
+<a class="pin" data-area="colheitas" style="left:69.17%;top:21.92%" data-status="andamento" href="#pomar-de-pixels" title="Pomar de Pixels — frutíferas de cada bioma (em andamento)" aria-label="Pomar de Pixels — frutíferas de cada bioma (em andamento)">Pomar de Pixels</a>
+<a class="pin" data-area="canteiros" style="left:87.01%;top:20.69%" data-status="andamento" href="#horta-de-bits" title="Horta de Bits — legumes, verduras e hortaliças de cada bioma (em andamento)" aria-label="Horta de Bits — legumes, verduras e hortaliças de cada bioma (em andamento)">Horta de Bits</a>
+<a class="pin" data-area="casa" style="left:4.14%;top:48.61%" href="#fale-comigo" title="Fale comigo — contato e newsletter" aria-label="Fale comigo — contato e newsletter">Fale comigo</a>
+<a class="pin" data-area="cafezinho" style="left:65.6%;top:44.8%" href="#galinheiro" title="Galinheiro — as galinhas, o galo e a rixa antiga com a raposa" aria-label="Galinheiro — as galinhas, o galo e a rixa antiga com a raposa">Galinheiro</a>
+<a class="pin" data-area="cafezinho" style="left:19.56%;top:45.08%" data-status="futuro" href="#cesta-da-estacao" title="Cesta da Estação — um resumo de cada estação (em breve)" aria-label="Cesta da Estação — um resumo de cada estação (em breve)">Cesta da Estação</a>
+<a class="pin" data-area="colheitas" style="left:36.71%;top:42.74%" data-status="futuro" href="#lojinha" title="Lojinha — comprar e apoiar (em breve)" aria-label="Lojinha — comprar e apoiar (em breve)">Lojinha</a>
+<a class="pin" data-area="arlivre" style="left:50%;top:57.5%" href="#praca" title="Praça central — o Banho dos passarinhos e as plantas do mapa" aria-label="Praça central — o Banho dos passarinhos e as plantas do mapa">Praça central</a>
+<a class="pin" data-area="arlivre" style="left:90.74%;top:47.15%" href="#apiario" title="Apiário — abelhas nativas sem ferrão" aria-label="Apiário — abelhas nativas sem ferrão">Apiário</a>
+<a class="pin" data-area="arlivre" style="left:82.22%;top:54.04%" href="#quintal" title="Quintal — a brincadeira e quem cuida do sítio" aria-label="Quintal — a brincadeira e quem cuida do sítio">Quintal</a>
+<a class="pin" data-area="cafezinho" style="left:66.67%;top:63.38%" data-status="futuro" href="#cafe-virtual" title="Café Virtual — podcast (em breve)" aria-label="Café Virtual — podcast (em breve)">Café Virtual</a>
+<a class="pin" data-area="colheitas" style="left:11.92%;top:75.31%" href="#jardim-seco" title="Jardim Seco — cactos, floríferas e suculentas de cada bioma" aria-label="Jardim Seco — cactos, floríferas e suculentas de cada bioma">Jardim Seco</a>
+<a class="pin" data-area="canteiros" style="left:39.18%;top:77.57%" href="#estufa" title="Estufa de Protótipos — projetos em andamento, com O Precioso Orquidário e o Banco de Sementes lá dentro" aria-label="Estufa de Protótipos — projetos em andamento, com O Precioso Orquidário e o Banco de Sementes lá dentro">Estufa de Protótipos</a>
+<a class="pin" data-area="cafezinho" style="left:61.97%;top:74.0%" data-status="andamento" href="#varanda" title="Varanda — sites que recomendo" aria-label="Varanda — sites que recomendo">Varanda</a>
+<a class="pin" data-area="arlivre" style="left:88.4%;top:80.4%" href="#lagoa-jacana" title="Lagoa Jaçanã — plantas e algas de beira d’água de cada bioma" aria-label="Lagoa Jaçanã — plantas e algas de beira d’água de cada bioma">Lagoa Jaçanã</a>
+<a class="pin" data-area="arlivre" style="left:26.22%;top:80.60%" data-status="andamento" href="#canteiro-de-ervas" title="Canteiro de Ervas — plantas medicinais, chás e receitas" aria-label="Canteiro de Ervas — plantas medicinais, chás e receitas">Canteiro de Ervas</a>
+<a class="pin" data-area="arlivre" style="left:6.82%;top:98.06%" href="#cabana-mistica" title="Cabana Mística — um cantinho para o que te encanta" aria-label="Cabana Mística — um cantinho para o que te encanta">Cabana Mística</a>
+<a class="pin" data-area="arlivre" style="left:60.83%;top:97.71%" data-status="andamento" href="#rede-de-descanso" title="Rede de Descanso — pausa e playlists" aria-label="Rede de Descanso — pausa e playlists">Rede de Descanso</a>
+</nav>
+</div>
+</div>
+<!-- A lista de espaços fica nos menus; o guia completo abre pelo link #guia. -->
+<!-- ESPAÇO: comece-aqui | O passo a passo de quem copiou o modelo. Some com mostrarComeceAqui: false, em js/dados/meu-sitio.js. -->
+<section class="card" data-area="casa" id="comece-aqui" data-comece-aqui tabindex="-1">
+<p class="trilha" data-area="casa"><a href="#mapa">Começar</a> › <strong>Comece aqui</strong> <span class="trilha-sub">· como montar o seu sítio</span></p>
+<h2>Comece aqui</h2>
+<p class="tagline">Este é um sítio de exemplo, pronto para virar seu. Ele veio do modelo do <a href="https://sitio-tapiti.pages.dev">Sítio Tapiti</a>.</p>
+<h3>1. Escolha quem cuida do sítio</h3>
+<p>Estes bichos vivem na Caatinga, no Cerrado e na Mata Atlântica. Toque em um para ver como fica no mapa e na brincadeira do <a href="#quintal">Quintal</a>.</p>
+<fieldset class="escolha-do-personagem" id="escolha-do-personagem" aria-label="Personagem do sítio"></fieldset>
+<p>Por enquanto, a escolha vale só neste navegador. Para valer para todo mundo, copie esta linha para o arquivo <code>js/dados/meu-sitio.js</code>:</p>
+<pre class="linha-de-codigo" tabindex="0"><code id="linha-do-personagem"></code></pre>
+<h3>2. Ponha o seu nome</h3>
+<p>No mesmo arquivo ficam o nome do sítio, o seu nome, o e-mail de contato, o nome do personagem e as datas do calendário.</p>
+<h3>3. Troque os textos</h3>
+<p>Os textos dos lugares ficam no <code>index.html</code>. Procure por “Texto de exemplo” para achar o que falta trocar. Os livros da <a href="#biblioteca">Biblioteca</a> e as <a href="#tarefas-do-sitio">Tarefas</a> têm arquivos próprios, em <code>js/dados/</code>.</p>
+<h3>4. Tire o que não vai usar</h3>
+<p>Para fechar um lugar, apague a placa dele no mapa, o link no menu e a seção. Para deixar um lugar para depois, use <code>data-status="futuro"</code>: ele aparece como “em breve”.</p>
+<h3>5. Publique</h3>
+<p>O arquivo <code>README.md</code> mostra como publicar de graça. Quando tudo estiver pronto, troque <code>mostrarComeceAqui</code> para <code>false</code>, e esta página some.</p>
+<p><a href="#mapa">Ir para o mapa →</a></p>
+</section>
+
+<!-- ESPAÇO: horta | Edite os textos abaixo; preserve o id para manter os links. -->
+<section class="card" data-area="canteiros" id="horta-de-bits" data-status="andamento" tabindex="-1">
+<p class="trilha" data-area="canteiros"><a href="#mapa">Canteiros</a> › <strong>Horta de Bits</strong> <span class="trilha-sub">· legumes, verduras e hortaliças de cada bioma</span></p>
+<h2>Horta de Bits <span class="selo" data-selo="andamento">em andamento</span></h2>
+<p class="place-subtitle">
+<strong>Legumes, verduras e hortaliças típicos do bioma escolhido</strong>
+</p>
+<p data-resumo>Uma horta com o que se planta e se come em cada bioma: espécies nativas e tradicionais que chegaram de fora e viraram parte da cultura local. Cada ficha vai dizer de onde a planta veio.</p>
+<ul>
+<li><strong>Caatinga:</strong> maxixe, jerimum, feijão-de-corda, palma, beldroega e mandioca.</li>
+<li><strong>Cerrado:</strong> gueroba, jurubeba, mangarito, jiló, quiabo e cará-do-ar.</li>
+<li><strong>Mata Atlântica:</strong> ora-pro-nóbis, taioba, cará, caruru, bertalha e chuchu.</li>
+</ul>
+<p>No mapa, cada hortaliça é uma fileira do canteiro. Clique numa fileira, ou num cartão abaixo, para abrir a ficha com o nome científico, a origem, uma curiosidade e a fonte.</p>
+<h3>Na horta deste bioma</h3>
+<ul class="fichario" data-fichario="hortalica" aria-label="Hortaliças do bioma escolhido"></ul>
+<p><a href="#pomar-de-pixels">Ver as frutíferas no Pomar de Pixels →</a> · <a href="#jardim-seco">Ver os cactos no Jardim Seco →</a></p>
+</section>
+<!-- ESPAÇO: estufa | Edite os textos abaixo; preserve o id para manter os links. -->
+<section class="card" data-area="canteiros" id="estufa" tabindex="-1">
+<p class="trilha" data-area="canteiros"><a href="#mapa">Canteiros</a> › <strong>Estufa de Protótipos</strong> <span class="trilha-sub">· projetos em andamento, com O Precioso Orquidário, o Borboletário e o Banco de Sementes lá dentro</span></p>
+<h2>Estufa de Protótipos</h2>
+<figure class="estufa-figura">
+<div class="cena" data-cena="estufa"></div>
+<figcaption class="estufa-portas"><a class="btn porta" href="#orquidario"><b>🌸 O Precioso Orquidário</b><span>galeria de imagens</span></a><a class="btn porta" href="#borboletario"><b>🦋 Borboletário</b><span>as borboletas dos três biomas</span></a><a class="btn porta" href="#banco-de-sementes"><b>🌰 Banco de Sementes</b><span>referências comentadas · em breve</span></a></figcaption>
+</figure>
+<p class="place-subtitle">
+<strong>Projetos em andamento</strong>
+</p>
+<p>O lugar do que ainda está sendo feito: ideias, rascunhos e experiências.</p>
+<p class="nota-do-modelo"><small>Texto de exemplo: troque pelo seu.</small></p>
+<p>Cada projeto pode levar um selo: <span class="selo" data-selo="andamento">em andamento</span> quando está sendo feito agora e <span class="selo" data-selo="futuro">em breve</span> quando já está planejado. O que não tem selo está pronto para visitar.</p>
+<div class="preview-grid">
+<article class="garden-note" data-status="andamento">
+<h3>Um projeto de exemplo <span class="selo" data-selo="andamento">em andamento</span></h3>
+<p>Conte o que é, por que você começou e qual é o próximo passo.</p>
+</article>
+<article class="garden-note" data-status="futuro">
+<h3>Outro projeto <span class="selo" data-selo="futuro">em breve</span></h3>
+<p data-resumo>Uma ideia que ainda vai brotar.</p>
+</article>
+</div>
+
+<div class="subplace" id="banco-de-sementes" data-status="futuro" tabindex="-1">
+<h3>Banco de Sementes <span class="selo" data-selo="futuro">em breve</span></h3>
+<p class="place-subtitle">
+<strong>Referências que encontro</strong>
+</p>
+<p data-resumo>Sites, acervos, canais e artigos que valem guardar, cada um com um comentário.</p>
+<h4>Sementes do bioma</h4>
+<p>As sementes guardadas na frente do armário de gavetinhas mudam com o bioma escolhido. Toque em uma para abrir a ficha.</p>
+<ul class="fichario" data-fichario="semente" aria-label="Sementes do bioma escolhido"></ul>
+<h4>Meus links guardados</h4>
+<p class="nota-do-modelo"><small>Texto de exemplo: troque pelo seu.</small></p>
+<ul>
+<li><a href="https://www.wikiaves.com.br/">WikiAves</a> — fotos e sons das aves do Brasil.</li>
+<li>Outro site que você gosta — e por que guardou.</li>
+</ul>
+</div>
+<div class="subplace" id="borboletario" tabindex="-1">
+<h3>Borboletário</h3>
+<p>Pela Estufa voam duas borboletas do bioma escolhido. Aqui ficam todas, dos três biomas. Toque em uma para abrir a ficha.</p>
+<h4>Caatinga</h4>
+<ul class="fichario" data-borboletas="caatinga" aria-label="Borboletas da Caatinga"></ul>
+<h4>Cerrado</h4>
+<ul class="fichario" data-borboletas="cerrado" aria-label="Borboletas do Cerrado"></ul>
+<h4>Mata Atlântica</h4>
+<ul class="fichario" data-borboletas="mata" aria-label="Borboletas da Mata Atlântica"></ul>
+</div>
+<div class="subplace" id="orquidario" tabindex="-1">
+<h3>O Precioso Orquidário</h3>
+<p class="place-subtitle">
+<strong>Galeria de imagens e referências visuais</strong>
+</p>
+<p>Um lugar para imagens que você gosta de olhar. Diga sempre quem fez cada uma e de onde ela veio.</p>
+<p class="nota-do-modelo"><small>Texto de exemplo: troque pelo seu.</small></p>
+<h4>As orquídeas da prateleira</h4>
+<p>As treze orquídeas dos vasos da Estufa, dos três biomas. Toque em uma para abrir a ficha.</p>
+<ul class="fichario" id="orquidario-fichario" aria-label="Orquídeas do Orquidário"></ul>
+<p>
+<a href="#banco-de-sementes">Encontrar sites e acervos no Banco de Sementes →</a>
+</p>
+</div>
+</section>
+<!-- ESPAÇO: cafe | Edite os textos abaixo; preserve o id para manter os links. -->
+<section class="card" data-area="cafezinho" id="cafe-virtual" data-status="futuro" tabindex="-1">
+<p class="trilha" data-area="cafezinho"><a href="#mapa">Cafezinho</a> › <strong>Café Virtual</strong> <span class="trilha-sub">· áudios e conversas</span></p>
+<h2>Café Virtual <span class="selo" data-selo="futuro">em breve</span></h2>
+<p data-resumo>Um lugar para podcast, áudios, conversas ou o que combinar com um café.</p>
+<p class="nota-do-modelo"><small>Texto de exemplo: troque pelo seu.</small></p>
+</section>
+<!-- ESPAÇO: descanso | Edite os textos abaixo; preserve o id para manter os links. -->
+<section class="card" data-area="arlivre" id="rede-de-descanso" data-status="andamento" tabindex="-1">
+<p class="trilha" data-area="arlivre"><a href="#mapa">Ao ar livre</a> › <strong>Rede de Descanso</strong> <span class="trilha-sub">· pausa e playlists</span></p>
+<h2>Rede de Descanso <span class="selo" data-selo="andamento">em andamento</span></h2>
+<p>Uma rede à sombra para fazer uma pausa.</p>
+<h3>Sombra e som</h3>
+<p class="nota-do-modelo"><small>Texto de exemplo: troque pelo seu.</small></p>
+<ul>
+<li>Uma playlist para o café da manhã</li>
+<li>Uma playlist para dia de chuva</li>
+</ul>
+<p><a href="#quintal">Ir para o Quintal →</a> · <a href="#entrada">Voltar ao mapa quando quiser ↑</a></p>
+</section>
+<section class="card" data-area="cafezinho" id="cesta-da-estacao" data-status="futuro" tabindex="-1">
+<p class="trilha" data-area="cafezinho"><a href="#mapa">Cafezinho</a> › <strong>Cesta da Estação</strong> <span class="trilha-sub">· um resumo de cada estação</span></p>
+<h2>Cesta da Estação <span class="selo" data-selo="futuro">em breve</span></h2>
+<p data-resumo>A cada estação, uma cesta com o que você plantou e colheu: textos, projetos, fotos e descobertas.</p>
+<p class="nota-do-modelo"><small>Texto de exemplo: troque pelo seu.</small></p>
+<p><a href="#mapa">← Voltar ao mapa</a></p>
+</section>
+<!-- ESPAÇO: cabana-mistica | Casinha de fada com toques de cigana e de bruxa, perto da lagoa. Preserve o id para manter os links. -->
+<section class="card" data-area="arlivre" id="cabana-mistica" tabindex="-1">
+<p class="trilha" data-area="arlivre"><a href="#mapa">Ao ar livre</a> › <strong>Cabana Mística</strong> <span class="trilha-sub">· um cantinho para o que te encanta</span></p>
+<h2>Cabana Mística</h2>
+<p class="place-subtitle">
+<strong>Uma casinha perto da lagoa, com lanternas na porta</strong>
+</p>
+<p>Um lugar para o que você gosta e não cabe nos outros cantos: um passatempo, uma coleção, uma crença, um mistério.</p>
+<p class="nota-do-modelo"><small>Texto de exemplo: troque pelo seu.</small></p>
+<div class="preview-grid">
+<article class="garden-note">
+<h3>Um site que indico</h3>
+<p>Conte o que há lá e por que você gosta.</p>
+</article>
+</div>
+<p><a href="#quintal">Visitar o Quintal →</a> · <a href="#mapa">Voltar ao mapa →</a></p>
+</section>
+<!-- ESPAÇO: praca | A praça central do mapa: o Banho dos passarinhos (o chafariz com três passarinhos de cada bioma) e as miniaturas das árvores, dos arbustos e das flores do mapa. Preserve o id para manter os links. -->
+<section class="card" data-area="arlivre" id="praca" tabindex="-1">
+<p class="trilha" data-area="arlivre"><a href="#mapa">Ao ar livre</a> › <strong>Praça central</strong> <span class="trilha-sub">· o Banho dos passarinhos e as plantas do mapa</span></p>
+<h2>Praça central</h2>
+<h3 id="banho-dos-passarinhos">Banho dos passarinhos</h3>
+<figure class="praca-figura">
+<div class="cena" data-cena="praca" data-cena-quando="aparecer"></div>
+<figcaption>Toque num passarinho para abrir a ficha. Ao trocar de bioma, chegam outros.</figcaption>
+</figure>
+<p class="place-subtitle">
+<strong>O chafariz no meio do Sítio, com os passarinhos do bioma escolhido</strong>
+</p>
+<p>No cruzamento das ruas, o chafariz junta quem passa: três passarinhos de cada bioma vêm beber e se banhar na beirada. Em volta, os canteiros das estações estão sempre floridos.</p>
+<ul>
+<li><strong>Caatinga:</strong> Dominga, o galo-de-campina; Picuí, a rolinha-picuí; e Sofrê, o corrupião.</li>
+<li><strong>Cerrado:</strong> Chapinha, o canário-da-terra; Fubá, o tico-tico; e Chatão, o bem-te-vi.</li>
+<li><strong>Mata Atlântica:</strong> Setinha, a saíra-sete-cores; Tapiranga, o tiê-sangue; e Dançarino, o sanhaço-cinzento.</li>
+</ul>
+<h3>Os passarinhos deste bioma</h3>
+<ul class="fichario" id="praca-passarinhos-fichario" aria-label="Passarinhos do Banho dos passarinhos no bioma escolhido"></ul>
+<h3>Árvores, arbustos e flores do mapa</h3>
+<p>As árvores nativas floridas, os arbustos e as flores do chão que crescem pela grama do mapa, no bioma escolhido. Cada cartão abre a ficha. As frutíferas ficam no <a href="#pomar-de-pixels">Pomar de Pixels</a>.</p>
+<ul class="fichario" data-fichario="florifera arbusto flor" aria-label="Árvores, arbustos e flores do mapa no bioma escolhido"></ul>
+<h3>Paisagem do bioma</h3>
+<p>Os desenhos da paisagem do mapa que também abrem uma ficha, como o cupinzeiro no Cerrado e o samambaiaçu na Mata Atlântica.</p>
+<ul class="fichario" id="praca-paisagem-fichario" aria-label="Paisagem clicável do mapa no bioma escolhido"></ul>
+<p><a href="#caderno-de-achados">Ver todas as espécies no Caderno de achados →</a></p>
+</section>
+<!-- ESPAÇO: lagoa-jacana | A lagoa do mapa, com as plantas e as algas de beira d’água de cada bioma. Preserve o id para manter os links. -->
+<section class="card" data-area="arlivre" id="lagoa-jacana" tabindex="-1">
+<p class="trilha" data-area="arlivre"><a href="#mapa">Ao ar livre</a> › <strong>Lagoa Jaçanã</strong> <span class="trilha-sub">· plantas e algas de beira d’água</span></p>
+<h2>Lagoa Jaçanã</h2>
+<figure class="lagoa-figura">
+<div class="cena" data-cena="lagoa" data-cena-quando="aparecer"></div>
+<figcaption>Quem mora na lagoa do bioma escolhido: as plantas da margem, a alga do fundo e os bichos. Toque em cada um para abrir a ficha e guardar no <a href="#caderno-de-achados">Caderno de achados</a>.</figcaption>
+</figure>
+<p class="place-subtitle">
+<strong>A lagoa da Nhanã, com as plantas e as algas de beira d’água do bioma escolhido</strong>
+</p>
+<p>No canto do Sítio, a lagoa tem o nome da Nhanã, a jaçanã que anda sobre as folhas que boiam. Em volta dela crescem as plantas que gostam de pé molhado: árvores de beira de rio, plantas que boiam e algas que só se veem de perto. Cada uma abre uma ficha com o nome científico, uma curiosidade e a fonte. Ao trocar de bioma, a lagoa muda.</p>
+<ul>
+<li><strong>Caatinga:</strong> carnaúba, oiticica, craibeira e marizeiro, das matas de beira de rio do sertão, e uma alga dos açudes.</li>
+<li><strong>Cerrado:</strong> sempre-viva-do-brejo, ninfeia, junco e utriculária, das veredas, e uma alga vermelha de riacho.</li>
+<li><strong>Mata Atlântica:</strong> taboa, estrela-branca, orelha-de-onça e ninfeia, das lagoas da costa, e uma alga que forma tapetes no fundo.</li>
+</ul>
+<h3>A lagoa deste bioma</h3>
+<ul class="fichario" data-fichario="lagoa" aria-label="Plantas e algas da Lagoa Jaçanã no bioma escolhido"></ul>
+<h3>Os bichos da lagoa</h3>
+<p>A jaçanã, a marreca, o peixe, o cágado do dia, o anfíbio e o jacaré da noite, com o apelido de cada um.</p>
+<ul class="fichario" id="lagoa-bichos-fichario" aria-label="Bichos da Lagoa Jaçanã no bioma escolhido"></ul>
+<p><a href="#moradores">Ver os bichos da lagoa e os outros moradores do Sítio →</a></p>
+</section>
+<!-- ESPAÇO: canteiro-de-ervas | Canteiro de plantas medicinais ao lado da Cabana Mística. Preserve o id para manter os links. -->
+<section class="card" data-area="arlivre" id="canteiro-de-ervas" data-status="andamento" tabindex="-1">
+<p class="trilha" data-area="arlivre"><a href="#mapa">Ao ar livre</a> › <strong>Canteiro de Ervas</strong> <span class="trilha-sub">· plantas medicinais, chás e receitas</span></p>
+<h2>Canteiro de Ervas <span class="selo" data-selo="andamento">em andamento</span></h2>
+<p class="place-subtitle">
+<strong>Um canteiro com as ervas medicinais do bioma escolhido</strong>
+</p>
+<p data-resumo>Ao lado da Cabana Mística, um canteiro de madeira guarda as plantas que viram chá, compressa e conversa de quintal: seis ervas cultivadas que vieram de longe e duas nativas do bioma escolhido. Cada erva abre uma ficha com o nome científico, uma curiosidade e a fonte.</p>
+<ul>
+<li><strong>Em todos os biomas:</strong> hortelã, camomila, alecrim, capim-santo, babosa e arruda.</li>
+<li><strong>Caatinga:</strong> alecrim-pimenta e jurubeba.</li>
+<li><strong>Cerrado:</strong> carqueja e velame-branco.</li>
+<li><strong>Mata Atlântica:</strong> guaco e espinheira-santa.</li>
+</ul>
+<p>No mapa, as oito fileiras do canteiro mudam com o bioma. Toque numa fileira, ou num cartão abaixo, para abrir a ficha. Este canteiro apresenta saberes populares e não substitui o cuidado de profissionais de saúde.</p>
+<h3>No canteiro deste bioma</h3>
+<ul class="fichario" data-fichario="erva" aria-label="Ervas medicinais do bioma escolhido"></ul>
+<div class="preview-grid">
+<article class="garden-note" data-status="futuro">
+<h3>Receitas de chás <span class="selo" data-selo="futuro">em breve</span></h3>
+<p data-resumo>Os chás que você gosta de fazer, com o jeito de preparar.</p>
+</article>
+<article class="garden-note" data-status="futuro">
+<h3>Para ir além <span class="selo" data-selo="futuro">em breve</span></h3>
+<p data-resumo>Hortos, livros e cursos sobre plantas medicinais.</p>
+</article>
+</div>
+<p><a href="#cabana-mistica">Visitar a Cabana Mística →</a> · <a href="#mapa">Voltar ao mapa →</a></p>
+</section>
+<!-- ESPAÇO: galinheiro | A casa das galinhas-d'angola, das galinhas caipiras e do galo, perto da Cesta da Estação. Preserve o id para manter os links. -->
+<section class="card" data-area="cafezinho" id="galinheiro" tabindex="-1">
+<p class="trilha" data-area="cafezinho"><a href="#mapa">Cafezinho</a> › <strong>Galinheiro</strong> <span class="trilha-sub">· a casa das galinhas e do galo</span></p>
+<h2>Galinheiro</h2>
+<figure class="galinheiro-figura">
+<div class="cena" data-cena="galinheiro" data-cena-quando="aparecer"></div>
+<figcaption>Uma noite de lua no Galinheiro. Toque numa ave ou na raposinha para abrir a ficha.</figcaption>
+</figure>
+<p class="place-subtitle">
+<strong>Onde moram as galinhas-d'angola, as galinhas e o Galão da Massa</strong>
+</p>
+<p>No cercadinho ao lado da Cesta da Estação ciscam três galinhas-d'angola, a Capote, a Guiné e a Tôfraco, e três galinhas caipiras, a Mary, a Jane e a Pipeta. Quem cuida do terreiro é o Galão da Massa, o galo. No mapa, clique no galinheiro para chegar aqui, ou em cada ave para abrir a ficha dela. Nenhuma delas é de um dos três biomas: a galinha-d'angola veio da África, e a galinha doméstica descende de uma ave das florestas da Ásia. São moradoras de quintal.</p>
+<h3 id="rixa-do-galo-e-da-raposa">A rixa antiga</h3>
+<p>Toda noite, a Cruzeiro-do-Sul aparece do lado de fora da cerca. O Galão da Massa arrepia as penas, grita que ela é ladra de galinha e jura que um dia ela vai pular para dentro. A briga é antiga e vem das fábulas e dos desenhos animados, em que a raposa sempre foge do galinheiro com uma galinha na boca.</p>
+<p>Só que a raposinha-do-campo vem por outro motivo: o cupinzeiro ao lado da cerca. Ela come sobretudo insetos, como cupins, besouros, gafanhotos e grilos, e às vezes uma fruta ou um roedor pequeno. Pesquisadores da Universidade Federal de Uberlândia e da Universidade Federal de Goiás acompanharam essas raposas em fazendas do sul de Goiás de 2009 a 2015 e não encontraram galinha no cardápio delas, mesmo com galinheiros por perto (<a href="https://www.agenciaminas.mg.gov.br/news/pdf/107532.pdf" target="_blank" rel="noopener">Agência Minas, com apoio da Fapemig</a>).</p>
+<p>O galo não acredita. Fora do Sítio, a fama faz muita gente culpar as raposas pelo sumiço das aves sem nenhuma prova, e a raposinha-do-campo já é Vulnerável à extinção. Aqui, a rixa fica no grito: as galinhas dormem, o galo vigia e a raposinha janta os cupins. Na cena, quem aparece é sempre a raposinha do Cerrado; no mapa, à noite, chega a raposa do bioma escolhido.</p>
+<h3>Quem mora no Galinheiro</h3>
+<ul class="fichario" id="galinheiro-aves-fichario" aria-label="As aves do Galinheiro"></ul>
+<h3>As raposas de cada bioma</h3>
+<p>No Brasil não há raposas verdadeiras: os bichos chamados de raposa são canídeos do mato e do campo, um em cada bioma. No Sítio, todos atendem pelo mesmo nome, Cruzeiro-do-Sul.</p>
+<ul class="fichario" id="galinheiro-raposas-fichario" aria-label="As raposas dos três biomas"></ul>
+<ul>
+<li><a href="#cesta-da-estacao">Visitar a Cesta da Estação →</a></li>
+<li><a href="#moradores">Ver todos os moradores do Sítio →</a></li>
+</ul>
+</section>
+<!-- ESPAÇO: varanda | Edite os textos abaixo; preserve o id para manter os links. -->
+<section class="card" data-area="cafezinho" id="varanda" data-status="andamento" tabindex="-1">
+<p class="trilha" data-area="cafezinho"><a href="#mapa">Cafezinho</a> › <strong>Varanda</strong> <span class="trilha-sub">· sites que recomendo</span></p>
+<h2>Varanda <span class="selo" data-selo="andamento">em andamento</span></h2>
+<p>Um lugar de encontro, para conhecer outros quintais e seguir caminhos pela internet.</p>
+<div id="quintais-vizinhos">
+<h3>Quintais vizinhos</h3>
+<p class="nota-do-modelo"><small>Texto de exemplo: troque pelo seu.</small></p>
+<ul>
+<li><a href="https://sitio-tapiti.pages.dev">Sítio Tapiti</a> — o jardim digital de onde veio este modelo.</li>
+<li><a href="https://maggieappleton.com/garden-history">Maggie Appleton</a> — a história dos jardins digitais, em inglês.</li>
+<li>O site de alguém que você admira — e o que você achou lá.</li>
+</ul>
+</div>
+<p><a href="#oficina">Conhecer as ferramentas da Oficina →</a></p>
+</section>
+<!-- ESPAÇO: pomar | Edite os textos abaixo; preserve o id para manter os links. -->
+<section class="card" data-area="colheitas" id="pomar-de-pixels" data-status="andamento" tabindex="-1">
+<p class="trilha" data-area="colheitas"><a href="#mapa">Colheitas</a> › <strong>Pomar de Pixels</strong> <span class="trilha-sub">· frutíferas de cada bioma</span></p>
+<h2>Pomar de Pixels <span class="selo" data-selo="andamento">em andamento</span></h2>
+<p class="place-subtitle">
+<strong>Um pomar com as árvores frutíferas do bioma escolhido</strong>
+</p>
+<p data-resumo>Frutas nativas da Caatinga, do Cerrado e da Mata Atlântica, como no Jardim Seco: cada árvore abre uma ficha com o nome científico, uma curiosidade, a fonte e a situação de ameaça.</p>
+<ul>
+<li><strong>Caatinga:</strong> umbu, juazeiro, maracujá-do-mato, licuri, cajá, pitomba e caju.</li>
+<li><strong>Cerrado:</strong> pequi, cagaita, baru, jatobá-do-cerrado, mangaba, araticum e buriti.</li>
+<li><strong>Mata Atlântica:</strong> cambuci, uvaia, jabuticaba, grumixama, pitanga, araçá e juçara.</li>
+</ul>
+<p>No mapa, as sete árvores do Pomar têm o mesmo desenho: muda a fruta. Clique numa árvore, ou num cartão abaixo, para abrir a ficha. O baru e a juçara estão na lista oficial de espécies ameaçadas, como vulneráveis.</p>
+<h3>No pomar deste bioma</h3>
+<ul class="fichario" data-fichario="frutifera" aria-label="Frutíferas do bioma escolhido"></ul>
+<p><a href="#horta-de-bits">Ver as hortaliças na Horta de Bits →</a> · <a href="#jardim-seco">Ver os cactos no Jardim Seco →</a></p>
+</section>
+<!-- ESPAÇO: casinha | Edite os textos abaixo; preserve o id para manter os links. -->
+<section class="card" data-area="casa" id="casinha" tabindex="-1">
+<p class="trilha" data-area="casa"><a href="#mapa">Casa</a> › <strong>Casinha</strong> <span class="trilha-sub">· quem sou eu, meus perfis, tarefas e calendário</span></p>
+<small>SEDE DO SÍTIO</small>
+<h2>Casinha</h2>
+<figure class="casa-figura">
+<div class="cena" data-cena="casinha"></div>
+<figcaption class="estufa-portas"><a class="btn porta" href="#escritorio"><b>🖥️ Escritório</b><span>links dos bastidores · em breve</span></a><a class="btn porta" href="#tarefas-do-sitio"><b>📌 Tarefas</b><span>obras e mudanças do Sítio</span></a><a class="btn porta" href="#calendario"><b>📅 Calendário</b><span>datas e estações</span></a><a class="btn porta" href="#sobre"><b>🖼️ Quem sou eu</b><span>apresentação</span></a></figcaption>
+</figure>
+<h3>Bem-vinda, bem-vindo</h3>
+<p>Aqui mora <span data-meu="quem-cuida">Seu nome</span>, com <span data-meu="personagem">o gato-do-mato</span>.</p>
+<p class="nota-do-modelo"><small>Texto de exemplo: troque pelo seu.</small></p>
+<p>Conte em duas frases o que as pessoas vão encontrar no seu sítio e por onde começar.</p>
+<div class="home-links">
+<a href="#escritorio">
+<strong>Escritório</strong>
+<span>Links dos bastidores</span>
+</a>
+<a href="#fale-comigo">
+<strong>Fale comigo</strong>
+<span>Encontre o caminho para enviar uma mensagem</span>
+</a>
+<a href="#sobre">
+<strong>Quem sou eu</strong>
+<span>Conheça quem cuida do Sítio</span>
+</a>
+<a href="#moradores">
+<strong>Moradores do Sítio</strong>
+<span>Os bichos com nome: a Nhanã, o Molenga e outros</span>
+</a>
+</div>
+<p>Para explorar outros cantos, volte ao <a href="#entrada">mapa do Sítio</a>.</p>
+
+<div class="subplace" id="sobre" tabindex="-1">
+<small>QUEM CRIOU E MANTÉM O SÍTIO</small>
+<h3>Quem sou eu</h3>
+<p class="nota-do-modelo"><small>Texto de exemplo: troque pelo seu.</small></p>
+<p data-resumo>Meu nome é <span data-meu="quem-cuida">Seu nome</span>.</p>
+<p>Conte do que você gosta, o que faz e por que quis ter um sítio na internet. O quadro na parede da Casinha é o arquivo <code>assets/imagens/retrato.svg</code>: troque por uma foto ou um desenho seu.</p>
+<div class="sobre-perfis" id="conexoes" data-status="futuro" tabindex="-1">
+<h4>Meus perfis <span class="selo" data-selo="futuro">em breve</span></h4>
+<p data-resumo>Links para as redes e os projetos que você quiser mostrar.</p>
+</div>
+<p><a href="#fale-comigo">Fale comigo →</a></p>
+</div>
+<div class="subplace" id="escritorio" data-status="futuro" tabindex="-1">
+<small>BASTIDORES DO SÍTIO</small>
+<h3>Escritório <span class="selo" data-selo="futuro">em breve</span></h3>
+<p data-resumo>Um cantinho de passagem: daqui saem os caminhos para os bastidores do Sítio.</p>
+<ul class="escritorio-links">
+<li><a href="#tarefas-do-sitio">Tarefas do Sítio</a> · o que já foi feito e o que vem por aí</li>
+<li><a href="#calendario">Calendário do Sítio</a> · datas, publicações e estações</li>
+<li><a href="#conexoes">Meus perfis</a> · redes e projetos de que participo</li>
+<li><a href="#guia">Guia dos lugares</a> · todos os lugares do mapa</li>
+</ul>
+<p>Outros links entram aqui conforme ficarem prontos.</p>
+</div>
+</section>
+<!-- ESPAÇO: jardim-seco | Cactos, floríferas e suculentas de cada bioma. Preserve os ids para manter os links. -->
+<section class="card" data-area="colheitas" id="jardim-seco" tabindex="-1">
+<p class="trilha" data-area="colheitas"><a href="#mapa">Colheitas</a> › <strong>Jardim Seco</strong> <span class="trilha-sub">· cactos, floríferas e suculentas de cada bioma</span></p>
+<h2>Jardim Seco</h2>
+<p class="place-subtitle">
+<strong>Um canteiro de areia com cactos, floríferas e suculentas do bioma escolhido</strong>
+</p>
+<p>No mapa, o canteiro mostra quatro cactos do bioma que você escolheu. Clique em cada um para abrir a ficha, com o nome científico, uma curiosidade, a fonte e a situação de ameaça. Ao trocar de bioma, o canteiro muda.</p>
+<ul>
+<li><strong>Caatinga:</strong> mandacaru, coroa-de-frade, xique-xique e facheiro.</li>
+<li><strong>Cerrado:</strong> dois Discocactus, o cacto-colunar-do-cerrado e a uebelmânia.</li>
+<li><strong>Mata Atlântica:</strong> flor-de-maio, Hatiora, ora-pro-nóbis e Lepismium, cactos que vivem sobre árvores e rochas.</li>
+</ul>
+<h3>O canteiro deste bioma</h3>
+<ul class="fichario" data-fichario="cacto suculenta" aria-label="Cactos, floríferas e suculentas do bioma escolhido"></ul>
+</section>
+<!-- ESPAÇO: oficina | Ferramentas gratuitas. Preserve os ids para manter os links. -->
+<section class="card" data-area="canteiros" id="oficina" data-status="andamento" tabindex="-1">
+<p class="trilha" data-area="canteiros"><a href="#mapa">Canteiros</a> › <strong>Oficina</strong> <span class="trilha-sub">· ferramentas para usar e adaptar</span></p>
+<h2>Oficina <span class="selo" data-selo="andamento">em andamento</span></h2>
+<p class="place-subtitle">
+<strong>Coisas que você fez e quer dividir</strong>
+</p>
+<p class="nota-do-modelo"><small>Texto de exemplo: troque pelo seu.</small></p>
+<p>Planilhas, modelos, imprimíveis e códigos. Diga para que serve cada um e como usar.</p>
+<ul>
+<li>Uma planilha de exemplo</li>
+<li>Um imprimível de exemplo</li>
+</ul>
+<article class="garden-note" id="faca-seu-jardim" tabindex="-1">
+<h3>Faça seu próprio jardim</h3>
+<p>Este sítio nasceu de um modelo que qualquer pessoa pode copiar. Ele está na Oficina do <a href="https://sitio-tapiti.pages.dev/#oficina">Sítio Tapiti</a>.</p>
+</article>
+</section>
+<!-- ESPAÇO: apiario | Edite os textos abaixo; preserve o id para manter os links. -->
+<section class="card" data-area="arlivre" id="apiario" tabindex="-1">
+<p class="trilha" data-area="arlivre"><a href="#mapa">Ao ar livre</a> › <strong>Apiário</strong> <span class="trilha-sub">· abelhas nativas sem ferrão</span></p>
+<h2>Apiário</h2>
+<small>ABELHAS NATIVAS SEM FERRÃO</small>
+<p>Abra uma ficha para conhecer as abelhas sem ferrão registradas no bioma. Ao trocar de bioma aqui, o mapa acompanha a escolha.</p>
+<div class="apiario-biomas" role="group" aria-label="Bioma do Apiário">
+<button type="button" data-apiario-bioma="caatinga" aria-pressed="false" aria-controls="apiario-fichas">Caatinga</button>
+<button type="button" data-apiario-bioma="cerrado" aria-pressed="false" aria-controls="apiario-fichas">Cerrado</button>
+<button type="button" data-apiario-bioma="mata" aria-pressed="true" aria-controls="apiario-fichas">Mata Atlântica</button>
+</div>
+<h3 id="apiario-bioma-atual" aria-live="polite">Abelhas da Mata Atlântica</h3>
+<ul class="fichario" id="apiario-fichas" aria-labelledby="apiario-bioma-atual"></ul>
+<p>As fichas mostram exemplos de ocorrência. Uma espécie pode viver em mais de um bioma.</p>
+<ul>
+<li>
+<a href="#horta-de-bits">Explorar as hortaliças de cada bioma →</a>
+</li>
+<li>
+<a href="#banco-de-sementes">Consultar fontes →</a>
+</li>
+</ul>
+<div class="preview-grid">
+<article class="garden-note">
+<h3>Entre flores e ninhos</h3>
+<p>Compare a jandaíra, que encontra abrigo em troncos ocos, com a uruçu-do-chão, que faz o ninho em cavidades subterrâneas.</p>
+</article>
+<article class="garden-note">
+<h3>Observar o pequeno <span class="selo" data-selo="futuro">em breve</span></h3>
+<p>Um caderno de visitas às flores, com data, local descrito sem expor endereços pessoais e fotografias quando disponíveis. Identificações incertas serão marcadas como dúvidas.</p>
+</article>
+</div>
+</section>
+<section class="card" data-area="arlivre" id="quintal" tabindex="-1">
+<p class="trilha" data-area="arlivre"><a href="#mapa">Ao ar livre</a> › <strong>Quintal</strong> <span class="trilha-sub">· o quintal do Banho de Mangueira, com plantas e bichos do bioma</span></p>
+<h2>Quintal</h2>
+<p>No fundo do sítio, <span data-meu="personagem-curto">o gato-do-mato</span> cuida do quintal: árvores e sementes do bioma, uma rede, a mesa do café e bichos que passam por ali. Toque na mangueira para começar o Banho de Mangueira.</p>
+<div class="game-stage">
+<canvas id="water-canvas" tabindex="0" role="img" aria-label="Desenho do Quintal, com o jogo Banho de Mangueira" aria-describedby="jogo-cena jogo-teclado" style="display:block;width:100%;height:350px;border-radius:10px;background:#c8e5de;touch-action:none">
+</canvas>
+<button type="button" id="comecar-jogo" class="comecar-jogo">💦 Toque na mangueira para começar o Banho de Mangueira</button>
+<div id="found-toast" class="found-toast" role="status" hidden></div>
+<p id="jogo-cena" class="sr"></p>
+<p id="jogo-mira" class="sr" role="status"></p>
+</div>
+<p id="jogo-teclado" class="jogo-teclado"><small>No teclado: chegue ao desenho com Tab, mire com as setas e use Enter ou Espaço para interagir.</small></p>
+<div id="jogo-controles" hidden>
+<div class="game-bar">
+<button type="button" id="tap" class="game-main" aria-pressed="false">Abrir a torneira</button>
+<button type="button" id="water-sound" aria-pressed="false">Ligar som</button>
+<button type="button" id="hint-btn" aria-pressed="false">Mostrar dicas</button>
+</div>
+<p id="water-status" role="status">Torneira fechada · som desligado</p>
+<p id="garden-discovery" role="status">Um quintal para explorar sem pressa. Pequis colhidos: 0.</p>
+<details class="how">
+<summary>Como jogar</summary>
+<p>Abra a torneira e regue as flores, a árvore e a semente do bioma, que brota. Toque na orquídea, na árvore florida e nos bichos para abrir as fichas, iguais às do mapa. Os bichos só se observam: se a água chega perto, eles se afastam com calma. Toque na moita para chamar <span data-meu="personagem-curto">o gato-do-mato</span>. Para descobrir a fauna de cada bioma, <a href="#mapa">volte ao mapa</a> e procure as pistas.</p>
+<p>
+<small>Use as setas para mirar e Enter para interagir com o desenho selecionado. Abra a torneira para regar. As descobertas ficam guardadas neste navegador, separadas por bioma.</small>
+</p>
+</details>
+<div class="found-panel">
+<b id="found-count">Descobertas: 0 de 13</b>
+<progress id="found-bar" max="13" value="0" aria-labelledby="found-count"></progress>
+<ul id="found-list"></ul>
+</div>
+</div>
+<div class="subplace quem-cuida" id="quem-cuida" tabindex="-1">
+<img class="quem-cuida-desenho" data-meu-desenho src="assets/personagens/gato-do-mato.svg" alt="O gato-do-mato, com o regador" width="192" height="224">
+<div>
+<h3>Quem cuida do sítio</h3>
+<p><strong data-meu="personagem" data-meu-maiuscula>O gato-do-mato</strong> <i>(<span data-meu="cientifico">Leopardus tigrinus e Leopardus guttulus</span>)</i></p>
+<p data-meu="sobre">São duas espécies parecidas: uma vive na Caatinga e no Cerrado, e a outra, na Mata Atlântica.</p>
+<p>Fonte: <a data-meu="fonte" href="https://revistapesquisa.fapesp.br/gatos-do-mato-dos-andes-e-da-america-central-sao-diferentes-dos-brasileiros/">Pesquisa FAPESP</a></p>
+</div>
+</div>
+<p class="cogumelos-do-quintal">Num tronco caído, no fundo do quintal, crescem três cogumelos nativos, um de cada bioma: <button type="button" data-ficha-nota="Pleurotus djamor">cogumelo-salmão</button> (Caatinga), <button type="button" data-ficha-nota="Auricularia nigricans">orelha-de-pau do Cerrado</button> e <button type="button" data-ficha-nota="Auricularia cornea">orelha-de-pau da Mata Atlântica</button>. Só para olhar: o site não serve para identificar cogumelos.</p>
+<p><a href="#rede-de-descanso">Deitar na Rede de Descanso →</a> · <a href="#mapa">Voltar ao mapa →</a></p>
+</section>
+<section class="card" data-area="arlivre" id="poleiro" tabindex="-1">
+<p class="trilha" data-area="arlivre"><a href="#mapa">Ao ar livre</a> › <strong>Poleiro</strong> <span class="trilha-sub">· aves de rapina de dia, corujas à noite</span></p>
+<span id="harpia"></span>
+<h2>Poleiro</h2>
+<p>As aves de rapina e as corujas dos três biomas. No mapa, pousa a ave do bioma escolhido: de dia, uma ave de rapina; no modo Noturno, uma coruja. Toque nela para abrir a ficha.</p>
+<p class="poleiro-turno">De dia</p>
+<article class="garden-note" data-ave-bioma="caatinga" data-ave-turno="dia">
+<small>CAATINGA · AVE DE RAPINA</small>
+<h3>Carcará</h3>
+<p><i>Caracara plancus</i></p>
+<p><strong>Curiosidade:</strong> o nome carcará imita o som da ave. Espécie da família dos falcões, tem o topo da cabeça escuro e a pele alaranjada junto ao bico.</p>
+<p><a href="https://www.wikiaves.com.br/7989536" target="_blank" rel="noopener noreferrer">Ouvir o carcará no WikiAves</a> · Gravação de Francisco Martins.</p>
+<p><a href="https://www.museunacional.ufrj.br/hortobotanico/aves/Caracaraplancus.html" target="_blank" rel="noopener noreferrer">Ficha do Museu Nacional</a> · <a href="https://www2.cprh.pe.gov.br/uc/rppn-serra-das-abelhas/" target="_blank" rel="noopener noreferrer">Registro na Caatinga pernambucana</a></p>
+</article>
+<article class="garden-note" data-ave-bioma="cerrado" data-ave-turno="dia">
+<small>CERRADO · AVE DE RAPINA</small>
+<h3>Gavião-caboclo</h3>
+<p><i>Heterospizias meridionalis</i></p>
+<p><strong>Curiosidade:</strong> o adulto tem plumagem marrom-avermelhada, pernas amarelas e uma faixa branca estreita na cauda. É uma ave de ambientes abertos.</p>
+<p><a href="https://www.wikiaves.com.br/7629166" target="_blank" rel="noopener noreferrer">Ouvir o gavião-caboclo no WikiAves</a> · Gravação de Valter Filho.</p>
+<p><a href="https://www.gov.br/icmbio/pt-br/centrais-de-conteudo/publicacoes/guias-de-aves/avespnebook.pdf#page=20" target="_blank" rel="noopener noreferrer">Guia de aves do ICMBio</a> · <a href="https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/unidade-de-conservacao/unidades-de-biomas/cerrado/lista-de-ucs/rppn-serra-do-tombador/arquivos/Plano_de_Manejo_Reserva_Natural_serra_do_Tombador_2025.pdf#page=65" target="_blank" rel="noopener noreferrer">Registro no Cerrado</a></p>
+</article>
+<article class="garden-note" data-ave-bioma="mata" data-ave-turno="dia">
+<small>MATA ATLÂNTICA · AVE DE RAPINA</small>
+<h3>Harpia</h3>
+<p><i>Harpia harpyja</i> · Também chamada gavião-real</p>
+<p><strong>Curiosidade:</strong> usa árvores de grande porte para nidificar. Na Mata Atlântica, o ICMBio registra a espécie em remanescentes florestais como o Parque Nacional do Descobrimento.</p>
+<p><a href="https://www.wikiaves.com.br/3027120" target="_blank" rel="noopener noreferrer">Ouvir a harpia no WikiAves</a> · Gravação de Ciro Albano.</p>
+<p><a href="https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/unidade-de-conservacao/unidades-de-biomas/mata-atlantica/lista-de-ucs/parna-do-pau-brasil/arquivos/dcom_plano_de_manejo_parna_pau_brasil_volume_i.pdf#page=165" target="_blank" rel="noopener noreferrer">Fonte sobre nidificação</a> · <a href="https://www.gov.br/icmbio/pt-br/assuntos/unidade-de-conservacao/unidades-de-biomas/mata-atlantica/lista-de-ucs/parna-do-descobrimento/biodiversidade-1" target="_blank" rel="noopener noreferrer">Registro na Mata Atlântica</a></p>
+<details id="poleiro-gravacao-extra">
+<summary>Outra gravação da harpia</summary>
+<div class="poleiro-audio"><audio id="harpia-audio" controls preload="none" style="width:100%" aria-label="Vocalização de harpia gravada por Felipe Arantes">
+<source src="https://xeno-canto.org/724939/download" type="audio/mpeg">
+</audio><p id="harpia-status" role="status"></p></div>
+<p><small>Felipe Arantes · <a href="https://xeno-canto.org/724939" target="_blank" rel="noopener noreferrer">XC724939</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a> (uso não comercial).</small></p>
+</details>
+</article>
+<p class="poleiro-turno">À noite</p>
+<article class="garden-note" data-ave-bioma="caatinga" data-ave-turno="noite">
+<small>CAATINGA · CORUJA DA NOITE</small>
+<h3>Caburé</h3>
+<p><i>Glaucidium brasilianum</i></p>
+<p><strong>Curiosidade:</strong> é uma coruja pequena. Quando ela canta, outras aves costumam se aproximar para espantá-la, e pesquisadores usam esse canto gravado para fazer inventários de aves na Caatinga.</p>
+<p><a href="https://www.wikiaves.com.br/wiki/cabure" target="_blank" rel="noopener noreferrer">Conhecer e ouvir o caburé no WikiAves</a></p>
+<p><a href="https://repositorio.ufpb.br/jspui/bitstream/123456789/2257/1/NCSS22022017.pdf" target="_blank" rel="noopener noreferrer">Pesquisa da UFPB na Caatinga</a></p>
+</article>
+<article class="garden-note" data-ave-bioma="cerrado" data-ave-turno="noite">
+<small>CERRADO · CORUJA DA NOITE</small>
+<h3>Coruja-buraqueira</h3>
+<p><i>Athene cunicularia</i></p>
+<p><strong>Curiosidade:</strong> tem uns 23 cm, cabeça redonda e pernas longas. Faz o ninho em buracos no chão de campos abertos, muitas vezes tocas abandonadas. Anda de dia e ao entardecer, mas também caça à noite.</p>
+<p><a href="https://www.wikiaves.com.br/wiki/coruja-buraqueira" target="_blank" rel="noopener noreferrer">Conhecer e ouvir a coruja-buraqueira no WikiAves</a></p>
+<p><a href="https://scielo.br/j/bn/a/CfjGGR5njkjyvWyRvzqBFVK/?lang=en" target="_blank" rel="noopener noreferrer">Ninhos no Parque Nacional das Emas (Biota Neotropica)</a></p>
+</article>
+<article class="garden-note" data-ave-bioma="mata" data-ave-turno="noite">
+<small>MATA ATLÂNTICA · CORUJA DA NOITE</small>
+<h3>Murucututu-de-barriga-amarela</h3>
+<p><i>Pulsatrix koeniswaldiana</i></p>
+<p><strong>Curiosidade:</strong> só existe na Mata Atlântica. É grande, com cerca de 44 cm, solitária e noturna, e prefere o interior da floresta. O macho canta uma série grave de “brrr brrr brrr”, e a fêmea responde num tom mais agudo.</p>
+<p><a href="https://www.wikiaves.com.br/wiki/murucututu-de-barriga-amarela" target="_blank" rel="noopener noreferrer">Conhecer e ouvir o murucututu no WikiAves</a></p>
+<p><a href="https://rif.emnuvens.com.br/revista/article/download/425/398/397" target="_blank" rel="noopener noreferrer">Registro de ninho em Bauru (SP)</a></p>
+</article>
+<p>Na base do Poleiro, uma carta leva ao <a href="#fale-comigo">Fale comigo</a>.</p>
+<p><a href="#mapa">Voltar ao mapa →</a></p>
+</section>
+
+<!-- ESPAÇO: biblioteca | Edite os textos abaixo; preserve o id para manter os links. -->
+<section class="card" data-area="casa" id="biblioteca" tabindex="-1">
+<p class="trilha" data-area="casa"><a href="#mapa">Casa</a> › <strong>Biblioteca</strong> <span class="trilha-sub">· textos longos e livros</span></p>
+<h2>Biblioteca</h2>
+<figure class="casa-figura">
+<div class="cena" data-cena="biblioteca"></div>
+<figcaption>Toque num livro da estante para ver os textos dele.</figcaption>
+</figure>
+<p>Textos para ler com calma. Cada livro da estante junta textos sobre o mesmo assunto.</p>
+<p class="nota-do-modelo"><small>Livros de exemplo: troque pelos seus em <code>js/dados/livros.js</code>.</small></p>
+<div class="livros-em-lista" id="livros-em-lista"></div>
+<!-- CADERNO DE ACHADOS: catálogo de todas as espécies do Sítio, por bioma e por tipo.
+     O catálogo é montado por js/lugares/caderno-de-achados.js; o que ainda não foi achado vira silhueta. -->
+<div class="subplace" id="caderno-de-achados">
+<small>NA BIBLIOTECA</small>
+<h3>Caderno de achados</h3>
+<p>Todas as espécies do Sítio, bioma por bioma: bichos, aves, abelhas, borboletas, orquídeas, cactos, árvores, o que cresce no Pomar, na Horta e no Canteiro, sementes, flores e os cogumelos. Quem você ainda não achou aparece como sombra. Para achar, abra a ficha da espécie no mapa ou nos lugares, ou descubra no <a href="#quintal">Banho de Mangueira</a>. O caderno fica guardado só neste navegador.</p>
+<div class="caderno-controles">
+<div class="caderno-abas" role="group" aria-label="Bioma do caderno">
+<button type="button" data-caderno-bioma="caatinga" aria-pressed="false">Caatinga</button>
+<button type="button" data-caderno-bioma="cerrado" aria-pressed="false">Cerrado</button>
+<button type="button" data-caderno-bioma="mata" aria-pressed="false">Mata Atlântica</button>
+</div>
+<button type="button" id="caderno-ver-todas" aria-pressed="false">Ver todas as espécies</button>
+</div>
+<p id="caderno-resumo" class="caderno-resumo" role="status"></p>
+<div id="caderno-catalogo" class="caderno-catalogo"></div>
+</div>
+<p><a href="#casinha">← Voltar à Casinha</a></p>
+</section>
+<!-- ESPAÇO: tarefas-do-sitio | Os post-its do mural da Casinha: obras, mudanças e próximas atividades. A âncora antiga #mural leva para cá. Preserve os ids para manter os links. -->
+<section class="card" data-area="casa" id="tarefas-do-sitio" tabindex="-1">
+<p class="trilha" data-area="casa"><a href="#mapa">Casa</a> › <a href="#casinha">Casinha</a> › <strong>Tarefas do Sítio</strong> <span class="trilha-sub">· obras, mudanças e próximas atividades</span></p>
+<small>POST-ITS DO MURAL</small>
+<h2>Tarefas do Sítio</h2>
+<p>Na parede da Casinha, acima do computador, os post-its contam o que está sendo feito, o que vem pela frente e o que já ficou pronto.</p>
+<p class="nota-do-modelo"><small>Tarefas de exemplo: troque pelas suas em <code>js/dados/tarefas.js</code>.</small></p>
+<div class="mural-bloco" id="progresso">
+<h3>O que está crescendo</h3>
+<p id="placar">
+</p>
+<progress id="barra" aria-label="Progresso do Sítio" style="width:100%">
+</progress>
+<div id="tarefas">
+</div>
+</div>
+<p><a href="#calendario">Ver o Calendário do Sítio →</a> · <a href="#casinha">Voltar à Casinha →</a></p>
+</section>
+<!-- ESPAÇO: calendario | A folha de calendário do mural da Casinha, com a Agenda do Sítio. Preserve os ids para manter os links. -->
+<section class="card" data-area="casa" id="calendario" aria-labelledby="titulo-cal" tabindex="-1">
+<p class="trilha" data-area="casa"><a href="#mapa">Casa</a> › <a href="#casinha">Casinha</a> › <strong>Calendário do Sítio</strong> <span class="trilha-sub">· datas, publicações e estações</span></p>
+<small>AGENDA PÚBLICA</small>
+<h2 id="titulo-cal">Calendário do Sítio</h2>
+<p>Acompanhe as datas do sítio, os feriados e a lua.</p>
+<label>Visão <select id="visao-cal">
+<option value="week">Semanal</option>
+<option value="month" selected>Mensal</option>
+<option value="year">Anual</option>
+<option value="season">Sazonal</option>
+</select>
+</label>
+<label>Data de referência <input id="data-cal" type="date" value="2026-12-21" required>
+</label>
+<p>
+<button type="button" id="prev-cal">← Anterior</button>
+<button type="button" id="next-cal">Próximo →</button>
+</p>
+<div id="resultado-cal" aria-live="polite">
+</div>
+<p>O calendário mostra as suas datas, os feriados nacionais e os pontos facultativos federais e, nas visões de semana, mês e estação, as fases da lua no horário de Brasília, calculadas no próprio site.</p>
+<article id="agenda-do-sitio" class="garden-note agenda-do-sitio" tabindex="-1">
+<h3>Agenda do Sítio</h3>
+<p>As suas datas (em <code>js/dados/meu-sitio.js</code>), marcos das estações, feriados nacionais e fases da lua. Os dias sublinhados têm itens na lista do mês.</p>
+<div class="agenda-controles" aria-label="Navegação da agenda">
+<button type="button" id="agenda-anterior">← Mês anterior</button>
+<button type="button" id="agenda-hoje">Voltar a hoje</button>
+<button type="button" id="agenda-proximo">Próximo mês →</button>
+</div>
+<table class="agenda-grade" aria-describedby="agenda-periodo">
+<caption id="agenda-periodo" aria-live="polite"></caption>
+<thead><tr><th scope="col"><abbr title="domingo">Dom</abbr></th><th scope="col"><abbr title="segunda-feira">Seg</abbr></th><th scope="col"><abbr title="terça-feira">Ter</abbr></th><th scope="col"><abbr title="quarta-feira">Qua</abbr></th><th scope="col"><abbr title="quinta-feira">Qui</abbr></th><th scope="col"><abbr title="sexta-feira">Sex</abbr></th><th scope="col"><abbr title="sábado">Sáb</abbr></th></tr></thead>
+<tbody id="agenda-dias"></tbody>
+</table>
+<div id="agenda-eventos"></div>
+<p><small>Estações do Hemisfério Sul. Datas de 2026 seguem o <a href="https://portal.inmet.gov.br/paginas/estacoes">INMET</a>. Nos demais anos, os marcos são aproximados.</small></p>
+</article>
+<p><a href="#tarefas-do-sitio">Ver as Tarefas do Sítio →</a> · <a href="#casinha">Voltar à Casinha →</a></p>
+</section>
+<!-- ESPAÇO: loja | Edite os textos abaixo; preserve o id para manter os links. -->
+<section class="card" data-area="colheitas" id="lojinha" data-status="futuro" tabindex="-1">
+<p class="trilha" data-area="colheitas"><a href="#mapa">Colheitas</a> › <strong>Lojinha</strong> <span class="trilha-sub">· comprar e apoiar</span></p>
+<h2>Lojinha <span class="selo" data-selo="futuro">em breve</span></h2>
+<p data-resumo>Se você vende ou aceita apoio, mostre aqui o que é, quanto custa e como a pessoa recebe.</p>
+<p class="nota-do-modelo"><small>Texto de exemplo: troque pelo seu.</small></p>
+<div class="subplace" id="apoie" data-status="futuro" tabindex="-1">
+<h3>Apoie o sítio <span class="selo" data-selo="futuro">em breve</span></h3>
+<p data-resumo>Um jeito de ajudar o sítio a crescer.</p>
+</div>
+<div class="subplace" id="vizinhanca" data-status="futuro" tabindex="-1">
+<h3>Vizinhança do Sítio <span class="selo" data-selo="futuro">em breve</span></h3>
+<p data-resumo>Uma comunidade para conversar com quem visita.</p>
+</div>
+</section>
+<!-- ESPAÇO: mapa-do-site | Edite os textos abaixo; preserve o id para manter os links. -->
+<section class="card" data-area="casa" id="guia" tabindex="-1" hidden>
+<p class="trilha" data-area="casa"><a href="#mapa">Casa</a> › <strong>Guia dos lugares</strong> <span class="trilha-sub">· lista de todos os lugares</span></p>
+<small>GUIA DOS LUGARES</small>
+<h2>Guia dos lugares</h2>
+<p class="tagline">Meu cantinho na internet. Lá no fundo, <span data-meu="personagem">o gato-do-mato</span> cuida do quintal.</p>
+<div class="hero-cta portas" aria-label="Por onde começar">
+<a class="btn porta" href="#biblioteca"><b>📖 Ler</b><span>os livros da Biblioteca</span></a>
+<a class="btn porta" href="#estufa"><b>🌱 Ver projetos</b><span>em andamento na Estufa</span></a>
+<a class="btn porta" href="#oficina"><b>🌵 Usar ferramentas</b><span>gratuitas, para adaptar</span></a>
+</div>
+<h3 class="start-title">O que você procura?</h3>
+<div class="start-grid">
+<a href="#biblioteca" style="--c:#3c7a55"><b>📖 Textos</b><span>Textos longos e livros na Biblioteca.</span></a>
+<a href="#estufa" style="--c:#93680f"><b>🍎 Projetos meus</b><span>Projetos em andamento na Estufa e ferramentas na Oficina.</span></a>
+<a href="#banco-de-sementes" style="--c:#3c7a55"><b>🌱 Recomendações</b><span>Referências no Banco de Sementes e sites amigos na Varanda.</span></a>
+<a href="#correio" style="--c:#8a4466"><b>✉️ Newsletter</b><span>O correio do sítio, com novidades de tempos em tempos.</span></a>
+<a href="#quintal" style="--c:#2b7680"><b>🌿 Explorar</b><span>Brincadeira no Quintal, abelhas, aves, frutas e hortaliças dos biomas.</span></a>
+<a href="#casinha" style="--c:#9a5a36"><b>🏠 Sobre mim</b><span>Quem sou eu, meus perfis e como falar comigo.</span></a>
+</div>
+<div class="ambiente">
+<p><span class="estacao-agora" id="estacao-agora" role="status"></span> · <a href="#agenda-do-sitio">Agenda do Sítio</a></p>
+<p id="ambiente-descricao"></p>
+<p>Troque o bioma e o modo no alto da página.</p>
+</div>
+<p class="legenda-mapa"><b>Cantos do Sítio:</b> <span data-area="casa">Casa</span> <span data-area="canteiros">Canteiros</span> <span data-area="colheitas">Colheitas</span> <span data-area="arlivre">Ao ar livre</span> <span data-area="cafezinho">Cafezinho</span> <span class="legenda-em-breve">placa tracejada e desenho apagado = em breve</span></p>
+<details id="catalogo-bioma">
+<summary>Moradores do Sítio<span id="moradores"></span></summary>
+<p>Os bichos do Sítio que têm nome próprio: a Nhanã, o Molenga da <a href="#casinha">Casinha</a>, as aves do Galinheiro e do <a href="#poleiro">Poleiro</a>, os bichos da <a href="#lagoa-jacana">Lagoa Jaçanã</a>, os passarinhos da <a href="#praca">Praça central</a> e os do mapa. Cada nome abre a ficha. Quem se esconde no mapa aparece como pista até você achar a pegada.</p>
+<p>As outras plantas e os outros bichos do Sítio ficam registrados no <a href="#caderno-de-achados">Caderno de achados</a>, bioma por bioma.</p>
+<p id="pistas-do-bioma" role="status"></p>
+<div id="lista-especies-bioma"></div>
+</details>
+
+<p>O Sítio tem cinco cantos. Cada placa do mapa tem a cor do seu canto; as tracejadas, com o desenho apagado, ainda vão abrir. No menu, os mesmos lugares aparecem organizados pelo que você procura.</p>
+<div class="space-table" tabindex="0" role="region" aria-label="Casa"><table><caption>Casa</caption><thead><tr><th scope="col">Lugar</th><th scope="col">O que é</th><th scope="col">Categoria</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#casinha">Casinha</a></th><td>quem sou eu, meus perfis, tarefas e calendário</td><td>Sobre mim, Redes</td></tr>
+<tr><th scope="row"><a href="#fale-comigo">Fale comigo</a></th><td>contato e o correio do sítio</td><td>Sobre mim, Newsletter</td></tr>
+<tr><th scope="row"><a href="#tarefas-do-sitio">Tarefas do Sítio</a></th><td>post-its do mural da Casinha: obras, mudanças e próximas atividades</td><td>Bastidores</td></tr>
+<tr><th scope="row"><a href="#calendario">Calendário do Sítio</a></th><td>folha de calendário do mural da Casinha, com a Agenda do Sítio</td><td>Bastidores</td></tr>
+<tr><th scope="row"><a href="#escritorio">Escritório</a> <span class="selo" data-selo="futuro">em breve</span></th><td>links dos bastidores, dentro da Casinha</td><td>Bastidores</td></tr>
+<tr><th scope="row"><a href="#biblioteca">Biblioteca</a></th><td>textos longos e livros</td><td>Textos</td></tr>
+<tr><th scope="row"><a href="#caderno-de-achados">Caderno de achados</a></th><td>catálogo de todas as espécies do Sítio, dentro da Biblioteca</td><td>Textos, Explorar</td></tr>
+</tbody></table></div>
+<div class="space-table" tabindex="0" role="region" aria-label="Canteiros · o que está crescendo"><table><caption>Canteiros · o que está crescendo</caption><thead><tr><th scope="col">Lugar</th><th scope="col">O que é</th><th scope="col">Categoria</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#banco-de-sementes">Banco de Sementes</a> <span class="selo" data-selo="futuro">em breve</span></th><td>referências e links comentados, num armário dentro da Estufa</td><td>Recomendações</td></tr>
+<tr><th scope="row"><a href="#oficina">Oficina</a> <span class="selo" data-selo="andamento">em andamento</span></th><td>ferramentas para usar e adaptar</td><td>Projetos meus</td></tr>
+<tr><th scope="row"><a href="#horta-de-bits">Horta de Bits</a> <span class="selo" data-selo="andamento">em andamento</span></th><td>legumes, verduras e hortaliças de cada bioma</td><td>Explorar</td></tr>
+<tr><th scope="row"><a href="#estufa">Estufa de Protótipos</a></th><td>projetos em andamento; lá dentro ficam O <a href="#orquidario">Precioso Orquidário</a> e o <a href="#banco-de-sementes">Banco de Sementes</a></td><td>Projetos meus</td></tr>
+</tbody></table></div>
+<div class="space-table" tabindex="0" role="region" aria-label="Colheitas · o que ficou pronto"><table><caption>Colheitas · o que ficou pronto</caption><thead><tr><th scope="col">Lugar</th><th scope="col">O que é</th><th scope="col">Categoria</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#pomar-de-pixels">Pomar de Pixels</a> <span class="selo" data-selo="andamento">em andamento</span></th><td>árvores frutíferas de cada bioma</td><td>Explorar</td></tr>
+<tr><th scope="row"><a href="#jardim-seco">Jardim Seco</a></th><td>canteiro com cactos, floríferas e suculentas de cada bioma</td><td>Explorar</td></tr>
+<tr><th scope="row"><a href="#lojinha">Lojinha</a> <span class="selo" data-selo="futuro">em breve</span></th><td>comprar e apoiar; inclui a Vizinhança</td><td>Lojinha</td></tr>
+</tbody></table></div>
+<div class="space-table" tabindex="0" role="region" aria-label="Ao ar livre"><table><caption>Ao ar livre</caption><thead><tr><th scope="col">Lugar</th><th scope="col">O que é</th><th scope="col">Categoria</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#galinheiro">Galinheiro</a></th><td>a casa das galinhas-d'angola, das galinhas caipiras e do galo, com a cena da noite, a rixa antiga com a raposa e as raposas de cada bioma</td><td>Explorar</td></tr>
+<tr><th scope="row"><a href="#quintal">Quintal</a></th><td>o Banho de Mangueira e quem cuida do sítio</td><td>Explorar</td></tr>
+<tr><th scope="row"><a href="#rede-de-descanso">Rede de Descanso</a> <span class="selo" data-selo="andamento">em andamento</span></th><td>pausa e playlists</td><td>Recomendações</td></tr>
+<tr><th scope="row"><a href="#apiario">Apiário</a></th><td>abelhas nativas sem ferrão</td><td>Explorar</td></tr>
+<tr><th scope="row"><a href="#poleiro">Poleiro</a></th><td>aves de rapina de dia e corujas à noite, uma de cada bioma</td><td>Explorar</td></tr>
+<tr><th scope="row"><a href="#cabana-mistica">Cabana Mística</a></th><td>um cantinho para o que te encanta</td><td>Explorar</td></tr>
+<tr><th scope="row"><a href="#praca">Praça central</a></th><td>o Banho dos passarinhos, com três passarinhos de cada bioma no chafariz, e as miniaturas das árvores, dos arbustos e das flores do mapa</td><td>Explorar</td></tr>
+<tr><th scope="row"><a href="#lagoa-jacana">Lagoa Jaçanã</a></th><td>a lagoa da Nhanã, com plantas e algas de beira d’água de cada bioma</td><td>Explorar</td></tr>
+<tr><th scope="row"><a href="#canteiro-de-ervas">Canteiro de Ervas</a></th><td>plantas medicinais, fichas, receitas de chás e links (em andamento)</td><td>Explorar</td></tr>
+
+</tbody></table></div>
+<div class="space-table" tabindex="0" role="region" aria-label="Cafezinho"><table><caption>Cafezinho</caption><thead><tr><th scope="col">Lugar</th><th scope="col">O que é</th><th scope="col">Categoria</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#cafe-virtual">Café Virtual</a> <span class="selo" data-selo="futuro">em breve</span></th><td>áudios e conversas</td><td>Projetos meus</td></tr>
+<tr><th scope="row"><a href="#cesta-da-estacao">Cesta da Estação</a> <span class="selo" data-selo="futuro">em breve</span></th><td>um resumo de cada estação</td><td>Explorar</td></tr>
+<tr><th scope="row"><a href="#varanda">Varanda</a> <span class="selo" data-selo="andamento">em andamento</span></th><td>sites que recomendo</td><td>Recomendações</td></tr>
+</tbody></table></div>
+</section>
+<!-- ESPAÇO: sobre-o-sitio | Sobre o Sítio: o que é o projeto e as licenças (código em MIT, conteúdo em
+     CC BY-NC-SA 4.0, decididas em 30/12/2026 na issue #171). -->
+<section class="card" data-area="casa" id="sobre-o-sitio" aria-labelledby="titulo-sobre-o-sitio" tabindex="-1">
+<p class="trilha" data-area="casa"><a href="#mapa">Começar</a> › <strong>Sobre o Sítio</strong> <span class="trilha-sub">· o projeto e os direitos</span></p>
+<h2 id="titulo-sobre-o-sitio">Sobre o Sítio</h2>
+<p class="tagline"><span data-meu="nome">Meu Sítio</span> é o jardim digital de <span data-meu="quem-cuida">Seu nome</span>: um sítio ilustrado em pixel art onde cada lugar guarda um tipo de conteúdo.</p>
+<p class="nota-do-modelo"><small>Texto de exemplo: troque pelo seu.</small></p>
+<p>Em vez de rolar uma linha do tempo, você passeia de um lugar a outro. O mapa muda com o bioma escolhido (Caatinga, Cerrado ou Mata Atlântica) e com a hora do dia.</p>
+<h3>Como passear</h3>
+<p>Toque nas placas do mapa ou abra o <a href="#guia">Guia dos lugares</a>, que lista tudo. Placas tracejadas são de lugares que ainda vão abrir.</p>
+<div class="veu-do-sitio">
+<p><strong>O Sítio que você vê está meio sonhado.</strong> No mapa, tudo aparece colorido, mas alguns lugares ainda vão abrir. Para ver o Sítio como ele está hoje, use o olho (👁️) no topo da página: os lugares em breve ficam em cinza. Ao lado dele, o botão da placa de madeira esconde ou mostra os nomes dos lugares no mapa.</p>
+<a href="#mapa">Ver no mapa →</a>
+</div>
+<h3>Créditos e licenças</h3>
+<p>Este site foi feito a partir do modelo do <a href="https://sitio-tapiti.pages.dev">Sítio Tapiti</a>, de Gabriela. O código está sob a <a href="https://github.com/gabrieladnr/jardim-digital/blob/modelo/LICENSE">licença MIT</a>. As fichas das espécies e os desenhos do modelo estão sob <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt_BR" rel="license">CC BY-NC-SA 4.0</a>: com crédito, sem uso comercial e com a mesma licença.</p>
+<p>Os textos que <span data-meu="quem-cuida">Seu nome</span> escreveu são de <span data-meu="quem-cuida">Seu nome</span>.</p>
+<p>As fontes (SIL Open Font License), as gravações de aves (xeno-canto e WikiAves) e as fontes citadas em cada ficha são de quem fez, com o crédito junto de cada coisa.</p>
+<p><a href="#termos">Termos de uso</a> · <a href="#privacidade">Política de privacidade</a></p>
+</section>
+<!-- ESPAÇO: termos | Termos de uso, em linguagem simples. Mude a data de atualização a cada mudança. -->
+<section class="card" data-area="casa" id="termos" aria-labelledby="titulo-termos" tabindex="-1">
+<p class="trilha" data-area="casa"><a href="#mapa">Começar</a> › <a href="#sobre-o-sitio">Sobre o Sítio</a> › <strong>Termos de uso</strong></p>
+<small>COMBINADOS DO SÍTIO</small>
+<h2 id="titulo-termos">Termos de uso</h2>
+<p><em>Exemplo. Leia, ajuste ao seu site e ponha a data.</em></p>
+<p>Estes são os combinados para quem visita este sítio. Ao usar o site, você concorda com eles.</p>
+<h3>O que você pode fazer</h3>
+<ul>
+<li>Ler, passear pelo mapa, jogar e compartilhar os links do Sítio à vontade.</li>
+<li>Para copiar textos ou imagens, peça antes pelo <a href="#fale-comigo">Fale comigo</a>.</li>
+</ul>
+<h3>Direitos sobre o conteúdo</h3>
+<p>Os textos deste sítio são de <span data-meu="quem-cuida">Seu nome</span>. O que veio do modelo segue as licenças explicadas em <a href="#sobre-o-sitio">Sobre o Sítio</a>.</p>
+<h3>Informações sobre espécies</h3>
+<p>As fichas de plantas, bichos, fungos e biomas são material educativo, com fonte indicada em cada uma. Elas não servem para identificar cogumelos ou plantas para comer nem para usar como remédio. A situação de ameaça segue a lista oficial vigente na data indicada.</p>
+<h3>Ferramentas e jogos</h3>
+<p>As ferramentas gratuitas e o jogo Banho de Mangueira são oferecidos como estão, sem garantia de que funcionem em todo aparelho ou sirvam para todo caso.</p>
+<h3>Links para outros sites</h3>
+<p>O Sítio aponta para muitos outros sites, como fontes e recomendações. Eles têm regras próprias, e o Sítio não responde pelo que está neles.</p>
+<h3>Mudanças</h3>
+<p>Estes termos podem mudar. A data no topo mostra a última atualização. Eles seguem a lei brasileira.</p>
+<p>Dúvidas: <a href="#fale-comigo">Fale comigo</a>.</p>
+</section>
+<!-- ESPAÇO: privacidade | Política de privacidade. Atualize quando o site passar a guardar ou enviar
+     algum dado novo (contador de visitas, newsletter, formulário). -->
+<section class="card" data-area="casa" id="privacidade" aria-labelledby="titulo-privacidade" tabindex="-1">
+<p class="trilha" data-area="casa"><a href="#mapa">Começar</a> › <a href="#sobre-o-sitio">Sobre o Sítio</a> › <strong>Política de privacidade</strong></p>
+<small>O QUE FICA E O QUE NÃO FICA</small>
+<h2 id="titulo-privacidade">Política de privacidade</h2>
+<p><em>Exemplo. Confira se tudo vale para o seu site e ponha a data.</em></p>
+<p class="tagline">O Sítio não tem cadastro, cookies, anúncios nem medidor de visitas.</p>
+<h3>O que fica no seu navegador</h3>
+<p>Algumas escolhas ficam guardadas no seu próprio aparelho, no armazenamento do navegador, para o Sítio lembrar delas na próxima visita:</p>
+<ul>
+<li>o bioma (Caatinga, Cerrado ou Mata Atlântica);</li>
+<li>o modo (Sistema, Diurno ou Noturno);</li>
+<li>se você escondeu as placas ou usou o botão "Ver o Sítio de verdade";</li>
+<li>as espécies que você achou e as descobertas da brincadeira.</li>
+</ul>
+<p>Essas escolhas não saem do seu aparelho e não chegam até quem cuida do sítio. Para apagar, limpe os dados deste site nas configurações do navegador.</p>
+<h3>Hospedagem</h3>
+<p>Diga aqui quem hospeda o seu site (por exemplo, GitHub Pages ou Cloudflare Pages) e ponha o link da política de privacidade do serviço. Toda hospedagem recebe dados técnicos de cada acesso, como o endereço IP, o navegador e o horário.</p>
+<h3>Conteúdo de outros sites</h3>
+<p>A gravação extra da harpia, no Poleiro, toca a partir do xeno-canto, e só quando você aperta o play. Os links para fontes e recomendações abrem outros sites, com regras próprias.</p>
+<h3>Seus direitos</h3>
+<p>Pela Lei Geral de Proteção de Dados (LGPD), você pode perguntar o que se sabe sobre você e pedir correção ou exclusão. Como o Sítio não coleta dados pessoais, não há nada guardado sobre quem visita. Dúvidas: <a href="#fale-comigo">Fale comigo</a>.</p>
+<h3>Mudanças</h3>
+<p>Se o Sítio passar a guardar ou enviar algum dado, como uma newsletter ou um contador de visitas, esta política muda antes, e a data no topo mostra a última atualização.</p>
+</section>
+<!-- ESPAÇO: banho | Edite os textos abaixo; preserve o id para manter os links. -->
+<!-- ESPAÇO: contato | Edite os textos abaixo; preserve o id para manter os links. -->
+<section class="card" data-area="casa" id="fale-comigo" tabindex="-1">
+<p class="trilha" data-area="casa"><a href="#mapa">Casa</a> › <strong>Fale comigo</strong> <span class="trilha-sub">· contato e correio</span></p>
+<h2>Fale comigo</h2>
+<p>Um lugar para enviar uma mensagem, uma ideia ou um convite.</p>
+<p>Escreva para <a href="mailto:voce@exemplo.com" data-meu="email">voce@exemplo.com</a>.</p>
+<p>Esta página não envia mensagens sozinha: o link abre o seu programa de e-mail.</p>
+<div id="correio" data-status="futuro">
+<h3>Correio do sítio <span class="selo" data-selo="futuro">em breve</span></h3>
+<p data-resumo>Se você tem uma newsletter, ponha aqui o que ela traz, de quanto em quanto tempo chega e o link para assinar.</p>
+</div>
+<p><a href="#casinha">Voltar à Casinha →</a></p>
+</section>
+<!-- ESPAÇO: search-results | Edite os textos abaixo; preserve o id para manter os links. -->
+<section class="card" id="search-results" tabindex="-1" hidden>
+<h2>Busca no Sítio</h2>
+<p id="search-count" role="status">
+</p>
+<ul id="search-list">
+</ul>
+</section>
+<!-- RODAPÉ: aparece também na tela do mapa. O crédito ao modelo faz parte da licença: mantenha. -->
+<footer class="rodape" aria-label="Rodapé">
+<p class="rodape-nome"><span data-meu="nome">Meu Sítio</span> · feito com o modelo do <a href="https://sitio-tapiti.pages.dev">Sítio Tapiti</a></p>
+<ul class="rodape-links">
+<li><a href="#sobre-o-sitio">Sobre</a></li>
+<li><a href="#termos">Termos de uso</a></li>
+<li><a href="#privacidade">Privacidade</a></li>
+<li><a href="#fale-comigo">Contato</a></li>
+</ul>
+</footer>
+<dialog id="ficha-livro" aria-labelledby="ficha-livro-titulo">
+<form method="dialog"><button type="submit" id="ficha-livro-fechar" autofocus>Fechar</button></form>
+<h2 id="ficha-livro-titulo"></h2>
+<p id="ficha-livro-sobre"></p>
+<ul id="ficha-livro-textos"></ul>
+</dialog>
+<dialog id="ficha-especie" aria-labelledby="ficha-nome">
+<form method="dialog"><button type="submit" id="ficha-fechar" autofocus>Fechar</button></form>
+<div class="ficha-desenho" id="ficha-desenho" aria-hidden="true" hidden></div>
+<p><small id="ficha-categoria"></small></p>
+<h2 id="ficha-nome"></h2>
+<p><i id="ficha-cientifico"></i></p>
+<p id="ficha-curiosidade"></p>
+<p id="ficha-apelido" hidden></p>
+<p id="ficha-conservacao" hidden></p>
+<p id="ficha-aviso" class="ficha-aviso" hidden></p>
+<p><a id="ficha-fonte" target="_blank" rel="noopener noreferrer">Consultar fonte</a></p>
+<p id="ficha-fonte-extra" hidden><a target="_blank" rel="noopener noreferrer"></a></p>
+<p id="ficha-wikipedia" hidden><a target="_blank" rel="noopener noreferrer"></a></p>
+</dialog>
+</main>
+<nav class="site-bottom" aria-label="Menu inferior">
+<a href="#entrada"><span aria-hidden="true">🗺️</span>Mapa</a>
+<a href="#guia"><span aria-hidden="true">📍</span>Lugares</a>
+<a href="#tarefas-do-sitio"><span aria-hidden="true">📌</span>Tarefas</a>
+<a href="#fale-comigo"><span aria-hidden="true">✉️</span>Contato</a>
+<a href="#apoie"><span aria-hidden="true">🌻</span>Apoie</a>
+</nav>
+
+<!-- Todo o JavaScript começa em js/main.js. -->
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

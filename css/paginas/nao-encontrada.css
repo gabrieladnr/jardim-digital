@@ -1,0 +1,38 @@
+/* ========================================================================
+   Página 404 (404.html)
+   ------------------------------------------------------------------------
+   Só arruma o cartão no meio da tela. Cores, letras e botões vêm do
+   css/main.css, como no resto do site.
+   ======================================================================== */
+.nao-encontrada main {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+}
+.nao-encontrada-cartao {
+  max-width: 520px;
+  text-align: center;
+}
+.nao-encontrada-cartao p {
+  margin-inline: auto;
+}
+.nao-encontrada-cartao h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+}
+.nao-encontrada-codigo {
+  margin: 0;
+  color: var(--cor-folha-musgo);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.nao-encontrada-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}

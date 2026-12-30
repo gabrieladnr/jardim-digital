@@ -1,0 +1,38 @@
+/* ========================================================================
+   Moldura do mapa
+   ------------------------------------------------------------------------
+   Borda, sombra e legibilidade das placas sobre o desenho.
+   ======================================================================== */
+/* ===== MAPA: moldura, profundidade e placas mais legíveis ===== */
+.map {
+  border: 6px solid var(--cor-terra-moldura);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 0 0 2px #9a7752,
+    0 6px #bda47e,
+    0 16px 32px #5a432833;
+}
+.map svg {
+  border-radius: 6px;
+}
+.map::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  pointer-events: none;
+  box-shadow: inset 0 0 70px #2d3d1a4d;
+  z-index: 1;
+}
+.map .pin {
+  z-index: 2;
+  /* Placas do mapa na letra do texto, como eram antes do conjunto "web antiga". */
+  font-family: var(--font-body);
+  /* Placas numa linha só, mesmo perto da borda do mapa (antes "Estufa de Protótipos" quebrava). */
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .map .pin {
+    font-size: 14px;
+  }
+}

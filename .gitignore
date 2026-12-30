@@ -1,0 +1,38 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+# Configurações pessoais do editor ficam fora; a lista de extensões recomendadas entra.
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+
+# Arquivos de trabalho que não vão para o repositório
+versoes-anteriores/
+*.docx
+*.xlsx
+*.pdf
+*.zip
+.obsidian/
+rascunhos/
+.env
+
+# Arquivos marcados para apagar
+_to_delete/
+
+# Ferramentas instaladas só para testes (npm install --no-save axe-core@4)
+node_modules/
+
+# Prints gerados por scripts/tirar_prints.py
+prints/
+
+# Pasta montada por scripts/montar_publicacao.py (a Cloudflare monta a dela no build)
+publico/

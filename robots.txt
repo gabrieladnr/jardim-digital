@@ -1,0 +1,22 @@
+# robots.txt do sítio
+# Diz aos robôs da internet o que podem ler. Só passa a valer quando o site for publicado.
+# É um pedido, não uma tranca: os robôs sérios respeitam, mas nada impede um robô de ignorar.
+# Se quiser que robôs de inteligência artificial leiam o seu site, apague o primeiro bloco.
+
+# Robôs que coletam sites para treinar inteligência artificial: não podem ler nada.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: PerplexityBot
+User-agent: cohere-ai
+User-agent: Diffbot
+Disallow: /
+
+# Buscadores (Google, Bing e outros): podem ler tudo o que é publicado.
+User-agent: *
+Allow: /

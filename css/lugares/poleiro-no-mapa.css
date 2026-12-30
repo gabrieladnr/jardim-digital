@@ -1,0 +1,178 @@
+/* ========================================================================
+   Poleiro no mapa
+   ------------------------------------------------------------------------
+   Pena que leva ao Poleiro e cartões das aves.
+   Cores: ilustração (desenho do mapa, das cenas ou do jogo; pode ter cor
+   própria, fora da paleta. Veja scripts/verificar_cores.py).
+   ======================================================================== */
+/* A ave pousada no galho de cima: um botão que abre a ficha.
+   O desenho é o mesmo nos três biomas; só as cores mudam (variáveis abaixo). */
+#poleiro-ave-mapa {
+  position: absolute;
+  z-index: 3;
+  left: 41.22%;
+  top: 84.08%;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+/* A pena, no galho de baixo à direita: leva à lista de todas as aves. */
+#poleiro-mapa {
+  position: absolute;
+  z-index: 3;
+  left: 45.62%;
+  top: 87.98%;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border-radius: 8px;
+  text-decoration: none;
+}
+.poleiro-pena {
+  position: relative;
+  display: block;
+  width: 11px;
+  height: 26px;
+  border-radius: 85% 12% 85% 12%;
+  transform: rotate(33deg);
+  background: #f7e8be;
+  box-shadow: 1px 1px #655039;
+}
+.poleiro-pena::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: -5px;
+  border-left: 1.5px solid #806342;
+  transform: rotate(6deg);
+}
+.poleiro-ave {
+  position: relative;
+  width: 37px;
+  height: 38px;
+  --ave-cor: #564139;
+  --ave-peito: #eee3c2;
+  --ave-cabeca: #f5ebcf;
+  --ave-listras: #3a352b;
+  --ave-cera: #d38c49;
+  filter: drop-shadow(1px 2px 0 #1b251b40);
+}
+:root[data-biome='cerrado'] .poleiro-ave {
+  --ave-cor: #9c5636;
+  --ave-peito: #cb8759;
+  --ave-cabeca: #a76746;
+  --ave-listras: #543527;
+  --ave-cera: #e6b951;
+}
+.poleiro-ave > i {
+  position: absolute;
+  display: block;
+}
+.poleiro-ave .ave-galho {
+  inset: auto 0 1px;
+  height: 4px;
+  background: #755338;
+  border-radius: 2px;
+}
+.poleiro-ave .ave-corpo {
+  left: 5px;
+  top: 14px;
+  width: 24px;
+  height: 19px;
+  background: var(--ave-cor);
+  clip-path: polygon(24% 0, 98% 0, 100% 52%, 71% 90%, 0 100%, 17% 62%);
+}
+.poleiro-ave .ave-peito {
+  left: 18px;
+  top: 14px;
+  width: 12px;
+  height: 15px;
+  background: repeating-linear-gradient(var(--ave-peito) 0 4px, var(--ave-listras) 4px 5px);
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 36% 100%, 0 68%);
+}
+.poleiro-ave .ave-cabeca {
+  left: 17px;
+  top: 4px;
+  width: 15px;
+  height: 13px;
+  background: var(--ave-cabeca);
+  clip-path: polygon(15% 0, 83% 0, 100% 26%, 100% 82%, 69% 100%, 11% 85%, 0 42%);
+}
+.poleiro-ave .ave-cabeca::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 5px;
+  width: 2px;
+  height: 2px;
+  background: #291f1a;
+}
+.poleiro-ave .ave-topete {
+  left: 16px;
+  top: 3px;
+  width: 13px;
+  height: 4px;
+  background: #3a332e;
+  border-radius: 0 5px 0 0;
+}
+:root[data-biome='cerrado'] .poleiro-ave .ave-topete {
+  display: none;
+}
+.poleiro-ave .ave-bico {
+  left: 30px;
+  top: 9px;
+  width: 7px;
+  height: 6px;
+  background: linear-gradient(90deg, var(--ave-cera) 55%, #45392c 55%);
+  clip-path: polygon(0 0, 65% 0, 100% 48%, 67% 100%, 65% 65%, 0 65%);
+}
+.poleiro-ave .ave-pes {
+  left: 16px;
+  top: 29px;
+  width: 3px;
+  height: 7px;
+  background: var(--ave-cera);
+  box-shadow: 8px 0 var(--ave-cera);
+}
+/* Na Mata Atlântica, de dia, quem pousa é a harpia desenhada no próprio mapa
+   (#harpia-mapa, em assets/cenas/mapa.svg); o botão fica transparente por cima dela. */
+:root[data-biome='mata'] .poleiro-ave {
+  display: none;
+}
+#harpia-mapa {
+  pointer-events: none;
+}
+
+/* A carta na base do Poleiro: um envelope em pixel art que leva ao Carta Animada,
+   em outra aba. O nome aparece na legenda do mapa, como nos outros pontos. */
+#poleiro-carta {
+  position: absolute;
+  z-index: 3;
+  left: 44.62%;
+  top: 96.48%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+  border-radius: 6px;
+  text-decoration: none;
+}
+/* O envelope é um desenho de 16 × 16 em pixel art, sem selo, com a sombra para a
+   direita e para baixo (luz do alto à esquerda, como no kit de pixel art). */
+.carta-envelope {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}

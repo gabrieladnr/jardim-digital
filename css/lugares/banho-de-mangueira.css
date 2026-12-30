@@ -1,0 +1,128 @@
+/* ========================================================================
+   Banho de Mangueira
+   ------------------------------------------------------------------------
+   Painel do jogo, descobertas e avisos.
+   Cores: ilustração (desenho do mapa, das cenas ou do jogo; pode ter cor
+   própria, fora da paleta. Veja scripts/verificar_cores.py).
+   ======================================================================== */
+/* ===== BANHO DE MANGUEIRA ===== */
+.card > .back-link {
+  display: flex;
+  width: fit-content;
+}
+.game-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 6px;
+}
+.game-stage {
+  position: relative;
+  margin: 6px 0;
+}
+#water-canvas {
+  box-shadow:
+    0 0 0 3px #337eaa,
+    0 10px 24px #2a5a7a33;
+}
+.found-toast {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 16px;
+  background: var(--cor-papel-claro);
+  border: 2px solid var(--cor-agua);
+  border-radius: 999px;
+  font-weight: 800;
+  color: var(--cor-agua-funda);
+  box-shadow: 0 6px 14px #0003;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: found-pop 0.35s;
+}
+.found-panel {
+  margin: 14px 0;
+  padding: 14px 16px;
+  background: #ffffffaa;
+  border: 1px solid #b9d6e6;
+  border-radius: 10px;
+}
+.found-panel progress {
+  display: block;
+  width: 100%;
+  height: 14px;
+  margin: 6px 0 12px;
+  accent-color: #337eaa;
+}
+#found-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#found-list li {
+  max-width: none;
+  margin: 0;
+  padding: 4px 12px;
+  border: 1.5px dashed #9fbccb;
+  border-radius: 999px;
+  background: #f2f9fd;
+  font-size: 0.9rem;
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+#found-list li.on {
+  opacity: 1;
+  filter: none;
+  border: 1.5px solid var(--cor-agua);
+  background: #fff;
+  font-weight: 700;
+  animation: found-pop 0.4s;
+}
+.how {
+  margin: 14px 0;
+  padding: 8px 16px;
+  background: #ffffff88;
+  border: 1px solid #b9d6e6;
+  border-radius: 10px;
+}
+.how summary {
+  font-weight: 800;
+  color: var(--cor-agua-funda);
+}
+#banho-de-mangueira h3 {
+  margin: 20px 0 8px;
+}
+@keyframes found-pop {
+  0% {
+    transform: translateX(-50%) scale(0.7);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+}
+#found-list li.on {
+  animation-name: found-pop-chip;
+}
+@keyframes found-pop-chip {
+  0% {
+    transform: scale(0.8);
+  }
+  60% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .found-toast,
+  #found-list li.on {
+    animation: none;
+  }
+}

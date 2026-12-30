@@ -1,0 +1,49 @@
+/* ========================================================================
+   Comece aqui: a escolha do personagem e a apresentação dele no Quintal
+   ======================================================================== */
+
+.escolha-do-personagem {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+  padding: 0;
+  border: 0;
+}
+.escolha-do-personagem label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.75rem 0.5rem;
+  border: 2px solid var(--cor-folha-musgo);
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+.escolha-do-personagem label:has(:checked) {
+  outline: 3px solid var(--cor-folha);
+}
+.escolha-do-personagem label:has(:focus-visible) {
+  outline: 3px solid var(--contorno-foco);
+  outline-offset: 2px;
+}
+.escolha-do-personagem img,
+.quem-cuida-desenho {
+  image-rendering: pixelated;
+}
+.linha-de-codigo {
+  display: block;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.quem-cuida {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+}
+.quem-cuida > div {
+  flex: 1 1 16rem;
+}
