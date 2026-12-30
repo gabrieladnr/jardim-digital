@@ -66,6 +66,7 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | | Sobre o Sítio (`#sobre-o-sitio`) | O que é o projeto, como passear e os direitos autorais (©, até a licença da #171) |
 | | Termos de uso (`#termos`) e Política de privacidade (`#privacidade`) | Combinados do site e o que ele guarda (só preferências no navegador); ligados pelo rodapé |
 | **Canteiros** | Horta de Bits (`#horta-de-bits`) | Legumes, verduras e hortaliças típicos de cada bioma (nativos e tradicionais): seis fileiras no mapa, cada uma com a sua ficha |
+| | Meu Quintal (`#meu-quintal`) | Hábitos, tarefas que se repetem e projetos longos de estudo, em `meu-quintal/` · em andamento |
 | | Estufa de Protótipos (`#estufa`) | Projetos em andamento, com O Precioso Orquidário (imagens) e o Banco de Sementes (referências) |
 | | Oficina (`#oficina`; âncora antiga `#atelie`) | Ferramentas gratuitas |
 | **Colheitas** | Pomar de Pixels (`#pomar-de-pixels`) | Árvores frutíferas de cada bioma: sete árvores no mapa, cada uma com a sua ficha |
@@ -351,7 +352,7 @@ As issues de cada marco estão em **Issues → Milestones**.
 | `scripts/montar_publicacao.py` | Monta a pasta `publico/` só com o que vai para a web (a Cloudflare Pages publica essa pasta) |
 | `scripts/limpar_futuros.py` | Na versão publicada, deixa os lugares futuros só com título, selo e resumo |
 | `_headers` | Cabeçalhos de segurança (CSP) e de cache que a Cloudflare Pages manda com cada página |
-| `meu-quintal/index.html` | Meu Quintal, em construção: hábitos, tarefas, estudo, Tempo de Cultivo e Cesta da Estação, numa página própria (scripts em `js/meu-quintal/`) |
+| `meu-quintal/index.html` | Meu Quintal, em andamento: hábitos, tarefas, estudo, Tempo de Cultivo e Cesta da Estação, numa página própria (scripts em `js/meu-quintal/`) |
 | `assets/modelos/` | A planilha modelo do Meu Quintal e o código que liga a planilha do Google da pessoa ao site |
 | `404.html` e `robots.txt` | Página para endereços que não existem e o que os buscadores podem ler |
 | `bastidores/guia-de-estilo.html` | Guia de estilo interno, fora do menu: cada peça do site de dia e de noite |

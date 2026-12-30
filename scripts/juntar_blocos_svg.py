@@ -77,7 +77,8 @@ def _juntar_filhos(doc, pai, proteger_primeiro):
             pai.appendChild(camada['el'])
             continue
         caminho = doc.createElement('path')
-        caminho.setAttribute('d', ''.join(f'M{x} {y}h{w}v{h}h{-w}z' for x, y, w, h in camada['blocos']))
+        # Sem o "z" no fim de cada bloco: o preenchimento fecha a forma sozinho, e o arquivo fica menor.
+        caminho.setAttribute('d', ''.join(f'M{x} {y}h{w}v{h}h{-w}' for x, y, w, h in camada['blocos']))
         for nome, valor in zip(ESTILO, camada['chave']):
             if valor is not None:
                 caminho.setAttribute(nome, valor)

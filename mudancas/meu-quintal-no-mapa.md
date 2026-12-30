@@ -1,0 +1,1 @@
+- Mapa: o Meu Quintal ganhou um cercadinho ao lado da Cesta da Estação, com placa, menu e guia. A caixa de correio do Fale comigo foi para perto da Casinha.
