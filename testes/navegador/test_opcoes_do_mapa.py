@@ -1,7 +1,9 @@
-"""Testes dos botões do olho (véu) e da placa no cabeçalho (#155 e #154).
+"""Testes dos botões do olho (véu), da placa e da flor no cabeçalho (#155, #154 e #344).
 
 - O olho tira e põe o véu, muda o aria-pressed e guarda a escolha no navegador.
 - A placa mostra e esconde as placas dos lugares, no computador e no celular, e guarda a escolha.
+- A flor tira as plantas soltas, as pistas e as decorações do mapa, do teclado e do leitor de
+  tela, mantém os lugares e os bichos, e guarda a escolha.
 - Cada botão tem nome para o leitor de tela e mostra a legenda no foco do teclado.
 - No celular, com as placas escondidas, o primeiro toque num desenho mostra a placa e o segundo entra.
 
@@ -43,9 +45,39 @@ class TestesDasOpcoesDoMapa(SiteNoNavegador):
         self.pagina.wait_for_selector('.map > svg')
         self.assertEqual(self.html('placas'), 'visiveis', 'a escolha devia ficar guardada')
 
+    def test_flor_esconde_os_enfeites_e_mantem_os_lugares(self):
+        self.abrir()
+        a_vista = lambda seletor: self.pagina.evaluate(
+            "(s) => [...document.querySelectorAll('.map ' + s)].filter((e) => e.getClientRects().length).length", seletor)
+        enfeites = ["[data-tipo='flor']", "[data-tipo='arbusto']", "[data-tipo='florifera']",
+                    "[data-tipo='animal']", '.detalhes-mapa', '.paisagem-clicavel']
+        ficam = ["[data-tipo='frutifera']", "[data-tipo='hortalica']", "[data-tipo='cacto']",
+                 "[data-tipo='erva']", '.lago-morador', '.galinha-link', '#meu-quintal-mapa', '#ruas-mapa', '.pin']
+        antes = {s: a_vista(s) for s in enfeites + ficam}
+        self.assertTrue(all(antes.values()), antes)
+        botao = self.pagina.locator('#enfeites-do-mapa')
+        botao.click()
+        self.assertEqual(botao.get_attribute('aria-pressed'), 'true')
+        for seletor in enfeites:
+            self.assertEqual(a_vista(seletor), 0, seletor)
+        for seletor in ficam:
+            self.assertEqual(a_vista(seletor), antes[seletor], seletor)
+        # O Tab continua com uma parada no mapa, e ela está à vista.
+        self.pagina.wait_for_function(
+            "[...document.querySelectorAll('.map [tabindex=\"0\"]')].some((e) => e.getClientRects().length)")
+        # A escolha fica guardada e vale também depois de trocar o bioma.
+        self.pagina.reload()
+        self.pagina.wait_for_selector('.map .especie-marca', state='attached')
+        self.pagina.select_option('#bioma-sitio', 'cerrado')
+        self.assertEqual(a_vista("[data-tipo='flor']"), 0)
+        self.assertFalse(self.pagina.evaluate("document.getElementById('caderno-sem-enfeites').hidden"))
+        self.pagina.locator('#enfeites-do-mapa').click()
+        self.assertGreater(a_vista("[data-tipo='flor']"), 0)
+
     def test_nome_e_legenda_no_foco(self):
         self.abrir()
-        for seletor, nome in (('#veu-do-sitio', 'Ver o Sítio de verdade'), ('#placas-do-mapa', 'Esconder placas')):
+        for seletor, nome in (('#veu-do-sitio', 'Ver o Sítio de verdade'), ('#placas-do-mapa', 'Esconder placas'),
+                              ('#enfeites-do-mapa', 'Esconder plantas e enfeites')):
             with self.subTest(botao=seletor):
                 botao = self.pagina.locator(seletor)
                 self.assertEqual(botao.inner_text().strip().split('\n')[-1], nome)

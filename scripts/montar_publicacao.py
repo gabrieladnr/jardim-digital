@@ -18,8 +18,8 @@ Na cópia do index.html, os lugares futuros (data-status="futuro") perdem o text
 de dentro e ficam só com o título, o selo "em breve" e uma linha de resumo
 (ver scripts/limpar_futuros.py). No repositório, o rascunho continua inteiro.
 
-Os comentários (<!-- … -->) das páginas e dos desenhos SVG também saem da cópia
-publicada: são notas para quem mexe no código, não para quem visita. E, nos desenhos
+Os comentários das páginas, dos desenhos SVG (<!-- … -->) e dos estilos (/* … */)
+também saem da cópia publicada: são notas para quem mexe no código, não para quem visita. E, nos desenhos
 das cenas (assets/cenas/), os retângulos da mesma cor viram um <path> só
 (scripts/juntar_blocos_svg.py, #88): o desenho é o mesmo, com muito menos elementos.
 
@@ -110,6 +110,8 @@ def montar(destino, dev=False):
     pagina.write_text(limpar(pagina.read_text(encoding='utf-8')), encoding='utf-8')
     for arquivo in [*destino.rglob('*.html'), *destino.rglob('*.svg')]:
         arquivo.write_text(sem_comentarios(arquivo.read_text(encoding='utf-8')), encoding='utf-8')
+    for arquivo in destino.rglob('*.css'):
+        arquivo.write_text(css_sem_comentarios(arquivo.read_text(encoding='utf-8')), encoding='utf-8')
     # Os desenhos das cenas: blocos da mesma cor viram um <path> só (#88, juntar_blocos_svg.py).
     for arquivo in (destino / 'assets' / 'cenas').glob('*.svg'):
         arquivo.write_text(juntar_blocos(arquivo.read_text(encoding='utf-8')), encoding='utf-8')
@@ -129,6 +131,16 @@ def sem_comentarios(texto):
         partes[i] = re.sub(r'^[ \t]*<!--(?:(?!-->).)*-->[ \t]*\n', '', partes[i], flags=re.S | re.M)
         partes[i] = re.sub(r'<!--.*?-->', '', partes[i], flags=re.S)
     return ''.join(partes)
+
+
+def css_sem_comentarios(texto):
+    """Tira os comentários /* … */ do CSS e as linhas que ficam vazias (só na cópia publicada).
+
+    A busca acha também os textos entre aspas e os deixa como estão: assim, um "/*"
+    escrito dentro de um content: "…" ou de um endereço não é confundido com comentário.
+    """
+    sem = re.sub(r'("(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')|/\*.*?\*/', lambda m: m[1] or '', texto, flags=re.S)
+    return re.sub(r'(?:[ \t]*\n)+', '\n', sem).lstrip('\n')
 
 
 def hashes_dos_scripts(destino):

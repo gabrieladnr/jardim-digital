@@ -60,12 +60,13 @@
 <option value="system">Sistema</option><option value="day">Diurno</option><option value="night">Noturno</option>
 </select></label>
 </div>
-<!-- OPÇÕES DO MAPA (#155 e #154): dois botões só com ícone. A legenda com o nome aparece ao
+<!-- OPÇÕES DO MAPA (#155, #154 e #344): três botões só com ícone. A legenda com o nome aparece ao
      passar o mouse ou focar com o teclado (css/componentes/opcoes-do-mapa.css). No celular, vão para
-     o alto do menu, junto com Bioma e Modo (js/mapa/mapa-celular.js), com o nome escrito. O véu é tratado em js/mapa/lugares-futuros.js; as placas, em js/mapa/placas.js. -->
+     o alto do menu, junto com Bioma e Modo (js/mapa/mapa-celular.js), com o nome escrito. O véu é tratado em js/mapa/lugares-futuros.js; as placas, em js/mapa/placas.js; e os enfeites, em js/mapa/enfeites.js. -->
 <div class="mapa-opcoes" role="group" aria-label="Como ver o mapa">
 <button type="button" id="veu-do-sitio" class="opcao-mapa" aria-pressed="false"><span class="opcao-icone" aria-hidden="true">👁️</span><span class="opcao-legenda">Ver o Sítio de verdade</span></button>
 <button type="button" id="placas-do-mapa" class="opcao-mapa" aria-pressed="false"><span class="opcao-icone" aria-hidden="true"><svg class="icone-placa" viewBox="0 0 16 16" width="18" height="18" focusable="false"><rect x="1" y="2" width="14" height="8"/><rect class="placa-tabua" x="2" y="3" width="12" height="6"/><rect x="4" y="5" width="8" height="1"/><rect x="4" y="7" width="5" height="1"/><rect x="7" y="10" width="2" height="5"/><rect x="5" y="15" width="6" height="1"/></svg></span><span class="opcao-legenda">Esconder placas</span></button>
+<button type="button" id="enfeites-do-mapa" class="opcao-mapa" aria-pressed="false"><span class="opcao-icone" aria-hidden="true"><svg class="icone-placa" viewBox="0 0 16 16" width="18" height="18" focusable="false"><rect x="7" y="9" width="2" height="7"/><rect x="4" y="12" width="3" height="2"/><rect x="9" y="11" width="3" height="2"/><rect x="6" y="0" width="4" height="10"/><rect x="3" y="3" width="10" height="4"/><rect class="placa-tabua" x="7" y="4" width="2" height="2"/></svg></span><span class="opcao-legenda">Esconder plantas e enfeites</span></button>
 <p id="veu-status" class="opcao-aviso" role="status"></p>
 </div>
 </div>
@@ -991,6 +992,7 @@ que é a ordem do leitor de tela (#89). Placa nova entra no lugar certo dessa or
 <small>NA BIBLIOTECA</small>
 <h3>Caderno de achados</h3>
 <p>Todas as espécies do Sítio, bioma por bioma: bichos, aves, abelhas, borboletas, orquídeas, cactos, árvores, o que cresce no Pomar, na Horta e no Canteiro, sementes, flores e os cogumelos da toca. Quem você ainda não achou aparece como sombra. Para achar, abra a ficha da espécie no mapa ou nos lugares, ou descubra no <a href="#quintal-da-matilde">Banho de Mangueira</a>. O caderno fica guardado só neste navegador.</p>
+<p id="caderno-sem-enfeites" hidden><strong>Os enfeites do mapa estão escondidos.</strong> Para achar as flores, os arbustos, as árvores soltas e as pistas, desligue o botão da flor, no alto do mapa ou no menu do celular.</p>
 <div class="caderno-controles">
 <div class="caderno-abas" role="group" aria-label="Bioma do caderno">
 <button type="button" data-caderno-bioma="caatinga" aria-pressed="false">Caatinga</button>
@@ -1281,7 +1283,7 @@ que é a ordem do leitor de tela (#89). Placa nova entra no lugar certo dessa or
 <ul>
 <li>o bioma (Caatinga, Cerrado ou Mata Atlântica);</li>
 <li>o modo (Sistema, Diurno ou Noturno);</li>
-<li>se você usou o botão "Ver o Sítio de verdade";</li>
+<li>se você escondeu as placas ou os enfeites do mapa, ou usou o botão "Ver o Sítio de verdade";</li>
 <li>as obras que você marcou em <a href="#tarefas-do-sitio">Tarefas do Sítio</a>;</li>
 <li>o que você plantar no Meu Quintal, a página de hábitos e estudo, ainda em construção.</li>
 </ul>

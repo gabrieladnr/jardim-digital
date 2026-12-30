@@ -34,7 +34,7 @@ O site usa módulos de JavaScript, por isso precisa ser aberto por um **servidor
 
 Não há pacotes para instalar nem etapa de compilação para trabalhar no site.
 
-**Ver a versão que vai para a web.** A Cloudflare publica uma cópia mais enxuta do site, montada na pasta `publico/` (fora do Git). Nela, os lugares futuros mostram só título, selo e resumo, e os comentários do HTML saem. Para ver no computador:
+**Ver a versão que vai para a web.** A Cloudflare publica uma cópia mais enxuta do site, montada na pasta `publico/` (fora do Git). Nela, os lugares futuros mostram só título, selo e resumo, e os comentários do HTML, dos desenhos e do CSS saem. Para ver no computador:
 
 ```
 python scripts/montar_publicacao.py
@@ -114,7 +114,7 @@ flowchart LR
 **Como a página carrega:**
 
 1. Um script pequeno no `<head>` aplica o bioma e o modo salvos antes de a página aparecer, para as cores não piscarem.
-2. O `css/main.css` importa 48 arquivos de estilo, na ordem da cascata.
+2. O `css/main.css` importa 49 arquivos de estilo, na ordem da cascata.
 3. O `js/main.js` busca os desenhos grandes em `assets/cenas/` e os coloca na página.
 4. Em seguida, ele inicia cada parte do site em ordem: navegação, jogo, busca, Poleiro, tema, espécies, e assim por diante. Se uma parte falhar, as outras continuam.
 

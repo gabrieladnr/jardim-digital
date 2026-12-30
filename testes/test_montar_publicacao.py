@@ -50,6 +50,19 @@ class TestesDaPublicacao(unittest.TestCase):
         self.assertIn('<rect/>', limpo)
         self.assertNotIn('<!--', limpo)
 
+    def test_css_publicado_sai_sem_comentarios_e_com_as_mesmas_regras(self):
+        exemplo = '/* a galinha-d\'angola */\na { color: red; } /* nota\n longa */\n\nb::after {\n  content: "/* fica */";\n}\n'
+        self.assertEqual(montar_publicacao.css_sem_comentarios(exemplo),
+                         'a { color: red; }\nb::after {\n  content: "/* fica */";\n}\n')
+        for origem in (RAIZ / 'css').rglob('*.css'):
+            publicado = self.pasta / origem.relative_to(RAIZ)
+            if not publicado.exists():
+                continue  # css/dev só vai na versão dev
+            with self.subTest(arquivo=origem.name):
+                texto = publicado.read_text(encoding='utf-8')
+                self.assertNotIn('/*', texto)
+                self.assertEqual(texto.count('{'), texto.count('}'))
+
     def test_as_cenas_publicadas_comecam_pela_tag_svg(self):
         for cena in (RAIZ / 'assets' / 'cenas').glob('*.svg'):
             limpo = montar_publicacao.sem_comentarios(cena.read_text(encoding='utf-8'))

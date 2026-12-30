@@ -1,0 +1,1 @@
+- Mapa: um botão novo, com uma flor, esconde as plantas soltas, as pistas e as decorações. Ficam só os lugares, os caminhos e os bichos.

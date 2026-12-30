@@ -1,8 +1,9 @@
 /* ========================================================================
    Opções do mapa no cabeçalho
    ------------------------------------------------------------------------
-   Dois botões só com ícone, ao lado de Bioma e Modo: o olho (👁️, "Ver o Sítio
-   de verdade", #155) e a placa (desenho em pixel art, "Esconder placas", #154). O nome de cada
+   Três botões só com ícone, ao lado de Bioma e Modo: o olho (👁️, "Ver o Sítio
+   de verdade", #155), a placa ("Esconder placas", #154) e a flor ("Esconder
+   plantas e enfeites", #344), as duas em pixel art. O nome de cada
    um fica escrito no próprio botão, mas só aparece, como uma legenda embaixo
    dele, ao passar o mouse ou focar com o teclado. O leitor de tela lê o nome
    sempre. A cara de madeira vem do css/componentes/botoes.css; aqui ficam só
