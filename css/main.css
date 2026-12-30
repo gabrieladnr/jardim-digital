@@ -51,6 +51,7 @@
 @import url('lugares/lagoa.css'); /* Lagoa Jaçanã: a cena dos achados */
 @import url('lugares/casinha-e-mural.css'); /* Casinha e Mural */
 @import url('lugares/biblioteca.css'); /* Biblioteca por dentro: livros de Genealogias e ficha das partes */
+@import url('lugares/oficina.css'); /* Oficina: os personagens do modelo */
 @import url('lugares/quintal.css'); /* Quintal da Matilde */
 @import url('componentes/status.css'); /* Status dos lugares: selos, placas tracejadas e desenhos apagados */
 @import url('componentes/rodape.css'); /* Rodapé: nome, Sobre, Termos, Privacidade e Contato */

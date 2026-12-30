@@ -1,0 +1,1 @@
+- Oficina: o "Faça seu próprio jardim" agora oferece o modelo do Sítio, com passo a passo, botão para baixar, sete personagens para escolher e a licença. O HTML simples continua lá, para quem prefere começar do zero.
