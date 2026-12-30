@@ -60,7 +60,7 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | | Tarefas do Sítio (`#tarefas-do-sitio`; âncora antiga `#mural`) | Post-its do mural da Casinha, acima do computador: obras, mudanças e próximas atividades |
 | | Calendário do Sítio (`#calendario`) | Folha de calendário do mural da Casinha, com a Agenda do Sítio |
 | | Biblioteca (`#biblioteca`) | Textos longos e livros, com o Caderno de achados (`#caderno-de-achados`): o catálogo de todas as espécies do Sítio, por bioma, com silhueta até a pessoa achar cada uma. As Genealogias continuam em breve. |
-| | Fale comigo (`#fale-comigo`) | Contato · em breve |
+| | Fale comigo (`#fale-comigo`) | Contato e o Correio da Matilde (`#correio-da-matilde`), a newsletter: a cada estação, uma carta maior, na voz da Matilde, com tudo o que mudou no Sítio |
 | | Guia dos lugares (`#guia`) | Lista de todos os lugares, legenda do mapa e espécies |
 | | Sobre o Sítio (`#sobre-o-sitio`) | O que é o projeto, como passear e os direitos autorais (©, até a licença da #171) |
 | | Termos de uso (`#termos`) e Política de privacidade (`#privacidade`) | Combinados do site e o que ele guarda (só preferências no navegador); ligados pelo rodapé |
@@ -81,7 +81,7 @@ Cada lugar é uma página dentro do mesmo arquivo. O endereço depois de `#` esc
 | | Lagoa Jaçanã (`#lagoa-jacana`) | A lagoa da Nhanã: plantas e algas de beira d’água de cada bioma |
 | | Canteiro de Ervas (`#canteiro-de-ervas`) | Plantas medicinais: fichas, receitas de chás e links (em andamento) |
 | **Cafezinho** | Café Virtual (`#cafe-virtual`) | Podcast · em breve |
-| | Cesta da Estação (`#cesta-da-estacao`) | Correio da Matilde, a newsletter: a cada estação, uma carta maior, na voz da Matilde, com tudo o que mudou no Sítio; e os textos por tema, com o Canteiro de Cultura Pop e o Canteiro Delas |
+| | Cesta da Estação (`#cesta-da-estacao`) | Os resultados de médio e longo prazo do Meu Quintal, a cada estação · em breve |
 | | Varanda (`#varanda`) | Sites que recomendo |
 | | Galinheiro (`#galinheiro`) | A casa das galinhas-d'angola (Capote, Guiné e Tôfraco), das galinhas caipiras (Mary, Jane e Pipeta) e do galo, o Galão da Massa, com a cena da noite, a rixa antiga com a raposinha-do-campo e as raposas de cada bioma |
 

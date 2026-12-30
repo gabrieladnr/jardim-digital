@@ -1,0 +1,3 @@
+- Fale comigo: o Correio da Matilde, a newsletter do Sítio, mudou para cá. A carta de cada estação se chama só Correio da Matilde.
+- Cesta da Estação: agora é o lugar dos resultados de médio e longo prazo do Meu Quintal, e ainda vai abrir.
+- Os textos por tema (Corpo e cotidiano, Cultura Pop, Internet ativa, Mãos na terra e Canteiro Delas) foram arquivados por enquanto. Os endereços antigos levam ao Fale comigo.
