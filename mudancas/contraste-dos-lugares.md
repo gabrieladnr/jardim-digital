@@ -1,0 +1,1 @@
+- Contraste: de dia, o nome do lugar no alto da página ficou mais escuro na Estufa, na Varanda, no Fale comigo, no Jardim Seco e em outros quatro cantos, para ler melhor.
