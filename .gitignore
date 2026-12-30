@@ -19,6 +19,8 @@ __pycache__/
 versoes-anteriores/
 *.docx
 *.xlsx
+# A única planilha pública é o modelo do Meu Quintal, sem dados de ninguém.
+!assets/modelos/meu-quintal.xlsx
 *.pdf
 *.zip
 .obsidian/
