@@ -1,0 +1,3 @@
+- Bichos: o tatu-bola, o lobo-guará, o tamanduá-bandeira, o mico-leão-dourado, a rã-pimenta, o sapo-cururu e o sapo-ferreiro ganharam desenhos novos, com mais detalhes.
+- Mata Atlântica: a preguiça-de-coleira entrou no lugar do muriqui-do-sul, no mapa, na ficha, no Caderno de achados e no jogo. Ela herdou o apelido dele: Sossego.
+- Banho de Mangueira: os bichos do jogo agora usam os mesmos desenhos das fichas.

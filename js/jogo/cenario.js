@@ -9,7 +9,19 @@
  * compartilha (tamanho, mira, quem já floriu) e devolve as funções de desenho.
  */
 
+import { desenhosDoCaderno } from '../dados/caderno-pixel.js';
 import { palettes, biomeKey } from './paisagens.js';
+
+// Cada `tipo` de bicho de js/jogo/paisagens.js: a espécie do desenho, se ele fica na árvore e
+// se aparece `virado` para o outro lado (a preguiça abraça o tronco à direita dela).
+const BICHOS = {
+  arara: { cientifico: 'Anodorhynchus leari', naArvore: true },
+  tatu: { cientifico: 'Tolypeutes tricinctus' },
+  lobo: { cientifico: 'Chrysocyon brachyurus' },
+  tamandua: { cientifico: 'Myrmecophaga tridactyla' },
+  mico: { cientifico: 'Leontopithecus rosalia', naArvore: true },
+  preguica: { cientifico: 'Bradypus torquatus', naArvore: true, virado: true },
+};
 
 /** Monta as funções de desenho do cenário. */
 export function criarCenario({ ctx, estado, reduced, sceneColors, pincel }) {
@@ -251,87 +263,29 @@ export function criarCenario({ ctx, estado, reduced, sceneColors, pincel }) {
     }
   }
 
-  /** Desenha um bicho do bioma. Os bichos só se observam: a água nunca é para eles. */
-  function bicho(tipo, x, y, t) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(1.4, 1.4);
-    ctx.translate(-x, -y);
-    const sombra = (w) => {
+  /**
+   * Desenha um bicho do bioma. Os bichos só se observam: a água nunca é para eles.
+   * O desenho é o mesmo da ficha e do Caderno de achados (16 × 16), com cada quadradinho
+   * do tamanho do "pixel" do jogo (P). Assim, quem melhora um desenho melhora os dois.
+   */
+  function bicho(tipo, x, y) {
+    const { cientifico, naArvore, virado } = BICHOS[tipo];
+    const { cores, linhas } = desenhosDoCaderno[cientifico];
+    const lado = linhas.length * P;
+    const esquerda = x - lado / 2;
+    // Na árvore, o desenho fica centrado no ponto; no chão, os pés ficam sobre a sombra.
+    const topo = naArvore ? y - lado / 2 : y + 9 - lado;
+    if (!naArvore) {
       ctx.globalAlpha = 0.2;
-      rect(x - w / 2, y + 6, w, P, '#2a2a1e');
+      rect(esquerda + P, y + 6, lado - P * 2, P, '#2a2a1e');
       ctx.globalAlpha = 1;
-    };
-    if (tipo === 'arara') {
-      // arara-azul-de-lear pousada
-      rect(x - 4, y - 14, 10, 16, '#2f5fa8');
-      rect(x - 2, y - 20, 8, 8, '#2f5fa8');
-      rect(x - 2, y - 14, 4, 10, '#3f72bf');
-      rect(x + 4, y - 18, 4, 4, '#f2d34a');
-      rect(x + 6, y - 16, 3, 4, '#2a2a2a');
-      rect(x - 2, y + 2, 4, 12, '#264f8c');
-      rect(x + 2, y + 2, 2, 10, '#264f8c');
-      rect(x - 1, y - 17, 2, 2, '#1e1a18');
-    } else if (tipo === 'tatu') {
-      sombra(22); // tatu-bola
-      rect(x - 10, y - 8, 20, 12, '#a38a6a');
-      for (let k = -8; k < 10; k += 5) rect(x + k, y - 8, 2, 12, '#8a7256');
-      rect(x + 10, y - 4, 5, 5, '#b39b78');
-      rect(x + 13, y - 3, 2, 2, '#2a2a2a');
-      rect(x - 13, y - 2, 4, 3, '#a38a6a');
-      rect(x - 8, y + 4, 3, 3, '#8a7256');
-      rect(x + 5, y + 4, 3, 3, '#8a7256');
-    } else if (tipo === 'lobo') {
-      sombra(30); // lobo-guará
-      rect(x - 12, y - 14, 24, 10, '#c4632b');
-      rect(x + 10, y - 22, 10, 10, '#c4632b');
-      rect(x + 11, y - 27, 3, 6, '#c4632b');
-      rect(x + 16, y - 27, 3, 6, '#c4632b');
-      rect(x + 18, y - 17, 4, 3, '#2a2a2a');
-      rect(x + 14, y - 20, 2, 2, '#1e1a18');
-      rect(x + 8, y - 16, 6, 4, '#2a2a2a');
-      rect(x - 10, y - 4, 3, 10, '#2a2a2a');
-      rect(x - 4, y - 4, 3, 10, '#2a2a2a');
-      rect(x + 4, y - 4, 3, 10, '#2a2a2a');
-      rect(x + 9, y - 4, 3, 10, '#2a2a2a');
-      rect(x - 18, y - 14, 7, 4, '#c4632b');
-      rect(x - 20, y - 12, 4, 3, '#f3ead6');
-    } else if (tipo === 'tamandua') {
-      sombra(40); // tamanduá-bandeira
-      rect(x - 14, y - 12, 26, 12, '#6b5a4a');
-      rect(x - 8, y - 12, 14, 4, '#2a2a2a');
-      rect(x - 6, y - 9, 12, 2, '#f3ead6');
-      rect(x + 12, y - 10, 14, 5, '#8a7a66');
-      rect(x + 24, y - 9, 4, 3, '#6b5a4a');
-      rect(x + 14, y - 11, 2, 2, '#1e1a18');
-      rect(x - 24, y - 18, 12, 14, '#5a4a3c');
-      rect(x - 22, y - 20, 8, 4, '#5a4a3c');
-      rect(x - 10, y, 3, 6, '#4a3d32');
-      rect(x + 6, y, 3, 6, '#4a3d32');
-    } else if (tipo === 'mico') {
-      // mico-leão-dourado na árvore
-      rect(x - 6, y - 10, 12, 12, '#e8901f');
-      rect(x - 9, y - 16, 18, 10, '#f0a833');
-      rect(x - 4, y - 13, 8, 7, '#7a4a2a');
-      rect(x - 3, y - 11, 2, 2, '#1e1a18');
-      rect(x + 1, y - 11, 2, 2, '#1e1a18');
-      rect(x + 4, y + 2, 3, 16, '#e8901f');
-      rect(x - 6, y + 2, 3, 4, '#e8901f');
-      rect(x + 3, y + 2, 3, 4, '#e8901f');
-    } else if (tipo === 'muriqui') {
-      // muriqui-do-sul pendurado
-      const bal = reduced ? 0 : Math.round(Math.sin(t * 0.9) * 2);
-      rect(x + bal, y - 24, 2, 12, '#a89276');
-      rect(x - 6 + bal, y - 14, 12, 14, '#c9b494');
-      rect(x - 4 + bal, y - 20, 8, 7, '#2f2823');
-      rect(x - 2 + bal, y - 18, 1, 1, '#ffffff');
-      rect(x + 1 + bal, y - 18, 1, 1, '#ffffff');
-      rect(x - 10 + bal, y - 12, 4, 14, '#c9b494');
-      rect(x + 6 + bal, y - 12, 4, 14, '#c9b494');
-      rect(x - 4 + bal, y, 3, 10, '#b8a383');
-      rect(x + 1 + bal, y, 3, 10, '#b8a383');
     }
-    ctx.restore();
+    linhas.forEach((linha, i) =>
+      [...linha].forEach((letra, k) => {
+        const coluna = virado ? linha.length - 1 - k : k;
+        if (letra !== '.') rect(esquerda + coluna * P, topo + i * P, P, P, cores[letra]);
+      })
+    );
   }
   // Torneira de metal num poste de madeira, com a mangueira enrolada no chão.
   function faucet() {

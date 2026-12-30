@@ -214,7 +214,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/dados/notas.js` | Fichas de espécies vindas do Obsidian. Arquivo gerado por `scripts/obsidian_para_site.py`. |
 | `js/dados/tarefas.js` | Tarefas do Sítio (o mural da Casinha), vindas das issues do GitHub das áreas Conteúdo, Design e Navegação. Arquivo gerado por `scripts/gerar_tarefas.py`. |
 | `js/dados/leitura-da-matilde.js` | Quanto a Matilde já leu de cada livro da biblioteca. Arquivo gerado por `scripts/gerar_biblioteca.py`. |
-| `js/dados/caderno-pixel.js` | Desenhos provisórios de 16 × 16 pixels para o Caderno de achados: bichos do mapa, aves do Poleiro, abelhas, cogumelos, gato, tapiti, aves do Galinheiro e três pontos da paisagem. |
+| `js/dados/caderno-pixel.js` | Desenhos provisórios de 16 × 16 pixels para o Caderno de achados e para o jogo: bichos do mapa, aves do Poleiro, abelhas, cogumelos, gato, tapiti, aves do Galinheiro e três pontos da paisagem. |
 | `js/dados/plantas-pixel.js` | Desenhos de 16 × 16 pixels das plantas e das borboletas. |
 | `js/dados/pomar-e-horta.js` | Formas das frutas nas árvores do mapa, miniaturas das frutas (16 × 16) para cartões, fichas e Caderno, e miniaturas de 8 × 12 pixels das hortaliças. |
 | `js/dados/paisagem-clicavel.js` | Pontos de paisagem de cada bioma que abrem ficha: posição, tamanho e ficha (própria ou de uma espécie que já existe). |
@@ -250,7 +250,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/jogo/descobertas.js` | O painel de descobertas do jogo, os avisos de cada achado e a descrição em texto da cena e da mira (`criarDescobertas`). |
 | `js/jogo/paisagens.js` | Dados do jogo: cores, fruto e bichos de cada bioma (os nomes das espécies vêm da lista do mapa), pontos do quintal, descobertas e paletas. |
 | `js/jogo/pincel.js` | Peças básicas da pixel art no canvas (retângulo, círculo, copas, folhas). Só funções auxiliares. |
-| `js/jogo/cenario.js` | Céu, chão, árvores, bichos e torneira do jogo. |
+| `js/jogo/cenario.js` | Céu, chão, árvores, bichos e torneira do jogo. Os bichos usam os mesmos desenhos das fichas (`js/dados/caderno-pixel.js`), com cada quadradinho do tamanho do "pixel" do jogo. |
 | `js/jogo/quintal.js` | Rede, café, plantas e Matilde, com as reações à água. |
 | `js/jogo/som.js` | O chiado da água, feito com a Web Audio API. Só liga por escolha da pessoa. |
 

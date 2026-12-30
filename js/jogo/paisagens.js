@@ -49,7 +49,7 @@ const cenarios = {
     florOrdem: 0,
     bichos: [
       { tipo: 'mico', x: 0.9, y: 96 },
-      { tipo: 'muriqui', x: 0.095, y: 176 },
+      { tipo: 'preguica', x: 0.122, y: 178 },
     ],
   },
 };
