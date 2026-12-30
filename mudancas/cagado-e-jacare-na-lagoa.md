@@ -1,0 +1,1 @@
+- Lagoa Jaçanã: agora há um cágado de dia nos três biomas (o do Cerrado é novo: o cágado-de-barbicha) e, à noite, o Amarelo, o jacaré-de-papo-amarelo, aparece boiando na água em todos eles. O jacaré ganhou um desenho novo.

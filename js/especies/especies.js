@@ -25,7 +25,7 @@ import {
   galinhasDoGalinheiro,
 } from '../dados/especies.js';
 import { desenhosDePlantas } from '../dados/plantas-pixel.js';
-import { nhana, irere, porBioma, nomeDoMorador } from '../dados/lago.js';
+import { nhana, irere, jacare, porBioma, nomeDoMorador } from '../dados/lago.js';
 import { passarinhosDaPraca } from '../dados/praca.js';
 import { raposas } from '../dados/raposas.js';
 import { formasDasFrutas, miniaturasDaHorta } from '../dados/pomar-e-horta.js';
@@ -314,6 +314,7 @@ export function iniciarEspecies() {
         botaoDoLago(peixe, nomeDoMorador(peixe), ' · escondido, pula se clicar na água'),
         botaoDoLago(dia, nomeDoMorador(dia), ' · na margem, de dia'),
         botaoDoLago(noite, nomeDoMorador(noite), ' · na margem, à noite'),
+        botaoDoLago(jacare, nomeDoMorador(jacare), ' · boiando na lagoa, à noite'),
       ])
     );
     const raposa = raposas[biome];

@@ -3,13 +3,13 @@
  * --------------------------------
  * A cena (assets/cenas/lagoa.svg) mostra a lagoa vista de lado. Este arquivo põe nela tudo
  * o que mora na lagoa no bioma escolhido, para a pessoa achar e guardar no Caderno de
- * achados: as quatro plantas de beira d'água nas margens, a alga no fundo e os cinco bichos
+ * achados: as quatro plantas de beira d'água nas margens, a alga no fundo e os seis bichos
  * (js/dados/lago.js): a Nhanã numa folha que boia, a irerê na água, o peixe embaixo d'água,
- * o réptil na margem e o anfíbio na outra folha. No mapa, o réptil só aparece de dia, o
- * anfíbio só à noite e o peixe só pulando; aqui, todos ficam à vista, e o peixe vem com
+ * o cágado na margem, o anfíbio na outra folha e o jacaré boiando. No mapa, o cágado só
+ * aparece de dia, o anfíbio e o jacaré só à noite e o peixe só pulando; aqui, todos ficam à vista, e o peixe vem com
  * um cardume da mesma espécie, só de enfeite.
  *
- * Abaixo da cena, o fichário #lagoa-bichos-fichario mostra a miniatura dos cinco bichos, com
+ * Abaixo da cena, o fichário #lagoa-bichos-fichario mostra a miniatura dos seis bichos, com
  * o apelido; as plantas e a alga já têm o fichário `data-fichario="lagoa"`.
  *
  * Cada um é um botão que abre a ficha (e conta como achado). Ao trocar de bioma (evento
@@ -50,7 +50,7 @@ const LUGARES_NA_AGUA = [
 const FUNDO_DE_AGUA = 'w';
 const BOIA = 100;
 const LUGAR_DA_ALGA = [118, 96];
-// Na ordem de moradoresDoLago(): Nhanã, irerê, peixe, réptil (dia) e anfíbio (noite).
+// Na ordem de moradoresDoLago(): Nhanã, irerê, peixe, cágado (dia), anfíbio e jacaré (noite).
 // O cardume: mais peixes da mesma espécie, só de enfeite (o botão da ficha é o primeiro).
 // `virado` faz o peixe nadar para o outro lado.
 const CARDUME = [
@@ -64,6 +64,7 @@ const LUGARES_DOS_BICHOS = [
   [62, 76],
   [36, 37],
   [168, 38],
+  [60, 40],
 ];
 
 /** Um botão da cena com um desenho 16 × 16. */

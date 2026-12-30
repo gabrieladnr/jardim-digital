@@ -3,7 +3,7 @@
  * ----------------------------
  * Confere, sem abrir o navegador, os dados de js/dados/lago.js (#47 e #217): cada
  * morador tem ficha completa (nome, nome científico, curiosidade, fonte com endereço),
- * cada bioma tem peixe, réptil de dia e anfíbio de noite, e cada desenho tem 16 × 16
+ * cada bioma tem peixe, cágado de dia e anfíbio de noite, o jacaré é dos três, e cada desenho tem 16 × 16
  * pixels e só usa as cores que declara.
  *
  * Rode na pasta do repositório:
@@ -15,6 +15,7 @@ import {
   nhana,
   nomeDoMorador,
   irere,
+  jacare,
   ondinha,
   porBioma,
   moradoresDoLago,
@@ -36,12 +37,12 @@ function confereDesenho(desenho, quem) {
 test('a Nhanã é uma jaçanã, com apelido, e fica dentro do mapa', () => {
   assert.equal(nhana.cientifico, 'Jacana jacana');
   assert.equal(nhana.apelido, 'Nhanã');
-  for (const m of [nhana, irere, ondinha]) {
+  for (const m of [nhana, irere, jacare, ondinha]) {
     assert.ok(m.x > 0 && m.x < 900 && m.y > 0 && m.y < 650, 'fora do mapa (900 × 650)');
   }
 });
 
-test('cada bioma tem peixe, réptil de dia e anfíbio de noite, com ficha completa', () => {
+test('cada bioma tem peixe, cágado de dia e anfíbio de noite, com ficha completa', () => {
   for (const bioma of BIOMAS) {
     const { peixe, dia, noite } = porBioma[bioma];
     assert.ok(peixe && dia && noite, `${bioma}: falta um morador`);
@@ -57,7 +58,9 @@ test('cada bioma tem peixe, réptil de dia e anfíbio de noite, com ficha comple
         `${m.nome}: nome científico com gênero e espécie`
       );
     }
-    // O réptil e o anfíbio ficam na margem: têm posição própria.
+    assert.match(dia.nome, /^Cágado/, `${bioma}: de dia, quem fica na margem é um cágado`);
+    assert.ok(moradoresDoLago(bioma).includes(jacare), `${bioma}: falta o jacaré`);
+    // O cágado e o anfíbio ficam na margem: têm posição própria.
     for (const m of [dia, noite]) assert.ok(m.x && m.y, `${m.nome}: falta a posição na margem`);
   }
 });
@@ -66,12 +69,16 @@ test('os desenhos do lago têm 16 × 16 e cores declaradas', () => {
   confereDesenho(ondinha.desenho, 'ondinha');
   for (const [cientifico, desenho] of Object.entries(desenhosDoLago))
     confereDesenho(desenho, cientifico);
-  // Um desenho por morador: 2 que moram nos três biomas + 3 por bioma.
-  assert.equal(Object.keys(desenhosDoLago).length, 2 + 3 * BIOMAS.length);
+  // Um desenho por morador: 3 que moram nos três biomas + 3 por bioma.
+  assert.equal(Object.keys(desenhosDoLago).length, 3 + 3 * BIOMAS.length);
 });
 
 test('todos os bichos do lago têm nome próprio, para a lista de Moradores', () => {
-  const todos = [irere, ...Object.values(porBioma).flatMap((b) => [b.peixe, b.dia, b.noite])];
+  const todos = [
+    irere,
+    jacare,
+    ...Object.values(porBioma).flatMap((b) => [b.peixe, b.dia, b.noite]),
+  ];
   for (const m of todos) {
     assert.ok(m.apelido, `${m.nome} sem nome próprio`);
     assert.match(nomeDoMorador(m), /^.+, (o|a) .+$/);

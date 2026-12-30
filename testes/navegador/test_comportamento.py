@@ -261,17 +261,17 @@ class TestesDoGalinheiro(SiteNoNavegador):
 
 class TestesDaCenaDaLagoa(SiteNoNavegador):
     def test_cena_da_lagoa_mostra_tudo_do_bioma(self):
-        """A cena tem as 4 plantas, a alga e os 5 bichos do bioma; o peixe abre a ficha pelo teclado."""
+        """A cena tem as 4 plantas, a alga e os 6 bichos do bioma; o peixe abre a ficha pelo teclado."""
         self.abrir()
         for bioma, peixe in (('caatinga', 'Curimatã'), ('mata', None), ('cerrado', None)):
             self.pagina.select_option('#bioma-sitio', bioma)
             self.pagina.goto(self.base + 'index.html#lagoa-jacana')
             achados = self.pagina.locator('#lagoa-jacana .lagoa-achado')
             achados.first.wait_for()
-            self.assertEqual(achados.count(), 10)
-            # O fichário dos bichos: as cinco miniaturas, com o apelido.
-            self.assertEqual(self.pagina.locator('#lagoa-bichos-fichario > li').count(), 5)
-            self.assertEqual(self.pagina.locator('#lagoa-bichos-fichario svg').count(), 5)
+            self.assertEqual(achados.count(), 11)
+            # O fichário dos bichos: as seis miniaturas, com o apelido.
+            self.assertEqual(self.pagina.locator('#lagoa-bichos-fichario > li').count(), 6)
+            self.assertEqual(self.pagina.locator('#lagoa-bichos-fichario svg').count(), 6)
         self.pagina.select_option('#bioma-sitio', 'caatinga')
         self.pagina.goto(self.base + 'index.html#lagoa-jacana')
         peixe = self.pagina.locator('#lagoa-jacana .lagoa-achado[aria-label^="Gonzagão"]')

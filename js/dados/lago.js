@@ -6,8 +6,10 @@
  *   das folhas que boiam. O nome vem do tupi ñaha'nã ("ave muito barulhenta"), de onde
  *   vem a palavra jaçanã;
  * - `irere`: a irerê, marreca nativa, no lugar do antigo pato doméstico;
+ * - `jacare`: o Amarelo, jacaré-de-papo-amarelo, que vive nos três biomas e só aparece
+ *   à noite, boiando na água;
  * - `porBioma`: em cada bioma, um `peixe` que fica escondido e só aparece pulando quando
- *   alguém clica na ondinha da água, um réptil de `dia` e um anfíbio de `noite`, perto
+ *   alguém clica na ondinha da água, um cágado de `dia` e um anfíbio de `noite`, perto
  *   da margem (trocam com o modo Diurno/Noturno, como as aves do Poleiro).
  *
  * Cada morador tem `nome`, `apelido` (o nome próprio no Sítio), `artigo` (só quando é
@@ -19,6 +21,8 @@
  * 1.704/2026), conferido em 23/12/2026, com uma pendência: o cágado-pescoço-de-cobra
  * (Hydromedusa maximiliani) é Vulnerável na lista da IUCN; a situação nacional precisa
  * ser conferida no SALVE (ICMBio) antes de publicar. Nenhum ponto indica lugar real.
+ * O cágado-de-barbicha (Phrynops geoffroanus) é Menos Preocupante no SALVE (ICMBio), conferido
+ * em 30/12/2026.
  * Desenhos provisórios, feitos com IA (Claude), até as ilustrações definitivas.
  */
 
@@ -112,6 +116,51 @@ export const irere = {
   },
 };
 
+/** O jacaré dos três biomas: de dia fica escondido; à noite, boia na lagoa do mapa. */
+export const jacare = {
+  nome: 'Jacaré-de-papo-amarelo',
+  apelido: 'Amarelo',
+  artigo: 'o',
+  cientifico: 'Caiman latirostris',
+  curiosidade:
+    'Vive naturalmente no Cerrado, na Caatinga, na Mata Atlântica e no Pampa, em lagoas, brejos e pântanos. Na avaliação do ICMBio, está na categoria "menos preocupante".',
+  fonte: 'ICMBio · Biodiversidade Brasileira',
+  link: 'https://revistaeletronica.icmbio.gov.br/BioBR/article/download/403/312/1643',
+  x: 794,
+  y: 624,
+  largura: 32,
+  altura: 32,
+  desenho: {
+    cores: {
+      A: '#3d5a3a',
+      a: '#6d8f4e',
+      D: '#2a4029',
+      y: '#e8c440',
+      n: '#1f1a17',
+      c: '#e2cf7a',
+      '~': AGUA,
+    },
+    linhas: [
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '....aa..........',
+      '...ayna.........',
+      'aa.aAAAa.D.D.D..',
+      'aAaaAAAAAAAAAAD.',
+      'AAAAAAAAaAaAaAAD',
+      'nDnDnDAAAAAAAAAA',
+      'cccccccAAAaAAAA.',
+      '~~~~~~~~~~~~~~~~',
+      '..~~~~~..~~~~...',
+    ],
+  },
+};
+
 /** Ondinha na água: o lugar onde se clica para o peixe do bioma pular. */
 export const ondinha = {
   x: 838,
@@ -166,7 +215,7 @@ function peixe(cores, rabo = 'S') {
   };
 }
 
-// Posição do réptil de dia e do anfíbio de noite: na margem esquerda, junto da taboa.
+// Posição do cágado de dia e do anfíbio de noite: na margem esquerda, junto da taboa.
 const MARGEM = { x: 686, y: 600, largura: 24, altura: 24 };
 
 export const porBioma = {
@@ -265,18 +314,26 @@ export const porBioma = {
       desenho: peixe({ S: '#3f4a3a', s: '#6b7a5e', n: '#e8c440' }),
     },
     dia: {
-      nome: 'Jacaré-de-papo-amarelo',
-      apelido: 'Amarelo',
+      nome: 'Cágado-de-barbicha',
+      apelido: 'Barbicha',
       artigo: 'o',
-      cientifico: 'Caiman latirostris',
+      cientifico: 'Phrynops geoffroanus',
       curiosidade:
-        'Vive naturalmente no Cerrado, na Caatinga, na Mata Atlântica e no Pampa, em lagoas, brejos e pântanos. Na avaliação do ICMBio, está na categoria "menos preocupante".',
-      fonte: 'ICMBio · Biodiversidade Brasileira',
-      link: 'https://revistaeletronica.icmbio.gov.br/BioBR/article/download/403/312/1643',
+        'Vive em lagoas, açudes, riachos e rios, e é mais ativo de dia. Come bichos e plantas e aguenta até rio poluído que corta cidade, como o Uberabinha, em Uberlândia (MG), onde foi estudado.',
+      fonte: 'Universidade Federal de Uberlândia',
+      link: 'https://repositorio.ufu.br/bitstream/123456789/13372/1/d.pdf',
       ...MARGEM,
-      x: 692,
       desenho: {
-        cores: { a: '#6d8f4e', A: '#3d5a3a', n: '#1f1a17', '~': AGUA },
+        cores: {
+          O: '#4a4632',
+          o: '#7d7448',
+          f: '#8a8358',
+          k: '#2a2620',
+          w: '#e8dcb8',
+          n: '#1f1a17',
+          s: '#c8ccc4',
+          S: '#8e979a',
+        },
         linhas: [
           '................',
           '................',
@@ -286,14 +343,14 @@ export const porBioma = {
           '................',
           '................',
           '................',
-          '................',
-          '................',
-          '................',
-          '....nn..........',
-          '...aAAa.........',
-          '.aaAAAAa.A..A..A',
-          'AAAAAAAAAAAAAAAA',
-          '~~~~~~~~~~~~~~~~',
+          '....OOOOO.......',
+          '..OOoOOoOO..ff..',
+          '.OOoOoOOoOOffnf.',
+          '.OoOOoOoOOOkkkkk',
+          'OOOOOOOOOOOffwww',
+          '..ffw..ffw...w..',
+          '.ssssssssssss...',
+          '..SSSSSSSSSS....',
         ],
       },
     },
@@ -419,15 +476,14 @@ export const porBioma = {
 /** Todos os moradores do lago de um bioma, na ordem do Caderno e da lista do Guia. */
 export function moradoresDoLago(bioma) {
   const { peixe: doBioma, dia, noite } = porBioma[bioma];
-  return [nhana, irere, doBioma, dia, noite];
+  return [nhana, irere, doBioma, dia, noite, jacare];
 }
 
 /** O desenho de cada morador do lago, pelo nome científico (para as miniaturas do Caderno). */
 export const desenhosDoLago = Object.fromEntries(
-  [nhana, irere, ...Object.values(porBioma).flatMap((b) => [b.peixe, b.dia, b.noite])].map((m) => [
-    m.cientifico,
-    m.desenho,
-  ])
+  [nhana, irere, jacare, ...Object.values(porBioma).flatMap((b) => [b.peixe, b.dia, b.noite])].map(
+    (m) => [m.cientifico, m.desenho]
+  )
 );
 
 /** "Gonzagão, o curimatã": o nome próprio com a espécie, para listas e rótulos. */
