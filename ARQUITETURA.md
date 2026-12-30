@@ -100,7 +100,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/componentes/mapa-moldura.css` | Borda, sombra e legibilidade das placas sobre o desenho. |
 | `css/componentes/placas-discretas.css` | Plaquinhas de madeira, menores e integradas ao desenho. |
 | `css/componentes/placas.css` | As placas clicáveis usam a cor do canto. |
-| `css/componentes/rodape.css` | Rodapé do site: nome com o © e os links Sobre, Termos de uso, Privacidade e Contato. Aparece também na tela do mapa. |
+| `css/componentes/rodape.css` | Rodapé do site: nome com a licença do conteúdo e os links Sobre, Termos de uso, Privacidade e Contato. Aparece também na tela do mapa. |
 | `css/componentes/status.css` | Status dos lugares: selos "em breve" e "em andamento", placas tracejadas e desenhos apagados no mapa. |
 | `css/componentes/pontos-clicaveis.css` | Padrão único dos pontos clicáveis do mapa: brilho ao passar o mouse, contorno no foco e área de toque. |
 | `css/componentes/cartao-do-lugar.css` | Balão do lugar no celular (nome, frase, "Entrar" e fechar) e o atalho "Ver como lista". |
@@ -733,3 +733,6 @@ Um objeto passado para outra função continua sendo o mesmo objeto. Quando um m
 
 As funções `criar…()` são **fábricas**: recebem o que precisam (o contexto do canvas, o `estado`, o pincel) e devolvem as funções de desenho já ligadas a eles.
 
+## Licenças
+
+O código está sob a licença MIT (`LICENSE`) e o conteúdo sob CC BY-NC-SA 4.0 (`LICENCA-DO-CONTEUDO.md`), decisão de 30/12/2026 (#171). Na prática, para quem mexe no código: arquivo novo de código entra na licença MIT sem precisar de aviso próprio; texto, ficha ou desenho novo entra na CC BY-NC-SA. Coisa de outra pessoa (fonte, gravação, imagem, obra citada) leva o crédito e a licença dela junto, e entra na lista do `LICENCA-DO-CONTEUDO.md`. O rodapé e o Sobre o Sítio mostram as licenças; as páginas da Biblioteca da Matilde ainda trazem o © antigo, que muda quando o `scripts/gerar_biblioteca.py` for rodado de novo com o Obsidian.
