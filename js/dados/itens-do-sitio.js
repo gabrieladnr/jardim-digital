@@ -20,7 +20,14 @@ export const itensDoSitio = {
         ['calendario', 'Calendário'],
       ],
     ],
-    ['biblioteca', 'Biblioteca', [['caderno-de-achados', 'Caderno de achados']]],
+    [
+      'biblioteca',
+      'Biblioteca',
+      [
+        ['notas-que-se-ligam', 'Notas que se ligam'],
+        ['caderno-de-achados', 'Caderno de achados'],
+      ],
+    ],
     [
       'fale-comigo',
       'Fale comigo (caixa de correio)',

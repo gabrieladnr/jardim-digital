@@ -1,7 +1,7 @@
 <!-- Biblioteca por dentro: um cantinho de leitura, com a mesma parede e o mesmo chão da Casinha.
      Janela com luz, tapete e almofadas, mesinha com chá, o Caderno de achados em cima da estante e a estante com os 15 livros de
      js/dados/livros.js. Os livros não estão aqui: quem os
-     desenha e os deixa clicáveis é js/lugares/biblioteca.js, a partir de js/dados/genealogias.js.
+     desenha e os deixa clicáveis é js/lugares/biblioteca.js, a partir de js/dados/livros.js.
      Pixel art provisória: cada <rect> é um bloco de cor. Este arquivo é inserido na página por js/cenas.js. -->
 <svg xmlns="http://www.w3.org/2000/svg" class="casa-cena biblioteca-cena" viewBox="0 0 320 180" aria-labelledby="biblioteca-cena-titulo" shape-rendering="crispEdges"><title id="biblioteca-cena-titulo">Dentro da Biblioteca: uma estante com livros, uma poltrona e o Caderno de achados em cima da estante</title>
 <g aria-hidden="true">
