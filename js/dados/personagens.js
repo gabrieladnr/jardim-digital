@@ -31,7 +31,7 @@ export const personagens = [
     especie: 'cachorro-do-mato',
     artigo: 'o',
     cientifico: 'Cerdocyon thous',
-    objeto: 'com um vaso de muda',
+    objeto: 'com uma muda',
     moradas: ['toca', 'terra'],
     sobre:
       'Come de frutas a pequenos bichos e se adapta bem a lugares mudados pelas pessoas. No sertão, muita gente o chama de raposa.',
