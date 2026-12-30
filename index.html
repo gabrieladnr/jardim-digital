@@ -67,6 +67,7 @@
 <div class="mapa-opcoes" role="group" aria-label="Como ver o mapa">
 <button type="button" id="veu-do-sitio" class="opcao-mapa" aria-pressed="false"><span class="opcao-icone" aria-hidden="true">👁️</span><span class="opcao-legenda">Ver o Sítio de verdade</span></button>
 <button type="button" id="placas-do-mapa" class="opcao-mapa" aria-pressed="false"><span class="opcao-icone" aria-hidden="true"><svg class="icone-placa" viewBox="0 0 16 16" width="18" height="18" focusable="false"><rect x="1" y="2" width="14" height="8"/><rect class="placa-tabua" x="2" y="3" width="12" height="6"/><rect x="4" y="5" width="8" height="1"/><rect x="4" y="7" width="5" height="1"/><rect x="7" y="10" width="2" height="5"/><rect x="5" y="15" width="6" height="1"/></svg></span><span class="opcao-legenda">Esconder placas</span></button>
+<button type="button" id="enfeites-do-mapa" class="opcao-mapa" aria-pressed="false"><span class="opcao-icone" aria-hidden="true"><svg class="icone-placa" viewBox="0 0 16 16" width="18" height="18" focusable="false"><rect x="7" y="9" width="2" height="7"/><rect x="4" y="12" width="3" height="2"/><rect x="9" y="11" width="3" height="2"/><rect x="6" y="0" width="4" height="10"/><rect x="3" y="3" width="10" height="4"/><rect class="placa-tabua" x="7" y="4" width="2" height="2"/></svg></span><span class="opcao-legenda">Esconder plantas e enfeites</span></button>
 <p id="veu-status" class="opcao-aviso" role="status"></p>
 </div>
 </div>
@@ -850,6 +851,7 @@ que é a ordem do leitor de tela. Placa nova entra no lugar certo dessa ordem. -
 <small>NA BIBLIOTECA</small>
 <h3>Caderno de achados</h3>
 <p>Todas as espécies do Sítio, bioma por bioma: bichos, aves, abelhas, borboletas, orquídeas, cactos, árvores, o que cresce no Pomar, na Horta e no Canteiro, sementes, flores e os cogumelos. Quem você ainda não achou aparece como sombra. Para achar, abra a ficha da espécie no mapa ou nos lugares, ou descubra no <a href="#quintal">Banho de Mangueira</a>. O caderno fica guardado só neste navegador.</p>
+<p id="caderno-sem-enfeites" hidden><strong>Os enfeites do mapa estão escondidos.</strong> Para achar as flores, os arbustos, as árvores soltas e as pistas, desligue o botão da flor, no alto do mapa ou no menu do celular.</p>
 <div class="caderno-controles">
 <div class="caderno-abas" role="group" aria-label="Bioma do caderno">
 <button type="button" data-caderno-bioma="caatinga" aria-pressed="false">Caatinga</button>
@@ -1067,7 +1069,7 @@ que é a ordem do leitor de tela. Placa nova entra no lugar certo dessa ordem. -
 <ul>
 <li>o bioma (Caatinga, Cerrado ou Mata Atlântica);</li>
 <li>o modo (Sistema, Diurno ou Noturno);</li>
-<li>se você escondeu as placas ou usou o botão "Ver o Sítio de verdade";</li>
+<li>se você escondeu as placas ou os enfeites do mapa, ou usou o botão "Ver o Sítio de verdade";</li>
 <li>as espécies que você achou e as descobertas da brincadeira;</li>
 <li>o que você plantar no Meu Quintal.</li>
 </ul>

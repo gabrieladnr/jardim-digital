@@ -40,6 +40,7 @@ import { iniciarLegendasDoMapa } from './mapa/legendas.js';
 import { iniciarCartaoDoLugar } from './mapa/cartao-do-lugar.js';
 import { iniciarTecladoNoMapa } from './mapa/teclado-no-mapa.js';
 import { iniciarPlacasDoMapa } from './mapa/placas.js';
+import { iniciarEnfeitesDoMapa } from './mapa/enfeites.js';
 import { iniciarCintilar } from './mapa/cintilar.js';
 
 /** Roda uma parte do site; se der erro, mostra no console e segue. */
@@ -114,6 +115,7 @@ iniciar('lugares/galinheiro.js', iniciarGalinheiro);
 iniciar('lugares/lagoa.js', iniciarLagoa);
 iniciar('lugares/caderno-de-achados.js', iniciarCadernoDeAchados);
 iniciar('mapa/placas.js', iniciarPlacasDoMapa);
+iniciar('mapa/enfeites.js', iniciarEnfeitesDoMapa);
 iniciar('mapa/legendas.js', iniciarLegendasDoMapa);
 iniciar('mapa/cartao-do-lugar.js', iniciarCartaoDoLugar);
 // Por último: organiza o Tab do mapa depois que todos os pontos clicáveis já existem.

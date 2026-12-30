@@ -69,10 +69,22 @@ def montar(destino, previa=False):
             cabecalhos.write_text(texto.replace('  X-Frame-Options: DENY', '  X-Frame-Options: DENY\n  X-Robots-Tag: noindex', 1), encoding='utf-8')
     for arquivo in [*destino.rglob('*.html'), *destino.rglob('*.svg')]:
         arquivo.write_text(sem_comentarios(arquivo.read_text(encoding='utf-8')), encoding='utf-8')
+    for arquivo in destino.rglob('*.css'):
+        arquivo.write_text(css_sem_comentarios(arquivo.read_text(encoding='utf-8')), encoding='utf-8')
     # Os desenhos das cenas: blocos da mesma cor viram um <path> só (juntar_blocos_svg.py).
     for arquivo in (destino / 'assets' / 'cenas').glob('*.svg'):
         arquivo.write_text(juntar_blocos(arquivo.read_text(encoding='utf-8')), encoding='utf-8')
     preencher_cabecalhos(destino)
+
+
+def css_sem_comentarios(texto):
+    """Tira os comentários /* … */ do CSS e as linhas que ficam vazias (só na cópia publicada).
+
+    A busca acha também os textos entre aspas e os deixa como estão: assim, um "/*"
+    escrito dentro de um content: "…" ou de um endereço não é confundido com comentário.
+    """
+    sem = re.sub(r'("(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')|/\*.*?\*/', lambda m: m[1] or '', texto, flags=re.S)
+    return re.sub(r'(?:[ \t]*\n)+', '\n', sem).lstrip('\n')
 
 
 def sem_comentarios(texto):

@@ -1,0 +1,20 @@
+/* ========================================================================
+   Mapa sem enfeites
+   ------------------------------------------------------------------------
+   O que some quando o botão da flor está ligado (js/mapa/enfeites.js): flores,
+   arbustos e árvores soltos, pistas ainda não achadas, paisagem do bioma e
+   decorações do chão. As plantas da Horta, do Pomar, do Jardim Seco e dos
+   canteiros ficam, porque fazem parte dos lugares.
+   ======================================================================== */
+.map.sem-enfeites
+  :is(
+    .especie-marca:is([data-tipo='flor'], [data-tipo='arbusto'], [data-tipo='florifera']),
+    .especie-marca[data-tipo='animal']:not([data-descoberta='true']),
+    .paisagem-clicavel,
+    .paisagem-bioma,
+    .detalhes-mapa,
+    .chao-mata,
+    .mata-quintal
+  ) {
+  display: none;
+}
