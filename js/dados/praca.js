@@ -4,8 +4,8 @@
  * Os três passarinhos de cada bioma do Banho dos passarinhos, a cena do chafariz da
  * Praça central (#praca, desenho em assets/cenas/praca.svg).
  *
- * Cada passarinho tem `nome`, `apelido` (o nome que você deu, em
- * nomes-dos-bichos.js), `artigo` (só quando é "o"; sem ele, vale "a"), `cientifico`,
+ * Cada passarinho tem `nome`, `apelido` (o nome que você
+ * deu), `artigo` (só quando é "o"; sem ele, vale "a"), `cientifico`,
  * `curiosidade`, `fonte` e `link` (a ficha),
  * `x` e `y` (canto de cima do desenho na cena, que mede 240 × 120), `virado` (true quando
  * olha para a esquerda) e `desenho` (16 × 16 letras, no mesmo formato de

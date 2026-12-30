@@ -1,9 +1,10 @@
 /**
  * MEU SÍTIO: comece por este arquivo
  * ----------------------------------
- * Tudo o que é só seu (nome do sítio, seu nome, e-mail, personagem e datas) fica aqui.
- * Troque o que está entre aspas, salve e recarregue a página. O js/meu-sitio.js leva
- * estas escolhas para todos os lugares do site.
+ * Tudo o que é só seu fica aqui: nome do sítio, seu nome, e-mail, personagem, datas e bichos.
+ * O jeito mais fácil de preencher é o formulário da página "Comece aqui": ele cria este
+ * arquivo pronto. Se preferir, troque o que está entre aspas, salve e recarregue a página.
+ * O js/meu-sitio.js leva estas escolhas para todos os lugares do site.
  */
 export const meuSitio = {
   // O nome que aparece no alto da página, na aba do navegador e no rodapé.
@@ -22,6 +23,14 @@ export const meuSitio = {
 
   // O nome do seu personagem. Deixe '' para ele aparecer só com o nome da espécie.
   nomeDoPersonagem: '',
+
+  // Os bichos que você batizou: { 'Lobo-guará': 'Pipoca' }. Sem nome, aparece só a espécie.
+  // A lista de todos está em js/dados/nomes-dos-bichos.js.
+  nomesDosBichos: {},
+
+  // O que você não quer no sítio, pelo id: ['lojinha', 'cafe-virtual']. Some do mapa, do menu e
+  // do guia, sem apagar nada. A lista de ids está em js/dados/itens-do-sitio.js.
+  foraDoSitio: [],
 
   // Mostra a página "Comece aqui", com o passo a passo e a escolha do personagem.
   // Quando o seu sítio estiver pronto para receber visitas, troque para false.

@@ -32,11 +32,105 @@
 .quem-cuida-desenho {
   image-rendering: pixelated;
 }
-.linha-de-codigo {
-  display: block;
-  padding: 0.6rem 0.8rem;
-  border-radius: 8px;
-  overflow-x: auto;
+.escolha-do-personagem legend,
+.grupo-de-bichos legend,
+.grupo-de-itens legend {
+  padding: 0;
+  font-weight: 700;
+}
+.escolha-do-personagem legend {
+  margin-bottom: 0.5rem;
+}
+
+/* Campos do formulário: o rótulo em cima e o campo embaixo, com 44px de altura para o toque. */
+.form-meu-sitio .campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+.form-meu-sitio .campo input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.4rem 0.7rem;
+  border: 1.5px solid var(--cor-folha-musgo);
+  border-radius: 6px;
+  background: var(--cor-papel-campo);
+  color: var(--cor-terra-tinta);
+  font: inherit;
+  font-weight: 400;
+}
+.campos,
+.nomes-dos-bichos,
+.linha-de-data {
+  display: grid;
+  gap: 0.75rem;
+}
+.campos {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.linha-de-data {
+  grid-template-columns: minmax(130px, 1fr) 2fr;
+  margin-bottom: 0.75rem;
+}
+.form-meu-sitio details {
+  margin: 1rem 0;
+}
+.form-meu-sitio summary {
+  padding: 0.5rem 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+.grupo-de-bichos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.6rem 0.75rem;
+  margin: 0;
+  padding: 0.75rem 0;
+  border: 0;
+}
+.itens-do-sitio {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+}
+.grupo-de-itens {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.escolha-do-personagem small {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.item {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  min-height: 36px;
+  cursor: pointer;
+}
+.item input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--cor-folha);
+}
+.item-de-dentro {
+  padding-left: 1.75rem;
+}
+.item:has(:disabled) {
+  text-decoration: line-through;
+  cursor: default;
+}
+.botoes-do-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 .quem-cuida {
   display: flex;

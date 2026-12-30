@@ -2,7 +2,7 @@
 <!--
   MEU SÍTIO · index.html
   Este arquivo guarda o conteúdo e a estrutura (HTML) do site.
-    - O que é só seu:  js/dados/meu-sitio.js (nome, e-mail, personagem, datas)
+    - O que é só seu:  js/dados/meu-sitio.js (nome, e-mail, personagem, o que aparece, datas e bichos)
     - Visual:          css/main.css (e os arquivos que ele importa)
     - Interação:       js/main.js (e os módulos que ele importa)
     - Desenhos:        assets/cenas/*.svg, colocados na página por js/cenas.js
@@ -203,20 +203,44 @@ que é a ordem do leitor de tela. Placa nova entra no lugar certo dessa ordem. -
 <p class="trilha" data-area="casa"><a href="#mapa">Começar</a> › <strong>Comece aqui</strong> <span class="trilha-sub">· como montar o seu sítio</span></p>
 <h2>Comece aqui</h2>
 <p class="tagline">Este é um sítio de exemplo, pronto para virar seu. Ele veio do modelo do <a href="https://sitio-tapiti.pages.dev">Sítio Tapiti</a>.</p>
-<h3>1. Escolha quem cuida do sítio</h3>
-<p>Estes bichos vivem na Caatinga, no Cerrado e na Mata Atlântica. Toque em um para ver como fica no mapa e na brincadeira do <a href="#quintal">Quintal</a>.</p>
-<fieldset class="escolha-do-personagem" id="escolha-do-personagem" aria-label="Personagem do sítio"></fieldset>
-<p>Por enquanto, a escolha vale só neste navegador. Para valer para todo mundo, copie esta linha para o arquivo <code>js/dados/meu-sitio.js</code>:</p>
-<pre class="linha-de-codigo" tabindex="0"><code id="linha-do-personagem"></code></pre>
-<h3>2. Ponha o seu nome</h3>
-<p>No mesmo arquivo ficam o nome do sítio, o seu nome, o e-mail de contato, o nome do personagem e as datas do calendário.</p>
+<h3>1. Preencha do seu jeito</h3>
+<p>O que você escreve aparece no sítio na hora e fica guardado só neste navegador. No fim, você baixa um arquivo pronto, sem precisar mexer no código.</p>
+<form id="form-meu-sitio" class="form-meu-sitio">
+<div class="campos">
+<label class="campo">Nome do sítio<input type="text" name="nome" placeholder="Meu Sítio" maxlength="60" autocomplete="off"></label>
+<label class="campo">Seu nome<input type="text" name="quemCuida" placeholder="Como quer ser chamado ou chamada" maxlength="60" autocomplete="off"></label>
+<label class="campo">E-mail de contato<input type="email" name="email" placeholder="voce@exemplo.com" autocomplete="off" aria-describedby="dica-do-email"></label>
+</div>
+<p id="dica-do-email">O e-mail fica público no Fale comigo. Prefira um endereço só do site.</p>
+<fieldset class="escolha-do-personagem" id="escolha-do-personagem"><legend>Quem cuida do sítio</legend></fieldset>
+<label class="campo">Nome do personagem (se quiser)<input type="text" name="nomeDoPersonagem" maxlength="40" autocomplete="off"></label>
+<details open>
+<summary>O que vai ter no seu sítio</summary>
+<p>Desmarque o que não quer. Some do mapa, do menu e do guia, e dá para marcar de novo depois.</p>
+<div id="itens-do-sitio" class="itens-do-sitio"></div>
+</details>
+<details>
+<summary>Datas do calendário</summary>
+<div id="datas-do-sitio"></div>
+</details>
+<details>
+<summary>Batizar os bichos</summary>
+<p>Os bichos vêm sem nome. Dê nome a quantos quiser, ou deixe em branco.</p>
+<div id="nomes-dos-bichos" class="nomes-dos-bichos"></div>
+</details>
+<h3>2. Baixe o arquivo</h3>
+<p>Ponha o arquivo baixado na pasta <code>js/dados</code> do seu sítio, no lugar do que já está lá.</p>
+<p class="botoes-do-form">
+<button type="submit">Baixar meu-sitio.js</button>
+<button type="button" id="ver-no-sitio">Ver no mapa</button>
+<button type="button" id="apagar-rascunho">Recomeçar</button>
+</p>
+<p id="aviso-do-arquivo" role="status"></p>
+</form>
 <h3>3. Troque os textos</h3>
 <p>Os textos dos lugares ficam no <code>index.html</code>. Procure por “Texto de exemplo” para achar o que falta trocar. Os livros da <a href="#biblioteca">Biblioteca</a> e as <a href="#tarefas-do-sitio">Tarefas</a> têm arquivos próprios, em <code>js/dados/</code>.</p>
-<p>Os bichos vêm sem nome. Se quiser batizar algum, escreva o nome em <code>js/dados/nomes-dos-bichos.js</code>.</p>
-<h3>4. Tire o que não vai usar</h3>
-<p>Para fechar um lugar, apague a placa dele no mapa, o link no menu e a seção. Para deixar um lugar para depois, use <code>data-status="futuro"</code>: ele aparece como “em breve”.</p>
-<h3>5. Publique</h3>
-<p>O arquivo <code>README.md</code> mostra como publicar de graça. Quando tudo estiver pronto, troque <code>mostrarComeceAqui</code> para <code>false</code>, e esta página some.</p>
+<h3>4. Publique</h3>
+<p>O arquivo <code>README.md</code> mostra como publicar de graça. Quando tudo estiver pronto, troque <code>mostrarComeceAqui</code> para <code>false</code> no <code>meu-sitio.js</code>, e esta página some.</p>
 <p><a href="#mapa">Ir para o mapa →</a></p>
 </section>
 

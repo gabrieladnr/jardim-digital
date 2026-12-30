@@ -6,7 +6,7 @@
  * Casinha (.mural-mini, em assets/cenas/casinha.svg).
  */
 
-import { meuSitio } from '../dados/meu-sitio.js';
+import { meuSitio } from '../escolhas.js';
 
 export function iniciarMural() {
   const meses = [

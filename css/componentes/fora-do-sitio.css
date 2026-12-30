@@ -1,0 +1,18 @@
+/* ========================================================================
+   O que ficou fora do sítio (js/fora-do-sitio.js)
+   ------------------------------------------------------------------------
+   <html data-fora="…"> guarda os itens que a pessoa não quis. Aqui somem do mapa as
+   plantas e os bichos que o JavaScript desenha por cima dele.
+   ======================================================================== */
+:root[data-fora~='horta-de-bits'] .especie-marca[data-tipo='hortalica'],
+:root[data-fora~='pomar-de-pixels'] .especie-marca[data-tipo='frutifera'],
+:root[data-fora~='canteiro-de-ervas'] .especie-marca[data-tipo='erva'],
+:root[data-fora~='jardim-seco'] .especie-marca:is([data-tipo='cacto'], [data-tipo='suculenta']),
+:root[data-fora~='flores-e-arbustos'] .especie-marca:is([data-tipo='flor'], [data-tipo='arbusto']),
+:root[data-fora~='floriferas'] .especie-marca[data-tipo='florifera'],
+:root[data-fora~='pistas-dos-bichos'] .especie-marca[data-tipo='animal'],
+:root[data-fora~='lagoa-jacana'] .lago-moradores,
+:root:is([data-fora~='raposa-da-noite'], [data-fora~='galinheiro']) .raposa-camada,
+:root[data-fora~='poleiro'] :is(#poleiro-ave-mapa, #poleiro-mapa, #poleiro-carta) {
+  display: none;
+}

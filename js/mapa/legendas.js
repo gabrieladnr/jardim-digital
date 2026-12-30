@@ -19,6 +19,7 @@
  */
 
 import { areasDosLugares } from '../dados/areas-dos-lugares.js';
+import { estaFora } from '../fora-do-sitio.js';
 import { placasEscondidas } from './placas.js';
 import { toqueAbreCartao } from './cartao-do-lugar.js';
 
@@ -120,7 +121,7 @@ function iniciarPlacasEscondidas(mapa) {
     const escala = caixa.width / 900;
     areas = [];
     for (const [id, { desenho, area }] of Object.entries(areasDosLugares)) {
-      if (!placas.has(id)) continue;
+      if (!placas.has(id) || estaFora(id)) continue;
       if (area) {
         const [x, y, w, h] = area;
         areas.push({ id, x: x * escala, y: y * escala, w: w * escala, h: h * escala });

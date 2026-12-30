@@ -7,6 +7,7 @@
  */
 
 import { show } from './navegacao.js';
+import { estaFora } from './fora-do-sitio.js';
 
 export function iniciarBusca() {
   const menu = document.getElementById('site-menu'),
@@ -65,7 +66,10 @@ export function iniciarBusca() {
     const query = document.getElementById('query').value.trim();
     const words = normalize(query).split(/\s+/).filter(Boolean);
     const found = words.length
-      ? entries.filter((entry) => words.every((word) => normalize(entry.text).includes(word)))
+      ? entries.filter(
+          (entry) =>
+            !estaFora(entry.id) && words.every((word) => normalize(entry.text).includes(word))
+        )
       : [];
     const list = document.getElementById('search-list');
     list.replaceChildren();

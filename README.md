@@ -19,21 +19,20 @@ O site precisa de um servidor local, um programinha que entrega as páginas ao n
 - **VS Code:** instale a extensão Live Server, abra a pasta e clique em “Go Live”.
 - **Python:** na pasta do site, rode `python -m http.server` e abra `http://localhost:8000`.
 
-A página **Comece aqui**, no menu, mostra os próximos passos e deixa experimentar os personagens.
+A página **Comece aqui**, no menu, tem um formulário: você preenche, vê o resultado na hora e baixa o arquivo `meu-sitio.js` pronto, para pôr na pasta `js/dados`.
 
 ## 3. Deixe com a sua cara
 
-| O que mudar                                           | Onde                             |
-| ----------------------------------------------------- | -------------------------------- |
-| Nome do sítio, seu nome, e-mail, personagem e datas   | `js/dados/meu-sitio.js`          |
-| Textos dos lugares (procure por “Texto de exemplo”)   | `index.html`                     |
-| Nomes dos bichos (vêm sem nome; batize os que quiser) | `js/dados/nomes-dos-bichos.js`   |
-| Livros da Biblioteca                                  | `js/dados/livros.js`             |
-| Tarefas da Casinha                                    | `js/dados/tarefas.js`            |
-| Seu retrato na parede da Casinha                      | `assets/imagens/retrato.svg`     |
-| Ícone da aba                                          | `assets/icones/` e `favicon.ico` |
-| Cores                                                 | `css/base/paleta.css`            |
-| Título e descrição para buscadores                    | começo do `index.html`           |
+| O que mudar                                                                                   | Onde                             |
+| --------------------------------------------------------------------------------------------- | -------------------------------- |
+| Nome do sítio, seu nome, e-mail, personagem, o que aparece no sítio, datas e nomes dos bichos | `js/dados/meu-sitio.js`          |
+| Textos dos lugares (procure por “Texto de exemplo”)                                           | `index.html`                     |
+| Livros da Biblioteca                                                                          | `js/dados/livros.js`             |
+| Tarefas da Casinha                                                                            | `js/dados/tarefas.js`            |
+| Seu retrato na parede da Casinha                                                              | `assets/imagens/retrato.svg`     |
+| Ícone da aba                                                                                  | `assets/icones/` e `favicon.ico` |
+| Cores                                                                                         | `css/base/paleta.css`            |
+| Título e descrição para buscadores                                                            | começo do `index.html`           |
 
 Leia também os **Termos de uso** e a **Política de privacidade**, no fim do `index.html`: são exemplos e precisam combinar com o seu site.
 

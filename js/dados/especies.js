@@ -1736,7 +1736,7 @@ const artigos = {
 };
 
 /**
- * Os bichos que já têm nome em js/dados/nomes-dos-bichos.js: { espécie: [nome, artigo] }.
+ * Os bichos que já têm nome (js/dados/meu-sitio.js): { espécie: [nome, artigo] }.
  * Bicho sem nome fica fora da lista e aparece só com o nome da espécie.
  */
 export const apelidos = Object.fromEntries(

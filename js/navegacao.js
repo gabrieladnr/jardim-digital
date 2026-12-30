@@ -5,6 +5,8 @@
  * lugar aparece. Só um <section class="card"> fica visível por vez.
  */
 
+import { estaFora } from './fora-do-sitio.js';
+
 // Elementos lidos quando a página começa (veja iniciarNavegacao).
 let pins = [],
   welcome,
@@ -12,7 +14,10 @@ let pins = [],
 
 /** Mostra o lugar indicado no endereço e esconde os outros. Usada também pela busca. */
 export function show() {
-  const target = document.getElementById(location.hash.slice(1));
+  const pedido = document.getElementById(location.hash.slice(1));
+  // Um lugar que ficou fora do sítio não abre: o endereço dele mostra o mapa.
+  const secao = pedido && pedido.closest('section.card');
+  const target = pedido && (estaFora(pedido.id) || estaFora(secao?.id)) ? null : pedido;
   const selected = target && target.closest('section.card');
   const persistent = new Set(['welcome']);
   document.querySelectorAll('section.card').forEach((section) => {

@@ -11,7 +11,7 @@
  *   alguém clica na ondinha da água, um cágado de `dia` e um anfíbio de `noite`, perto
  *   da margem (trocam com o modo Diurno/Noturno, como as aves do Poleiro).
  *
- * Cada morador tem `nome`, `apelido` (o nome que você deu, em nomes-dos-bichos.js), `artigo` (só quando é
+ * Cada morador tem `nome`, `apelido` (o nome que você deu), `artigo` (só quando é
  * "o"; sem ele, vale "a"), `cientifico`, `curiosidade`, `fonte` e `link` (a ficha),
  * `x`, `y`, `largura` e `altura` (centro e tamanho em unidades do mapa, 900 × 650; os bichos têm 24 × 24) e
  * `desenho` (16 × 16 letras, no mesmo formato de js/dados/plantas-pixel.js).

@@ -4,7 +4,7 @@
  * Datas públicas e a navegação por mês do calendário. Junto com as datas do Sítio
  * aparecem os feriados nacionais e as fases da lua (js/lugares/datas-do-calendario.js).
  */
-import { meuSitio } from '../dados/meu-sitio.js';
+import { meuSitio } from '../escolhas.js';
 import { feriadosDoAno, fasesDaLua } from './datas-do-calendario.js';
 
 export function iniciarAgenda() {

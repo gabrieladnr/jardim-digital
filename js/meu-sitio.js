@@ -6,29 +6,16 @@
  * `personagem-curto` (só o nome), `cientifico`, `sobre` e `fonte`. Uma imagem com
  * `data-meu-desenho` mostra o desenho do personagem.
  *
- * Enquanto a página "Comece aqui" existir, dá para experimentar outro personagem sem mexer
- * no código: a escolha fica só no navegador (localStorage "sitio-personagem"). Para valer
- * para todo mundo, ela precisa ir para js/dados/meu-sitio.js.
+ * As escolhas vêm de js/escolhas.js: o arquivo js/dados/meu-sitio.js e, por cima, o rascunho
+ * do formulário "Comece aqui". Quando o formulário muda, `atualizar()` refaz os textos.
  */
-import { meuSitio } from './dados/meu-sitio.js';
+import { meuSitio } from './escolhas.js';
 import { personagens } from './dados/personagens.js';
-
-const GUARDADO = 'sitio-personagem';
-
-/** O personagem guardado neste navegador, se a página "Comece aqui" estiver ligada. */
-function experimentado() {
-  if (!meuSitio.mostrarComeceAqui) return null;
-  try {
-    return localStorage.getItem(GUARDADO);
-  } catch {
-    return null; // navegação privada pode bloquear o localStorage
-  }
-}
 
 /** O personagem que vale agora, com o nome pronto para usar nas frases. */
 export function personagemAtual() {
   const achar = (id) => personagens.find((p) => p.id === id);
-  const p = achar(experimentado()) || achar(meuSitio.personagem) || personagens[0];
+  const p = achar(meuSitio.personagem) || personagens[0];
   const especie = `${p.artigo} ${p.especie}`;
   const nome = meuSitio.nomeDoPersonagem.trim();
   return {
@@ -37,17 +24,6 @@ export function personagemAtual() {
     completo: nome ? `${nome}, ${especie}` : especie,
     desenho: `assets/personagens/${p.id}.svg`,
   };
-}
-
-/** Experimenta um personagem neste navegador e avisa o resto do site. */
-export function experimentarPersonagem(id) {
-  try {
-    localStorage.setItem(GUARDADO, id);
-  } catch {
-    // sem localStorage, a escolha só não fica guardada
-  }
-  aplicar();
-  document.dispatchEvent(new CustomEvent('sitio-personagem'));
 }
 
 /** A primeira letra maiúscula, para começo de frase (data-meu-maiuscula). */
@@ -75,6 +51,13 @@ function aplicar() {
     img.src = p.desenho;
     img.alt = `${maiuscula(p.completo)}, ${p.objeto}`;
   }
+}
+
+/** Refaz os textos e avisa o mapa e o jogo, que mostram o desenho do personagem. */
+export function atualizar() {
+  document.title = `${meuSitio.nome} — Jardim Digital`;
+  aplicar();
+  document.dispatchEvent(new CustomEvent('sitio-personagem'));
 }
 
 export function iniciarMeuSitio() {

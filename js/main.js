@@ -21,6 +21,7 @@ import { iniciarMuralObras } from './lugares/mural-obras.js';
 import { iniciarCabecalho } from './layout/cabecalho.js';
 import { iniciarLugarAberto } from './layout/lugar-aberto.js';
 import { iniciarMeuSitio } from './meu-sitio.js';
+import { iniciarForaDoSitio } from './fora-do-sitio.js';
 import { iniciarComeceAqui } from './lugares/comece-aqui.js';
 import { iniciarPersonagemNoMapa } from './mapa/personagem-no-mapa.js';
 import { iniciarAmbiente } from './tema/ambiente.js';
@@ -87,6 +88,7 @@ function iniciarJogoQuandoAparecer() {
 await carregarCenas();
 
 iniciar('meu-sitio.js', iniciarMeuSitio);
+iniciar('fora-do-sitio.js', iniciarForaDoSitio);
 iniciar('lugares/comece-aqui.js', iniciarComeceAqui);
 iniciar('mapa/personagem-no-mapa.js', iniciarPersonagemNoMapa);
 iniciar('navegacao.js', iniciarNavegacao);
