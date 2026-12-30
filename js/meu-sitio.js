@@ -3,7 +3,7 @@
  * -------------------------------------------------------
  * No HTML, um elemento com `data-meu="nome"` recebe o nome do sítio; os outros valores
  * são `quem-cuida`, `email`, `personagem` ("o gato-do-mato" ou "Pipoca, o gato-do-mato"),
- * `personagem-curto` (só o nome), `cientifico`, `sobre` e `fonte`. Uma imagem com
+ * `personagem-curto` (só o nome), `cientifico`, `sobre`, `fonte` e `morada`. Uma imagem com
  * `data-meu-desenho` mostra o desenho do personagem.
  *
  * As escolhas vêm de js/escolhas.js: o arquivo js/dados/meu-sitio.js e, por cima, o rascunho
@@ -11,6 +11,7 @@
  */
 import { meuSitio } from './escolhas.js';
 import { personagens } from './dados/personagens.js';
+import { moradas } from './dados/moradas.js';
 
 /** O personagem que vale agora, com o nome pronto para usar nas frases. */
 export function personagemAtual() {
@@ -24,6 +25,19 @@ export function personagemAtual() {
     completo: nome ? `${nome}, ${especie}` : especie,
     desenho: `assets/personagens/${p.id}.svg`,
     desenhoNoMapa: `assets/personagens/mapa/${p.id}.svg`,
+  };
+}
+
+/** A morada que vale agora: a pintada, a escolhida ou a que mais combina com o personagem. */
+export function moradaAtual() {
+  const p = personagemAtual();
+  const id = moradas[meuSitio.morada] ? meuSitio.morada : p.moradas?.[0] || 'terra';
+  const pintada = meuSitio.moradaPintada?.length > 0;
+  return {
+    ...moradas[id],
+    id,
+    linhas: pintada ? meuSitio.moradaPintada : moradas[id].linhas,
+    sobre: meuSitio.textoDaMorada.trim() || moradas[id].sobre,
   };
 }
 
@@ -41,6 +55,7 @@ function aplicar() {
     cientifico: p.cientifico,
     sobre: p.sobre,
     fonte: p.fonte,
+    morada: moradaAtual().sobre,
   };
   for (const el of document.querySelectorAll('[data-meu]')) {
     const texto = textos[el.dataset.meu] ?? '';

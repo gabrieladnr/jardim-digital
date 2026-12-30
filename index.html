@@ -214,6 +214,21 @@ que é a ordem do leitor de tela. Placa nova entra no lugar certo dessa ordem. -
 <p id="dica-do-email">O e-mail fica público no Fale comigo. Prefira um endereço só do site.</p>
 <fieldset class="escolha-do-personagem" id="escolha-do-personagem"><legend>Quem cuida do sítio</legend></fieldset>
 <label class="campo">Nome do personagem (se quiser)<input type="text" name="nomeDoPersonagem" maxlength="40" autocomplete="off"></label>
+<fieldset class="escolha-da-morada" id="escolha-da-morada"><legend>Onde ele mora</legend></fieldset>
+<label class="campo">Conte sobre a morada (se quiser)<input type="text" name="textoDaMorada" maxlength="200" autocomplete="off"></label>
+<details id="editor-da-morada">
+<summary>Pintar a minha própria morada</summary>
+<ol>
+<li>Escolha uma das moradas acima como ponto de partida.</li>
+<li>Escolha uma cor e pinte os quadradinhos. “Apagar” deixa ver a grama.</li>
+<li>Olhe o resultado no mapa, com o botão “Ver no mapa”. O personagem fica na frente, à esquerda, então capriche no lado direito.</li>
+</ol>
+<div id="cores-da-morada" class="cores-da-morada" role="group" aria-label="Cor do pincel"></div>
+<canvas id="tela-da-morada" class="tela-da-morada" width="560" height="240" tabindex="0" role="application" aria-label="Quadriculado da morada: 28 colunas por 12 linhas" aria-describedby="teclas-da-morada"></canvas>
+<p id="teclas-da-morada">Pelo teclado: as setas andam, e a barra de espaço pinta.</p>
+<p id="posicao-na-morada" class="sr" role="status"></p>
+<p><button type="button" id="desfazer-morada">Voltar para a morada pronta</button></p>
+</details>
 <details open>
 <summary>O que vai ter no seu sítio</summary>
 <p>Desmarque o que não quer. Some do mapa, do menu e do guia, e dá para marcar de novo depois.</p>
@@ -239,7 +254,37 @@ que é a ordem do leitor de tela. Placa nova entra no lugar certo dessa ordem. -
 </form>
 <h3>3. Troque os textos</h3>
 <p>Os textos dos lugares ficam no <code>index.html</code>. Procure por “Texto de exemplo” para achar o que falta trocar. Os livros da <a href="#biblioteca">Biblioteca</a> e as <a href="#tarefas-do-sitio">Tarefas</a> têm arquivos próprios, em <code>js/dados/</code>.</p>
-<h3>4. Publique</h3>
+<h3>4. Deixe ainda mais seu</h3>
+<details>
+<summary>Trocar o texto de um lugar</summary>
+<ol>
+<li>Abra o <code>index.html</code> num editor, como o VS Code.</li>
+<li>Procure o nome do lugar. Cada um começa com <code>&lt;section class="card" id="…"&gt;</code>.</li>
+<li>Mude o que está entre as marcas, como em <code>&lt;p&gt;seu texto&lt;/p&gt;</code>. Não mude o <code>id</code>: ele é o endereço do lugar.</li>
+</ol>
+</details>
+<details>
+<summary>Trocar o nome de um lugar</summary>
+<p>O nome aparece em quatro partes do <code>index.html</code>: na placa do mapa, no menu, no guia e no título da seção. Use “Substituir” no editor para trocar todas de uma vez.</p>
+</details>
+<details>
+<summary>Mudar as cores</summary>
+<p>As cores do site ficam em <code>css/base/paleta.css</code>, com uma versão de dia e outra de noite. Troque uma por vez e confira se o texto continua fácil de ler.</p>
+</details>
+<details>
+<summary>Pôr o seu retrato</summary>
+<p>Salve uma imagem quadrada como <code>assets/imagens/retrato.svg</code>, no lugar do girassol. Se for PNG ou JPG, mude também o nome do arquivo em <code>assets/cenas/casinha.svg</code>.</p>
+</details>
+<details>
+<summary>Criar um personagem ou uma morada do zero</summary>
+<ol>
+<li>Personagem: desenhe um bicho de 48 × 56 pixels e salve como SVG em <code>assets/personagens/</code>.</li>
+<li>Faça uma versão simples para o mapa, de 16 × 18 quadradinhos, em <code>assets/personagens/mapa/</code>, com o mesmo nome.</li>
+<li>Copie um bloco em <code>js/dados/personagens.js</code> e troque os dados.</li>
+<li>Morada: copie um bloco em <code>js/dados/moradas.js</code>. Cada letra é um quadradinho.</li>
+</ol>
+</details>
+<h3>5. Publique</h3>
 <p>O arquivo <code>README.md</code> mostra como publicar de graça. Quando tudo estiver pronto, troque <code>mostrarComeceAqui</code> para <code>false</code> no <code>meu-sitio.js</code>, e esta página some.</p>
 <p><a href="#mapa">Ir para o mapa →</a></p>
 </section>
@@ -679,6 +724,17 @@ que é a ordem do leitor de tela. Placa nova entra no lugar certo dessa ordem. -
 <p><strong data-meu="personagem" data-meu-maiuscula>O gato-do-mato</strong> <i>(<span data-meu="cientifico">Leopardus tigrinus e Leopardus guttulus</span>)</i></p>
 <p data-meu="sobre">São duas espécies parecidas: uma vive na Caatinga e no Cerrado, e a outra, na Mata Atlântica.</p>
 <p>Fonte: <a data-meu="fonte" href="https://revistapesquisa.fapesp.br/gatos-do-mato-dos-andes-e-da-america-central-sao-diferentes-dos-brasileiros/">Pesquisa FAPESP</a></p>
+</div>
+</div>
+<div class="subplace quem-cuida" id="morada" tabindex="-1">
+<svg id="cena-da-morada" class="cena-da-morada" viewBox="-8 -8 104 78" role="img" aria-label="O personagem na morada dele" shape-rendering="crispEdges">
+<g><rect x="-8" y="-8" width="104" height="78" fill="#88ab69"/></g>
+<g class="morada" transform="translate(0 28)"></g>
+<image href="assets/personagens/mapa/gato-do-mato.svg" x="0" y="2" width="48" height="54" style="image-rendering:pixelated"/>
+</svg>
+<div>
+<h3>A morada</h3>
+<p data-meu="morada">Uma cama de folhas secas, na sombra de um arbusto.</p>
 </div>
 </div>
 <p class="cogumelos-do-quintal">Num tronco caído, no fundo do quintal, crescem três cogumelos nativos, um de cada bioma: <button type="button" data-ficha-nota="Pleurotus djamor">cogumelo-salmão</button> (Caatinga), <button type="button" data-ficha-nota="Auricularia nigricans">orelha-de-pau do Cerrado</button> e <button type="button" data-ficha-nota="Auricularia cornea">orelha-de-pau da Mata Atlântica</button>. Só para olhar: o site não serve para identificar cogumelos.</p>

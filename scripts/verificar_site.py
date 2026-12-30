@@ -76,6 +76,10 @@ def verificar_personagem():
                  if not (RAIZ / 'assets' / 'personagens' / f'{i}.svg').exists()]
     if not escolha or escolha[1] not in ids:
         problemas.append(f'js/dados/meu-sitio.js: o personagem precisa ser um destes: {", ".join(ids)}')
+    moradas = re.findall(r'^  (\w+): \{$', (RAIZ / 'js' / 'dados' / 'moradas.js').read_text(encoding='utf-8'), re.M)
+    onde = re.search(r"^\s+morada: '([^']*)'", config, re.M)
+    if onde and onde[1] and onde[1] not in moradas:
+        problemas.append(f'js/dados/meu-sitio.js: a morada precisa ser uma destas: {", ".join(moradas)}')
     return problemas
 
 

@@ -12,7 +12,9 @@ import { bichosPorLugar } from '../dados/nomes-dos-bichos.js';
 import { personagens } from '../dados/personagens.js';
 import { itensDoSitio } from '../dados/itens-do-sitio.js';
 import { aplicarForaDoSitio } from '../fora-do-sitio.js';
-import { atualizar } from '../meu-sitio.js';
+import { atualizar, personagemAtual, moradaAtual } from '../meu-sitio.js';
+import { moradas } from '../dados/moradas.js';
+import { iniciarEditorDaMorada } from './editor-da-morada.js';
 
 const maiuscula = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1);
 /** Cria um elemento com propriedades (Object.assign num createElement). */
@@ -47,6 +49,12 @@ export const meuSitio = {
   // Quem cuida do sítio com você (a lista está em js/dados/personagens.js) e o nome dele.
   personagem: ${aspas(s.personagem)},
   nomeDoPersonagem: ${aspas(s.nomeDoPersonagem)},
+
+  // Onde ele mora: 'agua', 'terra', 'toca' ou '' (a que mais combina), e um texto seu.
+  morada: ${aspas(s.morada)},
+  textoDaMorada: ${aspas(s.textoDaMorada)},
+  // A morada que você pintou. Deixe [] para usar a de cima.
+  moradaPintada: [${s.moradaPintada.length ? `\n${s.moradaPintada.map((l) => `    ${aspas(l)},`).join('\n')}\n  ` : ''}],
 
   // Os bichos que você batizou (a lista está em js/dados/nomes-dos-bichos.js).
   nomesDosBichos: {${bichos.length ? `\n${bichos.join('\n')}\n  ` : ''}},
@@ -85,6 +93,24 @@ function mostrarPersonagens(lugar) {
         }),
         criar('b', { textContent: maiuscula(p.especie) }),
         criar('small', { textContent: p.objeto })
+      );
+      return rotulo;
+    })
+  );
+}
+
+/** As moradas que combinam com o personagem escolhido; a primeira é a sugerida. */
+function mostrarMoradas(lugar) {
+  const { moradas: opcoes = Object.keys(moradas) } = personagemAtual();
+  const escolhida = opcoes.includes(meuSitio.morada) ? meuSitio.morada : opcoes[0];
+  const legenda = lugar.querySelector('legend');
+  lugar.replaceChildren(
+    legenda,
+    ...opcoes.map((id) => {
+      const rotulo = criar('label', { className: 'item' });
+      rotulo.append(
+        criar('input', { type: 'radio', name: 'morada', value: id, checked: id === escolhida }),
+        criar('span', { textContent: `${moradas[id].nome}: ${moradas[id].resumo}` })
       );
       return rotulo;
     })
@@ -183,6 +209,8 @@ function lerFormulario(form) {
     email: texto('email') || 'voce@exemplo.com',
     personagem: texto('personagem') || personagens[0].id,
     nomeDoPersonagem: texto('nomeDoPersonagem'),
+    morada: texto('morada'),
+    textoDaMorada: texto('textoDaMorada'),
     datas,
     nomesDosBichos,
     foraDoSitio,
@@ -215,14 +243,37 @@ export function iniciarComeceAqui() {
     ['quemCuida', 'Seu nome'],
     ['email', 'voce@exemplo.com'],
     ['nomeDoPersonagem', ''],
+    ['textoDaMorada', ''],
   ])
     form.elements[nome].value = meuSitio[nome] === exemplo ? '' : meuSitio[nome];
 
-  form.addEventListener('input', () => {
+  const lugarDaMorada = document.getElementById('escolha-da-morada');
+  mostrarMoradas(lugarDaMorada);
+  const mostrarEditor = iniciarEditorDaMorada({
+    ler: () => moradaAtual().linhas,
+    mudou: (linhas) => {
+      guardarRascunho({ moradaPintada: linhas });
+      atualizar();
+    },
+    desfazer: () => {
+      guardarRascunho({ moradaPintada: [] });
+      atualizar();
+    },
+  });
+
+  form.addEventListener('input', (e) => {
     ligarItensDeDentro(form);
     guardarRascunho(lerFormulario(form));
+    if (e.target.name === 'personagem') {
+      // Outro bicho, outras moradas: a lista muda, e vale a sugerida dele.
+      guardarRascunho({ morada: '' });
+      mostrarMoradas(lugarDaMorada);
+    }
+    // Escolher uma morada pronta joga fora a pintada.
+    if (e.target.name === 'morada') guardarRascunho({ moradaPintada: [] });
     atualizar();
     aplicarForaDoSitio();
+    mostrarEditor();
   });
   form.addEventListener('submit', (e) => {
     e.preventDefault();

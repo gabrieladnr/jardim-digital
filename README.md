@@ -23,18 +23,20 @@ A página **Comece aqui**, no menu, tem um formulário: você preenche, vê o re
 
 ## 3. Deixe com a sua cara
 
-| O que mudar                                                                                   | Onde                             |
-| --------------------------------------------------------------------------------------------- | -------------------------------- |
-| Nome do sítio, seu nome, e-mail, personagem, o que aparece no sítio, datas e nomes dos bichos | `js/dados/meu-sitio.js`          |
-| Textos dos lugares (procure por “Texto de exemplo”)                                           | `index.html`                     |
-| Livros da Biblioteca                                                                          | `js/dados/livros.js`             |
-| Tarefas da Casinha                                                                            | `js/dados/tarefas.js`            |
-| Seu retrato na parede da Casinha                                                              | `assets/imagens/retrato.svg`     |
-| Ícone da aba                                                                                  | `assets/icones/` e `favicon.ico` |
-| Cores                                                                                         | `css/base/paleta.css`            |
-| Título e descrição para buscadores                                                            | começo do `index.html`           |
+| O que mudar                                                                                           | Onde                             |
+| ----------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Nome do sítio, seu nome, e-mail, personagem, morada, o que aparece no sítio, datas e nomes dos bichos | `js/dados/meu-sitio.js`          |
+| Textos dos lugares (procure por “Texto de exemplo”)                                                   | `index.html`                     |
+| Livros da Biblioteca                                                                                  | `js/dados/livros.js`             |
+| Tarefas da Casinha                                                                                    | `js/dados/tarefas.js`            |
+| Seu retrato na parede da Casinha                                                                      | `assets/imagens/retrato.svg`     |
+| Ícone da aba                                                                                          | `assets/icones/` e `favicon.ico` |
+| Cores                                                                                                 | `css/base/paleta.css`            |
+| Título e descrição para buscadores                                                                    | começo do `index.html`           |
 
 Leia também os **Termos de uso** e a **Política de privacidade**, no fim do `index.html`: são exemplos e precisam combinar com o seu site.
+
+**Morada:** cada personagem tem uma casa no mapa. Escolha entre água, terra e toca, conforme o bicho, ou pinte a sua no quadriculado do "Comece aqui".
 
 **Personagens:** gato-do-mato, cachorro-do-mato, tamanduá-bandeira, jacaré-de-papo-amarelo, sapo-cururu, cágado-de-barbicha e jaçanã. Todos vivem nos três biomas do mapa. Para criar o seu, siga as instruções no começo de `js/dados/personagens.js`.
 

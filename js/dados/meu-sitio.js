@@ -24,6 +24,13 @@ export const meuSitio = {
   // O nome do seu personagem. Deixe '' para ele aparecer só com o nome da espécie.
   nomeDoPersonagem: '',
 
+  // Onde ele mora: 'agua', 'terra' ou 'toca'. Deixe '' para a que mais combina com ele.
+  morada: '',
+  // Um texto seu sobre a morada. Deixe '' para usar o que já vem.
+  textoDaMorada: '',
+  // A morada que você pintou no quadriculado do "Comece aqui" (substitui a de cima).
+  moradaPintada: [],
+
   // Os bichos que você batizou: { 'Lobo-guará': 'Pipoca' }. Sem nome, aparece só a espécie.
   // A lista de todos está em js/dados/nomes-dos-bichos.js.
   nomesDosBichos: {},

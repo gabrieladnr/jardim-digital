@@ -10,7 +10,8 @@
  * troque os dados e escreva o `id` novo em js/dados/meu-sitio.js.
  *
  * Campos: `especie` (nome comum), `artigo` ("o" ou "a"), `cientifico`, `objeto` (o que ele
- * carrega) e `sobre` (o texto da apresentação, com a fonte).
+ * carrega), `moradas` (as que combinam com ele, em js/dados/moradas.js; a primeira é a
+ * sugerida) e `sobre` (o texto da apresentação, com a fonte).
  */
 export const personagens = [
   {
@@ -19,6 +20,7 @@ export const personagens = [
     artigo: 'o',
     cientifico: 'Leopardus tigrinus e Leopardus guttulus',
     objeto: 'com o regador',
+    moradas: ['terra', 'toca'],
     sobre:
       'São duas espécies parecidas: uma vive na Caatinga e no Cerrado, e a outra, na Mata Atlântica. São pequenos, pintados e ameaçados de extinção.',
     fonte: 'Pesquisa FAPESP',
@@ -30,6 +32,7 @@ export const personagens = [
     artigo: 'o',
     cientifico: 'Cerdocyon thous',
     objeto: 'com um vaso de muda',
+    moradas: ['toca', 'terra'],
     sobre:
       'Come de frutas a pequenos bichos e se adapta bem a lugares mudados pelas pessoas. No sertão, muita gente o chama de raposa.',
     fonte: 'ICMBio',
@@ -41,6 +44,7 @@ export const personagens = [
     artigo: 'o',
     cientifico: 'Myrmecophaga tridactyla',
     objeto: 'cheirando uma flor',
+    moradas: ['terra'],
     sobre:
       'Vive na Amazônia, na Caatinga, no Cerrado, na Mata Atlântica e no Pantanal. Está na lista de espécies ameaçadas, como Vulnerável.',
     fonte: 'ICMBio',
@@ -52,6 +56,7 @@ export const personagens = [
     artigo: 'o',
     cientifico: 'Caiman latirostris',
     objeto: 'com a mangueira',
+    moradas: ['agua', 'terra'],
     sobre:
       'Mora em lagoas, brejos e pântanos do Cerrado, da Caatinga, da Mata Atlântica e do Pampa.',
     fonte: 'ICMBio',
@@ -63,6 +68,7 @@ export const personagens = [
     artigo: 'o',
     cientifico: 'Rhinella diptycha',
     objeto: 'com chapéu e cesto',
+    moradas: ['toca', 'terra', 'agua'],
     sobre:
       'Sapo grande, de pele áspera, comum em lugares abertos. Vive na Caatinga, no Cerrado, na Mata Atlântica e no Pantanal.',
     fonte: 'Laboratório de Herpetologia da UFG',
@@ -74,6 +80,7 @@ export const personagens = [
     artigo: 'o',
     cientifico: 'Phrynops geoffroanus',
     objeto: 'com um saquinho de sementes',
+    moradas: ['agua', 'terra'],
     sobre:
       'Gosta de lagoas, açudes, riachos e rios, e é mais ativo de dia. Aguenta até rio poluído que corta cidade.',
     fonte: 'Universidade Federal de Uberlândia',
@@ -85,6 +92,7 @@ export const personagens = [
     artigo: 'a',
     cientifico: 'Jacana jacana',
     objeto: 'com uma flor no bico',
+    moradas: ['agua'],
     sobre:
       'Os dedos enormes espalham o peso sobre as folhas que boiam, e ela parece andar sobre a água.',
     fonte: 'Portal Amazônia',

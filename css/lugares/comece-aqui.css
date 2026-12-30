@@ -32,6 +32,7 @@
 .quem-cuida-desenho {
   image-rendering: pixelated;
 }
+.escolha-da-morada legend,
 .escolha-do-personagem legend,
 .grupo-de-bichos legend,
 .grupo-de-itens legend {
@@ -140,4 +141,46 @@
 }
 .quem-cuida > div {
   flex: 1 1 16rem;
+}
+
+/* A morada: a escolha, o quadriculado para pintar e a cena na página do Quintal. */
+.escolha-da-morada {
+  margin: 1rem 0;
+  padding: 0;
+  border: 0;
+}
+.cores-da-morada {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0.75rem 0;
+}
+.cores-da-morada .cor-da-morada {
+  --botao-madeira: var(--cor-do-pincel, transparent);
+  --botao-madeira-hover: var(--cor-do-pincel, transparent);
+  --botao-madeira-ligado: var(--cor-do-pincel, transparent);
+  width: 40px;
+}
+.cores-da-morada [aria-pressed='true'] {
+  outline: 3px solid var(--cor-folha);
+  outline-offset: 2px;
+}
+.tela-da-morada {
+  display: block;
+  width: 100%;
+  max-width: 840px;
+  height: auto;
+  border: 2px solid var(--cor-folha-musgo);
+  border-radius: 6px;
+  cursor: crosshair;
+  touch-action: none;
+}
+.tela-da-morada:focus-visible {
+  outline: 3px solid var(--contorno-foco);
+  outline-offset: 2px;
+}
+.cena-da-morada {
+  width: 260px;
+  max-width: 100%;
+  border-radius: 10px;
 }
