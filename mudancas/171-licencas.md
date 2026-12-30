@@ -1,1 +1,1 @@
-- Sobre o Sítio e rodapé: o Sítio ganhou licenças. O código é livre (MIT), e os textos, as fichas e os desenhos podem ser copiados e adaptados com crédito, sem uso comercial e com a mesma licença (CC BY-NC-SA 4.0).
+- Sobre o Sítio e rodapé: o Sítio ganhou licenças. O código é livre (MIT), e os textos, as fichas e os desenhos podem ser copiados e adaptados com crédito, sem uso comercial e com a mesma licença (CC BY-NC-SA 4.0). A Matilde fica de fora: a personagem tem todos os direitos reservados.

@@ -327,7 +327,7 @@ As issues de cada marco estão em **Issues → Milestones**.
 | Arquivo | Para quê |
 |---|---|
 | [`LICENSE`](LICENSE) | Licença MIT do código |
-| [`LICENCA-DO-CONTEUDO.md`](LICENCA-DO-CONTEUDO.md) | Licença CC BY-NC-SA 4.0 dos textos e desenhos, e o que é de outras pessoas |
+| [`LICENCA-DO-CONTEUDO.md`](LICENCA-DO-CONTEUDO.md) | Licença CC BY-NC-SA 4.0 dos textos e desenhos, a reserva da Matilde e o que é de outras pessoas |
 | [`ARQUITETURA.md`](ARQUITETURA.md) | Guia do código: pastas, conceitos, tarefas comuns e ponte para o Astro |
 | [`MATURIDADE.md`](MATURIDADE.md) | Avaliação de maturidade do site: notas por área, medidas e pendências com issue |
 | [`AGENTS.md`](AGENTS.md) | Regras para as IAs (Codex e Claude): o que não pode quebrar, verificações e convenções |
@@ -363,6 +363,7 @@ As issues de cada marco estão em **Issues → Milestones**.
 O Sítio tem duas licenças, decididas pela Gabriela em 30/12/2026 (#171):
 
 - **Código** (HTML, CSS, JavaScript, scripts e testes): [licença MIT](LICENSE). Pode usar, mudar e copiar, até para fazer o seu próprio jardim, mantendo o aviso de autoria.
-- **Conteúdo** (textos, fichas, histórias dos moradores e desenhos provisórios): [CC BY-NC-SA 4.0](LICENCA-DO-CONTEUDO.md). Pode copiar e adaptar com crédito, sem uso comercial e com a mesma licença.
+- **Conteúdo** (textos, fichas, histórias dos outros moradores e desenhos provisórios): [CC BY-NC-SA 4.0](LICENCA-DO-CONTEUDO.md). Pode copiar e adaptar com crédito, sem uso comercial e com a mesma licença.
+- **Matilde** (nome, histórias, desenhos, Toca e Biblioteca da Matilde): todos os direitos reservados. Ela não entra em nenhuma das duas licenças.
 
 O que é de outras pessoas, como as fontes, as gravações de aves, as obras citadas na Biblioteca da Matilde e o retrato feito por Paulo (Kiyorox), continua com a licença de quem fez. A lista está em [`LICENCA-DO-CONTEUDO.md`](LICENCA-DO-CONTEUDO.md).
