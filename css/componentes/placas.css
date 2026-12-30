@@ -21,6 +21,10 @@
   --place-color: #506c83;
   --place-bg: #eef4fa;
 }
+.map .pin[href='#meu-quintal'] {
+  --place-color: #6d5a1f;
+  --place-bg: #fbf4dc;
+}
 .map .pin[href='#horta-de-bits'] {
   --place-color: #467845;
   --place-bg: #eff7e8;

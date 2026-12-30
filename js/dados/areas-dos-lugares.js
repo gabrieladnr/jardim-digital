@@ -15,7 +15,7 @@ export const areasDosLugares = {
   // Horta e Pomar: as fileiras e as árvores são botões do HTML; a área cobre o canteiro e o pomar.
   'horta-de-bits': { area: [701, 33, 192, 88] },
   'jardim-seco': { desenho: '#jardim-seco-mapa' },
-  apiario: { area: [755, 197, 132, 92] },
+  apiario: { area: [27, 532, 137, 92] },
   'pomar-de-pixels': { area: [473, 31, 200, 110] },
   estufa: { area: [285, 388, 143, 95] },
   oficina: { desenho: '#oficina-mapa' },
@@ -29,7 +29,7 @@ export const areasDosLugares = {
   praca: { desenho: '#praca-mapa' },
   galinheiro: { desenho: '#galinheiro-mapa' },
   'lagoa-jacana': { desenho: '.lago-mapa' },
-  'cabana-mistica': { desenho: '#cabana-mistica-mapa' },
+  'meu-quintal': { desenho: '#meu-quintal-mapa' },
   'fale-comigo': { desenho: '[data-lugar="fale-comigo"]' },
   varanda: { area: [484, 423, 78, 54] },
 };

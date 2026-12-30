@@ -17,7 +17,7 @@ export const posicoesNoMapa = [
   [70.5, 73.5],
   // A 2ª pista fica longe da margem do lago, para não tirar o destaque dos bichos de lá.
   [71.11, 96.62],
-  [77.8, 24.6],
+  [29.11, 93.23],
   [16.7, 43.1],
   [6.92, 63.31],
   [11.42, 68.31],
@@ -49,34 +49,34 @@ export const posicoesNoMapa = [
   [93.81, 11.54],
   [97.43, 11.54],
   // Ervas: as oito fileiras deitadas do Canteiro de Ervas, em quatro colunas de duas (o
-  // canteiro é largo e baixo, para não chegar no caminho). Cada fileira é um alvo de toque
-  // de 56 × 30 unidades, como na Horta.
-  [16.22, 88.62],
-  [16.22, 94.15],
-  [22.78, 88.62],
-  [22.78, 94.15],
-  [29.33, 88.62],
-  [29.33, 94.15],
-  [35.89, 88.62],
-  [35.89, 94.15],
+  // canteiro fica embaixo da Horta e tem a mesma largura). Cada fileira é um alvo de toque
+  // de 46 × 30 unidades.
+  [80.33, 28.31],
+  [80.33, 33.85],
+  [85.78, 28.31],
+  [85.78, 33.85],
+  [91.22, 28.31],
+  [91.22, 33.85],
+  [96.61, 28.31],
+  [96.61, 33.85],
   // Arbustos e flores dos biomas: espalhados pela grama do mapa (2 arbustos e 4 flores).
   [66.44, 74.62],
-  [79.56, 25.85],
-  [87.78, 24.62],
+  [23.56, 91.08],
+  [88, 43.54],
   [30.22, 57.23],
   [16.67, 76.92],
   [55.22, 40.31],
   // Plantas dos espaços vazios: pela grama, fora da praça central. As quatro
   // últimas mudadas a pedido: acima do Jardim Seco, duas embaixo da Lojinha e uma à direita da árvore da direita da Rede.
   // Um arbusto fica no canto de cima, acima da Casinha, e um arbusto e uma flor à esquerda do Galinheiro.
-  [10.56, 37.54],
+  [35.33, 93.23],
   [12.44, 54.15],
   [55.89, 60.92],
   [55.0, 31.54],
   [4.44, 4.0],
   [72.78, 84.31],
   [36.67, 81.54],
-  [79.0, 36.31],
+  [82.44, 43.23],
   [30.56, 44.31],
   [42.78, 44.31],
   [68.89, 91.08],

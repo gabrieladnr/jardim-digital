@@ -45,6 +45,7 @@ export const itensDoSitio = {
       ],
     ],
     ['oficina', 'Oficina'],
+    ['meu-quintal', 'Meu Quintal'],
     ['horta-de-bits', 'Horta de Bits'],
     ['canteiro-de-ervas', 'Canteiro de Ervas'],
   ],
@@ -67,7 +68,6 @@ export const itensDoSitio = {
     ['poleiro', 'Poleiro'],
     ['apiario', 'Apiário'],
     ['rede-de-descanso', 'Rede de Descanso'],
-    ['cabana-mistica', 'Cabana Mística'],
   ],
   Cafezinho: [
     ['cafe-virtual', 'Café Virtual'],

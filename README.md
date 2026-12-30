@@ -56,6 +56,8 @@ Quando o sítio estiver pronto para visitas, troque `mostrarComeceAqui` para `fa
 - `index.html`: o conteúdo. Cada lugar é um `<section class="card" id="…">`.
 - `assets/cenas/`: os desenhos do mapa e dos lugares por dentro (SVG).
 - `assets/personagens/`: os bichos que podem cuidar do sítio.
+- `meu-quintal/`: a página de hábitos, tarefas e estudo, com os scripts em `js/meu-quintal/`.
+- `assets/modelos/`: a planilha modelo do Meu Quintal e o código que a liga ao site.
 - `css/`: o visual. O `main.css` importa os outros.
 - `js/`: o que se mexe. O `main.js` liga os módulos: `mapa/`, `lugares/`, `especies/`, `jogo/`, `tema/` e `dados/` (só informações, fácil de editar).
 - `scripts/`: conferência e publicação.

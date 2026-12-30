@@ -194,7 +194,7 @@ export function iniciarEspecies() {
         marker.dataset.desenho = 'arvore';
         art.append(desenharArvore(detail, formasDasFrutas[scientific]));
       } else if (kind === 'erva') {
-        // Canteiro de Ervas: cada erva é uma fileira deitada, com quatro miniaturas.
+        // Canteiro de Ervas: cada erva é uma fileira deitada, com três miniaturas.
         marker.dataset.desenho = 'fileira-deitada';
         art.append(desenharFileiraDeitada(miniaturasDasErvas[scientific], detail));
       } else if (kind === 'hortalica') {

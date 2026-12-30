@@ -32,7 +32,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 
 # O que vai para a web. Para publicar algo novo, acrescente aqui.
 ARQUIVOS = ['index.html', '404.html', 'robots.txt', 'favicon.ico', '_headers']
-PASTAS = ['css', 'js', 'assets']
+PASTAS = ['css', 'js', 'assets', 'meu-quintal']
 # Arquivos opcionais: entram se existirem.
 OPCIONAIS = {'favicon.ico', '_headers'}
 ROBOTS_DA_PREVIA = """# Prévia: nenhum robô deve ler nem guardar.
