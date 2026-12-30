@@ -753,9 +753,9 @@ Um objeto passado para outra função continua sendo o mesmo objeto. Quando um m
 
 As funções `criar…()` são **fábricas**: recebem o que precisam (o contexto do canvas, o `estado`, o pincel) e devolvem as funções de desenho já ligadas a eles.
 
-## Meu Quintal (em construção)
+## Meu Quintal (em andamento)
 
-O Meu Quintal (#325) é a página dos hábitos, do estudo e do descanso. Ela tem endereço próprio, `/meu-quintal/`, e por enquanto não tem link no site nem lugar no mapa: isso é decisão da Gabriela. Enquanto for assim, a página pede aos buscadores para não aparecer (`noindex`).
+O Meu Quintal (#325) é a página dos hábitos, do estudo e do descanso. Ela tem endereço próprio, `/meu-quintal/`, e fica no mapa entre a Casinha e a Cesta da Estação, com uma seção (`#meu-quintal`) que explica e abre a página. Enquanto estiver em andamento, a página pede aos buscadores para não aparecer (`noindex`).
 
 - **Um dado, várias telas.** Tudo mora num objeto só, em `js/meu-quintal/dados.js`. Quem quer mudar algo chama `mudar(função)`: os dados são gravados, e o aviso `quintal-mudou` faz cada parte se redesenhar. O foco do teclado volta para o mesmo botão.
 - **Contas separadas das telas.** `contas.js` só recebe dados e devolve resultados. Por isso as regras (pousio, mês cumprido, bloco de 2 horas) têm testes que rodam sem navegador.

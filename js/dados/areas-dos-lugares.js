@@ -31,6 +31,7 @@ export const areasDosLugares = {
   galinheiro: { desenho: '#galinheiro-mapa' },
   'lagoa-jacana': { desenho: '.lago-mapa' },
   'cabana-mistica': { desenho: '#cabana-mistica-mapa' },
+  'meu-quintal': { desenho: '#meu-quintal-mapa' },
   'fale-comigo': { desenho: '[data-lugar="fale-comigo"]' },
   varanda: { area: [484, 423, 78, 54] },
 };

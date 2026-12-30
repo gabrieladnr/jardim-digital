@@ -26,7 +26,7 @@ def pintar(texto):
             caixas = [(n.get('x', 0), n.get('y', 0), n['width'], n['height'])]
         else:
             d = re.search(r'd="([^"]*)"', attrs).group(1)
-            caixas = [tuple(map(int, m)) for m in re.findall(r'M(\d+) (\d+)h(\d+)v(\d+)h-\d+z', d)]
+            caixas = [tuple(map(int, m)) for m in re.findall(r'M(\d+) (\d+)h(\d+)v(\d+)h-\d+', d)]
         for x, y, w, h in caixas:
             for i in range(x, x + w):
                 for j in range(y, y + h):
