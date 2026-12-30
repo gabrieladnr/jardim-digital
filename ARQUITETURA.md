@@ -104,6 +104,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/componentes/status.css` | Status dos lugares: selos "em breve" e "em andamento", placas tracejadas e desenhos apagados no mapa. |
 | `css/componentes/pontos-clicaveis.css` | Padrão único dos pontos clicáveis do mapa: brilho ao passar o mouse, contorno no foco e área de toque. |
 | `css/componentes/cartao-do-lugar.css` | Balão do lugar no celular (nome, frase, "Entrar" e fechar) e o atalho "Ver como lista". |
+| `css/componentes/enfeites-do-mapa.css` | O que some do mapa com o botão da flor: plantas soltas, pistas, paisagem do bioma e decorações. |
 | `css/componentes/opcoes-do-mapa.css` | Botões do olho (véu) e da placa (mostrar/esconder placas) no cabeçalho, só com ícone e legenda no hover e no foco. |
 
 ### `css/lugares/`
@@ -180,6 +181,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | --- | --- |
 | `js/mapa/lugares-futuros.js` | Marca o desenho dos lugares futuros no mapa, conforme o `data-status` da placa, e liga o botão do olho no cabeçalho ("Ver o Sítio de verdade"), que deixa esses desenhos em cinza. |
 | `js/mapa/placas.js` | Botão da placa no cabeçalho: mostra ou esconde as placas dos lugares no mapa, no computador e no celular, e guarda a escolha (`sitio-placas`). |
+| `js/mapa/enfeites.js` | Botão da flor no cabeçalho: mostra ou esconde os enfeites do mapa e guarda a escolha (`sitio-enfeites`). |
 | `js/mapa/mapa-celular.js` | No celular em pé, o mapa começa com a Casinha na tela e mostra a dica de arrastar e o atalho "Ver como lista". |
 | `js/mapa/cartao-do-lugar.js` | No celular, o toque numa placa ou num desenho abre um balão junto do lugar, com o botão "Entrar". |
 | `js/mapa/paisagem-clicavel.js` | Põe um botão sobre cada ponto de paisagem do bioma escolhido e abre a ficha dele. |
@@ -358,6 +360,8 @@ As placas dos lugares seguem a mesma ideia. Em telas com mouse, ficam escondidas
 **Cartão do lugar no celular (#164).** No celular, tocar numa placa saía direto do mapa, e um toque sem querer, enquanto se arrastava, levava a outra página. Agora o toque abre um balão junto do lugar, com o nome, a frase da placa e o botão "Entrar" (`js/mapa/cartao-do-lugar.js`). Para saber se foi dedo, mouse ou teclado, o módulo guarda o `pointerType` do último `pointerdown` (o evento de ponteiro do navegador, que diz o tipo de ponteiro); um `keydown` marca "teclado". Só o toque, numa tela de celular ou tablet em pé, abre o balão: com mouse ou teclado, a placa continua levando direto ao lugar. O toque no desenho de um lugar passa por `js/mapa/legendas.js`, que clica na placa, e por isso abre o mesmo balão; no celular, o balão substitui o "primeiro toque mostra a placa" das placas escondidas. O balão é um `role="dialog"` sem bloquear a página: o foco vai para o "Entrar", e Esc ou o × fecham e devolvem o foco à placa. O mapa abre com a Casinha na tela, e o atalho "Ver como lista" leva ao Guia, com todos os lugares.
 
 **Mostrar ou esconder as placas.** O botão da placa (uma plaquinha de madeira desenhada em SVG, porque o emoji 🪧 aparece como um quadrado vazio em muitos sistemas), no cabeçalho, inverte esse padrão e guarda a escolha no navegador (`localStorage`, chave `sitio-placas`), como o bioma e o modo. A escolha vira o atributo `data-placas` no `<html>` (`visiveis` ou `escondidas`); sem escolha, vale o padrão de cada tela. Com as placas escondidas no toque, o primeiro toque num desenho mostra a placa com o nome e o segundo toque, no mesmo lugar, entra. O botão fica "apertado" (`aria-pressed="true"`) quando as placas estão escondidas. Ao lado dele, o botão do olho (👁️) tira e põe o véu (ver "Lugares futuros"). Os dois são só ícone, com o nome escrito dentro do botão: o leitor de tela lê sempre, e a legenda aparece ao passar o mouse ou focar com o teclado (`css/componentes/opcoes-do-mapa.css`).
+
+**Mostrar ou esconder os enfeites (#344).** O botão da flor põe a classe `sem-enfeites` no mapa, e o `css/componentes/enfeites-do-mapa.css` diz o que some: flores, arbustos e árvores soltos, pistas ainda não achadas, paisagem do bioma e decorações do chão. Ficam os lugares, com as plantas que são deles, os caminhos e os bichos. O que some usa `display: none`, então sai também do teclado e do leitor de tela. Um enfeite novo no `assets/cenas/mapa.svg` entra num grupo `detalhes-mapa`; um bicho, não.
 
 O teste `testes/navegador/test_pontos_do_mapa.py` confere, no computador e no celular, que cada ponto tem pelo menos 24 x 24 px, entra no Tab, mostra contorno no foco e recebe o toque no meio, sem outro desenho por cima.
 

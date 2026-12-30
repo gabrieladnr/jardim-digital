@@ -93,7 +93,7 @@ body:not(.in-place) .map-tela {
     display: inline-block;
   }
 }
-/* No celular, Bioma, Modo, o olho e a placa ficam numa faixa presa no alto do menu lateral
+/* No celular, Bioma, Modo, o olho, a placa e a flor ficam numa faixa presa no alto do menu lateral
    (js/mapa/mapa-celular.js), que não rola junto com as categorias. Os selects e os botões
    guardam o nome para o leitor de tela; na tela aparecem só o valor escolhido e os ícones. */
 .menu-faixa {
@@ -101,7 +101,8 @@ body:not(.in-place) .map-tela {
   top: 0;
   z-index: 2;
   display: flex;
-  gap: 4px;
+  flex-wrap: wrap;
+  gap: 6px;
   align-items: center;
   margin: 0 0 8px;
   padding: 8px 0;
@@ -112,9 +113,10 @@ body:not(.in-place) .map-tela {
 .menu-faixa .mapa-opcoes {
   order: 0;
 }
+/* Duas linhas: Bioma e Modo em cima, com o nome inteiro; os três botões embaixo. */
 .menu-faixa .ambiente-topo {
   display: flex;
-  flex: 1;
+  flex: 1 0 100%;
   gap: 6px;
   margin: 0;
   min-width: 0;
@@ -135,9 +137,18 @@ body:not(.in-place) .map-tela {
   padding-right: 2px;
   font-size: 0.8rem;
 }
+.menu-faixa .ambiente-topo + .mapa-opcoes {
+  flex: 1 0 100%;
+  margin-left: 0;
+}
 .menu-faixa .opcao-mapa {
-  min-width: 40px;
-  min-height: 40px;
+  flex: 1;
+  height: 40px;
+}
+.menu-faixa .icone-placa {
+  width: 18px;
+  height: 18px;
+  margin: 0 auto;
 }
 .menu-faixa .opcao-legenda {
   position: absolute;
