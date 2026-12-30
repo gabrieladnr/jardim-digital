@@ -43,6 +43,9 @@ SITUACOES = [
     ('mata', 'day', 'casinha'), ('mata', 'night', 'estufa'),
     ('cerrado', 'day', 'quintal-da-matilde'), ('caatinga', 'night', 'poleiro'),
     ('mata', 'day', 'guia'), ('mata', 'day', 'mural'),
+    # De dia, o nome do lugar e o do canto (a trilha) sobre o fundo de cada página.
+    ('mata', 'day', 'estufa'), ('mata', 'day', 'varanda'),
+    ('mata', 'day', 'oficina'), ('mata', 'day', 'fale-comigo'),
     # Toca e páginas da Biblioteca da Matilde (um endereço com ".html" é uma página própria).
     ('mata', 'night', 'toca-da-matilde'),
     ('mata', 'day', 'biblioteca-da-matilde/livro-0-manuscrito-da-matilde.html'),
