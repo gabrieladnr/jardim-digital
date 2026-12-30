@@ -1,0 +1,14 @@
+/* ========================================================================
+   Oficina
+   A fila de personagens do modelo do Sítio. Imagem de 384 × 56 pixels, que cresce até o
+   dobro sem borrar.
+   ======================================================================== */
+
+.personagens-do-modelo {
+  display: block;
+  width: 100%;
+  max-width: 768px;
+  height: auto;
+  margin: 1rem 0;
+  image-rendering: pixelated;
+}

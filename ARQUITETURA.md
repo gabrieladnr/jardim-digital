@@ -114,6 +114,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `css/lugares/apiario.css` | Botões de bioma e fichas das abelhas nativas. |
 | `css/lugares/banho-de-mangueira.css` | Painel do jogo, descobertas e avisos. |
 | `css/lugares/casinha-e-mural.css` | Cena interna da Casinha, com o mural da parede (post-its e folha de calendário), e os blocos das páginas Tarefas e Calendário do Sítio. |
+| `css/lugares/oficina.css` | Oficina: a fila de personagens do modelo do Sítio. |
 | `css/lugares/estufa.css` | Cena da Estufa e as portas para o Orquidário e o Banco de Sementes. |
 | `css/lugares/praca.css` | Cena da praça: céu e grama com as cores do bioma, os passarinhos como botões e o pulinho deles. |
 | `css/lugares/galinheiro.css` | Cena do Galinheiro à noite: as aves e a raposinha como botões, o pulinho do galo e o focinho da raposa. |
@@ -732,6 +733,12 @@ As partes do desenho precisam ler e mudar os mesmos valores que os controles: o 
 Um objeto passado para outra função continua sendo o mesmo objeto. Quando um módulo faz `estado.bloom = 1`, o outro vê o valor novo no quadro seguinte. Com variáveis soltas (`let bloom`), cada módulo teria a sua cópia.
 
 As funções `criar…()` são **fábricas**: recebem o que precisam (o contexto do canvas, o `estado`, o pincel) e devolvem as funções de desenho já ligadas a eles.
+
+## O modelo do Sítio
+
+O modelo que a Oficina oferece fica na branch `modelo`, que tem um histórico próprio: ela começa do zero e nunca é juntada ao `main`. Assim, quem baixa não leva a Matilde, os textos pessoais nem os commits antigos. O botão da Oficina baixa o `.zip` que o GitHub monta dessa branch, sempre na versão mais nova.
+
+O que é de cada pessoa fica em `js/dados/meu-sitio.js` (nome, e-mail, personagem e datas), e o `js/meu-sitio.js` leva essas escolhas para a página. Quando algo do mapa, do jogo ou das fichas melhorar no `main`, a mudança precisa ser levada à branch `modelo` num pull request próprio. Se um dia o modelo ganhar um repositório só dele (#140), os links da Oficina mudam junto.
 
 ## Licenças
 
