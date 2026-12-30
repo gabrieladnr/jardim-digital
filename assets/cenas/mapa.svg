@@ -843,7 +843,7 @@
 <a id="personagem-no-mapa" href="#quem-cuida" aria-label="Conhecer quem cuida do sítio" data-legenda="Quem cuida do sítio" transform="translate(812 426)">
 <rect x="-4" y="-2" width="56" height="62" fill="transparent"/>
 <ellipse cx="24" cy="55" rx="22" ry="4" fill="#2a2a1e" opacity=".2"/>
-<image href="assets/personagens/gato-do-mato.svg" x="0" y="0" width="48" height="56" style="image-rendering:pixelated"/>
+<image href="assets/personagens/mapa/gato-do-mato.svg" x="0" y="1" width="48" height="54" style="image-rendering:pixelated"/>
 </a>
 </g>
 <!-- LUGAR: lago -->

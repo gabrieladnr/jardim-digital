@@ -23,6 +23,7 @@ export function personagemAtual() {
     curto: nome || especie,
     completo: nome ? `${nome}, ${especie}` : especie,
     desenho: `assets/personagens/${p.id}.svg`,
+    desenhoNoMapa: `assets/personagens/mapa/${p.id}.svg`,
   };
 }
 

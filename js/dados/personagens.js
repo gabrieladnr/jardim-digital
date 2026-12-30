@@ -3,7 +3,8 @@
  * -----------
  * Os sete bichos que podem cuidar do sítio. Todos vivem na Caatinga, no Cerrado e na Mata
  * Atlântica, por isso combinam com o mapa em qualquer bioma. O desenho de cada um fica em
- * assets/personagens/<id>.svg (48 × 56 pixels).
+ * assets/personagens/<id>.svg (48 × 56 pixels), e a versão simples do mapa, em
+ * assets/personagens/mapa/<id>.svg (16 × 18 blocos).
  *
  * Para criar um personagem seu: ponha o desenho nessa pasta, copie um dos blocos abaixo,
  * troque os dados e escreva o `id` novo em js/dados/meu-sitio.js.
