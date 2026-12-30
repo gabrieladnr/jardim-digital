@@ -18,6 +18,9 @@ Na cópia do index.html, os lugares futuros (data-status="futuro") perdem o text
 de dentro e ficam só com o título, o selo "em breve" e uma linha de resumo
 (ver scripts/limpar_futuros.py). No repositório, o rascunho continua inteiro.
 
+Alguns lugares saem do index.html e ganham página e endereço próprios, como /estufa/
+(ver scripts/paginas_dos_lugares.py). No repositório, continuam no index.html.
+
 Os comentários das páginas, dos desenhos SVG (<!-- … -->) e dos estilos (/* … */)
 também saem da cópia publicada: são notas para quem mexe no código, não para quem visita. E, nos desenhos
 das cenas (assets/cenas/), os retângulos da mesma cor viram um <path> só
@@ -50,6 +53,7 @@ from pathlib import Path
 
 from juntar_blocos_svg import juntar_blocos
 from limpar_futuros import limpar, problemas_dos_futuros
+from paginas_dos_lugares import PAGINAS, separar
 
 RAIZ = Path(__file__).resolve().parents[1]
 
@@ -110,6 +114,8 @@ def montar(destino, dev=False):
     pagina.write_text(limpar(pagina.read_text(encoding='utf-8')), encoding='utf-8')
     for arquivo in [*destino.rglob('*.html'), *destino.rglob('*.svg')]:
         arquivo.write_text(sem_comentarios(arquivo.read_text(encoding='utf-8')), encoding='utf-8')
+    # Alguns lugares saem da página inicial e ganham endereço próprio (#244, paginas_dos_lugares.py).
+    separar(destino)
     for arquivo in destino.rglob('*.css'):
         arquivo.write_text(css_sem_comentarios(arquivo.read_text(encoding='utf-8')), encoding='utf-8')
     # Os desenhos das cenas: blocos da mesma cor viram um <path> só (#88, juntar_blocos_svg.py).
@@ -202,6 +208,14 @@ def conferir(destino, dev=False):
     ids = set(re.findall(r'\bid="([^"]+)"', inicio))
     for alvo in sorted(set(re.findall(r'href="#([^"]+)"', inicio)) - ids):
         problemas.append(f'index.html tem um link para #{alvo}, que não existe na versão publicada')
+    # O mesmo nas páginas dos lugares: a âncora existe nela, na inicial ou na página para onde aponta.
+    for pagina in [destino / p['endereco'] / 'index.html' for p in PAGINAS]:
+        texto = pagina.read_text(encoding='utf-8')
+        for caminho, alvo in sorted(set(re.findall(r'href="([^"#:]*)#([^"]+)"', texto))):
+            arquivo = pagina if not caminho else (pagina.parent / caminho).resolve()
+            arquivo = arquivo / 'index.html' if arquivo.is_dir() else arquivo
+            if f'id="{alvo}"' not in arquivo.read_text(encoding='utf-8'):
+                problemas.append(f'{pagina.relative_to(destino).as_posix()} tem um link para {caminho}#{alvo}, que não existe')
     problemas += [f'index.html: {p}' for p in problemas_dos_futuros((RAIZ / 'index.html').read_text(encoding='utf-8'))]
     for arquivo in [*destino.rglob('*.html'), *destino.rglob('*.svg')]:
         fora_de_scripts = re.sub(r'<script\b.*?</script>|<style\b.*?</style>', '', arquivo.read_text(encoding='utf-8'), flags=re.S | re.I)

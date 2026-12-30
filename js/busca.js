@@ -1,68 +1,33 @@
 /**
- * Busca e menu
- * ------------
- * A busca lê o texto das seções desta página; não consulta outros sites.
+ * Busca
+ * -----
+ * A busca lê o texto das seções da página inicial e o dos lugares que têm página própria
+ * (js/enderecos.js); não consulta outros sites. Nas páginas dos lugares, o formulário manda a
+ * palavra para a inicial (/?busca=palavra), e os resultados aparecem aqui.
  *
  * Usa show() de navegacao.js para abrir a página de resultados.
  */
 
 import { show } from './navegacao.js';
+import { paginasNaBusca } from './enderecos.js';
 
 export function iniciarBusca() {
-  const menu = document.getElementById('site-menu'),
-    toggle = document.getElementById('toggle-menu');
   const pages = [...document.querySelectorAll('section.card[id]')].filter(
     (el) => !['welcome', 'search-results', 'apoie'].includes(el.id)
   );
   const entries = pages.map((el) => ({
-    id: el.id,
+    href: '#' + el.id,
     title: el.querySelector('h2')?.textContent || el.id,
     text: el.textContent.replace(/\s+/g, ' ').trim(),
   }));
-  const menuLinks = [...menu.querySelectorAll('a')];
-  for (const link of menuLinks) {
-    // Links para fora do Sítio (como o Almanaque e o Carta Animada) não têm seção nem cor de lugar.
-    const section = link.hash && document.getElementById(link.hash.slice(1));
-    if (!section) continue;
-    link.style.setProperty(
-      '--place-color',
-      getComputedStyle(section).getPropertyValue('--place-color')
-    );
-  }
-  /** Destaca no menu o lugar que está aberto. */
-  function markMenu() {
-    const id = location.hash.slice(1) || 'entrada';
-    const section = document.getElementById(id)?.closest('section.card');
-    for (const link of menuLinks) {
-      const targetId = link.hash.slice(1);
-      if (targetId === id) link.setAttribute('aria-current', 'location');
-      else if (targetId === section?.id) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    }
-  }
-  addEventListener('hashchange', markMenu);
-  markMenu();
-  toggle.onclick = () => {
-    const open = menu.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
-  };
-  menu.addEventListener('click', (e) => {
-    if (e.target.closest('a')) {
-      menu.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    }
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      menu.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    }
-  });
+  for (const { endereco, titulo, texto } of paginasNaBusca)
+    entries.push({ href: endereco, title: titulo, text: texto });
   // Tira acentos e maiúsculas para "orquidea" achar "Orquídea".
   const normalize = (value) => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  document.getElementById('site-search').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const query = document.getElementById('query').value.trim();
+  const campo = document.getElementById('query');
+  /** Procura as palavras do campo e abre a página de resultados. */
+  function buscar() {
+    const query = campo.value.trim();
     const words = normalize(query).split(/\s+/).filter(Boolean);
     const found = words.length
       ? entries.filter((entry) => words.every((word) => normalize(entry.text).includes(word)))
@@ -72,7 +37,7 @@ export function iniciarBusca() {
     for (const entry of found) {
       const li = document.createElement('li'),
         a = document.createElement('a');
-      a.href = '#' + entry.id;
+      a.href = entry.href;
       a.textContent = entry.title;
       li.append(a);
       list.append(li);
@@ -83,5 +48,16 @@ export function iniciarBusca() {
     location.hash = 'search-results';
     show();
     document.getElementById('search-results').scrollIntoView({ block: 'start' });
+  }
+  document.getElementById('site-search').addEventListener('submit', (e) => {
+    e.preventDefault();
+    buscar();
   });
+  // Busca feita na página de um lugar: chega no endereço, e a palavra sai dele em seguida.
+  const pedido = new URLSearchParams(location.search).get('busca');
+  if (pedido !== null) {
+    history.replaceState(null, '', location.pathname + location.hash);
+    campo.value = pedido;
+    buscar();
+  }
 }

@@ -19,6 +19,7 @@
  */
 
 import { areasDosLugares } from '../dados/areas-dos-lugares.js';
+import { lugarDoLink } from '../enderecos.js';
 import { placasEscondidas } from './placas.js';
 import { toqueAbreCartao } from './cartao-do-lugar.js';
 
@@ -106,10 +107,7 @@ function iniciarPlacasEscondidas(mapa) {
   const svg = mapa.querySelector('svg[viewBox="0 0 900 650"]');
   if (!svg) return;
   const placas = new Map(
-    [...mapa.querySelectorAll('.pin')].map((placa) => [
-      decodeURIComponent(placa.getAttribute('href').slice(1)),
-      placa,
-    ])
+    [...mapa.querySelectorAll('.pin')].map((placa) => [lugarDoLink(placa), placa])
   );
   let areas = [];
   let ativo = null;

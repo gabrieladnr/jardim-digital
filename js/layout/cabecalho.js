@@ -5,14 +5,30 @@
  * título da aba e cria o atalho "/" para a busca.
  */
 
-export function iniciarCabecalho() {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const header = document.querySelector('.site-header'),
-    base = document.title;
+/** Mede a altura do cabeçalho e cria o atalho "/". Serve também às páginas dos lugares. */
+export function iniciarAlturaEAtalho() {
+  const header = document.querySelector('.site-header');
   const setH = () =>
     document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
   setH();
   new ResizeObserver(setH).observe(header);
+  addEventListener('keydown', (e) => {
+    if (
+      e.key === '/' &&
+      !e.ctrlKey &&
+      !e.metaKey &&
+      !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)
+    ) {
+      e.preventDefault();
+      document.getElementById('query').focus();
+    }
+  });
+}
+
+export function iniciarCabecalho() {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const base = document.title;
+  iniciarAlturaEAtalho();
   document.querySelectorAll('section.card').forEach((s) => {
     if (s.id === 'welcome') return;
     const a = document.createElement('a');
@@ -44,15 +60,4 @@ export function iniciarCabecalho() {
   }
   addEventListener('hashchange', after);
   after();
-  addEventListener('keydown', (e) => {
-    if (
-      e.key === '/' &&
-      !e.ctrlKey &&
-      !e.metaKey &&
-      !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)
-    ) {
-      e.preventDefault();
-      document.getElementById('query').focus();
-    }
-  });
 }

@@ -35,7 +35,9 @@ js/
   main.js                  ponto de partida: carrega as cenas e inicia cada parte
   cenas.js                 coloca os SVGs de assets/cenas/ na página
   navegacao.js             mostra o lugar indicado no endereço (#casinha, #estufa...)
-  busca.js                 busca e menu
+  busca.js                 busca
+  enderecos.js             leva os endereços antigos (#estufa) às páginas próprias (/estufa/)
+  lugar.js                 ponto de partida das páginas próprias dos lugares
   tema/ambiente.js         seletores de bioma e de modo
   mapa/                    comportamentos do mapa (toca, celular)
   especies/especies.js     marcadores e fichas de espécies
@@ -157,8 +159,10 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 
 | Arquivo | O que faz |
 | --- | --- |
-| `js/busca.js` | A busca lê o texto das seções desta página; não consulta outros sites. |
+| `js/busca.js` | A busca lê o texto das seções da página inicial e o dos lugares com página própria; não consulta outros sites. |
 | `js/cenas.js` | Insere na página os desenhos SVG de `assets/cenas/`. |
+| `js/enderecos.js` | Na versão publicada, leva os links antigos (`#estufa`) à página própria do lugar e diz à busca o que há nela. |
+| `js/lugar.js` | Ponto de partida das páginas próprias dos lugares (`/estufa/`): só o que um lugar usa, sem o mapa nem o jogo. |
 | `js/main.js` | Ponto de partida do JavaScript: carrega as cenas e chama o `iniciar…()` de cada módulo. |
 | `js/navegacao.js` | Mostra o lugar indicado no endereço (#casinha, #estufa…). |
 
@@ -173,6 +177,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | Arquivo | O que faz |
 | --- | --- |
 | `js/layout/cabecalho.js` | Mede a altura do cabeçalho, mostra o botão de voltar ao mapa, troca o título da aba e cria o atalho "/" para a busca. |
+| `js/layout/menu.js` | Abre e fecha o menu lateral, dá a cada link a cor do lugar e marca o lugar que está aberto. |
 | `js/layout/contagem-portao.js` | Mostra quantos dias faltam para 21 de dezembro e compacta o topo quando um lugar está aberto. |
 
 ### `js/mapa/`
@@ -182,7 +187,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/mapa/lugares-futuros.js` | Marca o desenho dos lugares futuros no mapa, conforme o `data-status` da placa, e liga o botão do olho no cabeçalho ("Ver o Sítio de verdade"), que deixa esses desenhos em cinza. |
 | `js/mapa/placas.js` | Botão da placa no cabeçalho: mostra ou esconde as placas dos lugares no mapa, no computador e no celular, e guarda a escolha (`sitio-placas`). |
 | `js/mapa/enfeites.js` | Botão da flor no cabeçalho: mostra ou esconde os enfeites do mapa e guarda a escolha (`sitio-enfeites`). |
-| `js/mapa/mapa-celular.js` | No celular em pé, o mapa começa com a Casinha na tela e mostra a dica de arrastar e o atalho "Ver como lista". |
+| `js/mapa/mapa-celular.js` | No celular em pé, o mapa começa com a Casinha na tela e mostra a dica de arrastar e o atalho "Ver como lista". Leva também Bioma, Modo e os botões do cabeçalho para o alto do menu. |
 | `js/mapa/cartao-do-lugar.js` | No celular, o toque numa placa ou num desenho abre um balão junto do lugar, com o botão "Entrar". |
 | `js/mapa/paisagem-clicavel.js` | Põe um botão sobre cada ponto de paisagem do bioma escolhido e abre a ficha dele. |
 | `js/mapa/lago.js` | Põe no lago a Nhanã, a irerê, o cágado de dia, o anfíbio e o jacaré de noite e a ondinha onde o peixe do bioma pula. |
@@ -233,6 +238,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | Arquivo | O que faz |
 | --- | --- |
 | `js/lugares/agenda.js` | Datas públicas e a navegação por mês do calendário. |
+| `js/lugares/agenda-do-mes.js` | Agenda do Sítio no Mural: a estação de hoje e a grade do mês, com eventos, estações, feriados e luas. |
 | `js/lugares/datas-do-calendario.js` | Feriados nacionais e pontos facultativos (com Carnaval, Paixão e Corpus Christi calculados a partir da Páscoa) e fases da lua, calculadas no próprio site para o calendário do Mural. |
 | `js/lugares/biblioteca.js` | Biblioteca por dentro: põe os 15 livros de Genealogias na estante da cena, abre a ficha de cada parte e monta a lista em texto. |
 | `js/lugares/biblioteca-da-matilde.js` | Os dez livros da toca são links para as páginas de biblioteca-da-matilde/. |
@@ -575,7 +581,7 @@ O `css/temas/detalhes-do-mapa.css` cuida de três coisas:
 
 ## Feriados e fases da lua no calendário (#43)
 
-O calendário do Mural (a lista por período, em `js/lugares/agenda.js`, e a grade do mês da Agenda do Sítio, em `js/tema/ambiente.js`) calcula sozinho, sem serviço externo, duas coisas (`js/lugares/datas-do-calendario.js`):
+O calendário do Mural (a lista por período, em `js/lugares/agenda.js`, e a grade do mês da Agenda do Sítio, em `js/lugares/agenda-do-mes.js`) calcula sozinho, sem serviço externo, duas coisas (`js/lugares/datas-do-calendario.js`):
 - **Feriados:** as datas fixas seguem o calendário oficial do governo federal (Portaria MGI nº 11.460/2025, para 2026). As datas móveis dependem da **Páscoa**, que tem uma conta conhecida (o algoritmo de Meeus/Jones/Butcher): o Carnaval é 47 e 48 dias antes, a Paixão de Cristo é 2 dias antes e o Corpus Christi, 60 dias depois. As "emendas" que o governo decide a cada ano não entram.
 - **Fases da lua:** o método de Jean Meeus ("Astronomical Algorithms", cap. 49) dá o instante de cada lua nova, quarto crescente, cheia e quarto minguante com erro de poucos minutos. O dia mostrado é o de Brasília (UTC−3). O teste `testes/calendario.test.mjs` compara dezembro de 2026 com o calendário do Inmet.
 
@@ -606,9 +612,27 @@ O repositório guarda o site e também os bastidores: scripts, testes, backlog, 
 - `index.html`, `404.html`, `robots.txt`, `favicon.ico` e `_headers`;
 - as pastas `css/`, `js/`, `assets/` e `biblioteca-da-matilde/`.
 
-Na cópia do `index.html`, os lugares futuros perdem o texto de dentro (ver "Status dos lugares", abaixo). Depois de copiar, ele confere se cada arquivo que uma página, um CSS ou o `js/cenas.js` pede está dentro de `publico/`. Se faltar algo, ele falha e a publicação não acontece.
+Na cópia do `index.html`, os lugares futuros perdem o texto de dentro (ver "Status dos lugares", abaixo), e alguns lugares saem para uma página própria (ver "Páginas próprias dos lugares"). Depois de copiar, ele confere se cada arquivo que uma página, um CSS ou o `js/cenas.js` pede está dentro de `publico/`. Se faltar algo, ele falha e a publicação não acontece.
 
 Na Cloudflare Pages, o projeto se chama `sitio-tapiti` (endereço `sitio-tapiti.pages.dev`), a branch de produção é `main`, o comando de build é `python3 scripts/montar_publicacao.py` e a pasta de saída é `publico`. O nome do projeto vira o endereço e não pode ser trocado depois. Crie o projeto como **Pages** (Connect to Git), não como Worker: um Worker sem configuração publica a pasta inteira do repositório, com os bastidores. Sem o comando de build e a pasta de saída `publico`, o Pages faz o mesmo. Para publicar um arquivo ou pasta novos na raiz, acrescente o nome nas listas `ARQUIVOS` ou `PASTAS` do script. A pasta `publico/` não entra no Git.
+
+## Páginas próprias dos lugares
+
+No repositório, todos os lugares ficam no `index.html`, e o endereço de cada um é uma âncora (`#estufa`). É prático para editar, mas quem recebe um link abre o site inteiro, e os buscadores enxergam uma página só. Por isso, na hora de publicar, o `scripts/paginas_dos_lugares.py` recorta os lugares da lista `PAGINAS` e monta uma página para cada um (#244):
+
+| No repositório | No site publicado |
+|---|---|
+| `#estufa` | `/estufa/` |
+| `#orquidario` | `/estufa/orquidario/` |
+| `#borboletario`, `#banco-de-sementes` | `/estufa/#borboletario`, `/estufa/#banco-de-sementes` |
+
+- **O que cada página tem:** o mesmo cabeçalho, menu, rodapé e janela de ficha do `index.html`, só com aquele lugar no meio, e título e descrição próprios. No lugar do `js/main.js`, ela carrega o `js/lugar.js`, que não traz o mapa nem o jogo.
+- **Os endereços antigos continuam valendo.** O script deixa em cada página um bloco de dados (`<script type="application/json" id="paginas-do-sitio">`, que o navegador guarda sem executar) com o endereço novo de cada `id`. Quem abre `/#estufa` é levado a `/estufa/` pelo `js/enderecos.js`.
+- **Os links se acertam sozinhos.** Escreva sempre `href="#estufa"` no `index.html`. O script troca pelo endereço novo e guarda o `id` em `data-ancora`, para o mapa e o menu reconhecerem o lugar. No JavaScript, use `lugarDoLink(link)` em vez de ler o `href`.
+- **A busca acha tudo.** O texto dos lugares que saíram vai no mesmo bloco de dados da página inicial. Nas páginas dos lugares, a busca manda a palavra para a inicial (`/?busca=palavra`).
+- **No computador, com o Live Server,** nada muda: os lugares continuam em `#estufa`. Para ver as páginas próprias, monte a pasta `publico/` (veja o README).
+
+**Dar página própria a mais um lugar:** acrescente uma linha em `PAGINAS` (o `id`, o endereço e uma frase de descrição). Se o lugar tiver um módulo que as páginas ainda não carregam, chame-o no `js/lugar.js`. Depois, inclua a página em `PUBLICADAS`, no `scripts/verificar_acessibilidade.py`.
 
 ## Versão dev e status de revisão
 

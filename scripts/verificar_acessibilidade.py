@@ -24,7 +24,9 @@ import contextlib
 import functools
 import http.server
 import socketserver
+import subprocess
 import sys
+import tempfile
 import threading
 from pathlib import Path
 
@@ -65,29 +67,35 @@ SITUACOES = [
     # Meu Quintal, de dia e de noite.
     ('mata', 'day', 'meu-quintal/index.html'), ('cerrado', 'night', 'meu-quintal/index.html'),
 ]
+# Páginas que só existem na versão publicada (scripts/paginas_dos_lugares.py): são testadas numa
+# cópia montada na hora, numa pasta temporária.
+PUBLICADAS = [
+    ('mata', 'day', 'estufa/index.html'), ('cerrado', 'night', 'estufa/index.html'),
+    ('caatinga', 'day', 'estufa/orquidario/index.html'), ('mata', 'night', 'estufa/orquidario/index.html'),
+]
 
 
 @contextlib.contextmanager
-def servidor():
-    """Serve a pasta do repositório numa porta livre enquanto o teste roda."""
+def servidor(pasta=RAIZ):
+    """Serve a pasta do repositório (ou outra) numa porta livre enquanto o teste roda."""
     class Silencioso(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *args):  # não mostra cada arquivo pedido
             pass
 
-    manipulador = functools.partial(Silencioso, directory=str(RAIZ))
+    manipulador = functools.partial(Silencioso, directory=str(pasta))
     with socketserver.TCPServer(('127.0.0.1', 0), manipulador) as srv:
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         yield f'http://127.0.0.1:{srv.server_address[1]}/'
         srv.shutdown()
 
 
-def testar(endereco_base):
+def testar(endereco_base, situacoes=SITUACOES, achados=None):
     from playwright.sync_api import sync_playwright
 
-    achados = {}  # regra → {'impacto', 'ajuda', 'link', 'onde': set()}
+    achados = {} if achados is None else achados  # regra → {'impacto', 'ajuda', 'link', 'onde': set()}
     with sync_playwright() as p:
         navegador = p.chromium.launch()
-        for bioma, modo, lugar in SITUACOES:
+        for bioma, modo, lugar in situacoes:
             contexto = navegador.new_context(viewport={'width': 1280, 'height': 900})
             # Guarda bioma e modo antes de a página abrir, como se a pessoa já tivesse escolhido.
             contexto.add_init_script(
@@ -125,10 +133,18 @@ def main():
 
     with servidor() as endereco:
         achados = testar(endereco)
+    with tempfile.TemporaryDirectory() as temporaria:
+        publico = Path(temporaria) / 'publico'
+        subprocess.run(
+            [sys.executable, str(RAIZ / 'scripts' / 'montar_publicacao.py'), '--pasta', str(publico)],
+            check=True, capture_output=True,
+        )
+        with servidor(publico) as endereco:
+            testar(endereco, PUBLICADAS, achados)
 
     ordem = {'critical': 0, 'serious': 1, 'moderate': 2, 'minor': 3}
     graves = 0
-    print(f'Situações testadas: {len(SITUACOES)} · regras com problema: {len(achados)}\n')
+    print(f'Situações testadas: {len(SITUACOES) + len(PUBLICADAS)} · regras com problema: {len(achados)}\n')
     for regra, item in sorted(achados.items(), key=lambda x: ordem.get(x[1]['impacto'], 9)):
         if item['impacto'] in GRAVES:
             graves += 1

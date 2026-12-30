@@ -5,6 +5,8 @@
  * lugar aparece. Só um <section class="card"> fica visível por vez.
  */
 
+import { lugarDoLink } from './enderecos.js';
+
 // Elementos lidos quando a página começa (veja iniciarNavegacao).
 let pins = [],
   welcome,
@@ -19,7 +21,7 @@ export function show() {
     if (!persistent.has(section.id)) section.hidden = section !== selected;
   });
   for (const pin of pins) {
-    if (selected && pin.hash === '#' + selected.id) pin.setAttribute('aria-current', 'location');
+    if (selected && lugarDoLink(pin) === selected.id) pin.setAttribute('aria-current', 'location');
     else pin.removeAttribute('aria-current');
   }
   welcome.hidden = Boolean(selected && selected !== welcome);

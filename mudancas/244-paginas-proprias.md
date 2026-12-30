@@ -1,0 +1,1 @@
+- A Estufa e o Precioso Orquidário ganharam página e endereço próprios: `/estufa/` e `/estufa/orquidario/`. Os links antigos continuam funcionando.
