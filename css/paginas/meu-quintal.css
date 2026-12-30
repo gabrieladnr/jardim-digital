@@ -1,0 +1,519 @@
+/* ========================================================================
+   Meu Quintal (meu-quintal/index.html)
+   ------------------------------------------------------------------------
+   A página dos hábitos e do cronômetro. Cores, letras e botões vêm do css/main.css. Aqui ficam
+   só as caixas, os canteiros, o relógio e a cesta. No celular, tudo vira uma coluna, com o
+   Tempo de Cultivo em cima.
+   ======================================================================== */
+.meu-quintal {
+  color: var(--cor-terra-tinta);
+  background: var(--cor-papel-fundo);
+}
+body.meu-quintal > main {
+  width: auto;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px 16px 40px;
+}
+.meu-quintal main:focus {
+  outline: none;
+}
+.meu-quintal p {
+  max-width: 65ch;
+}
+.quintal-topo {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 16px 0;
+}
+.meu-quintal :is(h1, h2) {
+  color: var(--cor-folha);
+  font-family: var(--font-placa);
+  font-weight: 400;
+}
+.meu-quintal h1 {
+  margin: 8px 0 0;
+  font-size: clamp(1.7rem, 6vw, 2.5rem);
+}
+.meu-quintal h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+}
+.meu-quintal :is(h3, h4) {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+}
+.miudo,
+.especie {
+  color: var(--cor-folha-musgo);
+  font-size: 0.92rem;
+}
+
+/* ----- Avisos: a faixa só aparece quando há o que dizer ----- */
+.quintal-aviso:not(:empty),
+.quintal-alerta {
+  max-width: none;
+  padding: 10px 14px;
+  border: 2px solid var(--cor-folha);
+  border-radius: 8px;
+  background: var(--cor-folha-broto);
+}
+.quintal-alerta {
+  border-style: dashed;
+}
+
+/* ----- Caixas ----- */
+.quintal-grade {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+}
+.quintal-caixa {
+  min-width: 0;
+  padding: 16px;
+  border: 3px solid var(--cor-madeira-veio);
+  border-radius: 12px;
+  background: var(--cor-papel);
+}
+@media (min-width: 900px) {
+  .quintal-grade {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .cultivo {
+    order: 1;
+  }
+  .cultivo ~ .quintal-caixa {
+    order: 2;
+  }
+  .cultivo + .quintal-caixa {
+    order: 0;
+  }
+  .cesta-em-duas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+  }
+  .larga {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ----- Formulários ----- */
+.meu-quintal .campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 10px 0;
+  font-weight: 600;
+}
+.meu-quintal :is(.campo, .campo-curto) :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1.5px solid var(--cor-madeira-veio);
+  border-radius: 6px;
+  background: var(--cor-papel-campo);
+  color: var(--cor-terra-tinta);
+  font: inherit;
+  font-weight: 400;
+  box-shadow: none;
+}
+.meu-quintal .campo-curto select {
+  width: auto;
+}
+.meu-quintal fieldset {
+  min-width: 0;
+  margin: 12px 0;
+  padding: 0;
+  border: 0;
+}
+.meu-quintal legend {
+  padding: 0;
+  font-weight: 600;
+}
+.campos-lado-a-lado {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0 14px;
+}
+.novo {
+  margin-top: 14px;
+  padding: 0 12px;
+  border: 2px dashed var(--cor-folha-musgo);
+  border-radius: 10px;
+}
+.novo[open] {
+  padding-bottom: 14px;
+}
+.novo summary {
+  padding: 12px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0 4px;
+}
+/* As cores dos botões mudam pelas variáveis de componentes/botoes.css. */
+.meu-quintal .discreto {
+  --botao-madeira: transparent;
+  --botao-sombra: transparent;
+  --botao-tinta: var(--cor-terra-tinta);
+}
+.meu-quintal .feito {
+  --botao-madeira: var(--cor-folha-broto);
+  --botao-tinta: var(--cor-folha);
+}
+.meu-quintal :is(#comecar, #parar-um-pouco) {
+  min-height: 48px;
+  padding: 8px 20px;
+  font-size: 1.05rem;
+}
+.opcao {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 40px;
+}
+.opcao input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--cor-folha);
+}
+.meu-quintal progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--cor-papel-borda);
+  accent-color: var(--cor-folha);
+  overflow: hidden;
+}
+.meu-quintal progress::-webkit-progress-bar {
+  background: var(--cor-papel-borda);
+}
+.meu-quintal progress::-webkit-progress-value {
+  background: var(--cor-folha);
+}
+.meu-quintal progress::-moz-progress-bar {
+  background: var(--cor-folha);
+}
+
+/* ----- Escolha da planta ----- */
+.grupo-de-plantas {
+  margin: 12px 0 6px;
+  font-weight: 600;
+}
+.plantas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.plantas label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  padding: 8px 4px;
+  border: 2px solid var(--cor-papel-borda);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+.plantas input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.plantas svg {
+  width: 40px;
+  height: 40px;
+}
+.plantas label:has(:checked) {
+  border-color: var(--cor-folha);
+  background: var(--cor-folha-broto);
+  font-weight: 700;
+}
+.plantas label:has(:focus-visible),
+.duracoes label:has(:focus-visible) span,
+.restaurar:has(:focus-visible) {
+  outline: 3px solid var(--botao-foco);
+  outline-offset: 2px;
+}
+
+/* ----- Canteiros e colheitas ----- */
+.lista-de-canteiros,
+.lista-de-colheitas,
+.plano-e-feito {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.canteiro,
+.colheita {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  border: 2px solid var(--cor-papel-borda);
+  border-radius: 10px;
+}
+.colheita-pronta {
+  border-color: var(--cor-folha);
+}
+.canteiro-texto,
+.colheita > div {
+  flex: 1;
+  min-width: 0;
+}
+.canteiro p,
+.colheita p {
+  margin: 4px 0;
+}
+/* A planta fica sempre no chão; na fase das folhas, ela ainda é pequena. */
+.quintal-planta {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-bottom: 5px solid var(--cor-madeira-veio);
+}
+.quintal-planta svg {
+  width: 72px;
+  height: 72px;
+}
+.quintal-planta[data-fase='2'] svg {
+  width: 48px;
+  height: 48px;
+}
+.colheita .quintal-planta {
+  width: 60px;
+  height: 60px;
+}
+.colheita .quintal-planta svg {
+  width: 54px;
+  height: 54px;
+}
+.colheita .quintal-planta[data-fase='2'] svg {
+  width: 36px;
+  height: 36px;
+}
+.tres-colheitas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 22px;
+}
+
+/* ----- Tempo de Cultivo ----- */
+.cultivo {
+  text-align: center;
+}
+.cultivo p {
+  margin-inline: auto;
+}
+.cultivo .botoes {
+  justify-content: center;
+}
+.planta-da-sessao {
+  display: flex;
+  justify-content: center;
+}
+.planta-da-sessao .quintal-planta {
+  width: 120px;
+  height: 112px;
+}
+.planta-da-sessao .quintal-planta svg {
+  width: 104px;
+  height: 104px;
+}
+.planta-da-sessao .quintal-planta[data-fase='2'] svg {
+  width: 68px;
+  height: 68px;
+}
+.fase-da-sessao {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+}
+.relogio {
+  margin: 0 0 8px;
+  color: var(--cor-folha);
+  font-family: var(--font-placa);
+  font-size: clamp(3rem, 14vw, 4.2rem);
+  line-height: 1.1;
+}
+.duracoes label {
+  position: relative;
+  display: inline-block;
+  margin: 6px 3px;
+  cursor: pointer;
+}
+.duracoes input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.duracoes span {
+  display: grid;
+  place-items: center;
+  min-width: 52px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 2px solid var(--cor-madeira-veio);
+  border-radius: 999px;
+}
+.duracoes input:checked + span {
+  border-color: var(--cor-folha);
+  background: var(--cor-folha);
+  color: var(--cor-papel);
+  font-weight: 700;
+}
+.cultivo .campo {
+  text-align: left;
+}
+.banho-na-pausa {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 2px solid var(--cor-agua);
+  border-radius: 10px;
+  text-align: left;
+}
+.banho-na-pausa[hidden] {
+  display: none;
+}
+.banho-na-pausa img {
+  flex: none;
+  image-rendering: pixelated;
+}
+.banho-na-pausa p {
+  margin: 0;
+}
+
+/* ----- Projeto e cesta ----- */
+.plano {
+  white-space: pre-line;
+}
+.plano-e-feito li {
+  display: grid;
+  grid-template-columns: 8.5em 1fr 5em;
+  gap: 8px;
+  align-items: center;
+}
+.plano-e-feito span:last-child {
+  text-align: right;
+}
+.cesta-plantas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 56px;
+  padding: 8px 10px 0;
+  border-bottom: 10px solid var(--cor-madeira-veio);
+}
+.cesta-plantas svg {
+  width: 52px;
+  height: 52px;
+}
+.dias-da-estacao {
+  display: flex;
+  gap: 3px;
+  margin: 14px 0;
+}
+.dias-da-estacao span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 22px;
+}
+.dias-da-estacao span:first-child {
+  justify-content: flex-end;
+}
+.dias-da-estacao i {
+  aspect-ratio: 1;
+  border: 1px solid var(--cor-papel-borda);
+  border-radius: 3px;
+}
+.dias-da-estacao i[data-regas='futuro'] {
+  border-style: dotted;
+  opacity: 0.5;
+}
+.dias-da-estacao i[data-regas='1'] {
+  background: color-mix(in srgb, var(--cor-folha) 35%, transparent);
+}
+.dias-da-estacao i[data-regas='2'] {
+  background: color-mix(in srgb, var(--cor-folha) 65%, transparent);
+}
+.dias-da-estacao i[data-regas='3'] {
+  background: var(--cor-folha);
+}
+.cesta-numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.cesta-numeros div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 8px 10px;
+  border: 2px solid var(--cor-papel-borda);
+  border-radius: 8px;
+}
+.cesta-numeros dt {
+  font-weight: 400;
+}
+.cesta-numeros dd {
+  margin: 0;
+  color: var(--cor-folha);
+  font-family: var(--font-placa);
+  font-size: 1.2rem;
+}
+.cartinha {
+  margin: 14px 0;
+  padding: 10px 14px;
+  border: 2px dashed var(--cor-madeira-veio);
+  border-radius: 8px;
+}
+.cartinha p {
+  margin: 4px 0;
+}
+label.restaurar {
+  position: relative;
+  flex: none;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+}
+.restaurar input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}

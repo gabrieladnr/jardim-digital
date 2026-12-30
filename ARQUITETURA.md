@@ -140,6 +140,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | Arquivo | O que faz |
 | --- | --- |
 | `css/paginas/livro.css` | Usado só pelas páginas de biblioteca-da-matilde/ (geradas por scripts/gerar_biblioteca.py). |
+| `css/paginas/meu-quintal.css` | Página do Meu Quintal (meu-quintal/index.html): caixas, canteiros, relógio e cesta. |
 | `css/paginas/nao-encontrada.css` | Arruma o cartão da página 404 (404.html). |
 | `css/paginas/ave-da-404.css` | A ave do Poleiro que sobrevoa a página 404 (#178): ave de rapina do bioma de dia, coruja à noite, parada com "reduzir movimento". |
 | `css/paginas/guia-de-estilo.css` | Arruma a página do guia de estilo interno (bastidores/guia-de-estilo.html). |
@@ -261,6 +262,22 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | --- | --- |
 | `js/paginas/teia.js` | Teia do Manuscrito: grafo de links navegável na página do livro 0. |
 | `js/paginas/guia-de-estilo.js` | Guia de estilo: desenha as amostras da paleta e ajusta a altura das duas janelas. |
+
+### `js/meu-quintal/`
+
+| Arquivo | O que faz |
+| --- | --- |
+| `js/meu-quintal/inicio.js` | Liga as partes da página do Meu Quintal e o botão do modo Diurno e Noturno. Inicia-se sozinho. |
+| `js/meu-quintal/contas.js` | Datas, estações, fases das plantas, blocos de 2 horas e resumos. Só funções puras, testadas em `testes/meu-quintal.test.mjs`. |
+| `js/meu-quintal/dados.js` | O quintal guardado no navegador, a conferência de cópias e o aviso `quintal-mudou`. |
+| `js/meu-quintal/plantas.js` | Quais espécies entram em cada parte do quintal e o desenho de cada fase. |
+| `js/meu-quintal/pagina.js` | Ajudantes das telas: elementos, botões, barras, escolha da planta e avisos. |
+| `js/meu-quintal/canteiros.js` | Os hábitos: plantar, regar, pousio e tirar da lista. |
+| `js/meu-quintal/cronometro.js` | Tempo de Cultivo: sessões, pausas e o que cada sessão rega. |
+| `js/meu-quintal/colheitas.js` | Metas (orquídeas), pomar (blocos de 2 horas) e cactos (sessões curtas). |
+| `js/meu-quintal/projeto.js` | Projeto do ano: blocos planejados e feitos em cada estação. |
+| `js/meu-quintal/cesta.js` | Cesta da Estação: dias, números, cartinha e a imagem para baixar. |
+| `js/meu-quintal/guardado.js` | Cópia de segurança, planilha CSV e apagar tudo. |
 
 ### `js/dev/`
 
@@ -733,6 +750,16 @@ As partes do desenho precisam ler e mudar os mesmos valores que os controles: o 
 Um objeto passado para outra função continua sendo o mesmo objeto. Quando um módulo faz `estado.bloom = 1`, o outro vê o valor novo no quadro seguinte. Com variáveis soltas (`let bloom`), cada módulo teria a sua cópia.
 
 As funções `criar…()` são **fábricas**: recebem o que precisam (o contexto do canvas, o `estado`, o pincel) e devolvem as funções de desenho já ligadas a eles.
+
+## Meu Quintal (em construção)
+
+O Meu Quintal (#325) é a página dos hábitos, do estudo e do descanso. Ela tem endereço próprio, `/meu-quintal/`, e por enquanto não tem link no site nem lugar no mapa: isso é decisão da Gabriela. Enquanto for assim, a página pede aos buscadores para não aparecer (`noindex`).
+
+- **Um dado, várias telas.** Tudo mora num objeto só, em `js/meu-quintal/dados.js`. Quem quer mudar algo chama `mudar(função)`: os dados são gravados, e o aviso `quintal-mudou` faz cada parte se redesenhar. O foco do teclado volta para o mesmo botão.
+- **Contas separadas das telas.** `contas.js` só recebe dados e devolve resultados. Por isso as regras (pousio, mês cumprido, bloco de 2 horas) têm testes que rodam sem navegador.
+- **O cronômetro não conta segundos.** Ele guarda a hora do começo e calcula quanto passou. Dá para fechar a aba ou ir brincar no Quintal da Matilde, e a conta continua certa.
+- **Privacidade.** O quintal fica no `localStorage` (chave `sitio-meu-quintal`) e nunca é enviado. A cópia de segurança é um arquivo JSON, conferido inteiro antes de entrar no lugar do que já existe.
+- **O que ainda falta:** ligar à planilha do Google da própria pessoa, as visitas dos bichos e o aplicativo de celular (#334).
 
 ## O modelo do Sítio
 

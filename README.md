@@ -282,7 +282,7 @@ Detalhes em [`ARQUITETURA.md`](ARQUITETURA.md), "Versão dev e status de revisã
   - o som começa desligado.
 - **Verificações automáticas**, que rodam sozinhas no GitHub Actions a cada pull request:
   - `scripts/verificar_site.py` confere ids repetidos, links internos sem destino, arquivos que faltam, senhas ou tokens colados por engano e a documentação (`scripts/verificar_documentacao.py`: o mapa dos arquivos no ARQUITETURA, os cabeçalhos, este README e a reavaliação da maturidade a cada versão);
-  - `scripts/verificar_acessibilidade.py` roda o [axe-core](https://github.com/dequelabs/axe-core) em 29 situações (biomas, modos, lugares e páginas da Biblioteca) e falha se aparecer um problema crítico, sério ou moderado. Para rodar no computador: `npm install --no-save axe-core@4`, `pip install playwright`, `playwright install chromium` e depois o script.
+  - `scripts/verificar_acessibilidade.py` roda o [axe-core](https://github.com/dequelabs/axe-core) em 31 situações (biomas, modos, lugares, páginas da Biblioteca e Meu Quintal) e falha se aparecer um problema crítico, sério ou moderado. Para rodar no computador: `npm install --no-save axe-core@4`, `pip install playwright`, `playwright install chromium` e depois o script.
   - `scripts/tirar_prints.py` fotografa o mapa nos três biomas, de dia e de noite, e no celular, mais a Casinha e as Tarefas do Sítio. `scripts/comparar_prints.py` compara esses prints com os do `main` e diz quais mudaram. O resultado é um comentário no pull request com o resumo e o link para baixar os prints.
   - Os testes da pasta `testes/` conferem os dados de espécies e desenhos (`node --test`), os scripts em Python (`unittest`) e o comportamento do site no navegador (Playwright).
   - Cada pull request também ganha um comentário com o título das issues que ele vai fechar.
@@ -351,6 +351,7 @@ As issues de cada marco estão em **Issues → Milestones**.
 | `scripts/montar_publicacao.py` | Monta a pasta `publico/` só com o que vai para a web (a Cloudflare Pages publica essa pasta) |
 | `scripts/limpar_futuros.py` | Na versão publicada, deixa os lugares futuros só com título, selo e resumo |
 | `_headers` | Cabeçalhos de segurança (CSP) e de cache que a Cloudflare Pages manda com cada página |
+| `meu-quintal/index.html` | Meu Quintal, em construção: hábitos, Tempo de Cultivo e Cesta da Estação, numa página própria (scripts em `js/meu-quintal/`) |
 | `404.html` e `robots.txt` | Página para endereços que não existem e o que os buscadores podem ler |
 | `bastidores/guia-de-estilo.html` | Guia de estilo interno, fora do menu: cada peça do site de dia e de noite |
 | `bastidores/kit-de-pixel-art.html` | Kit de pixel art, fora do menu: regras, tamanho do pixel por tipo, personagens, paleta e moldes em grade (`bastidores/kit/`) |

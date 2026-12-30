@@ -1,0 +1,209 @@
+<!doctype html>
+<!--
+  SÍTIO TAPITI · MEU QUINTAL (em construção)
+  Página própria, com endereço curto (/meu-quintal/), para hábitos, estudo e descanso. Ainda não
+  tem lugar no mapa nem link no site: essa decisão é da Gabriela (#325).
+    - Visual:     css/paginas/meu-quintal.css (e as cores e letras do css/main.css)
+    - Interação:  js/meu-quintal/inicio.js
+    - Guardado:   só no navegador de quem usa (localStorage "sitio-meu-quintal")
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Meu Quintal, no Sítio Tapiti: cada hábito é um canteiro, e cada sessão de foco faz uma planta crescer. Tudo fica no seu aparelho.">
+<!-- TEMA: o mesmo script do index.html, para a página já abrir no modo e no bioma escolhidos. -->
+<script>
+(function(){
+ var r=document.documentElement,pref='system',bioma='mata';
+ try{pref=localStorage.getItem('sitio-modo')||'system';bioma=localStorage.getItem('sitio-bioma')||'mata'}catch(e){}
+ if(pref!=='day'&&pref!=='night')pref='system';
+ if(['caatinga','cerrado','mata'].indexOf(bioma)<0)bioma='mata';
+ var escuro=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+ r.dataset.modePref=pref;
+ r.dataset.mode=pref==='system'?(escuro?'night':'day'):pref;
+ r.dataset.biome=bioma;
+})();
+</script>
+<title>Meu Quintal · Sítio Tapiti</title>
+<link rel="icon" href="../assets/icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../assets/icones/apple-touch-icon.png">
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/paginas/meu-quintal.css">
+</head>
+<body class="meu-quintal">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="quintal-topo">
+<a class="back-link" href="../index.html#mapa">← Voltar ao mapa</a>
+<button type="button" id="trocar-modo">Modo Noturno</button>
+</header>
+<main id="conteudo" tabindex="-1">
+<h1>Meu Quintal</h1>
+<p class="tagline">Cada hábito é um canteiro. Marcar é regar, e descansar é deixar a terra em pousio.</p>
+<p id="quintal-aviso" class="quintal-aviso" role="status"></p>
+<p id="nao-guardou" class="quintal-alerta" hidden>Este navegador não deixou guardar o seu quintal. Ele vale só até você fechar a página: baixe uma cópia de segurança antes de sair.</p>
+<div class="quintal-grade">
+
+<section class="quintal-caixa cultivo" aria-labelledby="titulo-cultivo">
+<h2 id="titulo-cultivo">Tempo de Cultivo</h2>
+<div id="planta-da-sessao" class="planta-da-sessao"></div>
+<p id="fase-da-sessao" class="fase-da-sessao"></p>
+<p id="relogio" class="relogio" role="timer" aria-live="off">25:00</p>
+<div id="escolhas-da-sessao">
+<fieldset class="duracoes">
+<legend>Quantos minutos?</legend>
+<label><input type="radio" name="duracao" value="15"><span>15</span></label>
+<label><input type="radio" name="duracao" value="25" checked><span>25</span></label>
+<label><input type="radio" name="duracao" value="50"><span>50</span></label>
+<label><input type="radio" name="duracao" value="90"><span>90</span></label>
+<label><input type="radio" name="duracao" value="0"><span>livre</span></label>
+</fieldset>
+<label class="campo">Esta sessão rega
+<select id="alvo-da-sessao"></select>
+</label>
+</div>
+<p class="botoes botoes-do-cultivo">
+<button type="button" id="comecar">▶ Começar a cultivar</button>
+<button type="button" id="parar-um-pouco" hidden>Parar um pouco</button>
+<button type="button" id="encerrar" hidden>Encerrar antes</button>
+</p>
+<div id="banho-na-pausa" class="banho-na-pausa" hidden>
+<img src="../assets/icones/favicon.svg" width="48" height="48" alt="">
+<p><strong>Hora do banho de mangueira.</strong> A Matilde chama para brincar na água enquanto você descansa a vista. <a href="../index.html#quintal-da-matilde">Ir para o Quintal da Matilde</a>. A pausa continua contando.</p>
+</div>
+<p id="hoje-no-cultivo" class="miudo"></p>
+<label class="opcao"><input type="checkbox" id="som-do-fim"> Tocar um som baixinho no fim</label>
+</section>
+
+<section class="quintal-caixa" aria-labelledby="titulo-canteiros">
+<h2 id="titulo-canteiros">Os canteiros</h2>
+<p id="sem-canteiros" class="quintal-vazio">Nenhum canteiro ainda. Comece com um hábito pequeno, que caiba num dia ruim.</p>
+<ul id="lista-de-canteiros" class="lista-de-canteiros"></ul>
+<details class="novo">
+<summary>＋ Plantar um hábito</summary>
+<form id="form-canteiro">
+<label class="campo">O hábito
+<input type="text" name="nome" required maxlength="60" autocomplete="off" placeholder="Ler 20 minutos">
+</label>
+<fieldset><legend>A planta</legend><div id="planta-do-canteiro"></div></fieldset>
+<div class="campos-lado-a-lado">
+<label class="campo">Quantas vezes por semana
+<select name="vezes"><option value="7">todo dia</option><option value="6">6 vezes</option><option value="5">5 vezes</option><option value="4">4 vezes</option><option value="3" selected>3 vezes</option><option value="2">2 vezes</option><option value="1">1 vez</option></select>
+</label>
+<label class="campo">Até quando
+<select name="quando"><option value="ano">Sem data para acabar</option><option value="estacao" id="so-esta-estacao">Só nesta estação</option></select>
+</label>
+<label class="campo">Se falhar uma semana
+<select name="falha"><option value="segue">ela só não conta</option><option value="recomeca">o mês recomeça</option></select>
+</label>
+<label class="campo">Dias de pousio
+<select name="pousio"><option value="1">até 1 por semana</option><option value="2" selected>até 2 por semana</option><option value="3">até 3 por semana</option><option value="">sem limite</option></select>
+</label>
+</div>
+<button type="submit">🌱 Plantar</button>
+</form>
+</details>
+<p class="miudo">A planta cresce pelo total de regas, não pela sequência. Esquecer não mata: ela espera a próxima rega. As ervas estão aqui pelo desenho e pelo saber popular, e não como receita de remédio.</p>
+</section>
+
+<section class="quintal-caixa larga" aria-labelledby="titulo-colheitas">
+<h2 id="titulo-colheitas">Metas, pomar e cactos</h2>
+<div class="tres-colheitas">
+<div>
+<h3>Metas de estudo</h3>
+<p class="miudo">Meta concluída vira uma orquídea.</p>
+<ul id="lista-de-metas" class="lista-de-colheitas"></ul>
+<details class="novo">
+<summary>＋ Nova meta</summary>
+<form id="form-meta">
+<label class="campo">A meta
+<input type="text" name="nome" required maxlength="60" autocomplete="off" placeholder="Inglês">
+</label>
+<label class="campo">Medir por
+<select name="medida"><option value="horas">horas de cultivo</option><option value="sessoes">sessões</option><option value="aulas">aulas ou capítulos</option></select>
+</label>
+<label class="campo">Quantas
+<input type="number" name="alvo" min="1" max="2000" value="20" required inputmode="numeric">
+</label>
+<label class="campo">Até (se quiser)
+<input type="date" name="ate">
+</label>
+<button type="submit">Criar a meta</button>
+</form>
+</details>
+</div>
+<div>
+<h3>Pomar</h3>
+<p class="miudo">Um bloco de 2 horas, contando as pausas, faz a árvore crescer: 4 × 25, 2 × 50, 6 × 15 ou 1 × 90 minutos.</p>
+<ul id="lista-de-pomar" class="lista-de-colheitas"></ul>
+<details class="novo">
+<summary>＋ Escolher uma árvore</summary>
+<form id="form-pomar">
+<fieldset><legend>A árvore</legend><div id="planta-do-pomar"></div></fieldset>
+<button type="submit">Pôr no pomar</button>
+</form>
+</details>
+</div>
+<div>
+<h3>Cactos</h3>
+<p class="miudo">Para quem tem só uns minutos: cada sessão curta, de até 25 minutos, é uma rega.</p>
+<ul id="lista-de-cactos" class="lista-de-colheitas"></ul>
+<details class="novo">
+<summary>＋ Escolher um cacto</summary>
+<form id="form-cacto">
+<fieldset><legend>O cacto</legend><div id="planta-do-cacto"></div></fieldset>
+<button type="submit">Plantar o cacto</button>
+</form>
+</details>
+</div>
+</div>
+</section>
+
+<section class="quintal-caixa larga" aria-labelledby="titulo-cesta">
+<h2 id="titulo-cesta">Cesta da Estação</h2>
+<label class="campo">Estação <select id="estacao-da-cesta"></select></label>
+<div id="cesta"></div>
+<p class="botoes"><button type="button" id="baixar-cesta">Baixar como imagem</button></p>
+</section>
+
+<section class="quintal-caixa" aria-labelledby="titulo-projeto">
+<h2 id="titulo-projeto">Projeto do ano</h2>
+<div id="projeto-do-ano"></div>
+<details class="novo">
+<summary id="resumo-do-projeto">＋ Planejar um projeto</summary>
+<form id="form-projeto">
+<label class="campo">O projeto
+<input type="text" name="nome" required maxlength="80" autocomplete="off" placeholder="Um ano de inglês">
+</label>
+<label class="campo">O que você quer fazer
+<textarea name="plano" rows="3" maxlength="200"></textarea>
+</label>
+<div class="campos-lado-a-lado">
+<label class="campo">Começo <input type="date" name="inicio" required></label>
+<label class="campo">Fim <input type="date" name="fim" required></label>
+</div>
+<fieldset><legend>Blocos de 2 horas em cada estação</legend><div id="blocos-por-estacao" class="campos-lado-a-lado"></div></fieldset>
+<button type="submit">Guardar o projeto</button>
+</form>
+</details>
+</section>
+
+<section class="quintal-caixa" aria-labelledby="titulo-guardado">
+<h2 id="titulo-guardado">Onde fica guardado</h2>
+<p>Só neste navegador, neste aparelho. Não tem conta, e nada é enviado para o Sítio nem para ninguém. Se você limpar os dados do navegador, o quintal some: baixe uma cópia de vez em quando.</p>
+<div class="botoes">
+<button type="button" id="baixar-copia">Baixar cópia de segurança</button>
+<label class="btn restaurar">Restaurar uma cópia<input type="file" id="restaurar-copia" accept=".json,application/json"></label>
+<button type="button" id="baixar-planilha">Baixar como planilha (CSV)</button>
+<span id="apagar-tudo"></span>
+</div>
+</section>
+
+</div>
+</main>
+<script type="module" src="../js/meu-quintal/inicio.js"></script>
+</body>
+</html>

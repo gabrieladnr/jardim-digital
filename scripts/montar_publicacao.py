@@ -55,7 +55,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 
 # O que vai para a web. Para publicar algo novo, acrescente aqui.
 ARQUIVOS = ['index.html', '404.html', 'robots.txt', 'favicon.ico', '_headers']
-PASTAS = ['css', 'js', 'assets', 'biblioteca-da-matilde']
+PASTAS = ['css', 'js', 'assets', 'biblioteca-da-matilde', 'meu-quintal']
 # Arquivos opcionais: entram se existirem (alguns chegam em pull requests separados).
 OPCIONAIS = {'favicon.ico', '_headers'}
 # Só na versão dev: o módulo e o estilo das faixas de revisão e os dados delas.
