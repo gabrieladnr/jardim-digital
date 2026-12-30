@@ -1,0 +1,186 @@
+<!doctype html>
+<!-- ESTUDO (não faz parte do site): direção A, "Janelas do Sítio". Mostra como ficariam a
+     barra do topo, o menu, as caixas e os botões com cores tiradas do mapa e jeito de programa
+     antigo de computador. O Modo, no alto, troca entre dia e noite. As contas de contraste e as
+     outras direções estão no README.md desta pasta. Os links e botões são só de mostra. -->
+<html lang="pt-BR" data-modo="dia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Estudo A · Janelas do Sítio</title>
+<style>
+@font-face { font-family: 'Jersey 15'; src: url('jersey-15-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../../../assets/fontes/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 700; src: url('../../../assets/fontes/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); }
+
+/* As cores: mexa aqui para testar. Cada nome diz o papel da cor, e não a cor. */
+:root {
+  --fundo: #88aa68; --chao: #5f7a49; /* a grama e a sombra da janela */
+  --face: #ecd6a2; --papel: #fffaea; /* moldura da janela (areia) e onde se lê */
+  --tinta: #2e2118; --miudo: #5a4430; --linha: #4a3323;
+  --luz: #fff3cf; --sombra: #96703f; /* os dois lados do relevo */
+  --barra: #2c5a47; --barra-tinta: #fff6dc; /* título da janela (verde da Estufa) */
+  --botao: #e1bf81; --botao-ligado: #cfa965;
+  --link: #1b4f86; --visitado: #6b2f6e; --foco: #1b4f86;
+  --andamento: #dbe8c6; --em-breve: #83301f; --aviso: #d9ecf2;
+}
+:root[data-modo='noite'] {
+  --fundo: #3f4f33; --chao: #202a19;
+  --face: #4b3a2a; --papel: #241c15;
+  --tinta: #f5e8cb; --miudo: #d9c6a0; --linha: #100b07;
+  --luz: #b89468; --sombra: #1d140d;
+  --barra: #8fbf9f; --barra-tinta: #182219;
+  --botao: #6b5138; --botao-ligado: #513c28;
+  --link: #9fcdf0; --visitado: #dcb0dd; --foco: #ffd866;
+  --andamento: #2c4030; --em-breve: #f0a58c; --aviso: #1f3947;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 20px; color: var(--tinta);
+  font: 400 17px/1.5 'Atkinson Hyperlegible', Verdana, sans-serif;
+  /* a grama do mapa, com tufos de 4 × 8 px */
+  background: var(--fundo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='48' fill='%23000' fill-opacity='.1'%3E%3Cpath d='M12 10h4v8h-4zM20 14h4v4h-4zM44 32h4v8h-4z'/%3E%3C/svg%3E");
+}
+a { color: var(--link); }
+a.visitado { color: var(--visitado); }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+.barra-de-titulo :focus-visible { outline-color: var(--barra-tinta); outline-offset: 1px; }
+
+/* A janela: moldura de areia com relevo, título verde e o conteúdo no papel. */
+.janela, .topo {
+  background: var(--face); border: 2px solid var(--linha);
+  box-shadow: inset 2px 2px 0 var(--luz), inset -2px -2px 0 var(--sombra), 6px 6px 0 var(--chao);
+}
+.barra-de-titulo {
+  display: flex; align-items: center; justify-content: space-between; min-height: 38px;
+  margin: 4px; padding: 3px 4px 3px 10px; background: var(--barra); color: var(--barra-tinta);
+}
+.barra-de-titulo :is(h1, h2) { margin: 0; font: 400 26px/1.1 'Jersey 15', monospace; }
+.papel { margin: 0 8px 8px; padding: 14px 16px; background: var(--papel); border: 2px solid var(--linha); }
+.papel > p { margin: 0 0 12px; max-width: 68ch; }
+
+/* O botão: claro em cima, escuro embaixo. Apertado, a luz troca de lado. */
+button:not(.categoria), select {
+  min-height: 44px; padding: 0 16px; border: 2px solid var(--linha); border-radius: 0;
+  background: var(--botao); color: var(--tinta); font: inherit; font-weight: 700; cursor: pointer;
+  box-shadow: inset 2px 2px 0 var(--luz), inset -2px -2px 0 var(--sombra);
+}
+button:not(.categoria):is(:active, [aria-pressed='true']) {
+  padding: 2px 14px 0 18px; background: var(--botao-ligado);
+  box-shadow: inset 2px 2px 0 var(--sombra), inset -2px -2px 0 var(--luz);
+}
+button.principal { background: var(--barra); color: var(--barra-tinta); }
+button.fechar { min-height: 32px; width: 32px; padding: 0; }
+button:disabled { background: transparent; color: var(--miudo); border: 2px dashed var(--miudo); box-shadow: none; cursor: default; }
+.foco-de-mostra { outline: 3px solid var(--foco); outline-offset: 3px; }
+
+.topo { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 14px; margin-bottom: 18px; }
+.topo label { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.topo .busca { flex: 1 1 260px; }
+.topo input {
+  flex: 1; min-width: 0; height: 44px; padding: 0 12px; font: inherit; color: var(--tinta);
+  background: var(--papel); border: 2px solid var(--linha); box-shadow: inset 2px 2px 0 var(--sombra);
+}
+.topo input::placeholder { color: var(--miudo); opacity: 1; }
+.marca { display: flex; align-items: center; gap: 10px; color: var(--tinta); text-decoration: none; font: 400 32px/1 'Jersey 15', monospace; }
+.marca img { width: 36px; height: 36px; image-rendering: pixelated; }
+
+/* O menu: uma lista de pastas que abrem, com + e −. */
+.pagina { display: grid; grid-template-columns: 262px minmax(0, 1fr); gap: 18px; align-items: start; }
+.categoria {
+  display: flex; align-items: center; gap: 9px; width: 100%; min-height: 36px; padding: 0;
+  border: 0; background: none; color: var(--tinta); font: inherit; font-weight: 700; text-align: left; cursor: pointer;
+}
+.categoria::before {
+  content: '+'; width: 17px; height: 17px; border: 2px solid var(--linha); background: var(--botao);
+  font: 700 13px/12px monospace; text-align: center;
+}
+:root[data-modo='noite'] .categoria::before { border-color: var(--luz); }
+.categoria[aria-expanded='true']::before { content: '−'; }
+.categoria + ul { list-style: none; margin: 0 0 6px 7px; padding-left: 8px; border-left: 2px dotted var(--miudo); }
+.categoria[aria-expanded='false'] + ul { display: none; }
+.categoria + ul a { display: block; padding: 5px 8px; }
+.categoria + ul a[aria-current] { background: var(--barra); color: var(--barra-tinta); font-weight: 700; text-decoration: none; }
+
+.duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 18px; align-items: start; margin-bottom: 18px; }
+.duas img { display: block; width: calc(100% - 16px); height: auto; margin: 0 8px 8px; border: 2px solid var(--linha); }
+.miudo { color: var(--miudo); font-size: 15px; }
+.botoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.pecas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 18px; margin-bottom: 18px; }
+.pecas .miudo { display: block; margin-top: 6px; }
+.selo { padding: 3px 10px; font-weight: 700; font-size: 15px; border: 2px solid var(--barra); background: var(--andamento); }
+.selo.em-breve { border: 2px dashed var(--em-breve); background: none; color: var(--em-breve); }
+.aviso { padding: 10px 12px; background: var(--aviso); border: 2px solid var(--link); }
+.so-noite, :root[data-modo='noite'] .so-dia { display: none !important; }
+:root[data-modo='noite'] .so-noite { display: block !important; }
+
+@media (max-width: 800px) {
+  body { padding: 10px; font-size: 16px; }
+  .pagina { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<header class="topo">
+<a class="marca" href="#mapa"><img src="../../../assets/icones/favicon.svg" alt="">Sítio Tapiti</a>
+<label class="busca">Buscar <input type="search" placeholder="lugares, assuntos…"></label>
+<label>Modo <select id="modo"><option value="dia">Diurno</option><option value="noite">Noturno</option></select></label>
+</header>
+<div class="pagina">
+<nav class="janela" aria-label="Menu">
+<div class="barra-de-titulo"><h2>Menu</h2></div>
+<div class="papel">
+<button class="categoria" type="button" aria-expanded="false">Começar</button><ul><li><a href="#guia">Guia dos lugares</a></li><li><a href="#sobre">Sobre o Sítio</a></li></ul>
+<button class="categoria" type="button" aria-expanded="false">Sobre mim</button><ul><li><a href="#casinha">Casinha</a></li><li><a href="#fale-comigo">Fale comigo</a></li></ul>
+<button class="categoria" type="button" aria-expanded="false">Textos</button><ul><li><a href="#biblioteca">Biblioteca</a></li></ul>
+<button class="categoria" type="button" aria-expanded="true">Projetos meus</button><ul><li><a href="#estufa" aria-current="page">Estufa de Protótipos</a></li><li><a href="#oficina">Oficina</a></li><li><a class="visitado" href="#cafe-virtual">Café Virtual</a></li><li><a href="#carta-animada">Carta Animada</a></li></ul>
+<button class="categoria" type="button" aria-expanded="false">Recomendações</button><ul><li><a href="#varanda">Varanda</a></li><li><a href="#orquidario">O Precioso Orquidário</a></li></ul>
+<button class="categoria" type="button" aria-expanded="false">Explorar</button><ul><li><a href="#quintal-da-matilde">Quintal da Matilde</a></li></ul>
+</div>
+</nav>
+<main>
+<div class="duas">
+<section class="janela" id="mapa" aria-labelledby="t-mapa">
+<div class="barra-de-titulo"><h2 id="t-mapa">Mapa do Sítio</h2></div>
+<img class="so-dia" src="mapa-dia.png" width="1064" height="769" alt="O mapa do Sítio na Mata Atlântica, de dia">
+<img class="so-noite" src="mapa-noite.png" width="1064" height="769" alt="O mapa do Sítio na Mata Atlântica, à noite">
+</section>
+<section class="janela" id="estufa" aria-labelledby="t-estufa">
+<div class="barra-de-titulo"><h1 id="t-estufa">Estufa de Protótipos</h1><button class="fechar" type="button" aria-label="Fechar">×</button></div>
+<div class="papel">
+<p class="miudo"><a href="#mapa">Canteiros</a> › Estufa</p>
+<p>Bastidores de projetos com uma proposta e próximos passos: o Guia de Internet Ativa, pesquisas de genealogia e experimentos.</p>
+<p>Os projetos concluídos vão ganhar um lugar próprio no Sítio. <a href="#tarefas">Ver novidades</a></p>
+<div class="botoes"><button type="button">Voltar ao mapa</button><button class="principal" type="button">Entrar</button></div>
+</div>
+</section>
+</div>
+<section class="janela" aria-labelledby="t-pecas">
+<div class="barra-de-titulo"><h2 id="t-pecas">Botões, selos e avisos</h2></div>
+<div class="papel">
+<div class="pecas">
+<div><button type="button">Copiar</button><span class="miudo">parado</span></div>
+<div><button type="button" aria-pressed="true">Copiar</button><span class="miudo">apertado ou ligado</span></div>
+<div><button class="foco-de-mostra" type="button">Copiar</button><span class="miudo">com foco do teclado</span></div>
+<div><button type="button" disabled>Copiar</button><span class="miudo">indisponível</span></div>
+</div>
+<p class="botoes"><span class="selo">em andamento</span><span class="selo em-breve">em breve</span></p>
+<p class="aviso">Um aviso do Sítio aparece assim, com borda da cor do link.</p>
+</div>
+</section>
+</main>
+</div>
+<script>
+// Só o necessário para estudar: trocar o modo e abrir as categorias do menu.
+document.getElementById('modo').addEventListener('change', (e) => {
+  document.documentElement.dataset.modo = e.target.value;
+});
+for (const botao of document.querySelectorAll('.categoria'))
+  botao.addEventListener('click', () =>
+    botao.setAttribute('aria-expanded', String(botao.getAttribute('aria-expanded') !== 'true'))
+  );
+</script>
+</body>
+</html>
