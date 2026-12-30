@@ -1,0 +1,1 @@
+- Oficina: o passo a passo do modelo do Sítio conta as novidades (formulário, escolha dos lugares e morada do personagem), com os desenhos novos do sapo e do tamanduá.
