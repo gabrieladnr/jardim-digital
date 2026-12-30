@@ -67,7 +67,7 @@ export const personagens = [
     especie: 'sapo-cururu',
     artigo: 'o',
     cientifico: 'Rhinella diptycha',
-    objeto: 'com chapéu e cesto',
+    objeto: 'de chapéu',
     moradas: ['toca', 'terra', 'agua'],
     sobre:
       'Sapo grande, de pele áspera, comum em lugares abertos. Vive na Caatinga, no Cerrado, na Mata Atlântica e no Pantanal.',
