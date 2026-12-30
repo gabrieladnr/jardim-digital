@@ -2,8 +2,8 @@
  * Moradores do lago
  * -----------------
  * Põe no lago do mapa quem mora nele (js/dados/lago.js): a Nhanã, a jaçanã que anda
- * sobre as folhas; a irerê; o réptil do bioma de dia ou o anfíbio à noite, na margem;
- * e uma ondinha na água. O peixe do bioma fica escondido: quem clica na ondinha vê o
+ * sobre as folhas; a irerê; na margem, o cágado do bioma de dia ou o anfíbio à noite; o
+ * jacaré, que só aparece à noite, boiando; e uma ondinha na água. O peixe do bioma fica escondido: quem clica na ondinha vê o
  * peixe pular, e a ficha dele abre logo depois.
  *
  * Os botões usam a mesma classe da paisagem clicável (`paisagem-ponto`): têm o mesmo
@@ -11,7 +11,7 @@
  * refeita a cada troca de bioma ou de modo (evento "sitio-ambiente").
  */
 
-import { nhana, irere, ondinha, porBioma, nomeDoMorador } from '../dados/lago.js';
+import { nhana, irere, jacare, ondinha, porBioma, nomeDoMorador } from '../dados/lago.js';
 import { desenharPlanta } from '../especies/desenho-pixel.js';
 import { abrirFicha, biomaAtual } from '../especies/ficha.js';
 
@@ -98,12 +98,13 @@ export function iniciarLago() {
     if (mostrado === bioma + noite) return;
     mostrado = bioma + noite;
     const doBioma = porBioma[bioma] || porBioma.mata;
-    // De dia, o réptil na margem; à noite, o anfíbio (como as aves do Poleiro).
+    // De dia, o cágado na margem; à noite, o anfíbio no lugar dele e o jacaré na água.
     const naMargem = noite ? doBioma.noite : doBioma.dia;
     camada.replaceChildren(
       morador(nhana),
       morador(irere),
       morador(naMargem),
+      ...(noite ? [morador(jacare)] : []),
       ondinhaDoPeixe(doBioma.peixe)
     );
   }

@@ -1,7 +1,7 @@
 """Testes dos moradores do lago no navegador (#47 e #217).
 
 Confere que a Nhanã e a irerê aparecem no lago nos três biomas; que de dia aparece o
-réptil e à noite o anfíbio, na margem; que o peixe fica escondido até alguém clicar na
+cágado e à noite o anfíbio, na margem, e o jacaré, na água; que o peixe fica escondido até alguém clicar na
 ondinha, e que então a ficha dele abre; e que os moradores entram no Caderno de achados.
 
 Rode na pasta do repositório:
@@ -26,15 +26,23 @@ class TestesDoLago(SiteNoNavegador):
             self.assertIn('Nhanã, a jaçanã', rotulos)
             self.assertIn('Gal, a irerê', rotulos)
 
-    def test_reptil_de_dia_e_anfibio_de_noite(self):
+    def test_cagado_de_dia_anfibio_e_jacare_de_noite(self):
         self.abrir()
-        self.pagina.select_option('#bioma-sitio', 'cerrado')
-        self.pagina.select_option('#modo-sitio', 'day')
-        self.assertIn('Amarelo, o jacaré-de-papo-amarelo', ' | '.join(self.rotulos()))
-        self.pagina.select_option('#modo-sitio', 'night')
-        rotulos = ' | '.join(self.rotulos())
-        self.assertIn('Cururuzito, o sapo-cururu', rotulos)
-        self.assertNotIn('jacaré', rotulos)
+        for bioma, cagado, anfibio in (
+            ('caatinga', 'Cascudo, o cágado-do-nordeste', 'Pimentinha, a rã-pimenta'),
+            ('cerrado', 'Barbicha, o cágado-de-barbicha', 'Cururuzito, o sapo-cururu'),
+            ('mata', 'Beto, o cágado-pescoço-de-cobra', 'Bigorna, o sapo-ferreiro'),
+        ):
+            self.pagina.select_option('#bioma-sitio', bioma)
+            self.pagina.select_option('#modo-sitio', 'day')
+            rotulos = ' | '.join(self.rotulos())
+            self.assertIn(cagado, rotulos)
+            self.assertNotIn('jacaré', rotulos)
+            self.pagina.select_option('#modo-sitio', 'night')
+            rotulos = ' | '.join(self.rotulos())
+            self.assertIn(anfibio, rotulos)
+            self.assertIn('Amarelo, o jacaré-de-papo-amarelo', rotulos)
+            self.assertNotIn('cágado', rotulos)
 
     def test_peixe_escondido_pula_e_abre_a_ficha(self):
         self.abrir()
