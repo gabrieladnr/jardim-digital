@@ -2,7 +2,7 @@
 
 Avaliação de como o site está em oito áreas, com uma nota de 1 a 5 para cada uma. Cada pendência tem uma issue e uma nota no backlog do Obsidian (tag `sitio/maturidade`). Assim, a avaliação avança junto com o trabalho.
 
-**Última avaliação:** 23/12/2026 · **Nota média:** 3,4 de 5 ("definido") · **Medidas e pendências conferidas em:** 23/12/2026
+**Última avaliação:** 30/12/2026 (só Testes; as outras áreas, em 23/12) · **Nota média:** 3,5 de 5 ("definido") · **Medidas e pendências conferidas em:** 23/12/2026
 
 ## Escala
 
@@ -20,14 +20,12 @@ Avaliação de como o site está em oito áreas, com uma nota de 1 a 5 para cada
 | --- | --- | --- |
 | Acessibilidade | 4 | Teste automático em 25 situações, sem problemas, inclusive os moderados. Cuidado com movimento, som e contraste; o jogo funciona pelo teclado. Falta testar com leitor de tela. |
 | Boas práticas de programação | 4 | Módulos comentados, Prettier, branches e pull requests com 6 verificações obrigatórias, e o tamanho dos arquivos de JavaScript conferido automaticamente (até 600 linhas). |
-| Peso e desempenho | 3 | Compressão Brotli e cache no ar, e o jogo só é baixado quando o Quintal aparece. Mas a página cresceu: 1,1 MB sem compressão e quase 20 mil elementos, a maioria retângulos dos desenhos. |
-| Boas práticas de programação | 4 | Módulos comentados, Prettier, branches e pull requests com 6 verificações obrigatórias. O arquivo do jogo voltou a passar da meta de tamanho. |
-| Peso e desempenho | 3 | Compressão Brotli e cache no ar, o jogo só é baixado quando o Quintal aparece, e os desenhos juntam os blocos de cada cor num só elemento: a página voltou para menos de 900 KB e caiu de 20 mil para cerca de 5.900 elementos (o mapa, abaixo de 2.000). Falta pôr a meta de desempenho na verificação automática. |
+| Peso e desempenho | 3 | Compressão Brotli e cache no ar, o jogo só é baixado quando o Quintal aparece, e os desenhos juntam os blocos de cada cor num só elemento: a página voltou para menos de 900 KB e caiu de 20 mil para cerca de 5.900 elementos (o mapa, abaixo de 2.000). O peso e o número de elementos são conferidos em cada pull request (#103). |
 | Segurança e privacidade | 3 | Sem rastreadores nem serviços de fora. CSP e cabeçalhos de segurança valendo no ar, proteção contra senhas e Dependabot no repositório público. Falta fechar a revisão do que é privado (#2). |
 | Navegabilidade e UX | 3 | Cinco caminhos até cada lugar, selo "em breve" e plano de páginas próprias. No teclado, o mapa é uma parada só do Tab, com setas e um atalho para a lista de lugares. |
 | Padronização e design | 4 | Pontos clicáveis, cartões de espécie e botões seguem um padrão só, conferido por testes no navegador e comparação de prints. Paleta em variáveis, de dia e de noite, e guia de estilo interno. |
 | Infraestrutura e publicação | 2 | No ar na Cloudflare Pages, com prévia de cada branch, `main` protegido por 6 verificações obrigatórias, proteção contra senhas e Dependabot. Falta registrar o domínio (#191), escolha ainda em aberto. |
-| Qualidade dos testes | 4 | Verificações de estrutura, dados, scripts, acessibilidade e formatação, 49 testes de comportamento no navegador e comparação de prints, todos obrigatórios para juntar ao `main`. Ainda sem medida de cobertura. |
+| Qualidade dos testes | 5 | Verificações de estrutura, dados, scripts, acessibilidade e formatação, 81 testes no navegador (alguns num celular com toque) e comparação de prints, todos obrigatórios para juntar ao `main`. Os testes usam 94,3% do JavaScript, com meta de 90% conferida em cada pull request. |
 
 ## Medidas
 
@@ -45,7 +43,8 @@ Medidas de 23/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 | Maior arquivo de JavaScript (sem contar os dados) | `banho-de-mangueira.js`, 563 linhas (24/12/2026, depois da #267), conferido pelo `verificar_site.py` | até 600 linhas (atingida) |
 | `<h1>` na página | 1 (invisível, só para leitores de tela) | 1 |
 | Situações no teste de acessibilidade | 25, sem nenhum problema, inclusive moderados | sem problemas moderados (atingida) |
-| Testes de comportamento no navegador | 49, obrigatórios para juntar ao `main` | — |
+| Testes de comportamento no navegador | 81, obrigatórios para juntar ao `main` (30/12/2026) | — |
+| Cobertura do JavaScript nos testes, sem `js/dados/` | 94,3% (30/12/2026), conferida em cada pull request pelo `scripts/medir_cobertura.py` (#264) | pelo menos 90% (atingida) |
 
 ## Pendências por área
 
@@ -135,7 +134,7 @@ Cada área tem sempre o caminho até a próxima nota: as pendências P1 e P2 tra
 
 ### Qualidade dos testes
 
-**Próxima nota (5):** medir a cobertura com uma meta (#264). O percurso no celular, com toque, já roda (#265).
+**Nota máxima.** Para manter: a cobertura não pode cair abaixo de 90% (#264), e o percurso no celular, com toque, continua rodando (#265).
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
@@ -144,10 +143,8 @@ Cada área tem sempre o caminho até a próxima nota: as pendências P1 e P2 tra
 | ~~Testes de comportamento com o Playwright~~ (feito) | #109 | P2 |
 | ~~Testar os scripts em Python~~ (feito) | #108 | P2 |
 | ~~Comparar prints para achar mudanças sem querer~~ (feito) | #91 | P3 |
-| Medir a cobertura dos testes, com uma meta | #264 | P3 |
+| ~~Medir a cobertura dos testes, com uma meta~~ (medida em 25/12/2026; a meta de 90% passou a ser conferida no GitHub em 30/12/2026) | #264 | P3 |
 | ~~Rodar o teste de percurso também no tamanho de celular~~ (feito em 25/12/2026) | #265 | P3 |
-| Medir a cobertura dos testes, com uma meta (medida em 25/12/2026: 94,5% do JavaScript, sem `js/dados/`; falta combinar a meta) | #264 | P3 |
-| Rodar o teste de percurso também no tamanho de celular | #265 | P3 |
 
 ## Como manter esta avaliação em dia
 
@@ -162,3 +159,4 @@ Cada área tem sempre o caminho até a próxima nota: as pendências P1 e P2 tra
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 05/12/2026 | Não lançado (depois da 0.1.0) | 3,0 | 2 | 3 | 3 | 3 | 4 | 3 | 4 | 2 |
 | 23/12/2026 | Não lançado (revisão pedida pela Gabriela) | 3,4 | 2 | 3 | 3 | 3 | 4 | 4 | 4 | 4 |
+| 30/12/2026 | Não lançado (cobertura dos testes com meta, #264) | 3,5 | 2 | 3 | 3 | 3 | 4 | 4 | 4 | 5 |
