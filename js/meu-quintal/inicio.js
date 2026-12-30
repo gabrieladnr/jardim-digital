@@ -10,6 +10,7 @@ import { iniciarColheitas } from './colheitas.js';
 import { iniciarProjeto } from './projeto.js';
 import { iniciarCesta } from './cesta.js';
 import { iniciarGuardado } from './guardado.js';
+import { iniciarPlanilha } from './planilha.js';
 
 /** O botão do modo Diurno e Noturno: a mesma escolha do mapa (localStorage "sitio-modo"). */
 function iniciarModo() {
@@ -39,6 +40,7 @@ for (const iniciar of [
   iniciarProjeto,
   iniciarCesta,
   iniciarGuardado,
+  iniciarPlanilha,
 ]) {
   try {
     iniciar();

@@ -3,10 +3,11 @@
 # O scripts/montar_publicacao.py troca o marcador SCRIPTS_DA_PAGINA (entre chaves) pelas impressões
 # digitais (hashes) dos pequenos scripts escritos dentro do HTML, como o script
 # de tema do <head>. Assim só esses scripts exatos podem rodar.
+# Os endereços do Google em connect-src servem só para a planilha que a pessoa liga no Meu Quintal.
 # Explicação de cada linha: ARQUITETURA.md, seção "Cabeçalhos de segurança e cache".
 
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' {SCRIPTS_DA_PAGINA}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' https://xeno-canto.org https://*.xeno-canto.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' {SCRIPTS_DA_PAGINA}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; media-src 'self' https://xeno-canto.org https://*.xeno-canto.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

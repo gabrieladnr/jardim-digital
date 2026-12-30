@@ -351,7 +351,8 @@ As issues de cada marco estão em **Issues → Milestones**.
 | `scripts/montar_publicacao.py` | Monta a pasta `publico/` só com o que vai para a web (a Cloudflare Pages publica essa pasta) |
 | `scripts/limpar_futuros.py` | Na versão publicada, deixa os lugares futuros só com título, selo e resumo |
 | `_headers` | Cabeçalhos de segurança (CSP) e de cache que a Cloudflare Pages manda com cada página |
-| `meu-quintal/index.html` | Meu Quintal, em construção: hábitos, Tempo de Cultivo e Cesta da Estação, numa página própria (scripts em `js/meu-quintal/`) |
+| `meu-quintal/index.html` | Meu Quintal, em construção: hábitos, tarefas, estudo, Tempo de Cultivo e Cesta da Estação, numa página própria (scripts em `js/meu-quintal/`) |
+| `assets/modelos/` | A planilha modelo do Meu Quintal e o código que liga a planilha do Google da pessoa ao site |
 | `404.html` e `robots.txt` | Página para endereços que não existem e o que os buscadores podem ler |
 | `bastidores/guia-de-estilo.html` | Guia de estilo interno, fora do menu: cada peça do site de dia e de noite |
 | `bastidores/kit-de-pixel-art.html` | Kit de pixel art, fora do menu: regras, tamanho do pixel por tipo, personagens, paleta e moldes em grade (`bastidores/kit/`) |

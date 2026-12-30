@@ -517,3 +517,27 @@ label.restaurar {
   opacity: 0;
   cursor: pointer;
 }
+
+/* ----- Ligar à planilha ----- */
+.meu-quintal .tipos label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 32px;
+}
+.passos {
+  padding-left: 1.4em;
+}
+.passos li {
+  margin: 0 0 12px;
+}
+.planilha textarea {
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+.planilha [hidden] {
+  display: none;
+}
+.estado-da-planilha:not(:empty) {
+  max-width: none;
+}

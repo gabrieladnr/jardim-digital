@@ -38,6 +38,13 @@ const nomes = new Map(
 /** O nome comum pelo nome científico. */
 export const nomeDaPlanta = (cientifico) => nomes.get(cientifico) || cientifico;
 
+/** O nome do que uma sessão regou: a meta, a árvore, o cacto ou o canteiro ("" se foi livre). */
+export function nomeDaSessao(dados, { tipo, alvo }) {
+  const lista = { meta: 'metas', pomar: 'pomar', cacto: 'cactos', canteiro: 'canteiros' }[tipo];
+  const item = lista && dados[lista].find((x) => x.id === alvo);
+  return item ? item.nome || nomeDaPlanta(item.planta) : '';
+}
+
 /** A próxima orquídea de um bioma que a pessoa ainda não ganhou (ou null, se já tem todas). */
 export function proximaOrquidea(bioma, ganhas) {
   const doBioma = orquidario.filter(([b]) => b === bioma).map(([, cientifico]) => cientifico);

@@ -7,7 +7,7 @@
  * O tempo é calculado pela hora de início, e não contando segundos: dá para fechar a aba, ir
  * brincar no Quintal e voltar, que a conta continua certa.
  */
-import { quintal, mudar } from './dados.js';
+import { quintal, mudar, novoId } from './dados.js';
 import {
   PAUSAS,
   SESSAO_CURTA,
@@ -53,7 +53,7 @@ function alvos(minutos) {
 /** Guarda a sessão e rega o que a pessoa escolheu. Devolve a frase do aviso. */
 function colher(q, alvo, minutos, pausa, dia) {
   const [tipo, id] = alvo.split(':');
-  q.sessoes.push({ dia, minutos, pausa, tipo: tipo || 'livre', alvo: id || '' });
+  q.sessoes.push({ id: novoId(), dia, minutos, pausa, tipo: tipo || 'livre', alvo: id || '' });
   if (tipo === 'meta') {
     const meta = q.metas.find((m) => m.id === id);
     const frase = somarNaMeta(q, id, meta?.medida === 'horas' ? minutos : 1);

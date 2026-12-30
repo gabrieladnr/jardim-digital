@@ -1,7 +1,7 @@
 /**
  * Meu Quintal: os canteiros
  * -------------------------
- * Cada hábito é um canteiro com a planta que a pessoa escolheu. Marcar é regar, e descansar é
+ * Cada hábito, tarefa ou projeto de estudo é um canteiro, com a planta que a pessoa escolheu. Marcar é regar, e descansar é
  * deixar a terra em pousio. A planta cresce pelo total de regas: esquecer um dia não mata.
  */
 import { quintal, mudar, novoId } from './dados.js';
@@ -17,6 +17,7 @@ import {
   canteiroVale,
 } from './contas.js';
 import { desenhoDaFase, nomeDaPlanta } from './plantas.js';
+import { nomeDoTipo } from './sincronia.js';
 import {
   criar,
   botao,
@@ -100,7 +101,10 @@ function cartao(c) {
       'div',
       { className: 'canteiro-texto' },
       criar('h3', { textContent: c.nome }),
-      criar('p', { className: 'especie', textContent: nomeDaPlanta(c.planta) }),
+      criar('p', {
+        className: 'especie',
+        textContent: `${nomeDoTipo(c.tipo)} · ${nomeDaPlanta(c.planta)}`,
+      }),
       criar('p', {
         textContent: `${pousio ? 'em pousio · a terra descansa' : fase.nome} · ${plural(c.regas.length, 'rega', 'regas')}`,
       }),
@@ -141,7 +145,22 @@ function mostrar() {
   document.getElementById('sem-canteiros').hidden = canteiros.length > 0;
 }
 
-/** Lê o formulário e planta o hábito novo. */
+/** Exemplos de cada tipo, para quem não sabe por onde começar. */
+const EXEMPLOS = {
+  habito: ['Caminhar', 'Ler 20 minutos', 'Dormir antes das 23h'],
+  tarefa: ['Regar as plantas de casa', 'Organizar a mesa', 'Responder mensagens atrasadas'],
+  estudo: ['Um ano de inglês', 'Curso de fotografia', 'Escrever o trabalho final'],
+};
+
+function mostrarExemplos(form) {
+  const exemplos = EXEMPLOS[new FormData(form).get('tipo')];
+  document
+    .getElementById('exemplos-de-canteiro')
+    .replaceChildren(...exemplos.map((value) => criar('option', { value })));
+  document.getElementById('dica-de-canteiro').textContent = `Por exemplo: ${exemplos.join(', ')}.`;
+}
+
+/** Lê o formulário e planta o canteiro novo. */
 function plantar(form) {
   const dados = new FormData(form);
   const hoje = diaDe();
@@ -152,6 +171,7 @@ function plantar(form) {
     q.canteiros.push({
       id: novoId(),
       nome,
+      tipo: dados.get('tipo'),
       planta: dados.get('planta'),
       vezes: Number(dados.get('vezes')),
       falha: dados.get('falha'),
@@ -174,6 +194,9 @@ export function iniciarCanteiros() {
   const agora = estacaoDe(diaDe());
   document.getElementById('so-esta-estacao').textContent =
     `Só no ${agora.nome} (até ${diaCurto(agora.fim)})`.replace('no Primavera', 'na Primavera');
+  for (const radio of form.elements.tipo)
+    radio.addEventListener('change', () => mostrarExemplos(form));
+  mostrarExemplos(form);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     plantar(form);

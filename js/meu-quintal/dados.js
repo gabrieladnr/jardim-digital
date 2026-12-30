@@ -1,8 +1,9 @@
 /**
  * Meu Quintal: o que fica guardado
  * --------------------------------
- * Lê e grava o quintal da pessoa no navegador dela (localStorage "sitio-meu-quintal"). Nada sai
- * do aparelho: não há conta nem servidor. A cópia de segurança é um arquivo que a pessoa baixa.
+ * Lê e grava o quintal da pessoa no navegador dela (localStorage "sitio-meu-quintal"). Não há
+ * conta nem servidor: nada sai do aparelho, a não ser para a planilha da própria pessoa, se ela
+ * ligar uma (planilha.js). A cópia de segurança é um arquivo que a pessoa baixa.
  *
  * Quem muda alguma coisa chama `mudar(função)`: a função altera os dados, e este módulo grava
  * e avisa as telas (evento "quintal-mudou") para se redesenharem.
@@ -15,11 +16,11 @@ export const VERSAO = 1;
 export function vazio() {
   return {
     versao: VERSAO,
-    canteiros: [], // { id, nome, planta, vezes, falha, pousioMax, criado, ate, arquivado, regas, pousios }
+    canteiros: [], // { id, nome, tipo, planta, vezes, falha, pousioMax, criado, ate, arquivado, regas, pousios }
     pomar: [], // { id, planta, minutos }
     cactos: [], // { id, planta, sessoes }
     metas: [], // { id, nome, medida, alvo, feito, ate, bioma, concluida, orquidea }
-    sessoes: [], // { dia, minutos, pausa, tipo, alvo }
+    sessoes: [], // { id, dia, minutos, pausa, tipo, alvo }
     projeto: null, // { nome, inicio, fim, plano, blocos: { idDaEstacao: quantos } }
     cronometro: null, // { fase, minutos, inicio, pausadoEm, parado, alvo }
     escolha: { minutos: 25, alvo: '' },
@@ -89,11 +90,11 @@ export function mudar(alterar) {
   document.dispatchEvent(new CustomEvent('quintal-mudou'));
 }
 
-/** Troca tudo por outro quintal (uma cópia de segurança, ou um vazio). */
-export function trocarTudo(novo) {
+/** Troca tudo por outro quintal. `troca` diz por quê: "restaurado" (uma cópia) ou "apagado". */
+export function trocarTudo(novo, troca) {
   quintal = novo;
   gravar();
-  document.dispatchEvent(new CustomEvent('quintal-mudou'));
+  document.dispatchEvent(new CustomEvent('quintal-mudou', { detail: { troca } }));
 }
 
 /** Um id curto e único para um item novo. */

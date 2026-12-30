@@ -6,7 +6,7 @@
  */
 import { quintal, guardou, conferir, trocarTudo, vazio } from './dados.js';
 import { diaDe } from './contas.js';
-import { nomeDaPlanta } from './plantas.js';
+import { nomeDaSessao } from './plantas.js';
 import { criar, avisar, botaoDeApagar } from './pagina.js';
 
 const el = (id) => document.getElementById(id);
@@ -29,17 +29,12 @@ export function celula(valor) {
 
 /** O histórico em linhas: dia, o que foi, nome, minutos. Ponto e vírgula, como no Brasil. */
 export function comoPlanilha(dados) {
-  const nome = (tipo, id) => {
-    const lista = { meta: 'metas', pomar: 'pomar', cacto: 'cactos', canteiro: 'canteiros' }[tipo];
-    const item = lista && dados[lista].find((x) => x.id === id);
-    return item ? item.nome || nomeDaPlanta(item.planta) : '';
-  };
   const linhas = [
     ...dados.canteiros.flatMap((c) => [
       ...c.regas.map((d) => [d, 'rega', c.nome, '']),
       ...c.pousios.map((d) => [d, 'pousio', c.nome, '']),
     ]),
-    ...dados.sessoes.map((s) => [s.dia, 'sessão', nome(s.tipo, s.alvo), s.minutos]),
+    ...dados.sessoes.map((s) => [s.dia, 'sessão', nomeDaSessao(dados, s), s.minutos]),
   ].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
   return [['dia', 'o que foi', 'nome', 'minutos'], ...linhas]
     .map((linha) => linha.map(celula).join(';'))
@@ -54,7 +49,7 @@ async function restaurar(arquivo) {
     novo = null; // não é um JSON
   }
   if (!novo) return avisar('Esse arquivo não é uma cópia do Meu Quintal. Nada mudou.');
-  trocarTudo(novo);
+  trocarTudo(novo, 'restaurado');
   avisar('Cópia restaurada. O quintal voltou como estava.');
 }
 
@@ -77,7 +72,7 @@ export function iniciarGuardado() {
     botaoDeApagar(
       'Apagar tudo',
       () => {
-        trocarTudo(vazio());
+        trocarTudo(vazio(), 'apagado');
         avisar('Tudo apagado. O quintal começou de novo.');
       },
       { pergunta: 'Apagar tudo mesmo? Não dá para desfazer' }
