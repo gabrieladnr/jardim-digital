@@ -5,7 +5,7 @@
  * Design e Navegação). Não edite à mão: rode o script.
  */
 export const tarefasDoSitio = {
-  "geradoEm": "2026-12-24",
+  "geradoEm": "2026-12-31",
   "repositorio": "gabrieladnr/jardim-digital",
   "grupos": [
     {
@@ -27,10 +27,6 @@ export const tarefasDoSitio = {
         {
           "numero": 10,
           "titulo": "Abrir as primeiras coleções da Biblioteca, do Orquidário e do Café"
-        },
-        {
-          "numero": 43,
-          "titulo": "Mostrar feriados nacionais e fases da lua no calendário do Mural"
         },
         {
           "numero": 66,
@@ -69,10 +65,6 @@ export const tarefasDoSitio = {
           "titulo": "Criar o perfil do Sítio no Spotify com as playlists do Sítio"
         },
         {
-          "numero": 207,
-          "titulo": "Plantar floríferas de cada bioma na praça central do mapa"
-        },
-        {
           "numero": 210,
           "titulo": "Criar os biomas Pampa, Pantanal e Amazônia"
         },
@@ -87,6 +79,38 @@ export const tarefasDoSitio = {
         {
           "numero": 257,
           "titulo": "Seção de comentários"
+        },
+        {
+          "numero": 300,
+          "titulo": "Ligar o Precioso Orquidário ao Pinterest da Gabriela"
+        },
+        {
+          "numero": 301,
+          "titulo": "Rede de Descanso com playlists do Spotify e livros sobre o direito ao descanso"
+        },
+        {
+          "numero": 302,
+          "titulo": "Pesquisar referências e um manifesto sobre direito ao descanso, vida offline e vida lenta"
+        },
+        {
+          "numero": 303,
+          "titulo": "Criar uma playlist para cada bioma"
+        },
+        {
+          "numero": 304,
+          "titulo": "Ligar a Biblioteca ao Skoob e ao Goodreads"
+        },
+        {
+          "numero": 310,
+          "titulo": "Horta com projetos e referências de agroecologia e PANCs, ligada ao livro da Matilde"
+        },
+        {
+          "numero": 325,
+          "titulo": "Estudar a gamificação de tarefas e hábitos no Sítio (Meu Quintal)"
+        },
+        {
+          "numero": 331,
+          "titulo": "Transformar o Jardim Seco em Jardim Zen"
         },
         {
           "numero": 9,
@@ -126,6 +150,26 @@ export const tarefasDoSitio = {
         }
       ],
       "feitas": [
+        {
+          "numero": 305,
+          "titulo": "Seção \"Faça seu próprio jardim\" na Oficina, com link para o GitHub e o modelo para copiar",
+          "fechada": "2026-12-30"
+        },
+        {
+          "numero": 307,
+          "titulo": "Lago clicável com algas e plantas de beira de rio de cada bioma",
+          "fechada": "2026-12-25"
+        },
+        {
+          "numero": 308,
+          "titulo": "Mostrar no mapa todas as flores pesquisadas",
+          "fechada": "2026-12-25"
+        },
+        {
+          "numero": 43,
+          "titulo": "Mostrar feriados nacionais e fases da lua no calendário do Mural",
+          "fechada": "2026-12-24"
+        },
         {
           "numero": 205,
           "titulo": "Criar a ficha do Borboletário na Estufa e mostrar as borboletas de todos os biomas",
@@ -237,7 +281,7 @@ export const tarefasDoSitio = {
           "fechada": "2026-12-04"
         }
       ],
-      "totalFeitas": 22
+      "totalFeitas": 26
     },
     {
       "area": "Design",
@@ -248,16 +292,12 @@ export const tarefasDoSitio = {
           "titulo": "Padronizar os pontos clicáveis e revisar a leitura do mapa"
         },
         {
+          "numero": 353,
+          "titulo": "Lista \"Hoje\" no Meu Quintal, com uma linha por canteiro"
+        },
+        {
           "numero": 158,
           "titulo": "Criar uma entrada do Sítio com caminho sugerido"
-        },
-        {
-          "numero": 162,
-          "titulo": "Mostrar no mapa o que dá para tocar"
-        },
-        {
-          "numero": 178,
-          "titulo": "Criar a animação da página 404 com as aves de rapina do Poleiro"
         },
         {
           "numero": 180,
@@ -268,11 +308,53 @@ export const tarefasDoSitio = {
           "titulo": "Criar animação para os caminhos do mapa"
         },
         {
-          "numero": 266,
-          "titulo": "Avisar quando entrar cor fora da paleta"
+          "numero": 343,
+          "titulo": "Escolher o bicho da Casinha no modelo"
+        },
+        {
+          "numero": 348,
+          "titulo": "Cogumelos na morada do modelo"
+        },
+        {
+          "numero": 358,
+          "titulo": "Cena em pixel art com as plantas do Meu Quintal"
+        },
+        {
+          "numero": 359,
+          "titulo": "O que acontece depois do fruto no Meu Quintal"
         }
       ],
       "feitas": [
+        {
+          "numero": 357,
+          "titulo": "Plantar mais rápido no Meu Quintal",
+          "fechada": "2026-12-31"
+        },
+        {
+          "numero": 344,
+          "titulo": "Botão para esconder flores, árvores, arbustos, pistas e decorações do mapa",
+          "fechada": "2026-12-30"
+        },
+        {
+          "numero": 306,
+          "titulo": "Miniaturas das frutas no Pomar, no lugar das miniaturas das árvores",
+          "fechada": "2026-12-25"
+        },
+        {
+          "numero": 178,
+          "titulo": "Criar a animação da página 404 com as aves de rapina do Poleiro",
+          "fechada": "2026-12-24"
+        },
+        {
+          "numero": 162,
+          "titulo": "Mostrar no mapa o que dá para tocar",
+          "fechada": "2026-12-24"
+        },
+        {
+          "numero": 266,
+          "titulo": "Avisar quando entrar cor fora da paleta",
+          "fechada": "2026-12-24"
+        },
         {
           "numero": 208,
           "titulo": "Fichário com miniaturas no Precioso Orquidário e no Jardim Seco",
@@ -354,19 +436,15 @@ export const tarefasDoSitio = {
           "fechada": "2026-12-03"
         }
       ],
-      "totalFeitas": 16
+      "totalFeitas": 22
     },
     {
       "area": "Navegação",
       "emObra": [],
       "proximas": [
         {
-          "numero": 164,
-          "titulo": "Melhorar o mapa no celular"
-        },
-        {
-          "numero": 244,
-          "titulo": "Separar o site em páginas com endereço curto"
+          "numero": 332,
+          "titulo": "Links externos quebrados"
         },
         {
           "numero": 258,
@@ -378,6 +456,21 @@ export const tarefasDoSitio = {
         }
       ],
       "feitas": [
+        {
+          "numero": 352,
+          "titulo": "Dividir o Meu Quintal em páginas",
+          "fechada": "2026-12-31"
+        },
+        {
+          "numero": 244,
+          "titulo": "Separar o site em páginas com endereço curto",
+          "fechada": "2026-12-31"
+        },
+        {
+          "numero": 164,
+          "titulo": "Melhorar o mapa no celular",
+          "fechada": "2026-12-25"
+        },
         {
           "numero": 129,
           "titulo": "Links externos quebrados",
@@ -434,7 +527,7 @@ export const tarefasDoSitio = {
           "fechada": "2026-12-06"
         }
       ],
-      "totalFeitas": 11
+      "totalFeitas": 14
     }
   ]
 };
