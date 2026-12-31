@@ -32,7 +32,7 @@ import { abrirFicha, nomesDosBiomas } from '../especies/ficha.js';
 import { abrirNota } from '../especies/outras-fichas.js';
 import { achadosDoBioma, biomaDoSitio } from '../especies/achados.js';
 import { miniatura } from '../especies/miniatura.js';
-import { fichaDoCartao } from './poleiro.js';
+import { cartoesDasAves, fichaDoCartao } from '../especies/aves-do-poleiro.js';
 
 const BIOMAS = ['caatinga', 'cerrado', 'mata'];
 
@@ -115,9 +115,9 @@ function tiposDoBioma(bioma) {
     .filter(([b]) => b === bioma)
     .map(([, cientifico]) => especiesDoOrquidario.find((r) => r[2] === cientifico))
     .filter(Boolean);
-  const aves = [...document.querySelectorAll(`[data-ave-bioma="${bioma}"]`)].map((cartao) =>
-    doBicho(fichaDoCartao(cartao))
-  );
+  const aves = cartoesDasAves()
+    .filter((cartao) => cartao.dataset.aveBioma === bioma)
+    .map((cartao) => doBicho(fichaDoCartao(cartao)));
   const abelhas = abelhasDoBioma[bioma].map(([name, scientific, fact, source, url, extra]) =>
     doBicho({ name, scientific, fact, source, url, extra, category: 'Abelha nativa sem ferrão' })
   );
@@ -239,6 +239,15 @@ export function iniciarCadernoDeAchados() {
   const abas = [...document.querySelectorAll('[data-caderno-bioma]')];
   const verTodas = document.getElementById('caderno-ver-todas');
   const resumo = document.getElementById('caderno-resumo');
+  // Dentro da Biblioteca, os títulos dos grupos são h4; na página própria do Caderno, h3.
+  const nivel = caixa.closest('section.card').id === 'caderno-de-achados' ? 'h3' : 'h4';
+  // Com os enfeites do mapa escondidos (js/mapa/enfeites.js), avisa como trazê-los de volta.
+  try {
+    document.getElementById('caderno-sem-enfeites').hidden =
+      localStorage.getItem('sitio-enfeites') !== 'escondidos';
+  } catch {
+    // Sem armazenamento, os enfeites estão sempre à vista: o aviso continua escondido.
+  }
   let bioma = biomaDoSitio();
   let todas = false;
 
@@ -298,7 +307,7 @@ export function iniciarCadernoDeAchados() {
       achadasNoBioma += achadas;
       const grupo = document.createElement('section');
       grupo.className = 'caderno-grupo';
-      const h = document.createElement('h4');
+      const h = document.createElement(nivel);
       h.append(
         titulo + ' ',
         Object.assign(document.createElement('small'), {

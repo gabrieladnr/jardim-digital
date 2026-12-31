@@ -30,6 +30,8 @@ import tempfile
 import threading
 from pathlib import Path
 
+from paginas_dos_lugares import PAGINAS
+
 RAIZ = Path(__file__).resolve().parents[1]
 AXE = RAIZ / 'node_modules' / 'axe-core' / 'axe.min.js'
 REGRAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
@@ -69,9 +71,10 @@ SITUACOES = [
 ]
 # Páginas que só existem na versão publicada (scripts/paginas_dos_lugares.py): são testadas numa
 # cópia montada na hora, numa pasta temporária.
+# Uma situação por página, revezando o modo e o bioma para passar por todos.
 PUBLICADAS = [
-    ('mata', 'day', 'estufa/index.html'), ('cerrado', 'night', 'estufa/index.html'),
-    ('caatinga', 'day', 'estufa/orquidario/index.html'), ('mata', 'night', 'estufa/orquidario/index.html'),
+    (('mata', 'cerrado', 'caatinga')[i % 3], ('day', 'night')[i % 2], endereco + 'index.html')
+    for i, endereco in enumerate(['', *(p['endereco'] for p in PAGINAS)])
 ]
 
 

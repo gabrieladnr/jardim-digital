@@ -10,6 +10,8 @@
  * As cenas pequenas dos lugares (data-cena-quando="aparecer") só chegam quando aparecem.
  */
 
+import { raizDoSitio } from './enderecos.js';
+
 // A pasta das cenas, a partir deste arquivo: vale para a página inicial e para /estufa/.
 const CENAS = new URL('../assets/cenas/', import.meta.url);
 
@@ -28,7 +30,10 @@ async function buscarCena(marcador) {
     // <template> lê o texto com as mesmas regras do HTML, como se o SVG
     // estivesse escrito direto na página.
     const molde = document.createElement('template');
-    molde.innerHTML = await resposta.text();
+    // Os desenhos citam arquivos a partir da raiz (assets/…, biblioteca-da-matilde/…). Numa página
+    // própria, como /casinha/, o caminho ganha "../" na frente. Os links com # ficam como estão.
+    const desenho = await resposta.text();
+    molde.innerHTML = desenho.replace(/ href="(?=[a-z-]+\/)/g, ` href="${raizDoSitio}`);
     const svg = molde.content.querySelector('svg');
     marcador.replaceWith(svg);
     document.dispatchEvent(new CustomEvent('sitio-cena', { detail: { nome, svg } }));

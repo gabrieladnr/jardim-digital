@@ -9,7 +9,7 @@
  *
  * Os dados vêm de js/dados/especies.js, os desenhos de js/especies/desenho-pomar-horta.js
  * e de js/dados/plantas-pixel.js, e o cartão de js/especies/fichario.js.
- * Iniciado por js/especies/especies.js.
+ * Iniciado por js/lugares/partes.js.
  */
 
 import { speciesByBiome } from '../dados/especies.js';

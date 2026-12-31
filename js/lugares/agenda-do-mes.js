@@ -1,47 +1,36 @@
 /**
  * Agenda do Sítio: a grade do mês
  * -------------------------------
- * Mostra a estação do ano de hoje e o calendário do mês no Mural, com os eventos do Sítio, as
+ * Mostra a estação do ano de hoje (no Guia) e o calendário do mês (na Agenda do Sítio), com os eventos do Sítio, as
  * estações, os feriados e as fases da lua. A lista por período fica em js/lugares/agenda.js.
  */
 
 import { feriadosDoAno, fasesDaLua } from './datas-do-calendario.js';
 
-export function iniciarAgendaDoMes() {
-  const zone = 'America/Sao_Paulo';
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: zone,
-    year: 'numeric',
-    month: 'numeric',
-    day: 'numeric',
-  });
-  const formatMonth = new Intl.DateTimeFormat('pt-BR', {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-  const date = (year, month, day) => new Date(Date.UTC(year, month, day));
-  const key = (value) => value.toISOString().slice(0, 10);
-  const todayInBrazil = () => {
-    const values = Object.fromEntries(
-      parts.formatToParts(new Date()).map(({ type, value }) => [type, value])
-    );
-    return date(+values.year, +values.month - 1, +values.day);
-  };
-  const events = [
-    ['2026-12-21', 'Abertura do Sítio · prevista'],
-    ['2027-03-20', 'Cesta de Verão · prevista'],
-    ['2027-06-21', 'Cesta de Outono · prevista'],
-    ['2027-09-22', 'Cesta de Inverno · prevista'],
-    ['2027-12-21', 'Cesta de Primavera · prevista'],
-  ];
-  const seasons = (year) => [
-    [`${year}-03-20`, 'Outono', year === 2026 ? '11:45' : '00:00'],
-    [`${year}-06-21`, 'Inverno', year === 2026 ? '05:25' : '00:00'],
-    [`${year}-09-22`, 'Primavera', year === 2026 ? '21:05' : '00:00'],
-    [`${year}-12-21`, 'Verão', year === 2026 ? '18:50' : '00:00'],
-  ];
-  /** Mostra a estação do ano de hoje, no horário de Brasília. */
+const zone = 'America/Sao_Paulo';
+const parts = new Intl.DateTimeFormat('en-CA', {
+  timeZone: zone,
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+});
+const date = (year, month, day) => new Date(Date.UTC(year, month, day));
+const key = (value) => value.toISOString().slice(0, 10);
+const todayInBrazil = () => {
+  const values = Object.fromEntries(
+    parts.formatToParts(new Date()).map(({ type, value }) => [type, value])
+  );
+  return date(+values.year, +values.month - 1, +values.day);
+};
+const seasons = (year) => [
+  [`${year}-03-20`, 'Outono', year === 2026 ? '11:45' : '00:00'],
+  [`${year}-06-21`, 'Inverno', year === 2026 ? '05:25' : '00:00'],
+  [`${year}-09-22`, 'Primavera', year === 2026 ? '21:05' : '00:00'],
+  [`${year}-12-21`, 'Verão', year === 2026 ? '18:50' : '00:00'],
+];
+
+/** Mostra no Guia a estação do ano de hoje, no horário de Brasília. */
+export function iniciarEstacaoDeHoje() {
   function markSeason() {
     const now = new Date();
     const year = todayInBrazil().getUTCFullYear();
@@ -53,7 +42,21 @@ export function iniciarAgendaDoMes() {
   }
   markSeason();
   setInterval(markSeason, 60000);
+}
 
+export function iniciarAgendaDoMes() {
+  const formatMonth = new Intl.DateTimeFormat('pt-BR', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+  const events = [
+    ['2026-12-21', 'Abertura do Sítio · prevista'],
+    ['2027-03-20', 'Cesta de Verão · prevista'],
+    ['2027-06-21', 'Cesta de Outono · prevista'],
+    ['2027-09-22', 'Cesta de Inverno · prevista'],
+    ['2027-12-21', 'Cesta de Primavera · prevista'],
+  ];
   const today = todayInBrazil();
   let active = date(today.getUTCFullYear(), today.getUTCMonth(), 1);
   function render() {
