@@ -56,15 +56,6 @@ function marcarHoje(id, lista) {
   avisar(frase);
 }
 
-/** Rega um canteiro por fora dos botões (quando a sessão do Tempo de Cultivo é dele). */
-export function regarCanteiro(q, id) {
-  const c = q.canteiros.find((x) => x.id === id);
-  const hoje = diaDe();
-  if (!c || c.regas.includes(hoje)) return;
-  c.regas.push(hoje);
-  c.pousios = c.pousios.filter((d) => d !== hoje);
-}
-
 function cartao(c) {
   const hoje = diaDe();
   const regado = c.regas.includes(hoje);

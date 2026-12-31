@@ -88,7 +88,10 @@ class TestesDosCabecalhos(unittest.TestCase):
             '404.html',
             'biblioteca-da-matilde/livro-0-manuscrito-da-matilde.html',
             'biblioteca-da-matilde/vocabulario/jardim.html',
-            'meu-quintal/index.html',
+            'meu-quintal/',
+            'meu-quintal/colheitas/',
+            'meu-quintal/cesta/',
+            'meu-quintal/ajustes/',
             *(p['endereco'] for p in PAGINAS),
         ]
         for endereco in paginas:

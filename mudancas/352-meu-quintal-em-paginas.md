@@ -1,0 +1,1 @@
+- Meu Quintal: agora são quatro páginas, no celular e no computador. Hoje tem os canteiros e o Tempo de Cultivo; Colheitas, as metas, o pomar, os cactos e o Projeto do ano; Cesta, os resultados de cada estação; e Ajustes, a cópia de segurança e a planilha. A sessão de cultivo continua contando em qualquer uma delas.

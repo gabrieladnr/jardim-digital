@@ -65,8 +65,11 @@ SITUACOES = [
     # Guia de estilo interno, num modo de cada vez (a página principal só junta as duas janelas).
     ('mata', 'day', 'bastidores/guia-de-estilo.html?modo=day'),
     ('mata', 'night', 'bastidores/guia-de-estilo.html?modo=night'),
-    # Meu Quintal, de dia e de noite.
+    # As quatro páginas do Meu Quintal, de dia e de noite.
     ('mata', 'day', 'meu-quintal/index.html'), ('cerrado', 'night', 'meu-quintal/index.html'),
+    ('mata', 'day', 'meu-quintal/colheitas/index.html'), ('cerrado', 'night', 'meu-quintal/colheitas/index.html'),
+    ('mata', 'day', 'meu-quintal/cesta/index.html'), ('cerrado', 'night', 'meu-quintal/cesta/index.html'),
+    ('mata', 'day', 'meu-quintal/ajustes/index.html'), ('cerrado', 'night', 'meu-quintal/ajustes/index.html'),
 ]
 # Páginas que só existem na versão publicada (scripts/paginas_dos_lugares.py): são testadas numa
 # cópia montada na hora, numa pasta temporária.

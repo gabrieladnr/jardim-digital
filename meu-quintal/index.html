@@ -1,11 +1,11 @@
 <!doctype html>
 <!--
-  SÍTIO TAPITI · MEU QUINTAL (em andamento)
-  Página própria, com endereço curto (/meu-quintal/), para hábitos, estudo e descanso. No
-  mapa, fica entre a Casinha e a Cesta da Estação: a placa leva para a seção #meu-quintal do
-  index.html, que abre esta página.
+  SÍTIO TAPITI · MEU QUINTAL · HOJE (em andamento)
+  Página que abre em /meu-quintal/: os canteiros do dia e o Tempo de Cultivo. As outras são
+  colheitas/, cesta/ e ajustes/. No mapa, o Meu Quintal fica entre a Casinha e a Cesta da
+  Estação: a placa leva para a seção #meu-quintal do index.html, que abre esta página.
     - Visual:     css/paginas/meu-quintal.css (e as cores e letras do css/main.css)
-    - Interação:  js/meu-quintal/inicio.js
+    - Interação:  js/meu-quintal/inicio.js, que liga canteiros.js e cronometro.js
     - Guardado:   só no navegador de quem usa (localStorage "sitio-meu-quintal") e, se a pessoa
                   ligar, na planilha dela (assets/modelos/)
 -->
@@ -36,49 +36,33 @@
 <link rel="stylesheet" href="../css/main.css">
 <link rel="stylesheet" href="../css/paginas/meu-quintal.css">
 </head>
-<body class="meu-quintal">
+<body class="meu-quintal" data-pagina="hoje">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<!-- MOLDURA: igual nas quatro páginas do Meu Quintal (o testes/test_paginas_do_quintal.py confere). -->
 <header class="quintal-topo">
 <a class="back-link" href="../index.html#mapa">← Voltar ao mapa</a>
 <button type="button" id="trocar-modo">Modo Noturno</button>
 </header>
+<nav class="quintal-menu" aria-label="Páginas do Meu Quintal">
+<ul>
+<li><a href="./" aria-current="page"><span aria-hidden="true">💧</span> Hoje</a></li>
+<li><a href="colheitas/"><span aria-hidden="true">🍊</span> Colheitas</a></li>
+<li><a href="cesta/"><span aria-hidden="true">🧺</span> Cesta</a></li>
+<li><a href="ajustes/"><span aria-hidden="true">⚙️</span> Ajustes</a></li>
+</ul>
+</nav>
 <main id="conteudo" tabindex="-1">
 <h1>Meu Quintal</h1>
 <p class="tagline">Cada hábito, tarefa ou projeto longo de estudo é um canteiro. Marcar é regar, e descansar é deixar a terra em pousio.</p>
+<p id="sessao-agora" class="sessao-agora" hidden><a href="./#cultivo"><span data-relogio></span> · <span id="sessao-agora-fase"></span></a></p>
 <p id="quintal-aviso" class="quintal-aviso" role="status"></p>
-<p id="nao-guardou" class="quintal-alerta" hidden>Este navegador não deixou guardar o seu quintal. Ele vale só até você fechar a página: baixe uma cópia de segurança antes de sair.</p>
+<div id="nao-guardou" class="quintal-alerta" hidden>
+<p>Este navegador não deixou guardar o seu quintal. O que você fez some ao sair desta página: baixe uma cópia de segurança antes.</p>
+<p><button type="button" id="copia-de-emergencia">Baixar a cópia agora</button></p>
+</div>
+<p id="planilha-agora" class="planilha-agora miudo" hidden><span></span> <a href="ajustes/#planilha">Ver a ligação</a></p>
+<!-- FIM DA MOLDURA -->
 <div class="quintal-grade">
-
-<section class="quintal-caixa cultivo" aria-labelledby="titulo-cultivo">
-<h2 id="titulo-cultivo">Tempo de Cultivo</h2>
-<div id="planta-da-sessao" class="planta-da-sessao"></div>
-<p id="fase-da-sessao" class="fase-da-sessao"></p>
-<p id="relogio" class="relogio" role="timer" aria-live="off">25:00</p>
-<div id="escolhas-da-sessao">
-<fieldset class="duracoes">
-<legend>Quantos minutos?</legend>
-<label><input type="radio" name="duracao" value="15"><span>15</span></label>
-<label><input type="radio" name="duracao" value="25" checked><span>25</span></label>
-<label><input type="radio" name="duracao" value="50"><span>50</span></label>
-<label><input type="radio" name="duracao" value="90"><span>90</span></label>
-<label><input type="radio" name="duracao" value="0"><span>livre</span></label>
-</fieldset>
-<label class="campo">Esta sessão rega
-<select id="alvo-da-sessao"></select>
-</label>
-</div>
-<p class="botoes botoes-do-cultivo">
-<button type="button" id="comecar">▶ Começar a cultivar</button>
-<button type="button" id="parar-um-pouco" hidden>Parar um pouco</button>
-<button type="button" id="encerrar" hidden>Encerrar antes</button>
-</p>
-<div id="banho-na-pausa" class="banho-na-pausa" hidden>
-<img src="../assets/icones/favicon.svg" width="48" height="48" alt="">
-<p><strong>Hora do banho de mangueira.</strong> A Matilde chama para brincar na água enquanto você descansa a vista. <a href="../index.html#quintal-da-matilde">Ir para o Quintal da Matilde</a>. A pausa continua contando.</p>
-</div>
-<p id="hoje-no-cultivo" class="miudo"></p>
-<label class="opcao"><input type="checkbox" id="som-do-fim"> Tocar um som baixinho no fim</label>
-</section>
 
 <section class="quintal-caixa" aria-labelledby="titulo-canteiros">
 <h2 id="titulo-canteiros">Os canteiros</h2>
@@ -118,138 +102,36 @@
 <p class="miudo">A planta cresce pelo total de regas, não pela sequência. Esquecer não mata: ela espera a próxima rega. As ervas estão aqui pelo desenho e pelo saber popular, e não como receita de remédio.</p>
 </section>
 
-<section class="quintal-caixa larga" aria-labelledby="titulo-colheitas">
-<h2 id="titulo-colheitas">Metas, pomar e cactos</h2>
-<div class="tres-colheitas">
-<div>
-<h3>Metas de estudo</h3>
-<p class="miudo">Meta concluída vira uma orquídea.</p>
-<ul id="lista-de-metas" class="lista-de-colheitas"></ul>
-<details class="novo">
-<summary>＋ Nova meta</summary>
-<form id="form-meta">
-<label class="campo">A meta
-<input type="text" name="nome" required maxlength="60" autocomplete="off" placeholder="Inglês">
+<section class="quintal-caixa cultivo" id="cultivo" tabindex="-1" aria-labelledby="titulo-cultivo">
+<h2 id="titulo-cultivo">Tempo de Cultivo</h2>
+<div id="planta-da-sessao" class="planta-da-sessao"></div>
+<p id="fase-da-sessao" class="fase-da-sessao"></p>
+<p id="relogio" class="relogio" data-relogio role="timer" aria-live="off">25:00</p>
+<div id="escolhas-da-sessao">
+<fieldset class="duracoes">
+<legend>Quantos minutos?</legend>
+<label><input type="radio" name="duracao" value="15"><span>15</span></label>
+<label><input type="radio" name="duracao" value="25" checked><span>25</span></label>
+<label><input type="radio" name="duracao" value="50"><span>50</span></label>
+<label><input type="radio" name="duracao" value="90"><span>90</span></label>
+<label><input type="radio" name="duracao" value="0"><span>livre</span></label>
+</fieldset>
+<label class="campo">Esta sessão rega
+<select id="alvo-da-sessao"></select>
 </label>
-<label class="campo">Medir por
-<select name="medida"><option value="horas">horas de cultivo</option><option value="sessoes">sessões</option><option value="aulas">aulas ou capítulos</option></select>
-</label>
-<label class="campo">Quantas
-<input type="number" name="alvo" min="1" max="2000" value="20" required inputmode="numeric">
-</label>
-<label class="campo">Até (se quiser)
-<input type="date" name="ate">
-</label>
-<button type="submit">Criar a meta</button>
-</form>
-</details>
+<p class="miudo">Metas, árvores e cactos você escolhe em <a href="colheitas/">Colheitas</a>.</p>
 </div>
-<div>
-<h3>Pomar</h3>
-<p class="miudo">Um bloco de 2 horas, contando as pausas, faz a árvore crescer: 4 × 25, 2 × 50, 6 × 15 ou 1 × 90 minutos.</p>
-<ul id="lista-de-pomar" class="lista-de-colheitas"></ul>
-<details class="novo">
-<summary>＋ Escolher uma árvore</summary>
-<form id="form-pomar">
-<fieldset><legend>A árvore</legend><div id="planta-do-pomar"></div></fieldset>
-<button type="submit">Pôr no pomar</button>
-</form>
-</details>
-</div>
-<div>
-<h3>Cactos</h3>
-<p class="miudo">Para quem tem só uns minutos: cada sessão curta, de até 25 minutos, é uma rega.</p>
-<ul id="lista-de-cactos" class="lista-de-colheitas"></ul>
-<details class="novo">
-<summary>＋ Escolher um cacto</summary>
-<form id="form-cacto">
-<fieldset><legend>O cacto</legend><div id="planta-do-cacto"></div></fieldset>
-<button type="submit">Plantar o cacto</button>
-</form>
-</details>
-</div>
-</div>
-</section>
-
-<section class="quintal-caixa larga" aria-labelledby="titulo-cesta">
-<h2 id="titulo-cesta">Cesta da Estação</h2>
-<label class="campo">Estação <select id="estacao-da-cesta"></select></label>
-<div id="cesta"></div>
-<p class="botoes"><button type="button" id="baixar-cesta">Baixar como imagem</button></p>
-</section>
-
-<section class="quintal-caixa" aria-labelledby="titulo-projeto">
-<h2 id="titulo-projeto">Projeto do ano</h2>
-<div id="projeto-do-ano"></div>
-<details class="novo">
-<summary id="resumo-do-projeto">＋ Planejar um projeto</summary>
-<form id="form-projeto">
-<label class="campo">O projeto
-<input type="text" name="nome" required maxlength="80" autocomplete="off" placeholder="Um ano de inglês">
-</label>
-<label class="campo">O que você quer fazer
-<textarea name="plano" rows="3" maxlength="200"></textarea>
-</label>
-<div class="campos-lado-a-lado">
-<label class="campo">Começo <input type="date" name="inicio" required></label>
-<label class="campo">Fim <input type="date" name="fim" required></label>
-</div>
-<fieldset><legend>Blocos de 2 horas em cada estação</legend><div id="blocos-por-estacao" class="campos-lado-a-lado"></div></fieldset>
-<button type="submit">Guardar o projeto</button>
-</form>
-</details>
-</section>
-
-<section class="quintal-caixa" aria-labelledby="titulo-guardado">
-<h2 id="titulo-guardado">Onde fica guardado</h2>
-<p>Só neste navegador, neste aparelho. Não tem conta, e nada é enviado para o Sítio. As marcas só saem daqui se você ligar a sua própria planilha. Se você limpar os dados do navegador, o quintal some: baixe uma cópia de vez em quando.</p>
-<div class="botoes">
-<button type="button" id="baixar-copia">Baixar cópia de segurança</button>
-<label class="btn restaurar">Restaurar uma cópia<input type="file" id="restaurar-copia" accept=".json,application/json"></label>
-<button type="button" id="baixar-planilha">Baixar como planilha (CSV)</button>
-<span id="apagar-tudo"></span>
-</div>
-</section>
-
-<section class="quintal-caixa larga planilha" id="planilha" aria-labelledby="titulo-planilha">
-<h2 id="titulo-planilha">Ligar à minha planilha</h2>
-<p>Se quiser, o quintal conversa com uma planilha do Google que é sua. O que você marca no site aparece nela, e o que você marca nela aparece no site. Também serve para usar o mesmo quintal no celular e no computador.</p>
-<p><a class="btn" href="../assets/modelos/meu-quintal.xlsx" download>Baixar a planilha modelo</a></p>
-<p class="miudo">Ela vem com exemplos de hábitos, tarefas e projetos longos de estudo. Funciona também sozinha, no Google, no Excel ou no LibreOffice.</p>
-<details class="novo">
-<summary>Passo a passo para ligar</summary>
-<p>Você faz isto uma vez só, num computador.</p>
-<ol class="passos">
-<li><strong>Ponha a planilha no seu Google Drive.</strong> Em <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">drive.google.com</a>, use Novo › Upload de arquivo e abra o arquivo. Depois, no menu Arquivo, escolha <em>Salvar como Planilhas Google</em>. É essa cópia que você vai usar.</li>
-<li><strong>Troque os exemplos.</strong> Na aba <em>Comece aqui</em>, escreva os seus hábitos, tarefas e projetos nas células amarelas. Os nomes mudam sozinhos nas outras abas. Confira também o ano.</li>
-<li><strong>Cole o código.</strong> No menu Extensões, abra <em>Apps Script</em>, o lugar onde uma planilha guarda programas. Apague o que estiver escrito, cole o código do Meu Quintal e salve.
-<p class="botoes"><button type="button" id="copiar-codigo">Copiar o código</button></p>
-<label class="campo" hidden>O código<textarea id="codigo-da-planilha" rows="6" readonly spellcheck="false"></textarea></label></li>
-<li><strong>Autorize.</strong> No alto da tela, escolha a função <em>preparar</em> e clique em Executar. O Google pede permissão para as suas planilhas e avisa que o app não foi verificado. É esperado: o programa é seu, e não passou pela revisão que o Google faz em apps públicos. Clique em Avançado e siga. O código só abre esta planilha.</li>
-<li><strong>Implante.</strong> Clique em Implantar › Nova implantação e escolha o tipo <em>App da Web</em>. Em "Executar como", deixe você. Em quem pode acessar, escolha <em>Qualquer pessoa</em>. Isso não publica a planilha: só quem tem o endereço chega até ela.</li>
-<li><strong>Traga o endereço.</strong> Copie o URL do App da Web, que termina em <code>/exec</code>, e cole no campo abaixo. No celular, abra esta página e cole o mesmo endereço.</li>
-</ol>
-<p><strong>O endereço é como uma senha.</strong> Quem tiver ele consegue ler e marcar a sua planilha. Para trocar, vá em Implantar › Gerenciar implantações, arquive a antiga e faça uma nova.</p>
-<h3>Bom saber</h3>
-<ul>
-<li>O quintal sincroniza ao abrir a página e alguns segundos depois de cada mudança.</li>
-<li>Vão e voltam as regas e os pousios. As sessões do Tempo de Cultivo só vão: elas somam horas na aba <em>Projetos</em> quando o nome é igual. Metas, pomar, cactos e o Projeto do ano ficam só no site.</li>
-<li>O que liga um canteiro à coluna é o nome. Se mudar o nome na planilha, plante o canteiro de novo com o nome novo.</li>
-<li>Já tem uma planilha sua? O código também lê, desde que cada mês tenha uma linha de cabeçalho com <em>Data</em> na primeira coluna, os nomes a partir da terceira e <em>Feito</em> ou uma caixa marcada nos dias.</li>
-</ul>
-</details>
-<form id="form-planilha">
-<label class="campo">Endereço do App da Web
-<input type="url" name="endereco" required autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
-</label>
-<button type="submit">Ligar a planilha</button>
-</form>
-<p id="planilha-ligada" class="botoes" hidden>
-<button type="button" id="sincronizar-agora">Sincronizar agora</button>
-<button type="button" id="desligar-planilha" class="discreto">Desligar deste aparelho</button>
+<p class="botoes botoes-do-cultivo">
+<button type="button" id="comecar">▶ Começar a cultivar</button>
+<button type="button" id="parar-um-pouco" hidden>Parar um pouco</button>
+<button type="button" id="encerrar" hidden>Encerrar antes</button>
 </p>
-<p id="estado-da-planilha" class="estado-da-planilha" role="status"></p>
-<div id="so-na-planilha"></div>
+<div id="banho-na-pausa" class="banho-na-pausa" hidden>
+<img src="../assets/icones/favicon.svg" width="48" height="48" alt="">
+<p><strong>Hora do banho de mangueira.</strong> A Matilde chama para brincar na água enquanto você descansa a vista. <a href="../index.html#quintal-da-matilde">Ir para o Quintal da Matilde</a>. A pausa continua contando.</p>
+</div>
+<p id="hoje-no-cultivo" class="miudo"></p>
+<label class="opcao"><input type="checkbox" id="som-do-fim"> Tocar um som baixinho no fim</label>
 </section>
 
 </div>

@@ -75,7 +75,7 @@ class TestesDaPublicacao(unittest.TestCase):
         original = montar_publicacao.sem_comentarios((RAIZ / 'index.html').read_text(encoding='utf-8'))
         usados = set(re.findall(r'<span id="([^"]+)" class="ancora-antiga"', original))
         for arquivo in [*RAIZ.glob('*.html'), *RAIZ.glob('biblioteca-da-matilde/**/*.html'),
-                        *RAIZ.glob('meu-quintal/*.html'), *RAIZ.glob('assets/cenas/*.svg')]:
+                        *RAIZ.glob('meu-quintal/**/*.html'), *RAIZ.glob('assets/cenas/*.svg')]:
             texto = montar_publicacao.sem_comentarios(arquivo.read_text(encoding='utf-8'))
             texto = re.sub(r'&lt;.*?&gt;', '', texto)  # exemplos de código mostrados na página
             da_inicial = arquivo.name == 'index.html' and arquivo.parent == RAIZ or arquivo.suffix == '.svg'

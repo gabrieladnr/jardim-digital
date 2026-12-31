@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  SÍTIO TAPITI · MEU QUINTAL · CESTA (em andamento)
+  Página /meu-quintal/cesta/: a Cesta da Estação, com os resultados de cada estação do ano.
+    - Visual:     css/paginas/meu-quintal.css (e as cores e letras do css/main.css)
+    - Interação:  js/meu-quintal/inicio.js, que liga cesta.js
+    - Guardado:   só no navegador de quem usa (localStorage "sitio-meu-quintal") e, se a pessoa
+                  ligar, na planilha dela (assets/modelos/)
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A Cesta da Estação do Meu Quintal, no Sítio Tapiti: tudo o que você cultivou em cada estação do ano. Tudo fica no seu aparelho.">
+<!-- TEMA: o mesmo script do index.html, para a página já abrir no modo e no bioma escolhidos. -->
+<script>
+(function(){
+ var r=document.documentElement,pref='system',bioma='mata';
+ try{pref=localStorage.getItem('sitio-modo')||'system';bioma=localStorage.getItem('sitio-bioma')||'mata'}catch(e){}
+ if(pref!=='day'&&pref!=='night')pref='system';
+ if(['caatinga','cerrado','mata'].indexOf(bioma)<0)bioma='mata';
+ var escuro=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+ r.dataset.modePref=pref;
+ r.dataset.mode=pref==='system'?(escuro?'night':'day'):pref;
+ r.dataset.biome=bioma;
+})();
+</script>
+<title>Cesta da Estação · Meu Quintal · Sítio Tapiti</title>
+<link rel="icon" href="../../assets/icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/icones/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/main.css">
+<link rel="stylesheet" href="../../css/paginas/meu-quintal.css">
+</head>
+<body class="meu-quintal" data-pagina="cesta">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<!-- MOLDURA: igual nas quatro páginas do Meu Quintal (o testes/test_paginas_do_quintal.py confere). -->
+<header class="quintal-topo">
+<a class="back-link" href="../../index.html#mapa">← Voltar ao mapa</a>
+<button type="button" id="trocar-modo">Modo Noturno</button>
+</header>
+<nav class="quintal-menu" aria-label="Páginas do Meu Quintal">
+<ul>
+<li><a href="../"><span aria-hidden="true">💧</span> Hoje</a></li>
+<li><a href="../colheitas/"><span aria-hidden="true">🍊</span> Colheitas</a></li>
+<li><a href="../cesta/" aria-current="page"><span aria-hidden="true">🧺</span> Cesta</a></li>
+<li><a href="../ajustes/"><span aria-hidden="true">⚙️</span> Ajustes</a></li>
+</ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<p class="quintal-acima">Meu Quintal</p>
+<h1 id="titulo-cesta">Cesta da Estação</h1>
+<p class="tagline">Tudo o que você cultivou em cada estação do ano.</p>
+<p id="sessao-agora" class="sessao-agora" hidden><a href="../#cultivo"><span data-relogio></span> · <span id="sessao-agora-fase"></span></a></p>
+<p id="quintal-aviso" class="quintal-aviso" role="status"></p>
+<div id="nao-guardou" class="quintal-alerta" hidden>
+<p>Este navegador não deixou guardar o seu quintal. O que você fez some ao sair desta página: baixe uma cópia de segurança antes.</p>
+<p><button type="button" id="copia-de-emergencia">Baixar a cópia agora</button></p>
+</div>
+<p id="planilha-agora" class="planilha-agora miudo" hidden><span></span> <a href="../ajustes/#planilha">Ver a ligação</a></p>
+<!-- FIM DA MOLDURA -->
+<div class="quintal-grade">
+
+<section class="quintal-caixa larga" aria-labelledby="titulo-cesta">
+<label class="campo">Estação <select id="estacao-da-cesta"></select></label>
+<div id="cesta"></div>
+<p class="botoes"><button type="button" id="baixar-cesta">Baixar como imagem</button></p>
+</section>
+
+</div>
+</main>
+<script type="module" src="../../js/meu-quintal/inicio.js"></script>
+</body>
+</html>

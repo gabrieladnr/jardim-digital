@@ -6,15 +6,9 @@
  * pomar, e cada sessão curta rega um cacto.
  */
 import { quintal, mudar, novoId } from './dados.js';
-import { registrarAchado } from '../especies/achados.js';
+import { feitoDa, somarNaMeta } from './sessao.js';
 import { BLOCO, diaDe, diaCurto, estacaoDe, faseDaArvore, faseDoCacto, emHoras } from './contas.js';
-import {
-  desenhoDaFase,
-  nomeDaPlanta,
-  proximaOrquidea,
-  biomaDaTela,
-  nomesDosBiomas,
-} from './plantas.js';
+import { desenhoDaFase, nomeDaPlanta, biomaDaTela, nomesDosBiomas } from './plantas.js';
 import {
   criar,
   botao,
@@ -31,31 +25,6 @@ const MEDIDAS = {
   sessoes: ['sessão', 'sessões'],
   aulas: ['aula ou capítulo', 'aulas ou capítulos'],
 };
-
-/** Quanto da meta já foi feito, na medida dela (as horas ficam guardadas em minutos). */
-const feitoDa = (meta) => (meta.medida === 'horas' ? meta.feito / 60 : meta.feito);
-
-/**
- * Soma numa meta e, se ela se completou agora, entrega a orquídea. Devolve a frase do aviso, ou
- * '' se nada mudou. Usada pelo botão "+1" e pelo fim de uma sessão.
- */
-export function somarNaMeta(q, id, quanto) {
-  const meta = q.metas.find((m) => m.id === id);
-  if (!meta || meta.concluida) return '';
-  meta.feito += quanto;
-  if (feitoDa(meta) < meta.alvo) return '';
-  meta.concluida = diaDe();
-  const ganhas = q.metas.map((m) => m.orquidea).filter(Boolean);
-  // Quem já ganhou todas as orquídeas do bioma recebe uma de outro.
-  for (const bioma of [meta.bioma, 'caatinga', 'cerrado', 'mata']) {
-    const orquidea = proximaOrquidea(bioma, ganhas);
-    if (!orquidea) continue;
-    meta.orquidea = orquidea;
-    registrarAchado(orquidea, [bioma]);
-    return `Meta concluída: ${meta.nome}! Floresceu uma orquídea para você: ${nomeDaPlanta(orquidea)}. Ela foi para o Caderno de achados.`;
-  }
-  return `Meta concluída: ${meta.nome}! Você já ganhou todas as orquídeas do Sítio.`;
-}
 
 const apagar = (lista, item, nome) =>
   botaoDeApagar(
@@ -82,7 +51,7 @@ function cartaoDaMeta(meta) {
     criar(
       'div',
       {},
-      criar('h4', { textContent: meta.nome }),
+      criar('h3', { textContent: meta.nome }),
       criar('p', {
         textContent: meta.concluida
           ? `Concluída em ${diaCurto(meta.concluida, true)} · ${progresso}`
@@ -129,7 +98,7 @@ function cartaoDaArvore(arvore) {
     criar(
       'div',
       {},
-      criar('h4', { textContent: nome }),
+      criar('h3', { textContent: nome }),
       criar('p', {
         textContent: `${fase.nome} · ${fase.blocos} ${fase.blocos === 1 ? 'bloco' : 'blocos'} de 2 h`,
       }),
@@ -150,7 +119,7 @@ function cartaoDoCacto(cacto) {
     criar(
       'div',
       {},
-      criar('h4', { textContent: nome }),
+      criar('h3', { textContent: nome }),
       criar('p', {
         textContent: `${fase.nome} · ${cacto.sessoes} ${cacto.sessoes === 1 ? 'sessão curta' : 'sessões curtas'}`,
       }),

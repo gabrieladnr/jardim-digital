@@ -61,16 +61,17 @@ export function conferir(dados) {
   return { ...vazio(), ...dados, escolha: { ...vazio().escolha, ...dados.escolha } };
 }
 
+/** O que está guardado no navegador, ou null (nada, sem armazenamento ou registro estragado). */
 function ler() {
   try {
-    return conferir(JSON.parse(localStorage.getItem(CHAVE))) || vazio();
+    return conferir(JSON.parse(localStorage.getItem(CHAVE)));
   } catch {
-    return vazio(); // sem armazenamento, ou com o registro estragado
+    return null;
   }
 }
 
 /** O quintal de agora. As telas leem daqui; para mudar, use `mudar()`. */
-export let quintal = ler();
+export let quintal = ler() || vazio();
 /** Se o navegador deixou guardar da última vez. */
 export let guardou = true;
 
@@ -83,8 +84,18 @@ function gravar() {
   }
 }
 
+/**
+ * Lê de novo o que está guardado. O Meu Quintal tem quatro páginas e pode estar aberto em mais
+ * de uma aba: sem isto, uma tela antiga gravaria por cima do que outra acabou de mudar. Se o
+ * navegador não deixa guardar, vale o que está na memória.
+ */
+export function reler() {
+  if (guardou) quintal = ler() || quintal;
+}
+
 /** Altera os dados, grava e avisa as telas. */
 export function mudar(alterar) {
+  reler();
   alterar(quintal);
   gravar();
   document.dispatchEvent(new CustomEvent('quintal-mudou'));
@@ -100,10 +111,13 @@ export function trocarTudo(novo, troca) {
 /** Um id curto e único para um item novo. */
 export const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
-// O quintal aberto em duas abas: quando a outra grava, esta acompanha.
-if (typeof addEventListener === 'function')
-  addEventListener('storage', (e) => {
-    if (e.key !== CHAVE) return;
-    quintal = ler();
+if (typeof addEventListener === 'function') {
+  const acompanhar = () => {
+    reler();
     document.dispatchEvent(new CustomEvent('quintal-mudou'));
-  });
+  };
+  // O quintal aberto em duas abas: quando a outra grava, esta acompanha.
+  addEventListener('storage', (e) => e.key === CHAVE && acompanhar());
+  // O botão Voltar pode trazer a página como estava antes, sem abrir de novo.
+  addEventListener('pageshow', (e) => e.persisted && acompanhar());
+}

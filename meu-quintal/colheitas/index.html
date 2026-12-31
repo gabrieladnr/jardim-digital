@@ -1,0 +1,143 @@
+<!doctype html>
+<!--
+  SÍTIO TAPITI · MEU QUINTAL · COLHEITAS (em andamento)
+  Página /meu-quintal/colheitas/: o que cresce com o Tempo de Cultivo (metas, pomar e cactos) e
+  o Projeto do ano.
+    - Visual:     css/paginas/meu-quintal.css (e as cores e letras do css/main.css)
+    - Interação:  js/meu-quintal/inicio.js, que liga colheitas.js e projeto.js
+    - Guardado:   só no navegador de quem usa (localStorage "sitio-meu-quintal") e, se a pessoa
+                  ligar, na planilha dela (assets/modelos/)
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="As colheitas do Meu Quintal, no Sítio Tapiti: metas de estudo que viram orquídeas, árvores do pomar, cactos e o projeto do ano. Tudo fica no seu aparelho.">
+<!-- TEMA: o mesmo script do index.html, para a página já abrir no modo e no bioma escolhidos. -->
+<script>
+(function(){
+ var r=document.documentElement,pref='system',bioma='mata';
+ try{pref=localStorage.getItem('sitio-modo')||'system';bioma=localStorage.getItem('sitio-bioma')||'mata'}catch(e){}
+ if(pref!=='day'&&pref!=='night')pref='system';
+ if(['caatinga','cerrado','mata'].indexOf(bioma)<0)bioma='mata';
+ var escuro=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+ r.dataset.modePref=pref;
+ r.dataset.mode=pref==='system'?(escuro?'night':'day'):pref;
+ r.dataset.biome=bioma;
+})();
+</script>
+<title>Colheitas · Meu Quintal · Sítio Tapiti</title>
+<link rel="icon" href="../../assets/icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/icones/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/main.css">
+<link rel="stylesheet" href="../../css/paginas/meu-quintal.css">
+</head>
+<body class="meu-quintal" data-pagina="colheitas">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<!-- MOLDURA: igual nas quatro páginas do Meu Quintal (o testes/test_paginas_do_quintal.py confere). -->
+<header class="quintal-topo">
+<a class="back-link" href="../../index.html#mapa">← Voltar ao mapa</a>
+<button type="button" id="trocar-modo">Modo Noturno</button>
+</header>
+<nav class="quintal-menu" aria-label="Páginas do Meu Quintal">
+<ul>
+<li><a href="../"><span aria-hidden="true">💧</span> Hoje</a></li>
+<li><a href="../colheitas/" aria-current="page"><span aria-hidden="true">🍊</span> Colheitas</a></li>
+<li><a href="../cesta/"><span aria-hidden="true">🧺</span> Cesta</a></li>
+<li><a href="../ajustes/"><span aria-hidden="true">⚙️</span> Ajustes</a></li>
+</ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<p class="quintal-acima">Meu Quintal</p>
+<h1>Colheitas</h1>
+<p class="tagline">O que cresce com o seu Tempo de Cultivo: metas, árvores, cactos e o projeto do ano.</p>
+<p id="sessao-agora" class="sessao-agora" hidden><a href="../#cultivo"><span data-relogio></span> · <span id="sessao-agora-fase"></span></a></p>
+<p id="quintal-aviso" class="quintal-aviso" role="status"></p>
+<div id="nao-guardou" class="quintal-alerta" hidden>
+<p>Este navegador não deixou guardar o seu quintal. O que você fez some ao sair desta página: baixe uma cópia de segurança antes.</p>
+<p><button type="button" id="copia-de-emergencia">Baixar a cópia agora</button></p>
+</div>
+<p id="planilha-agora" class="planilha-agora miudo" hidden><span></span> <a href="../ajustes/#planilha">Ver a ligação</a></p>
+<!-- FIM DA MOLDURA -->
+<div class="quintal-grade">
+
+<section class="quintal-caixa" aria-labelledby="titulo-metas">
+<h2 id="titulo-metas">Metas de estudo</h2>
+<p class="miudo">Meta concluída vira uma orquídea.</p>
+<ul id="lista-de-metas" class="lista-de-colheitas"></ul>
+<details class="novo">
+<summary>＋ Nova meta</summary>
+<form id="form-meta">
+<label class="campo">A meta
+<input type="text" name="nome" required maxlength="60" autocomplete="off" placeholder="Inglês">
+</label>
+<label class="campo">Medir por
+<select name="medida"><option value="horas">horas de cultivo</option><option value="sessoes">sessões</option><option value="aulas">aulas ou capítulos</option></select>
+</label>
+<label class="campo">Quantas
+<input type="number" name="alvo" min="1" max="2000" value="20" required inputmode="numeric">
+</label>
+<label class="campo">Até (se quiser)
+<input type="date" name="ate">
+</label>
+<button type="submit">Criar a meta</button>
+</form>
+</details>
+</section>
+
+<section class="quintal-caixa" aria-labelledby="titulo-pomar">
+<h2 id="titulo-pomar">Pomar</h2>
+<p class="miudo">Um bloco de 2 horas, contando as pausas, faz a árvore crescer: 4 × 25, 2 × 50, 6 × 15 ou 1 × 90 minutos.</p>
+<ul id="lista-de-pomar" class="lista-de-colheitas"></ul>
+<details class="novo">
+<summary>＋ Escolher uma árvore</summary>
+<form id="form-pomar">
+<fieldset><legend>A árvore</legend><div id="planta-do-pomar"></div></fieldset>
+<button type="submit">Pôr no pomar</button>
+</form>
+</details>
+</section>
+
+<section class="quintal-caixa" aria-labelledby="titulo-cactos">
+<h2 id="titulo-cactos">Cactos</h2>
+<p class="miudo">Para quem tem só uns minutos: cada sessão curta, de até 25 minutos, é uma rega.</p>
+<ul id="lista-de-cactos" class="lista-de-colheitas"></ul>
+<details class="novo">
+<summary>＋ Escolher um cacto</summary>
+<form id="form-cacto">
+<fieldset><legend>O cacto</legend><div id="planta-do-cacto"></div></fieldset>
+<button type="submit">Plantar o cacto</button>
+</form>
+</details>
+</section>
+
+<section class="quintal-caixa" aria-labelledby="titulo-projeto">
+<h2 id="titulo-projeto">Projeto do ano</h2>
+<div id="projeto-do-ano"></div>
+<details class="novo">
+<summary id="resumo-do-projeto">＋ Planejar um projeto</summary>
+<form id="form-projeto">
+<label class="campo">O projeto
+<input type="text" name="nome" required maxlength="80" autocomplete="off" placeholder="Um ano de inglês">
+</label>
+<label class="campo">O que você quer fazer
+<textarea name="plano" rows="3" maxlength="200"></textarea>
+</label>
+<div class="campos-lado-a-lado">
+<label class="campo">Começo <input type="date" name="inicio" required></label>
+<label class="campo">Fim <input type="date" name="fim" required></label>
+</div>
+<fieldset><legend>Blocos de 2 horas em cada estação</legend><div id="blocos-por-estacao" class="campos-lado-a-lado"></div></fieldset>
+<button type="submit">Guardar o projeto</button>
+</form>
+</details>
+</section>
+
+</div>
+</main>
+<script type="module" src="../../js/meu-quintal/inicio.js"></script>
+</body>
+</html>

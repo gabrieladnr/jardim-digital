@@ -2,9 +2,9 @@
  * Meu Quintal: onde fica guardado
  * -------------------------------
  * A cópia de segurança (baixar e restaurar), a planilha com o histórico e o botão de apagar
- * tudo. Os arquivos são feitos no navegador: nada é enviado.
+ * tudo, na página Ajustes. Os arquivos são feitos no navegador: nada é enviado.
  */
-import { quintal, guardou, conferir, trocarTudo, vazio } from './dados.js';
+import { quintal, conferir, trocarTudo, vazio } from './dados.js';
 import { diaDe } from './contas.js';
 import { nomeDaSessao } from './plantas.js';
 import { criar, avisar, botaoDeApagar } from './pagina.js';
@@ -53,11 +53,14 @@ async function restaurar(arquivo) {
   avisar('Cópia restaurada. O quintal voltou como estava.');
 }
 
+/** Baixa o quintal inteiro num arquivo. Também é usada pelo aviso de "não deu para guardar". */
+export function baixarCopia() {
+  baixar(`meu-quintal-${diaDe()}.json`, JSON.stringify(quintal, null, 1), 'application/json');
+  avisar('Cópia de segurança baixada. Guarde o arquivo num lugar seguro.');
+}
+
 export function iniciarGuardado() {
-  el('baixar-copia').addEventListener('click', () => {
-    baixar(`meu-quintal-${diaDe()}.json`, JSON.stringify(quintal, null, 1), 'application/json');
-    avisar('Cópia de segurança baixada. Guarde o arquivo num lugar seguro.');
-  });
+  el('baixar-copia').addEventListener('click', baixarCopia);
   el('baixar-planilha').addEventListener('click', () => {
     // O "\ufeff" no começo faz o Excel ler os acentos direito.
     baixar(`meu-quintal-${diaDe()}.csv`, '\ufeff' + comoPlanilha(quintal), 'text/csv');
@@ -78,9 +81,4 @@ export function iniciarGuardado() {
       { pergunta: 'Apagar tudo mesmo? Não dá para desfazer' }
     )
   );
-  const mostrar = () => {
-    el('nao-guardou').hidden = guardou;
-  };
-  document.addEventListener('quintal-mudou', mostrar);
-  mostrar();
 }
