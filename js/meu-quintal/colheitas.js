@@ -186,7 +186,7 @@ export function iniciarColheitas() {
     'form-cacto',
     'cactos',
     (d) => d.get('planta') && { planta: d.get('planta'), sessoes: 0 },
-    (c) => `${nomeDaPlanta(c.planta)} plantado. Cada sessão curta é uma rega.`
+    (c) => `${nomeDaPlanta(c.planta)} plantado. Cada sessão curta faz ele crescer.`
   );
   document.addEventListener('quintal-mudou', mostrar);
   mostrar();

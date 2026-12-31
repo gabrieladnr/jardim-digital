@@ -53,7 +53,7 @@
 </nav>
 <main id="conteudo" tabindex="-1">
 <h1>Meu Quintal</h1>
-<p class="tagline">Cada hábito, tarefa ou projeto longo é um canteiro. Marcar é regar, e descansar é deixar a terra em pousio.</p>
+<p class="tagline">Cada hábito, tarefa ou projeto longo é um canteiro. Marque o que fez hoje, e a planta cresce. O dia de descanso é o pousio, e não conta como falta.</p>
 <p id="sessao-agora" class="sessao-agora" hidden><a href="./#cultivo"><span data-relogio></span> · <span id="sessao-agora-fase"></span></a></p>
 <p id="quintal-aviso" class="quintal-aviso" role="status"></p>
 <div id="nao-guardou" class="quintal-alerta" hidden>
@@ -71,20 +71,42 @@
 <details class="novo">
 <summary>＋ Plantar um canteiro</summary>
 <form id="form-canteiro">
-<fieldset class="tipos"><legend>O que vai crescer aqui</legend>
-<label><input type="radio" name="tipo" value="habito" checked> Hábito</label>
-<label><input type="radio" name="tipo" value="tarefa"> Tarefa que se repete</label>
-<label><input type="radio" name="tipo" value="estudo"> Projeto longo, de estudo ou de trabalho</label>
-</fieldset>
-<label class="campo">O nome
-<input type="text" name="nome" required maxlength="60" autocomplete="off" list="exemplos-de-canteiro" aria-describedby="dica-de-canteiro">
+<label class="campo">O que você quer cultivar?
+<input type="text" name="nome" required maxlength="60" autocomplete="off" list="exemplos-de-canteiro" placeholder="Caminhar">
 </label>
 <datalist id="exemplos-de-canteiro"></datalist>
-<p id="dica-de-canteiro" class="miudo"></p>
-<fieldset><legend>A planta</legend><div id="planta-do-canteiro"></div></fieldset>
+<fieldset class="tempos"><legend>Quanto tempo leva cada vez?</legend>
+<label class="tempo"><input type="radio" name="porte" value="pequena">
+<span class="tempo-desenhos" data-desenhos="pequena" aria-hidden="true"></span>
+<span><strong>Rapidinho</strong> <span>até 15 minutos</span> <span class="miudo">ervas e cactos</span></span></label>
+<label class="tempo"><input type="radio" name="porte" value="media" checked>
+<span class="tempo-desenhos" data-desenhos="media" aria-hidden="true"></span>
+<span><strong>Um tempinho</strong> <span>até 1 hora</span> <span class="miudo">flores e horta</span></span></label>
+<label class="tempo"><input type="radio" name="porte" value="grande">
+<span class="tempo-desenhos" data-desenhos="grande" aria-hidden="true"></span>
+<span><strong>Bastante</strong> <span>mais de 1 hora, ou um projeto longo</span> <span class="miudo">árvores e arbustos</span></span></label>
+</fieldset>
+<fieldset class="duracoes vezes"><legend>Quantas vezes por semana?</legend>
+<label><input type="radio" name="vezes" value="1"><span>1</span></label>
+<label><input type="radio" name="vezes" value="2"><span>2</span></label>
+<label><input type="radio" name="vezes" value="3" checked><span>3</span></label>
+<label><input type="radio" name="vezes" value="4"><span>4</span></label>
+<label><input type="radio" name="vezes" value="5"><span>5</span></label>
+<label><input type="radio" name="vezes" value="6"><span>6</span></label>
+<label><input type="radio" name="vezes" value="7"><span>7</span></label>
+</fieldset>
+<div class="vai-nascer">
+<span id="desenho-da-planta" class="desenho-da-planta" aria-hidden="true"></span>
+<p>Vai nascer aqui: <strong id="nome-da-planta"></strong></p>
+<button type="button" id="trocar-planta" class="discreto" aria-expanded="false" aria-controls="planta-do-canteiro">Trocar</button>
+</div>
+<div id="planta-do-canteiro" role="group" aria-label="A planta" hidden></div>
+<button type="submit" class="plantar">🌱 Plantar</button>
+<details class="mais-opcoes">
+<summary>Mais opções</summary>
 <div class="campos-lado-a-lado">
-<label class="campo">Quantas vezes por semana
-<select name="vezes"><option value="7">todo dia</option><option value="6">6 vezes</option><option value="5">5 vezes</option><option value="4">4 vezes</option><option value="3" selected>3 vezes</option><option value="2">2 vezes</option><option value="1">1 vez</option></select>
+<label class="campo">É o quê
+<select name="tipo"><option value="habito">Hábito</option><option value="tarefa">Tarefa que se repete</option><option value="estudo">Projeto longo</option></select>
 </label>
 <label class="campo">Até quando
 <select name="quando"><option value="ano">Sem data para acabar</option><option value="estacao" id="so-esta-estacao">Só nesta estação</option></select>
@@ -92,14 +114,14 @@
 <label class="campo">Se falhar uma semana
 <select name="falha"><option value="segue">ela só não conta</option><option value="recomeca">o mês recomeça</option></select>
 </label>
-<label class="campo">Dias de pousio
+<label class="campo">Dias de pousio (descanso)
 <select name="pousio"><option value="1">até 1 por semana</option><option value="2" selected>até 2 por semana</option><option value="3">até 3 por semana</option><option value="">sem limite</option></select>
 </label>
 </div>
-<button type="submit">🌱 Plantar</button>
+</details>
 </form>
 </details>
-<p class="miudo">A planta cresce pelo total de regas, não pela sequência. Esquecer não mata: ela espera a próxima rega. As ervas estão aqui pelo desenho e pelo saber popular, e não como receita de remédio.</p>
+<p class="miudo">A planta cresce pelo total de dias feitos, não pela sequência. Esquecer não mata: ela espera por você. As maiores crescem mais devagar. As ervas estão aqui pelo desenho e pelo saber popular, e não como receita de remédio.</p>
 </section>
 
 <section class="quintal-caixa cultivo" id="cultivo" tabindex="-1" aria-labelledby="titulo-cultivo">
@@ -116,7 +138,7 @@
 <label><input type="radio" name="duracao" value="90"><span>90</span></label>
 <label><input type="radio" name="duracao" value="0"><span>livre</span></label>
 </fieldset>
-<label class="campo">Esta sessão rega
+<label class="campo">Esta sessão é para
 <select id="alvo-da-sessao"></select>
 </label>
 <p class="miudo">Metas, árvores e cactos você escolhe em <a href="colheitas/">Colheitas</a>.</p>

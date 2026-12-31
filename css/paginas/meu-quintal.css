@@ -306,6 +306,90 @@ body.meu-quintal > main {
   background: var(--cor-folha);
 }
 
+/* ----- Plantar: quanto tempo leva, quantas vezes e a planta sorteada ----- */
+.tempo {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border: 2px solid var(--cor-papel-borda);
+  border-radius: 10px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.tempo input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.tempo:has(:checked) {
+  border-color: var(--cor-folha);
+  background: var(--cor-folha-broto);
+  box-shadow: inset 0 0 0 1px var(--cor-folha);
+}
+.tempo > span:last-child :is(strong, span) {
+  display: block;
+}
+.tempo-desenhos {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  align-items: flex-end;
+  justify-content: center;
+  width: 96px;
+}
+.tempo-desenhos svg {
+  width: 46px;
+  height: 46px;
+}
+.duracoes.vezes {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 60px));
+  gap: 4px;
+}
+.duracoes.vezes legend {
+  margin-bottom: 6px;
+}
+.duracoes.vezes label {
+  margin: 0;
+}
+.duracoes.vezes span {
+  min-width: 0;
+  padding: 0;
+}
+.vai-nascer {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--cor-papel-borda);
+}
+.vai-nascer p {
+  flex: 1;
+  margin: 0;
+}
+.vai-nascer strong {
+  display: block;
+}
+.desenho-da-planta svg {
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+.meu-quintal .plantar {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 16px;
+  font-size: 1.1rem;
+}
+
 /* ----- Escolha da planta ----- */
 .grupo-de-plantas {
   margin: 12px 0 6px;
@@ -349,6 +433,7 @@ body.meu-quintal > main {
 }
 .plantas label:has(:focus-visible),
 .duracoes label:has(:focus-visible) span,
+.tempo:has(:focus-visible),
 .restaurar:has(:focus-visible) {
   outline: 3px solid var(--botao-foco);
   outline-offset: 2px;
@@ -615,12 +700,6 @@ label.restaurar {
 }
 
 /* ----- Ligar à planilha ----- */
-.meu-quintal .tipos label {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  min-height: 32px;
-}
 .passos {
   padding-left: 1.4em;
 }

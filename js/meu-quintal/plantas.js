@@ -8,13 +8,23 @@ import { speciesByBiome, orquidario, especiesDoOrquidario } from '../dados/espec
 import { nomesDosBiomas } from '../especies/ficha.js';
 import { miniaturaDaEspecie } from '../especies/miniatura.js';
 import { desenharPlanta } from '../especies/desenho-pixel.js';
+import { desenharArvore } from '../especies/desenho-pomar-horta.js';
+import { formasDasFrutas } from '../dados/pomar-e-horta.js';
 
 /** Os tipos de planta de cada parte do quintal: [título, tipos de js/dados/especies.js]. */
 export const GRUPOS = {
-  canteiro: [
-    ['Flores e arbustos', ['flor', 'arbusto', 'florifera']],
+  // Os canteiros, pelo porte da planta (PORTES, em contas.js).
+  pequena: [
     ['Ervas medicinais', ['erva']],
+    ['Cactos', ['cacto']],
+  ],
+  media: [
+    ['Flores', ['flor']],
     ['Horta', ['hortalica']],
+  ],
+  grande: [
+    ['Árvores', ['florifera', 'frutifera']],
+    ['Arbustos', ['arbusto']],
   ],
   pomar: [['Árvores e frutas', ['frutifera']]],
   cacto: [['Cactos', ['cacto']]],
@@ -37,6 +47,20 @@ const nomes = new Map(
 );
 /** O nome comum pelo nome científico. */
 export const nomeDaPlanta = (cientifico) => nomes.get(cientifico) || cientifico;
+
+// A cor da fruta de cada árvore do Pomar, para desenhar a árvore inteira.
+const corDaFruta = new Map(
+  Object.values(speciesByBiome)
+    .flat()
+    .filter((r) => r[0] === 'frutifera')
+    .map((r) => [r[2], r[6]])
+);
+/** A planta crescida. As frutíferas aparecem como árvore, e não só a fruta da miniatura. */
+export function desenhoInteiro(cientifico) {
+  return corDaFruta.has(cientifico)
+    ? desenharArvore(corDaFruta.get(cientifico), formasDasFrutas[cientifico])
+    : miniaturaDaEspecie(cientifico);
+}
 
 /** O nome do que uma sessão regou: a meta, a árvore, o cacto ou o canteiro ("" se foi livre). */
 export function nomeDaSessao(dados, { tipo, alvo }) {
@@ -94,7 +118,7 @@ export function desenhoDaFase(cientifico, indice) {
       ? desenharPlanta(
           FASES_INICIAIS[indice === 'pousio' ? 'pousio' : ['semente', 'broto'][indice]]
         )
-      : miniaturaDaEspecie(cientifico) || desenharPlanta(FASES_INICIAIS.broto)
+      : desenhoInteiro(cientifico) || desenharPlanta(FASES_INICIAIS.broto)
   );
   return figura;
 }

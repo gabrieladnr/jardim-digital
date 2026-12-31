@@ -16,7 +16,7 @@ export const VERSAO = 1;
 export function vazio() {
   return {
     versao: VERSAO,
-    canteiros: [], // { id, nome, tipo, planta, vezes, falha, pousioMax, criado, ate, arquivado, regas, pousios }
+    canteiros: [], // { id, nome, tipo, porte, planta, vezes, falha, pousioMax, criado, ate, arquivado, regas, pousios }
     pomar: [], // { id, planta, minutos }
     cactos: [], // { id, planta, sessoes }
     metas: [], // { id, nome, medida, alvo, feito, ate, bioma, concluida, orquidea }

@@ -287,7 +287,8 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/meu-quintal/dados.js` | O quintal guardado no navegador, a conferência de cópias e o aviso `quintal-mudou`. |
 | `js/meu-quintal/plantas.js` | Quais espécies entram em cada parte do quintal e o desenho de cada fase. |
 | `js/meu-quintal/pagina.js` | Ajudantes das telas: elementos, botões, barras, escolha da planta e avisos. |
-| `js/meu-quintal/canteiros.js` | Hábitos, tarefas e projetos longos: plantar, regar, pousio e tirar da lista. |
+| `js/meu-quintal/canteiros.js` | A lista dos canteiros: marcar como feito, pousio e tirar da lista. |
+| `js/meu-quintal/plantar.js` | O formulário de plantar: nome, tempo, vezes por semana e a planta sorteada. |
 | `js/meu-quintal/sessao.js` | O tempo da sessão, em qualquer página: relógio, fim, pausa e o que ela rega. |
 | `js/meu-quintal/cronometro.js` | A tela do Tempo de Cultivo, na página Hoje: durações, escolhas e botões. |
 | `js/meu-quintal/colheitas.js` | Metas (orquídeas), pomar (blocos de 2 horas) e cactos (sessões curtas). |
@@ -811,6 +812,8 @@ São quatro páginas feitas à mão (#352):
 - **Uma tela antiga não apaga o que é novo.** Com quatro páginas e o botão Voltar, uma tela pode ficar com dados velhos na memória. Por isso `mudar()` lê de novo o que está guardado antes de gravar.
 
 - **Um dado, várias telas.** Tudo mora num objeto só, em `js/meu-quintal/dados.js`. Quem quer mudar algo chama `mudar(função)`: os dados são gravados, e o aviso `quintal-mudou` faz cada parte se redesenhar. O foco do teclado volta para o mesmo botão.
+- **O tempo decide a planta** (#357). Quem planta diz quanto tempo leva cada vez, e isso vira o `porte` do canteiro: `pequena` (ervas e cactos), `media` (flores e horta) ou `grande` (árvores e arbustos). O porte escolhe a lista de plantas (`GRUPOS`, em `plantas.js`) e quantos dias feitos ela leva até dar fruto: 15, 30 ou 60 (`PORTES`, em `contas.js`). Canteiro sem porte, de antes disso, vale como `media`.
+- **Feito e rega são a mesma coisa.** Na tela e na planilha, a pessoa marca o dia como feito. No código e nos dados guardados, a lista se chama `regas`, e o nome ficou para as cópias antigas continuarem valendo.
 - **Contas separadas das telas.** `contas.js` só recebe dados e devolve resultados. Por isso as regras (pousio, mês cumprido, bloco de 2 horas) têm testes que rodam sem navegador.
 - **O cronômetro não conta segundos.** Ele guarda a hora do começo e calcula quanto passou. Dá para fechar a aba ou ir brincar no Quintal da Matilde, e a conta continua certa.
 - **Privacidade.** O quintal fica no `localStorage` (chave `sitio-meu-quintal`) e só sai do aparelho se a pessoa ligar a própria planilha. A cópia de segurança é um arquivo JSON, conferido inteiro antes de entrar no lugar do que já existe.

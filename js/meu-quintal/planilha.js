@@ -29,14 +29,18 @@ function soNaPlanilha() {
 
 /** Planta no site os nomes que só existem na planilha, cada um com uma planta do bioma. */
 function trazerDaPlanilha() {
-  const plantas = plantasPara('canteiro').flatMap((g) => g.plantas);
   const nomes = soNaPlanilha();
   mudar((q) =>
-    nomes.forEach(({ nome, tipo, vezes }) =>
+    nomes.forEach(({ nome, tipo: nomeDoTipo, vezes }) => {
+      // A planilha não diz quanto tempo leva: projeto longo é planta grande, e o resto, média.
+      const tipo = tipoPeloNome(nomeDoTipo);
+      const porte = tipo === 'estudo' ? 'grande' : 'media';
+      const plantas = plantasPara(porte).flatMap((g) => g.plantas);
       q.canteiros.push({
         id: novoId(),
         nome,
-        tipo: tipoPeloNome(tipo),
+        tipo,
+        porte,
         planta: plantas[q.canteiros.length % plantas.length].cientifico,
         vezes: vezes >= 1 && vezes <= 7 ? vezes : 3,
         falha: 'segue',
@@ -46,8 +50,8 @@ function trazerDaPlanilha() {
         arquivado: false,
         regas: [],
         pousios: [],
-      })
-    )
+      });
+    })
   );
   avisar(`${plural(nomes.length, 'canteiro veio', 'canteiros vieram')} da planilha.`);
   sincronizar();

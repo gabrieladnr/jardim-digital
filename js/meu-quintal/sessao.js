@@ -26,7 +26,7 @@ import { avisar } from './pagina.js';
 const TITULO = document.title;
 /** Uma sessão livre esquecida ligada conta no máximo quatro horas. */
 const LIMITE_LIVRE = 240;
-/** Menos que isso não rega nada: foi só um ensaio. */
+/** Menos que isso não conta: foi só um ensaio. */
 const MINIMO = 5;
 
 /** Quanto da meta já foi feito, na medida dela (as horas ficam guardadas em minutos). */
@@ -91,7 +91,7 @@ function colher(q, alvo, minutos, pausa, dia) {
   }
   if (tipo === 'canteiro') {
     regarCanteiro(q, id);
-    return `${q.canteiros.find((c) => c.id === id)?.nome || 'O canteiro'} foi regado.`;
+    return `${q.canteiros.find((c) => c.id === id)?.nome || 'O canteiro'}: feito hoje.`;
   }
   return '';
 }
@@ -115,7 +115,7 @@ export function terminarSessao(completa) {
     mudar((q) => {
       q.cronometro = null;
     });
-    avisar(`Sessão encerrada. Com menos de ${MINIMO} minutos, ela não rega nada.`);
+    avisar(`Sessão encerrada. Com menos de ${MINIMO} minutos, ela não conta.`);
     return;
   }
   // Quem termina (ou encerra uma sessão livre) ganha a pausa; quem para antes, não.

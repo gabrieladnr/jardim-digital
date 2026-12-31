@@ -93,19 +93,27 @@ export function estacoesEntre(inicio, fim) {
 
 // ---------------------------------------------------------------- canteiros (hábitos)
 
-/** As fases de uma planta: [regas que precisa, nome]. Esquecer um dia nunca volta uma fase. */
-export const FASES = [
-  [0, 'semente'],
-  [1, 'broto'],
-  [5, 'folhas'],
-  [12, 'florindo'],
-  [30, 'dando fruto'],
-];
+const FASES = ['semente', 'broto', 'folhas', 'florindo', 'dando fruto'];
 
-/** A fase pelo total de regas: { indice, nome, proxima } (proxima = regas para a seguinte). */
-export function faseDaPlanta(regas) {
-  const indice = FASES.findLastIndex(([minimo]) => regas >= minimo);
-  return { indice, nome: FASES[indice][1], proxima: FASES[indice + 1]?.[0] ?? null };
+/**
+ * De quantos dias feitos cada fase precisa, pelo porte da planta: a pequena é para o que leva até
+ * 15 minutos, a média até 1 hora e a grande mais do que isso. Planta maior cresce mais devagar.
+ * Canteiro de antes de existir o porte é médio, para ninguém perder o que já cresceu.
+ */
+export const PORTES = {
+  pequena: [0, 1, 3, 7, 15],
+  media: [0, 1, 5, 12, 30],
+  grande: [0, 1, 10, 25, 60],
+};
+
+/**
+ * A fase pelo total de dias feitos: { indice, nome, proxima } (proxima = o total que leva à
+ * seguinte). Esquecer um dia nunca volta uma fase.
+ */
+export function faseDaPlanta(feitos, porte) {
+  const minimos = PORTES[porte] || PORTES.media;
+  const indice = minimos.findLastIndex((minimo) => feitos >= minimo);
+  return { indice, nome: FASES[indice], proxima: minimos[indice + 1] ?? null };
 }
 
 /**
@@ -156,14 +164,11 @@ export function canteiroVale(canteiro, dia) {
 
 // ---------------------------------------------------------------- pomar, cactos e metas
 
-/** As fases de uma árvore do pomar: um bloco de 2 horas para cada uma. */
-const FASES_DA_ARVORE = ['semente', 'broto', 'folhas', 'florindo', 'dando fruto'];
-
-/** A árvore pelos minutos cultivados: { blocos, resto, indice, nome }. */
+/** A árvore do pomar pelos minutos: { blocos, resto, indice, nome }. Cada bloco de 2 h é uma fase. */
 export function faseDaArvore(minutos) {
   const blocos = Math.floor(minutos / BLOCO);
-  const indice = Math.min(blocos, FASES_DA_ARVORE.length - 1);
-  return { blocos, resto: minutos % BLOCO, indice, nome: FASES_DA_ARVORE[indice] };
+  const indice = Math.min(blocos, FASES.length - 1);
+  return { blocos, resto: minutos % BLOCO, indice, nome: FASES[indice] };
 }
 
 /** As fases de um cacto: cresce devagar, com sessões curtas. */

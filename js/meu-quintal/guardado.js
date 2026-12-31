@@ -31,7 +31,7 @@ export function celula(valor) {
 export function comoPlanilha(dados) {
   const linhas = [
     ...dados.canteiros.flatMap((c) => [
-      ...c.regas.map((d) => [d, 'rega', c.nome, '']),
+      ...c.regas.map((d) => [d, 'feito', c.nome, '']),
       ...c.pousios.map((d) => [d, 'pousio', c.nome, '']),
     ]),
     ...dados.sessoes.map((s) => [s.dia, 'sessão', nomeDaSessao(dados, s), s.minutos]),
