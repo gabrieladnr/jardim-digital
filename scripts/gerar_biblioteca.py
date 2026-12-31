@@ -316,6 +316,10 @@ class Conversor:
 # Coleção: livros, fichas e destinos dos links
 # ---------------------------------------------------------------------------
 
+# Pastas do cofre que não respondem pelos [[links]]: a lixeira e o espelho (scripts/espelhar_site.py).
+FORA_DOS_LINKS = ('_to_delete', 'Sítio Tapiti')
+
+
 class Colecao:
     def __init__(self, cofre):
         self.cofre = cofre
@@ -334,7 +338,8 @@ class Colecao:
         for n, pasta in enumerate(pastas, start=2):
             indice = next(pasta.glob('Índice - *.md'))
             titulo = indice.stem.removeprefix('Índice - ')
-            arquivo = f'livro-{n}-{re.sub(r"^\d+-", "", pasta.name)}.html'
+            sem_numero = re.sub(r'^\d+-', '', pasta.name)
+            arquivo = f'livro-{n}-{sem_numero}.html'
             fichas = []
             for ficha in sorted(pasta.glob('[0-9]*.md')):
                 props, corpo = ler_nota(ficha)
@@ -376,8 +381,13 @@ class Colecao:
                 'Aviso: o Manuscrito mudou e a versão nova ainda não foi guardada. '
                 'Rode scripts/versoes_do_manuscrito.py --aplicar antes de gerar.'
             )
-        for nota in cofre.rglob('*.md'):
-            self.por_nome.setdefault(nota.stem, nota.relative_to(cofre))
+        # Nome repetido: vale o termo do Vocabulário. Os lugares são citados com o caminho inteiro.
+        do_vocabulario = cofre / PASTA_VOCABULARIO
+        for nota in sorted(cofre.rglob('*.md'), key=lambda n: (do_vocabulario not in n.parents, n)):
+            rel = nota.relative_to(cofre)
+            # Cópias (.copias), a lixeira e o espelho do site têm notas com o mesmo nome das de verdade.
+            if not any(parte.startswith('.') or parte in FORA_DOS_LINKS for parte in rel.parts):
+                self.por_nome.setdefault(nota.stem, rel)
 
     def resolver_para(self, nota_atual, nivel):
         """Cria a função que resolve links de uma nota, para uma página a `nivel` pastas de biblioteca-da-matilde/."""

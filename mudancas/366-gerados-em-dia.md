@@ -1,0 +1,2 @@
+- Biblioteca da Matilde: o rodapé dos livros agora diz que os textos são da Gabriela, com todos os direitos reservados, como já estava na licença. A teia do Manuscrito ganhou uma nota.
+- Tarefas do Sítio: lista atualizada em 31/12/2026.
