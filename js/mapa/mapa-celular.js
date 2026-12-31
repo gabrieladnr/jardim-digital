@@ -8,6 +8,8 @@
  * rola junto com as categorias; no computador, voltam para o cabeçalho.
  */
 
+import { enderecoDoLugar, lugarDoLink } from '../enderecos.js';
+
 const mq = matchMedia('(max-width:600px),(orientation:portrait) and (max-width:1100px)');
 
 /** Leva os controles do cabeçalho para a faixa do menu no celular (e de volta, no computador). */
@@ -40,13 +42,15 @@ export function iniciarMapaCelular() {
   dica.setAttribute('aria-hidden', 'true');
   const lista = Object.assign(document.createElement('a'), {
     className: 'mapa-ver-lista',
-    href: '#guia',
+    href: enderecoDoLugar('guia'),
     textContent: 'Ver como lista',
   });
   box.after(dica, lista);
   /** Rola o mapa para deixar a Casinha (a porta de entrada do Sítio) no meio da tela. */
   function centrarNaCasinha() {
-    const casinha = box.querySelector('.pin[href="#casinha"]');
+    const casinha = [...box.querySelectorAll('.pin')].find(
+      (placa) => lugarDoLink(placa) === 'casinha'
+    );
     if (!casinha) return;
     const centro = casinha.offsetLeft + casinha.offsetWidth / 2;
     box.scrollLeft = Math.max(0, centro - box.clientWidth / 2);

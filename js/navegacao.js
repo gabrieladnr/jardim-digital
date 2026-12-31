@@ -25,6 +25,8 @@ export function show() {
     else pin.removeAttribute('aria-current');
   }
   welcome.hidden = Boolean(selected && selected !== welcome);
+  // Com um lugar aberto, o CSS esconde o mapa e compacta o topo.
+  document.body.classList.toggle('in-place', Boolean(selected && selected !== welcome));
   // Se o alvo está dentro de um <details> fechado (por exemplo, #moradores),
   // abre o details para o link levar direto ao conteúdo.
   let abriu = null;

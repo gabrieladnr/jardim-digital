@@ -1,8 +1,7 @@
 /**
  * Contagem para a abertura
  * ------------------------
- * Mostra quantos dias faltam para 21 de dezembro e compacta o topo quando um
- * lugar está aberto.
+ * Mostra, no Guia, quantos dias faltam para 21 de dezembro ou que o portão já abriu.
  */
 
 export function iniciarContagemPortao() {
@@ -18,11 +17,4 @@ export function iniciarContagemPortao() {
         : days === 0
           ? '🚪 O portão abre hoje!'
           : '🌿 O portão está aberto · entre e fique à vontade';
-  const mark = () => {
-    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    const s = t && t.closest('section.card');
-    document.body.classList.toggle('in-place', Boolean(s && s.id !== 'welcome'));
-  };
-  addEventListener('hashchange', mark);
-  mark();
 }

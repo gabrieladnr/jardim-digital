@@ -249,6 +249,10 @@ div[id],
 #search-results {
   scroll-margin-top: calc(var(--header-h) + 16px);
 }
+/* Âncoras de endereços antigos (#horta, #mural): o título não fica embaixo do cabeçalho. */
+.ancora-antiga {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
 @media (min-width: 1200px) {
   main {
     margin-left: max(256px, calc((100vw - 940px) / 2));

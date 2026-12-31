@@ -1,1 +1,1 @@
-- A Estufa e o Precioso Orquidário ganharam página e endereço próprios: `/estufa/` e `/estufa/orquidario/`. Os links antigos continuam funcionando.
+- Cada lugar do Sítio ganhou página e endereço próprios, como `/casinha/`, `/biblioteca/` e `/estufa/orquidario/`. A página inicial ficou só com o mapa e mais leve. Os links antigos continuam funcionando.

@@ -25,7 +25,7 @@ Avaliação de como o site está em oito áreas, com uma nota de 1 a 5 para cada
 | Navegabilidade e UX | 3 | Cinco caminhos até cada lugar, selo "em breve" e plano de páginas próprias. No teclado, o mapa é uma parada só do Tab, com setas e um atalho para a lista de lugares. |
 | Padronização e design | 4 | Pontos clicáveis, cartões de espécie e botões seguem um padrão só, conferido por testes no navegador e comparação de prints. Paleta em variáveis, de dia e de noite, e guia de estilo interno. |
 | Infraestrutura e publicação | 2 | No ar na Cloudflare Pages, com prévia de cada branch, `main` protegido por 6 verificações obrigatórias, proteção contra senhas e Dependabot. Falta registrar o domínio (#191), escolha ainda em aberto. |
-| Qualidade dos testes | 5 | Verificações de estrutura, dados, scripts, acessibilidade e formatação, 81 testes no navegador (alguns num celular com toque) e comparação de prints, todos obrigatórios para juntar ao `main`. Os testes usam 94,3% do JavaScript, com meta de 90% conferida em cada pull request. |
+| Qualidade dos testes | 5 | Verificações de estrutura, dados, scripts, acessibilidade e formatação, 104 testes no navegador (alguns num celular com toque) e comparação de prints, todos obrigatórios para juntar ao `main`. Os testes usam 94,3% do JavaScript, com meta de 90% conferida em cada pull request. |
 
 ## Medidas
 
@@ -33,17 +33,17 @@ Medidas de 23/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 
 | Medida | Valor | Meta |
 | --- | --- | --- |
-| Peso da página inicial, sem compressão | 916 KB em 109 arquivos, medido em 24/12/2026 (depois da #88 eram 879 KB; em 23/12, 1.141 KB). Conferido em cada pull request pelo `testes/navegador/test_meta_de_desempenho.py` (#103) | até 1 MB |
+| Peso da página inicial, sem compressão | 707 KB, medido em 30/12/2026, com cada lugar em página própria (#244); antes, eram 978 KB. As páginas dos lugares pesam de 486 a 632 KB. Conferido em cada pull request pelo `testes/navegador/test_meta_de_desempenho.py` (#103) | até 1 MB |
 | Primeira pintura, conexão rápida | 0,4 s | até 1,8 s |
 | Primeira pintura, 3G lento e processador 4× mais lento | Medir de novo no ar, com compressão Brotli (em 11/12, 5,1 s sem compressão) | até 1,8 s |
-| Elementos na página | 5.897, sendo 1.969 no mapa (medido em 24/12/2026 depois da #88; em 23/12 eram 19.834, com 16.632 retângulos) | até 2.000 no mapa (atingida) |
+| Elementos na página | 2.251, sendo 1.960 no mapa (medido em 30/12/2026, depois da #244; em 24/12 eram 5.897) | até 2.000 no mapa (atingida) |
 | Maior arquivo | `mapa.svg`, 371 KB no repositório e 136 KB na versão publicada (blocos juntados) | — |
 | Cores escritas à mão no CSS | 398 diferentes, quase todas das ilustrações; paleta com 20 variáveis, cada uma de dia e de noite. Na interface, 300 cores antigas em 22 arquivos ficam como dívida conhecida, e o `verificar_cores.py` barra cor nova fora da paleta (24/12/2026, #266) | interface toda na paleta |
 | `!important` no CSS | 0 | 0 |
 | Maior arquivo de JavaScript (sem contar os dados) | `banho-de-mangueira.js`, 563 linhas (24/12/2026, depois da #267), conferido pelo `verificar_site.py` | até 600 linhas (atingida) |
 | `<h1>` na página | 1 (invisível, só para leitores de tela) | 1 |
-| Situações no teste de acessibilidade | 25, sem nenhum problema, inclusive moderados | sem problemas moderados (atingida) |
-| Testes de comportamento no navegador | 81, obrigatórios para juntar ao `main` (30/12/2026) | — |
+| Situações no teste de acessibilidade | 62, sem nenhum problema, inclusive moderados | sem problemas moderados (atingida) |
+| Testes de comportamento no navegador | 104, obrigatórios para juntar ao `main` (30/12/2026) | — |
 | Cobertura do JavaScript nos testes, sem `js/dados/` | 94,3% (30/12/2026), conferida em cada pull request pelo `scripts/medir_cobertura.py` (#264) | pelo menos 90% (atingida) |
 
 ## Pendências por área
@@ -85,7 +85,7 @@ Cada área tem sempre o caminho até a próxima nota: as pendências P1 e P2 tra
 
 ### Navegabilidade e UX
 
-**Próxima nota (4):** separar o site em páginas com endereço curto (#244). O caminho pelo teclado no mapa (#89) foi resolvido em 24/12/2026.
+**Próxima nota (4):** separar o site em páginas com endereço curto (#244), feito em 30/12/2026. O caminho pelo teclado no mapa (#89) foi resolvido em 24/12/2026.
 
 | Pendência | Issue | Prioridade |
 | --- | --- | --- |
@@ -93,7 +93,7 @@ Cada área tem sempre o caminho até a próxima nota: as pendências P1 e P2 tra
 | ~~Caminho mais curto pelo teclado no mapa~~ (feito em 24/12/2026: o mapa é uma parada só do Tab, com setas, atalho para a lista de lugares e placas na ordem de leitura) | #89 | P2 |
 | ~~Decidir o que mostrar nos lugares em breve~~ (feito: selo "em breve", placa tracejada, desenho com menos cor e só o resumo na versão publicada) | #96 | P2 |
 | ~~Planejar a migração para o Astro, com endereço próprio para cada lugar~~ (plano feito) | #14 | P3 |
-| Separar o site em páginas com endereço curto | #244 | P3 |
+| ~~Separar o site em páginas com endereço curto~~ (feito em 30/12/2026: cada lugar tem página própria, montada na publicação) | #244 | P3 |
 
 ### Acessibilidade
 

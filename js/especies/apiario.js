@@ -3,7 +3,7 @@
  * -------
  * As abelhas nativas sem ferrão de cada bioma: os cartões com miniatura do Apiário e os
  * botões de bioma de lá (que trocam o bioma do site inteiro). `abelhasDoBioma` também
- * é usado pela lista de moradores do Guia (js/especies/especies.js).
+ * é usado pelo Caderno de achados (js/lugares/caderno-de-achados.js).
  */
 
 import { biomaAtual } from './ficha.js';

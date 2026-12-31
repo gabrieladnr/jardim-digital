@@ -22,6 +22,7 @@ from playwright.sync_api import sync_playwright
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / 'scripts'))
 import montar_publicacao  # noqa: E402
+from paginas_dos_lugares import PAGINAS  # noqa: E402
 
 
 def ler_cabecalhos(arquivo):
@@ -88,8 +89,7 @@ class TestesDosCabecalhos(unittest.TestCase):
             'biblioteca-da-matilde/livro-0-manuscrito-da-matilde.html',
             'biblioteca-da-matilde/vocabulario/jardim.html',
             'meu-quintal/index.html',
-            'estufa/',
-            'estufa/orquidario/',
+            *(p['endereco'] for p in PAGINAS),
         ]
         for endereco in paginas:
             with self.subTest(pagina=endereco):

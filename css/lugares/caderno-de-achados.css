@@ -23,10 +23,10 @@
   margin: 6px 0 4px;
   font-weight: 700;
 }
-.caderno-grupo h4 {
+.caderno-grupo :is(h3, h4) {
   margin: 18px 0 6px;
 }
-.caderno-grupo h4 small {
+.caderno-grupo :is(h3, h4) small {
   margin-left: 4px;
   font-weight: 400;
   color: var(--cor-folha-musgo);

@@ -44,7 +44,7 @@ js/
   dados/especies.js        a lista de espécies de cada bioma
   jogo/banho-de-mangueira.js   o jogo do Quintal da Matilde
   lugares/                 comportamento de cada lugar (Toca, Tarefas e Calendário, Poleiro, Agenda...)
-  layout/                  cabeçalho e contagem para a abertura
+  layout/                  cabeçalho, menu e contagem para a abertura
 assets/cenas/              mapa.svg, estufa.svg, praca.svg, galinheiro.svg, lagoa.svg, casinha.svg, biblioteca.svg, toca.svg
 assets/fontes/             Gelasio, Atkinson Hyperlegible e Silkscreen, com as licenças
 assets/imagens/            retrato-gabriela.png: retrato em pixel art de 58 × 58 pixels feito pelo Paulo (Kiyorox), no quadro "Quem sou eu" da Casinha
@@ -159,11 +159,11 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 
 | Arquivo | O que faz |
 | --- | --- |
-| `js/busca.js` | A busca lê o texto das seções da página inicial e o dos lugares com página própria; não consulta outros sites. |
+| `js/busca.js` | A busca lê o texto dos lugares: os desta página, no Live Server, ou o `busca.json`, na versão publicada; não consulta outros sites. |
 | `js/cenas.js` | Insere na página os desenhos SVG de `assets/cenas/`. |
-| `js/enderecos.js` | Na versão publicada, leva os links antigos (`#estufa`) à página própria do lugar e diz à busca o que há nela. |
-| `js/lugar.js` | Ponto de partida das páginas próprias dos lugares (`/estufa/`): só o que um lugar usa, sem o mapa nem o jogo. |
-| `js/main.js` | Ponto de partida do JavaScript: carrega as cenas e chama o `iniciar…()` de cada módulo. |
+| `js/enderecos.js` | Na versão publicada, leva os links antigos (`#estufa`) à página própria do lugar e dá ao JavaScript o endereço certo de cada um. |
+| `js/lugar.js` | Ponto de partida das páginas próprias dos lugares (`/estufa/`, `/casinha/`…): só o que o lugar usa, sem o mapa. |
+| `js/main.js` | Ponto de partida da página inicial: carrega as cenas, inicia o mapa e chama as partes dos lugares que estão na página. |
 | `js/navegacao.js` | Mostra o lugar indicado no endereço (#casinha, #estufa…). |
 
 ### `js/tema/`
@@ -178,7 +178,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | --- | --- |
 | `js/layout/cabecalho.js` | Mede a altura do cabeçalho, mostra o botão de voltar ao mapa, troca o título da aba e cria o atalho "/" para a busca. |
 | `js/layout/menu.js` | Abre e fecha o menu lateral, dá a cada link a cor do lugar e marca o lugar que está aberto. |
-| `js/layout/contagem-portao.js` | Mostra quantos dias faltam para 21 de dezembro e compacta o topo quando um lugar está aberto. |
+| `js/layout/contagem-portao.js` | Mostra no Guia quantos dias faltam para 21 de dezembro ou que o portão já abriu. |
 
 ### `js/mapa/`
 
@@ -196,12 +196,15 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/mapa/legendas.js` | Legenda com o nome de cada ponto clicável do mapa, no hover e no foco; placas dos lugares escondidas até o mouse passar pelo desenho. |
 | `js/mapa/cintilar.js` | Cintilar ao abrir o mapa (#162): liga por um instante a classe que faz tudo o que dá para tocar brilhar junto, uma vez; nada acontece com "reduzir movimento". |
 | `js/mapa/toca-no-mapa.js` | Chama a Matilde para fora da toca sem sair do mapa. |
+| `js/mapa/ave-do-mapa.js` | A ave (ou a coruja) pousada no mapa abre a ficha do bioma e da hora. |
 
 ### `js/especies/`
 
 | Arquivo | O que faz |
 | --- | --- |
-| `js/especies/especies.js` | Põe no mapa as plantas e os bichos do bioma escolhido, monta a lista de moradores do Guia e conta as pistas. Inicia os módulos vizinhos abaixo. |
+| `js/especies/especies.js` | Põe no mapa as plantas e os bichos do bioma escolhido e revela as pegadas achadas. |
+| `js/especies/registro.js` | Abre a ficha de um registro da lista de espécies, a pedido do mapa, do Guia ou do jogo. |
+| `js/especies/aves-do-poleiro.js` | Lê a ficha das seis aves nos cartões do Poleiro, para o mapa, o Guia e o Caderno. |
 | `js/especies/achados.js` | Registro de achados por bioma, guardado no navegador: o que a pessoa achou no mapa, nos lugares e no jogo (#74, #76). |
 | `js/especies/ficha.js` | A janela da ficha (`abrirFicha()`), usada por todas as partes que mostram espécies. Abrir a ficha conta como achado. |
 | `js/especies/miniatura.js` | A miniatura em pixel art de cada espécie (`miniatura()`, `miniaturaDaEspecie()`), a mesma no Caderno de achados e na ficha. |
@@ -238,14 +241,17 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | Arquivo | O que faz |
 | --- | --- |
 | `js/lugares/agenda.js` | Datas públicas e a navegação por mês do calendário. |
-| `js/lugares/agenda-do-mes.js` | Agenda do Sítio no Mural: a estação de hoje e a grade do mês, com eventos, estações, feriados e luas. |
+| `js/lugares/agenda-do-mes.js` | A estação de hoje, no Guia, e a grade do mês da Agenda do Sítio, com eventos, estações, feriados e luas. |
 | `js/lugares/datas-do-calendario.js` | Feriados nacionais e pontos facultativos (com Carnaval, Paixão e Corpus Christi calculados a partir da Páscoa) e fases da lua, calculadas no próprio site para o calendário do Mural. |
 | `js/lugares/biblioteca.js` | Biblioteca por dentro: põe os 15 livros de Genealogias na estante da cena, abre a ficha de cada parte e monta a lista em texto. |
 | `js/lugares/biblioteca-da-matilde.js` | Os dez livros da toca são links para as páginas de biblioteca-da-matilde/. |
 | `js/lugares/mural-obras.js` | Bloco "Obras no Sítio" (#progresso), na página Tarefas do Sítio: em obra, próximas e prontas há pouco, a partir de `js/dados/tarefas.js`. |
 | `js/lugares/caderno-de-achados.js` | Monta o Caderno de achados da Biblioteca: todas as espécies do bioma da aba, por tipo, com contador; silhueta para o que não foi achado e o botão "Ver todas as espécies". |
 | `js/lugares/mural.js` | Preenche a folha de calendário do mural da Casinha com o mês atual (horário de Brasília), o dia de hoje e as datas com evento. |
-| `js/lugares/poleiro.js` | A ave pousada no mapa abre a ficha (lida do cartão do Poleiro); à noite, a coruja. |
+| `js/lugares/poleiro.js` | A página das aves: miniatura e apelido em cada cartão e a gravação da harpia. |
+| `js/lugares/moradores.js` | A lista do Guia com os bichos que têm nome próprio e a conta das pegadas achadas. |
+| `js/lugares/jogo-do-quintal.js` | Só busca o jogo quando o desenho dele está para aparecer na tela. |
+| `js/lugares/partes.js` | A lista das partes de cada lugar: em que elemento agem, que módulo buscar e que função chamar. |
 | `js/lugares/praca.js` | Põe na cena do chafariz os passarinhos do bioma, cada um um botão que abre a ficha. |
 | `js/lugares/galinheiro.js` | Põe na cena da noite as aves e a raposinha-do-campo, e monta os fichários das aves e das raposas. |
 | `js/lugares/lagoa.js` | Põe na cena da lagoa as plantas, a alga e os bichos do bioma, cada um um botão que abre a ficha. |
@@ -302,7 +308,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 3. O `<link>` para `css/main.css` traz o visual. O `main.css` importa os outros arquivos de CSS.
 4. No fim do `<body>`, `<script type="module" src="js/main.js">` começa o JavaScript.
 5. O `main.js` chama `carregarCenas()`, que busca os SVGs e os coloca nos marcadores `<div class="cena" data-cena="...">`.
-6. Com as cenas no lugar, o `main.js` inicia cada parte do site, uma por vez: navegação, busca, Poleiro e assim por diante.
+6. Com as cenas no lugar, o `main.js` inicia a navegação, a busca e o mapa. Depois, chama as partes de cada lugar, pela lista de `js/lugares/partes.js`: cada módulo só é buscado se o lugar dele está na página.
 7. O jogo do Quintal é a exceção: os arquivos de `js/jogo/` só são baixados quando o desenho do jogo está para aparecer na tela. Quem vigia isso é um `IntersectionObserver` (um "sentinela" do navegador que avisa quando um elemento entra na área visível), e quem busca o código é o `import()` com parênteses, o *import dinâmico*: ele traz um módulo na hora em que é chamado, e não no começo, como os `import` do topo do arquivo (#90).
 
 ## Conceitos usados
@@ -343,7 +349,7 @@ Algumas partes do site conversam por avisos, sem depender umas das outras:
 | Aviso | Quem envia | Quem escuta | Para quê |
 |---|---|---|---|
 | `sitio-ambiente` | `tema/ambiente.js` | jogo, espécies, Poleiro | o bioma ou o modo mudou |
-| `sitio-ficha` | `jogo/banho-de-mangueira.js` | `especies/especies.js` | o jogo pede para abrir a ficha de uma espécie |
+| `sitio-ficha` | `jogo/banho-de-mangueira.js` | `especies/registro.js` | o jogo pede para abrir a ficha de uma espécie |
 
 Quem envia não precisa saber quem está ouvindo. Isso permite trocar ou tirar uma parte sem quebrar as outras.
 
@@ -407,7 +413,7 @@ As letras do conjunto "web antiga" (Gelasio nos títulos, Atkinson Hyperlegible 
 **Criar um lugar novo:**
 1. No `index.html`, crie um `<section class="card" data-area="..." id="...">`. O `id` vira o endereço (`#meu-lugar`) e a `ancora` da nota no Obsidian.
 2. Coloque o visual em `css/lugares/meu-lugar.css` e o `@import` dele no `css/main.css`.
-3. Se o lugar tiver comportamento, crie `js/lugares/meu-lugar.js` com uma função `iniciarMeuLugar()`, e importe e chame essa função no `js/main.js`.
+3. Se o lugar tiver comportamento, crie `js/lugares/meu-lugar.js` com uma função `iniciarMeuLugar()`, e acrescente uma linha na lista de `js/lugares/partes.js` (o elemento da página, o módulo e a função).
 4. Rode `python scripts/verificar_site.py`.
 
 **Trocar uma cena pela arte do ilustrador:** substitua o arquivo em `assets/cenas/`. Mantenha os ids e as classes que o CSS e o JavaScript usam (procure o nome da cena em `css/lugares/` e `js/lugares/`).
@@ -612,27 +618,30 @@ O repositório guarda o site e também os bastidores: scripts, testes, backlog, 
 - `index.html`, `404.html`, `robots.txt`, `favicon.ico` e `_headers`;
 - as pastas `css/`, `js/`, `assets/` e `biblioteca-da-matilde/`.
 
-Na cópia do `index.html`, os lugares futuros perdem o texto de dentro (ver "Status dos lugares", abaixo), e alguns lugares saem para uma página própria (ver "Páginas próprias dos lugares"). Depois de copiar, ele confere se cada arquivo que uma página, um CSS ou o `js/cenas.js` pede está dentro de `publico/`. Se faltar algo, ele falha e a publicação não acontece.
+Na cópia do `index.html`, os lugares futuros perdem o texto de dentro (ver "Status dos lugares", abaixo), e cada lugar sai para uma página própria (ver "Páginas próprias dos lugares"). Depois de copiar, ele confere se cada arquivo que uma página, um CSS ou o `js/cenas.js` pede está dentro de `publico/`. Se faltar algo, ele falha e a publicação não acontece.
 
 Na Cloudflare Pages, o projeto se chama `sitio-tapiti` (endereço `sitio-tapiti.pages.dev`), a branch de produção é `main`, o comando de build é `python3 scripts/montar_publicacao.py` e a pasta de saída é `publico`. O nome do projeto vira o endereço e não pode ser trocado depois. Crie o projeto como **Pages** (Connect to Git), não como Worker: um Worker sem configuração publica a pasta inteira do repositório, com os bastidores. Sem o comando de build e a pasta de saída `publico`, o Pages faz o mesmo. Para publicar um arquivo ou pasta novos na raiz, acrescente o nome nas listas `ARQUIVOS` ou `PASTAS` do script. A pasta `publico/` não entra no Git.
 
 ## Páginas próprias dos lugares
 
-No repositório, todos os lugares ficam no `index.html`, e o endereço de cada um é uma âncora (`#estufa`). É prático para editar, mas quem recebe um link abre o site inteiro, e os buscadores enxergam uma página só. Por isso, na hora de publicar, o `scripts/paginas_dos_lugares.py` recorta os lugares da lista `PAGINAS` e monta uma página para cada um (#244):
+No repositório, todos os lugares ficam no `index.html`, e o endereço de cada um é uma âncora (`#estufa`). É prático para editar, mas quem recebe um link abriria o site inteiro, e os buscadores enxergariam uma página só. Por isso, na hora de publicar, o `scripts/paginas_dos_lugares.py` recorta cada lugar e monta uma página para ele (#244). A página inicial fica com o mapa e os resultados da busca.
 
 | No repositório | No site publicado |
 |---|---|
-| `#estufa` | `/estufa/` |
-| `#orquidario` | `/estufa/orquidario/` |
-| `#borboletario`, `#banco-de-sementes` | `/estufa/#borboletario`, `/estufa/#banco-de-sementes` |
+| `#casinha`, `#biblioteca`, `#guia`… | `/casinha/`, `/biblioteca/`, `/guia/`… |
+| `#orquidario`, `#caderno-de-achados` (lugares de dentro com página própria) | `/estufa/orquidario/`, `/biblioteca/caderno-de-achados/` |
+| `#sobre`, `#borboletario`, `#apoie`… (trechos de um lugar) | `/casinha/#sobre`, `/estufa/#borboletario`, `/lojinha/#apoie`… |
+| `#meu-quintal` | `/meu-quintal/`, a página feita à mão (`JA_TEM_PAGINA`) |
 
-- **O que cada página tem:** o mesmo cabeçalho, menu, rodapé e janela de ficha do `index.html`, só com aquele lugar no meio, e título e descrição próprios. No lugar do `js/main.js`, ela carrega o `js/lugar.js`, que não traz o mapa nem o jogo.
+- **O que cada página tem:** o mesmo cabeçalho, menu, rodapé e janela de ficha do `index.html`, só com aquele lugar no meio, e título e descrição próprios. No lugar do `js/main.js`, ela carrega o `js/lugar.js`, que não traz o mapa. Um lugar "em breve" leva `noindex`, para os buscadores esperarem ele abrir.
+- **Cada página baixa só o que usa.** A lista de `js/lugares/partes.js` diz em que elemento cada módulo age. O `import()` busca o módulo só se o elemento está na página.
 - **Os endereços antigos continuam valendo.** O script deixa em cada página um bloco de dados (`<script type="application/json" id="paginas-do-sitio">`, que o navegador guarda sem executar) com o endereço novo de cada `id`. Quem abre `/#estufa` é levado a `/estufa/` pelo `js/enderecos.js`.
-- **Os links se acertam sozinhos.** Escreva sempre `href="#estufa"` no `index.html`. O script troca pelo endereço novo e guarda o `id` em `data-ancora`, para o mapa e o menu reconhecerem o lugar. No JavaScript, use `lugarDoLink(link)` em vez de ler o `href`.
-- **A busca acha tudo.** O texto dos lugares que saíram vai no mesmo bloco de dados da página inicial. Nas páginas dos lugares, a busca manda a palavra para a inicial (`/?busca=palavra`).
+- **Os links se acertam sozinhos.** Escreva sempre `href="#estufa"` no `index.html` e nos desenhos. O script troca pelo endereço novo e guarda o `id` em `data-ancora`, para o mapa e o menu reconhecerem o lugar. No JavaScript, use `lugarDoLink(link)` para saber de que lugar é um link e `enderecoDoLugar(id)` para criar um.
+- **A busca acha tudo.** O texto de todos os lugares vai para o `busca.json`, baixado só na primeira busca. Nas páginas dos lugares, a busca manda a palavra para a inicial (`/?busca=palavra`).
+- **As aves do Poleiro viajam.** O texto delas fica nos cartões do Poleiro. A página inicial, o Guia e o Caderno levam uma cópia escondida, num `<template>`, porque também abrem essas fichas.
 - **No computador, com o Live Server,** nada muda: os lugares continuam em `#estufa`. Para ver as páginas próprias, monte a pasta `publico/` (veja o README).
 
-**Dar página própria a mais um lugar:** acrescente uma linha em `PAGINAS` (o `id`, o endereço e uma frase de descrição). Se o lugar tiver um módulo que as páginas ainda não carregam, chame-o no `js/lugar.js`. Depois, inclua a página em `PUBLICADAS`, no `scripts/verificar_acessibilidade.py`.
+**Lugar novo:** acrescente uma linha em `_LUGARES`, no `scripts/paginas_dos_lugares.py` (o `id`, o endereço e uma frase de descrição). O teste avisa se faltar. O teste de acessibilidade e o dos cabeçalhos pegam a página nova sozinhos.
 
 ## Versão dev e status de revisão
 
