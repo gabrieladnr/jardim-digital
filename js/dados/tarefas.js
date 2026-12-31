@@ -21,10 +21,6 @@ export const tarefasDoSitio = {
           "titulo": "Publicar um projeto da Estufa e uma ferramenta da Oficina"
         },
         {
-          "numero": 8,
-          "titulo": "Revisar a apresentação e publicar o e-mail de contato"
-        },
-        {
           "numero": 10,
           "titulo": "Abrir as primeiras coleções da Biblioteca, do Orquidário e do Café"
         },
@@ -105,10 +101,6 @@ export const tarefasDoSitio = {
           "titulo": "Horta com projetos e referências de agroecologia e PANCs, ligada ao livro da Matilde"
         },
         {
-          "numero": 325,
-          "titulo": "Estudar a gamificação de tarefas e hábitos no Sítio (Meu Quintal)"
-        },
-        {
           "numero": 331,
           "titulo": "Transformar o Jardim Seco em Jardim Zen"
         },
@@ -150,6 +142,16 @@ export const tarefasDoSitio = {
         }
       ],
       "feitas": [
+        {
+          "numero": 325,
+          "titulo": "Estudar a gamificação de tarefas e hábitos no Sítio (Meu Quintal)",
+          "fechada": "2026-12-31"
+        },
+        {
+          "numero": 8,
+          "titulo": "Revisar a apresentação e publicar o e-mail de contato",
+          "fechada": "2026-12-31"
+        },
         {
           "numero": 305,
           "titulo": "Seção \"Faça seu próprio jardim\" na Oficina, com link para o GitHub e o modelo para copiar",
@@ -281,7 +283,7 @@ export const tarefasDoSitio = {
           "fechada": "2026-12-04"
         }
       ],
-      "totalFeitas": 26
+      "totalFeitas": 28
     },
     {
       "area": "Design",
