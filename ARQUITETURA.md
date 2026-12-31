@@ -797,7 +797,7 @@ As funções `criar…()` são **fábricas**: recebem o que precisam (o contexto
 
 ## Meu Quintal (em andamento)
 
-O Meu Quintal (#325) é o lugar dos hábitos, do estudo e do descanso. Ele tem endereço próprio, `/meu-quintal/`, e fica no mapa entre a Casinha e a Cesta da Estação, com uma seção (`#meu-quintal`) que explica e abre a página. Enquanto estiver em andamento, ele pede aos buscadores para não aparecer (`noindex`).
+O Meu Quintal (#325) é o lugar dos hábitos, dos projetos e do descanso. Ele tem endereço próprio, `/meu-quintal/`, e fica no mapa entre a Casinha e a Cesta da Estação, com uma seção (`#meu-quintal`) que explica e abre a página. Enquanto estiver em andamento, ele pede aos buscadores para não aparecer (`noindex`).
 
 São quatro páginas feitas à mão (#352):
 
@@ -822,7 +822,7 @@ São quatro páginas feitas à mão (#352):
 - **Sincronia de três pontas.** O site guarda como as marcas estavam na última vez em que os dois lados ficaram iguais (a "base"). O lado que está diferente da base é o que mudou, e é ele que vale. Sem a base, não daria para saber se uma marca que falta foi apagada de um lado ou ainda não chegou do outro. Dias que ainda não chegaram e meses que a planilha não tem ficam de fora.
 - **A planilha monta o quintal** (#364). Os nomes da aba Comece aqui viram canteiros, e os projetos com horas planejadas viram metas. As plantas são sorteadas (`sorteada`), até a pessoa escolher. O número da linha identifica cada item: se o nome muda e a linha é a mesma, foi uma troca de nome, e o outro lado acompanha. Colunas soltas, de uma planilha própria, só entram se a pessoa quiser.
 - **A versão do código da planilha.** O código fica colado na planilha de cada pessoa e não se atualiza sozinho. Por isso ele manda a `VERSAO` em cada resposta, e o site avisa quando é anterior à que espera (`VERSAO_DO_CODIGO`, em `conversa.js`). Mudou o que o código responde? Aumente os dois números e mantenha o site funcionando com o anterior.
-- **A planilha modelo** (`assets/modelos/meu-quintal.xlsx`) é um arquivo pronto, que se edita no Google Planilhas, no Excel ou no LibreOffice. Os nomes ficam só na aba Comece aqui, e as outras abas puxam de lá por fórmula. O código procura "Data" na primeira coluna do cabeçalho de cada mês, "Observação" no fim dos nomes, e as abas "Comece aqui", "Projetos" e "Estudo". O `testes/test_planilha_modelo.py` avisa se algum desses sumir.
+- **A planilha modelo** (`assets/modelos/meu-quintal.xlsx`) é um arquivo pronto, que se edita no Google Planilhas, no Excel ou no LibreOffice. Os nomes ficam só na aba Comece aqui, e as outras abas puxam de lá por fórmula. O código procura "Data" na primeira coluna do cabeçalho de cada mês, "Observação" no fim dos nomes, e as abas "Comece aqui", "Projetos" e "Sessões" (que se chamava "Estudo", nome que o código ainda aceita). O `testes/test_planilha_modelo.py` avisa se algum desses sumir.
 - **O que ainda falta:** as visitas dos bichos e o aplicativo de celular (#334).
 
 ## O modelo do Sítio

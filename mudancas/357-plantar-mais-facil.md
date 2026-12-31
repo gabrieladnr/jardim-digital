@@ -1,2 +1,2 @@
-- Meu Quintal: plantar ficou mais simples. São três perguntas (o nome, quanto tempo leva cada vez e quantas vezes por semana), e a planta já vem sorteada: ervas e cactos para o que é rapidinho, flores e horta para o que leva até 1 hora, árvores e arbustos para o que leva mais tempo ou é um projeto longo. As plantas maiores crescem mais devagar.
+- Meu Quintal: plantar ficou mais simples. São três perguntas (o nome, quanto tempo leva cada vez e quantas vezes por semana), e a planta já vem sorteada: ervas e cactos para o que é rapidinho, flores e horta para o que leva até 1 hora, árvores e arbustos para o que leva mais tempo ou é um projeto. As plantas maiores crescem mais devagar.
 - Meu Quintal: em vez de "regar", agora é "Feito hoje", com as mesmas palavras da planilha.

@@ -163,7 +163,7 @@ export function iniciarPlantar() {
     'no Primavera',
     'na Primavera'
   );
-  // Um projeto longo costuma ser o cartão "Bastante". Quem mexe no tipo é quem manda.
+  // Um projeto costuma ser o cartão "Bastante". Quem mexe no tipo é quem manda.
   let escolheuTipo = false;
   form.elements.tipo.addEventListener('change', () => {
     escolheuTipo = true;

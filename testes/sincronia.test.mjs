@@ -13,8 +13,8 @@ import * as s from '../js/meu-quintal/sincronia.js';
 const HOJE = '2027-01-20';
 const LISTA = ['Feito', 'Pousio'];
 
-/** Uma planilha como o modelo: Comece aqui com 3 vagas, janeiro e fevereiro de 2027, e Estudo. */
-function modelo(nomes = ['Ler'], regra = LISTA) {
+/** Uma planilha como o modelo: Comece aqui com 3 vagas, janeiro e fevereiro de 2027, Sessões e Projetos. */
+function modelo(nomes = ['Ler'], regra = LISTA, sessoes = 'Sessões') {
   const comece = aba('Comece aqui', [
     ['Meu Quintal'],
     ['Nº', 'Nome', 'Tipo', 'Vezes por semana'],
@@ -36,7 +36,7 @@ function modelo(nomes = ['Ler'], regra = LISTA) {
     comece,
     mes('Janeiro', 0),
     mes('Fevereiro', 1),
-    aba('Estudo', [['Estudo'], ['Dia', 'Minutos', 'Pausa', 'Tipo', 'Nome', 'Código']]),
+    aba(sessoes, [['Sessões'], ['Dia', 'Minutos', 'Pausa', 'Tipo', 'Nome', 'Código']]),
     aba('Projetos', [
       ['Projetos longos'],
       ['Projeto', 'Começo', 'Fim', 'Horas planejadas', 'Horas feitas'],
@@ -132,7 +132,7 @@ test('um canteiro novo ganha uma vaga; sem vaga, espera sem perder nada', () => 
     ],
   };
   const { plano, base, depois } = sincronizar(q, {}, pedir);
-  assert.deepEqual(abas[0].linhas[4].slice(1), ['=1+1', 'Projeto longo', 3]);
+  assert.deepEqual(abas[0].linhas[4].slice(1), ['=1+1', 'Projeto', 3]);
   assert.equal(janeiro[6][4], 'Feito');
   assert.deepEqual(plano.soNaPlanilha, [{ nome: 'Inglês', tipo: 'Hábito', vezes: 3, n: 2 }]);
   assert.deepEqual([base.b, base.c, depois.vagas], [{ '2027-01-05': 'rega' }, {}, 0]);
@@ -213,7 +213,7 @@ test('trocar as linhas de lugar na planilha não troca os nomes no site', () => 
   assert.deepEqual(s.renomear([itens[0]], linhas, lidos), { noSite: [], naPlanilha: [] });
 });
 
-test('as sessões entram uma vez só na aba Estudo', () => {
+test('as sessões entram uma vez só na aba Sessões', () => {
   const { estudo, pedir } = modelo();
   const sessao = {
     id: 'x1',
@@ -228,6 +228,10 @@ test('as sessões entram uma vez só na aba Estudo', () => {
   assert.equal(estudo.length, 4);
   assert.deepEqual(estudo[2].slice(1), [50, 10, 'Meta', 'Inglês', 'x1']);
   assert.ok(sessoes.includes('x2'));
+  // Nas planilhas antigas, a aba se chama Estudo.
+  const antiga = modelo(['Ler'], LISTA, 'Estudo');
+  antiga.pedir({ acao: 'gravar', sessoes: [sessao] });
+  assert.equal(antiga.estudo.length, 3);
 });
 
 test('a planilha explica quando falta preparar ou o pedido não existe', () => {
@@ -252,9 +256,10 @@ test('só aceita o endereço de um App da Web do Google', () => {
 });
 
 test('os tipos vão e voltam pelo nome', () => {
-  assert.equal(s.nomeDoTipo('estudo'), 'Projeto longo');
+  assert.equal(s.nomeDoTipo('estudo'), 'Projeto');
   assert.equal(s.nomeDoTipo(undefined), 'Hábito');
-  assert.equal(s.tipoPeloNome('projeto longo'), 'estudo');
+  assert.equal(s.tipoPeloNome('projeto'), 'estudo');
   assert.equal(s.tipoPeloNome('Projeto de estudo'), 'estudo', 'o nome das planilhas antigas');
+  assert.equal(s.tipoPeloNome('Projeto longo'), 'estudo');
   assert.equal(s.tipoPeloNome(''), 'habito');
 });

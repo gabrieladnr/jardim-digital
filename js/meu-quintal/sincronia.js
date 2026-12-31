@@ -9,17 +9,20 @@
  */
 
 /**
- * Os tipos de canteiro: [id guardado, nome na tela e na planilha]. O projeto longo pode ser de
- * estudo ou de trabalho. O id "estudo" é do tempo em que era só de estudo: ficou para não perder
- * o tipo de quem já plantou.
+ * Os tipos de canteiro: [id guardado, nome na tela e na planilha]. O projeto pode ser de
+ * estudo, de trabalho ou de qualquer outra coisa. O id "estudo" é do tempo em que era só de
+ * estudo: ficou para não perder o tipo de quem já plantou.
  */
 export const TIPOS = [
   ['habito', 'Hábito'],
   ['tarefa', 'Tarefa'],
-  ['estudo', 'Projeto longo'],
+  ['estudo', 'Projeto'],
 ];
 export const nomeDoTipo = (id) => (TIPOS.find(([t]) => t === id) || TIPOS[0])[1];
-/** O id pelo nome. Qualquer "Projeto…" vale: planilhas antigas dizem "Projeto de estudo". */
+/**
+ * O id pelo nome. Qualquer "Projeto…" vale: planilhas antigas dizem "Projeto de estudo"
+ * ou "Projeto longo".
+ */
 export const tipoPeloNome = (nome) =>
   chave(nome).startsWith('projeto')
     ? 'estudo'

@@ -3,7 +3,7 @@
  * -----------------------------------------------------
  * Cole este arquivo inteiro no Apps Script da SUA planilha (Extensões > Apps Script). Ele roda
  * na sua conta do Google e só mexe nesta planilha: lê e escreve as marcas de cada dia, põe
- * nomes novos ou trocados na aba "Comece aqui", lê a aba "Projetos" e anota as sessões na aba "Estudo". O Sítio Tapiti não tem
+ * nomes novos ou trocados na aba "Comece aqui", lê a aba "Projetos" e anota as sessões na aba "Sessões". O Sítio Tapiti não tem
  * servidor no meio: o seu navegador conversa direto com a sua planilha.
  *
  * Antes de implantar, rode uma vez a função "preparar" (botão Executar). Ela guarda qual é a
@@ -113,6 +113,9 @@ function vagas_(planilha) {
   return { folha, lista };
 }
 
+/** A aba das sessões. Nas planilhas antigas, ela se chama "Estudo". */
+const sessoes_ = (planilha) => planilha.getSheetByName('Sessões') || planilha.getSheetByName('Estudo');
+
 /** Os projetos com nome da aba "Projetos": o fim, as horas planejadas e as feitas. */
 function projetos_(planilha) {
   const folha = planilha.getSheetByName('Projetos');
@@ -152,7 +155,7 @@ function ler_(planilha) {
       for (const [dia, l] of Object.entries(dias)) if (marca_(v[l][c])) doNome[dia] = marca_(v[l][c]);
     }
   }
-  const estudo = planilha.getSheetByName('Estudo');
+  const folhaDasSessoes = sessoes_(planilha);
   return {
     meses: [...meses].sort(),
     nomes: Object.keys(marcas).map((nome) => {
@@ -162,7 +165,7 @@ function ler_(planilha) {
     marcas,
     projetos: projetos_(planilha),
     vagas: vagas.lista.filter((vaga) => !vaga.nome).length,
-    sessoes: estudo ? valores_(estudo).map((linha) => limpo_(linha[5])).filter(Boolean) : null,
+    sessoes: folhaDasSessoes ? valores_(folhaDasSessoes).map((linha) => limpo_(linha[5])).filter(Boolean) : null,
   };
 }
 
@@ -206,9 +209,9 @@ function gravar_(planilha, { renomes = [], novos = [], mudancas = [], sessoes = 
     if (aba) escrever_(aba.folha.getRange(aba.dias[dia] + 1, aba.colunas[chave_(nome)].c + 1), marca);
   }
 
-  const estudo = planilha.getSheetByName('Estudo');
-  if (estudo && sessoes.length) {
-    const v = valores_(estudo);
+  const folhaDasSessoes = sessoes_(planilha);
+  if (folhaDasSessoes && sessoes.length) {
+    const v = valores_(folhaDasSessoes);
     const anotadas = new Set(v.map((linha) => limpo_(linha[5])));
     const fuso = planilha.getSpreadsheetTimeZone();
     const linhas = sessoes
@@ -222,7 +225,7 @@ function gravar_(planilha, { renomes = [], novos = [], mudancas = [], sessoes = 
         texto_(s.nome),
         texto_(s.id),
       ]);
-    if (linhas.length) estudo.getRange(v.length + 1, 1, linhas.length, 6).setValues(linhas);
+    if (linhas.length) folhaDasSessoes.getRange(v.length + 1, 1, linhas.length, 6).setValues(linhas);
   }
   SpreadsheetApp.flush();
 }

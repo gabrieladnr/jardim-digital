@@ -8,7 +8,7 @@
  * Um dia é sempre um texto "2026-12-30", no horário do aparelho da pessoa.
  */
 
-/** Minutos de um bloco de estudo: as sessões com as pausas. Cada bloco cresce uma árvore. */
+/** Minutos de um bloco de cultivo: as sessões com as pausas. Cada bloco cresce uma árvore. */
 export const BLOCO = 120;
 /** Quantos minutos de pausa cada sessão ganha: assim 4 × 25, 2 × 50, 6 × 15 ou 1 × 90 fecham 2 h. */
 export const PAUSAS = { 15: 5, 25: 5, 50: 10, 90: 30 };

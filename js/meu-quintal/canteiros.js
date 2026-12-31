@@ -1,7 +1,7 @@
 /**
  * Meu Quintal: os canteiros
  * -------------------------
- * Cada hábito, tarefa ou projeto longo é um canteiro, com a planta que a pessoa escolheu. Marcar
+ * Cada hábito, tarefa ou projeto é um canteiro, com a planta que a pessoa escolheu. Marcar
  * o dia como feito é regar a planta (por isso os dias feitos se chamam "regas" no código), e o
  * dia de descanso é o pousio. A planta cresce pelo total de dias feitos: esquecer não mata.
  */

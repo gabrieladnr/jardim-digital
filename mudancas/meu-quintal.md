@@ -1,2 +1,2 @@
-- Meu Quintal, em andamento: uma página própria para hábitos, tarefas, projetos longos (de estudo ou de trabalho) e descanso, com plantas que crescem.
+- Meu Quintal, em andamento: uma página própria para hábitos, tarefas, projetos (de estudo ou de trabalho) e descanso, com plantas que crescem.
 - O Meu Quintal pode conversar com uma planilha do Google da própria pessoa. A página traz a planilha modelo, o código e o passo a passo.

@@ -25,12 +25,18 @@ class TestesDaPlanilhaModelo(unittest.TestCase):
 
     def test_tem_as_abas_que_o_codigo_procura(self):
         abas = [unescape(n) for n in re.findall(r'<sheet [^>]*name="([^"]+)"', self.partes['xl/workbook.xml'])]
-        for nome in ['Comece aqui', 'Projetos', 'Estudo', *MESES]:
+        for nome in ['Comece aqui', 'Projetos', 'Sessões', *MESES]:
             self.assertIn(nome, abas)
 
     def test_tem_os_cabecalhos_que_o_codigo_procura(self):
-        for texto in ('Data', 'Observação', 'Nº', 'Nome', 'Código', 'Hábito', 'Tarefa', 'Projeto longo'):
+        for texto in ('Data', 'Observação', 'Nº', 'Nome', 'Código', 'Hábito', 'Tarefa', 'Projeto'):
             self.assertIn(texto, self.textos)
+
+    def test_as_formulas_apontam_para_abas_que_existem(self):
+        abas = {unescape(n) for n in re.findall(r'<sheet [^>]*name="([^"]+)"', self.partes['xl/workbook.xml'])}
+        formulas = unescape(' '.join(re.findall(r'<f>([^<]*)</f>', ''.join(self.partes.values()))))
+        citadas = set(re.findall(r"'([^']+)'!", formulas)) | set(re.findall(r'(?<![\w\'])(\w+)!', formulas))
+        self.assertLessEqual(citadas, abas)
 
     def test_vem_sem_marcas_e_sem_autor(self):
         self.assertNotIn('Feito', self.textos)

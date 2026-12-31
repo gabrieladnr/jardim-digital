@@ -96,7 +96,7 @@ class TestesDoMeuQuintal(SiteNoNavegador):
         for porte in ('pequena', 'media', 'grande'):
             form.locator(f'[name="porte"][value="{porte}"]').check()
             self.assertIn(nascer.inner_text(), self.pagina.evaluate(plantas, porte))
-        # Bastante sugere um projeto longo, mas quem escolhe o tipo é quem manda.
+        # Bastante sugere um projeto, mas quem escolhe o tipo é quem manda.
         self.assertEqual(form.locator('[name="tipo"]').input_value(), 'estudo')
         self.pagina.locator('.mais-opcoes > summary').click()
         form.locator('[name="tipo"]').select_option('tarefa')

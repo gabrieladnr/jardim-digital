@@ -13,7 +13,7 @@ import { feitoDa, somarNaMeta } from './sessao.js';
 
 /** Um canteiro novo com o nome, o tipo e as vezes que estão na planilha. */
 export function canteiroDaPlanilha(q, { nome, tipo: nomeDoTipo, vezes }, marcas = {}) {
-  // A planilha não diz quanto tempo leva: projeto longo é planta grande, e o resto, média.
+  // A planilha não diz quanto tempo leva: projeto é planta grande, e o resto, média.
   const tipo = tipoPeloNome(nomeDoTipo);
   const porte = tipo === 'estudo' ? 'grande' : 'media';
   const hoje = diaDe();
@@ -70,7 +70,7 @@ export function atualizarMeta(meta, { nome, horas, fim }) {
 
 /**
  * Horas que a planilha tem e a meta não: sessões de outro aparelho ou escritas à mão na aba
- * Estudo. Devolve [{ id, minutos }]. Quando o site tem mais, é porque ainda não mandou tudo.
+ * Sessões. Devolve [{ id, minutos }]. Quando o site tem mais, é porque ainda não mandou tudo.
  */
 export function horasQueFaltam(quintal, projetos = []) {
   return quintal.metas
