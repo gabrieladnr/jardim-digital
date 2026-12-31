@@ -15,7 +15,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Meu Quintal, no Sítio Tapiti: hábitos, tarefas e projetos longos viram canteiros, e cada sessão de foco faz uma planta crescer. Tudo fica no seu aparelho.">
+<meta name="description" content="Meu Quintal, no Sítio Tapiti: hábitos, tarefas e projetos viram canteiros, e cada sessão de foco faz uma planta crescer. Tudo fica no seu aparelho.">
 <!-- TEMA: o mesmo script do index.html, para a página já abrir no modo e no bioma escolhidos. -->
 <script>
 (function(){
@@ -53,7 +53,7 @@
 </nav>
 <main id="conteudo" tabindex="-1">
 <h1>Meu Quintal</h1>
-<p class="tagline">Cada hábito, tarefa ou projeto longo é um canteiro. Marque o que fez hoje, e a planta cresce. O dia de descanso é o pousio, e não conta como falta.</p>
+<p class="tagline">Cada hábito, tarefa ou projeto é um canteiro. Marque o que fez hoje, e a planta cresce. O dia de descanso é o pousio, e não conta como falta.</p>
 <p id="sessao-agora" class="sessao-agora" hidden><a href="./#cultivo"><span data-relogio></span> · <span id="sessao-agora-fase"></span></a></p>
 <p id="quintal-aviso" class="quintal-aviso" role="status"></p>
 <div id="nao-guardou" class="quintal-alerta" hidden>
@@ -69,8 +69,9 @@
 <p id="sem-canteiros" class="quintal-vazio">Nenhum canteiro ainda. Comece com uma coisa pequena, que caiba num dia ruim.</p>
 <ul id="lista-de-canteiros" class="lista-de-canteiros"></ul>
 <details class="novo">
-<summary>＋ Plantar um canteiro</summary>
+<summary id="titulo-de-plantar">＋ Plantar um canteiro</summary>
 <form id="form-canteiro">
+<p class="so-ao-mudar">Os dias feitos continuam. Se você mudar o tempo, a planta pode mudar de fase.</p>
 <label class="campo">O que você quer cultivar?
 <input type="text" name="nome" required maxlength="60" autocomplete="off" list="exemplos-de-canteiro" placeholder="Caminhar">
 </label>
@@ -84,7 +85,7 @@
 <span><strong>Um tempinho</strong> <span>até 1 hora</span> <span class="miudo">flores e horta</span></span></label>
 <label class="tempo"><input type="radio" name="porte" value="grande">
 <span class="tempo-desenhos" data-desenhos="grande" aria-hidden="true"></span>
-<span><strong>Bastante</strong> <span>mais de 1 hora, ou um projeto longo</span> <span class="miudo">árvores e arbustos</span></span></label>
+<span><strong>Bastante</strong> <span>mais de 1 hora, ou um projeto</span> <span class="miudo">árvores e arbustos</span></span></label>
 </fieldset>
 <fieldset class="duracoes vezes"><legend>Quantas vezes por semana?</legend>
 <label><input type="radio" name="vezes" value="1"><span>1</span></label>
@@ -102,14 +103,15 @@
 </div>
 <div id="planta-do-canteiro" role="group" aria-label="A planta" hidden></div>
 <button type="submit" class="plantar">🌱 Plantar</button>
+<button type="button" id="desistir-da-mudanca" class="discreto so-ao-mudar">Desistir</button>
 <details class="mais-opcoes">
 <summary>Mais opções</summary>
 <div class="campos-lado-a-lado">
 <label class="campo">É o quê
-<select name="tipo"><option value="habito">Hábito</option><option value="tarefa">Tarefa que se repete</option><option value="estudo">Projeto longo</option></select>
+<select name="tipo"><option value="habito">Hábito</option><option value="tarefa">Tarefa que se repete</option><option value="estudo">Projeto</option></select>
 </label>
 <label class="campo">Até quando
-<select name="quando"><option value="ano">Sem data para acabar</option><option value="estacao" id="so-esta-estacao">Só nesta estação</option></select>
+<select name="quando"><option value="">Sem data para acabar</option><option value="estacao" id="so-esta-estacao">Só nesta estação</option><option id="so-ate-o-dia" hidden></option></select>
 </label>
 <label class="campo">Se falhar uma semana
 <select name="falha"><option value="segue">ela só não conta</option><option value="recomeca">o mês recomeça</option></select>

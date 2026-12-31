@@ -1,14 +1,13 @@
 /**
  * Meu Quintal: ligar à planilha do Google da própria pessoa
  * ---------------------------------------------------------
- * A parte da página Ajustes: copiar o código, colar o endereço, desligar e trazer o que só
- * existe na planilha. Os pedidos e a sincronia ficam no conversa.js.
+ * A parte da página Ajustes: copiar o código, colar o endereço, desligar e plantar
+ * as colunas soltas de uma planilha própria. Os pedidos e a sincronia ficam no conversa.js.
  */
-import { quintal, mudar, novoId } from './dados.js';
-import { diaDe } from './contas.js';
-import { plantasPara } from './plantas.js';
+import { quintal, mudar } from './dados.js';
 import { criar, botao, redesenhar, avisar } from './pagina.js';
-import { enderecoValido, tipoPeloNome } from './sincronia.js';
+import { enderecoValido } from './sincronia.js';
+import { canteiroDaPlanilha } from './trazer.js';
 import { ligacao, ocupado, sincronizar, ligarPlanilha, desligarPlanilha } from './conversa.js';
 
 const CODIGO = new URL('../../assets/modelos/meu-quintal-planilha.gs', import.meta.url);
@@ -27,32 +26,10 @@ function soNaPlanilha() {
   return (ligacao?.soNaPlanilha || []).filter(({ nome }) => !noSite.has(nome.toLowerCase()));
 }
 
-/** Planta no site os nomes que só existem na planilha, cada um com uma planta do bioma. */
+/** Planta no site as colunas soltas de uma planilha própria, se a pessoa quiser. */
 function trazerDaPlanilha() {
   const nomes = soNaPlanilha();
-  mudar((q) =>
-    nomes.forEach(({ nome, tipo: nomeDoTipo, vezes }) => {
-      // A planilha não diz quanto tempo leva: projeto longo é planta grande, e o resto, média.
-      const tipo = tipoPeloNome(nomeDoTipo);
-      const porte = tipo === 'estudo' ? 'grande' : 'media';
-      const plantas = plantasPara(porte).flatMap((g) => g.plantas);
-      q.canteiros.push({
-        id: novoId(),
-        nome,
-        tipo,
-        porte,
-        planta: plantas[q.canteiros.length % plantas.length].cientifico,
-        vezes: vezes >= 1 && vezes <= 7 ? vezes : 3,
-        falha: 'segue',
-        pousioMax: 2,
-        criado: diaDe(),
-        ate: '',
-        arquivado: false,
-        regas: [],
-        pousios: [],
-      });
-    })
-  );
+  mudar((q) => nomes.forEach((nome) => canteiroDaPlanilha(q, nome)));
   avisar(`${plural(nomes.length, 'canteiro veio', 'canteiros vieram')} da planilha.`);
   sincronizar();
 }

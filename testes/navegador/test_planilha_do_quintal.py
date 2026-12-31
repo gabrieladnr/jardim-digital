@@ -4,7 +4,9 @@ A planilha é de mentira: o teste responde no lugar do Google, sem internet. As 
 sincronia e o código da planilha têm testes próprios, em testes/sincronia.test.mjs.
 
 - Sem ligar, a página não faz nenhum pedido para fora.
-- Ligar, mandar as marcas do site, trazer as da planilha e plantar o que só existe nela.
+- Ligar: os nomes e os projetos da planilha viram canteiros e metas, e as marcas vão e voltam.
+- Escolher a planta depois, trocar um nome no site e não trazer de volta o que a pessoa apagou.
+- Uma planilha com o código antigo ou com colunas soltas continua funcionando.
 - Endereço errado, planilha com erro, desligar e apagar tudo.
     python -m unittest discover -s testes/navegador -v
 """
@@ -20,14 +22,17 @@ ENDERECO = 'https://script.google.com/macros/s/AKfycb-endereco_de_teste_01234567
 class PlanilhaDeMentira:
     """Guarda as marcas por nome e responde como o meu-quintal-planilha.gs."""
 
-    def __init__(self, marcas=None, vagas=3, ano='2027'):
+    def __init__(self, marcas=None, vagas=3, ano='2027', projetos=(), versao=2):
         self.marcas, self.vagas, self.ano = marcas or {}, vagas, ano
+        self.projetos, self.versao = list(projetos), versao
         self.sessoes, self.pedidos, self.erro = [], [], None
 
     def responder(self, rota):
         pedido = json.loads(rota.request.post_data)
         self.pedidos.append(pedido['acao'])
         if pedido['acao'] == 'gravar':
+            for r in pedido.get('renomes', []):
+                self.marcas = {r['para'] if n == r['de'] else n: m for n, m in self.marcas.items()}
             for novo in pedido['novos']:
                 if self.vagas:
                     self.marcas[novo['nome']], self.vagas = {}, self.vagas - 1
@@ -38,9 +43,11 @@ class PlanilhaDeMentira:
                         del self.marcas[m['nome']][m['dia']]
             self.sessoes += pedido['sessoes']
         dados = {'ok': False, 'erro': self.erro} if self.erro else {
-            'ok': True, 'marcas': self.marcas, 'vagas': self.vagas,
+            'ok': True, 'versao': self.versao, 'projetos': self.projetos, 'marcas': self.marcas, 'vagas': self.vagas,
             'meses': [f'{self.ano}-{m:02}' for m in range(1, 13)],
-            'nomes': [{'nome': n, 'tipo': 'Projeto de estudo', 'vezes': 4} for n in self.marcas],
+            # O código antigo não contava o número da linha.
+            'nomes': [{'nome': n, 'tipo': 'Projeto de estudo', 'vezes': 4,
+                       'n': i if self.versao > 1 else 0} for i, n in enumerate(self.marcas, 1)],
             'sessoes': [s['id'] for s in self.sessoes],
         }
         rota.fulfill(status=200, headers={'access-control-allow-origin': '*'},
@@ -94,9 +101,10 @@ class TestesDaPlanilha(SiteNoNavegador):
         self.ligar()
         self.esperar('1 marca foi para a planilha')
         self.assertEqual(planilha.marcas['Ler'], {'2027-01-10': 'rega'})
-        # O que só existe na planilha vem com um toque, com o tipo e as marcas.
-        self.pagina.get_by_role('button', name='Plantar no quintal').click()
+        # O que só existe na planilha vem sozinho, com o tipo e as marcas.
+        self.esperar('1 canteiro da planilha')
         self.esperar('2 marcas vieram de lá')
+        self.assertIn('As plantas foram sorteadas', self.pagina.locator('#quintal-aviso').inner_text())
         ingles = self.pagina.evaluate(f'{GUARDADO}.canteiros[1]')
         self.assertEqual([ingles[c] for c in ('nome', 'tipo', 'porte', 'vezes', 'regas', 'pousios')],
                          ['Inglês', 'estudo', 'grande', 4, ['2027-01-04'], ['2027-01-05']])
@@ -116,6 +124,67 @@ class TestesDaPlanilha(SiteNoNavegador):
         quantos = len(planilha.pedidos)
         self.pagina.clock.run_for(20000)
         self.assertEqual(len(planilha.pedidos), quantos)
+
+    def test_a_planilha_cria_os_canteiros_e_as_metas(self):
+        ingles = {'n': 7, 'nome': 'Um ano de inglês', 'fim': '2027-12-10', 'horas': 150, 'feitas': 2.5}
+        planilha = PlanilhaDeMentira({'Ler': {'2027-01-04': 'rega'}, 'Um ano de inglês': {}},
+                                     projetos=[ingles, {**ingles, 'n': 8, 'nome': 'Sem horas', 'horas': 0}])
+        self.abrir(planilha)
+        self.ligar()
+        self.esperar('2 canteiros e 1 meta da planilha')
+        meta = self.pagina.evaluate(f'{GUARDADO}.metas')
+        self.assertEqual([[m[c] for c in ('nome', 'medida', 'alvo', 'feito', 'ate')] for m in meta],
+                         [['Um ano de inglês', 'horas', 150, 150, '2027-12-10']])
+        # Mudar as horas na planilha muda a meta; apagar a meta no site é para sempre.
+        ingles['horas'] = 100
+        self.pagina.get_by_role('button', name='Sincronizar agora').click()
+        self.pagina.wait_for_function(f'{GUARDADO}.metas[0].alvo === 100')
+        self.ir('colheitas/')
+        self.assertIn('2 h 30 min de 100 horas', self.pagina.locator('#lista-de-metas').inner_text())
+        for _ in range(2):
+            self.pagina.locator('#lista-de-metas').get_by_role('button', name='Apagar').click()
+        self.ir('ajustes/')
+        self.pagina.get_by_role('button', name='Sincronizar agora').click()
+        self.esperar('tudo igual')
+        self.assertEqual(self.pagina.evaluate(f'{GUARDADO}.metas'), [])
+
+    def test_escolher_a_planta_e_trocar_o_nome_depois(self):
+        planilha = PlanilhaDeMentira({'Ler': {'2027-01-04': 'rega'}})
+        self.abrir(planilha)
+        self.ligar()
+        self.esperar('1 canteiro da planilha')
+        self.ir('')
+        self.assertIn('(sorteada)', self.pagina.locator('.canteiro').inner_text())
+        self.pagina.get_by_role('button', name='Escolher a planta: Ler').click()
+        form = self.pagina.locator('#form-canteiro')
+        self.assertEqual(form.locator('[name="nome"]').input_value(), 'Ler')
+        # A lista já abre, e desistir não muda nada.
+        self.assertTrue(self.pagina.locator('#planta-do-canteiro').is_visible())
+        antes = self.pagina.evaluate(f'{GUARDADO}.canteiros[0]')
+        self.pagina.locator('#desistir-da-mudanca').click()
+        self.assertEqual(self.pagina.evaluate(f'{GUARDADO}.canteiros[0]'), antes)
+        self.assertEqual(self.pagina.evaluate('document.activeElement.textContent'), 'Escolher a planta')
+        self.pagina.get_by_role('button', name='Escolher a planta: Ler').click()
+        self.pagina.locator('#planta-do-canteiro').get_by_role('radio', name='Jabuticaba').check()
+        form.locator('[name="nome"]').fill('Ler à noite')
+        form.locator('.plantar').click()
+        c = self.pagina.evaluate(f'{GUARDADO}.canteiros[0]')
+        self.assertEqual((c['nome'], c['planta'], c['regas'], 'sorteada' in c),
+                         ('Ler à noite', 'Plinia peruviana', ['2027-01-04'], False))
+        # O nome novo vai para a mesma coluna, e não vira outro canteiro.
+        self.pagina.clock.run_for(6000)
+        self.pagina.wait_for_function(
+            "document.getElementById('planilha-agora').textContent.includes('1 nome trocado')")
+        self.assertEqual(planilha.marcas, {'Ler à noite': {'2027-01-04': 'rega'}})
+        self.assertEqual(self.pagina.locator('.canteiro').count(), 1)
+
+    def test_codigo_antigo_ainda_funciona_e_pede_o_novo(self):
+        self.abrir(PlanilhaDeMentira({'Humor': {}}, versao=1))
+        self.ligar()
+        self.esperar('de uma versão anterior')
+        self.assertIsNone(self.pagina.evaluate("localStorage.getItem('sitio-meu-quintal')"))
+        self.pagina.get_by_role('button', name='Plantar no quintal').click()
+        self.pagina.wait_for_function(f"{GUARDADO}.canteiros[0].nome === 'Humor'")
 
     def test_trocar_de_pagina_antes_da_hora_nao_perde_a_marca(self):
         planilha = PlanilhaDeMentira({'Ler': {}})

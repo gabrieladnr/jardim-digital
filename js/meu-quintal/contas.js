@@ -8,7 +8,7 @@
  * Um dia é sempre um texto "2026-12-30", no horário do aparelho da pessoa.
  */
 
-/** Minutos de um bloco de estudo: as sessões com as pausas. Cada bloco cresce uma árvore. */
+/** Minutos de um bloco de cultivo: as sessões com as pausas. Cada bloco cresce uma árvore. */
 export const BLOCO = 120;
 /** Quantos minutos de pausa cada sessão ganha: assim 4 × 25, 2 × 50, 6 × 15 ou 1 × 90 fecham 2 h. */
 export const PAUSAS = { 15: 5, 25: 5, 50: 10, 90: 30 };
@@ -116,6 +116,19 @@ export function faseDaPlanta(feitos, porte) {
   return { indice, nome: FASES[indice], proxima: minimos[indice + 1] ?? null };
 }
 
+/** As vezes combinadas para uma semana. Mudar a frequência não mexe nas semanas que já passaram. */
+const vezesNaSemana = (canteiro, semana) =>
+  canteiro.vezesAntes?.find((v) => semana <= v.ate)?.vezes ?? canteiro.vezes;
+
+/** Muda a frequência desta semana em diante, guardando a que valia até a passada. */
+export function mudarVezes(canteiro, vezes, hoje) {
+  const ate = somarDias(semanaDe(hoje), -1);
+  const antes = canteiro.vezesAntes || [];
+  if (vezes !== canteiro.vezes && canteiro.criado <= ate && antes.at(-1)?.ate !== ate)
+    canteiro.vezesAntes = [...antes, { ate, vezes: canteiro.vezes }];
+  canteiro.vezes = vezes;
+}
+
 /**
  * Como foi uma semana de um canteiro: { regas, meta, cumpriu }. O pousio não conta como falta:
  * a meta diminui quando os dias que sobram na semana não bastam para ela.
@@ -124,7 +137,7 @@ export function semanaDoCanteiro(canteiro, semana) {
   const dias = diasEntre(semana, somarDias(semana, 6));
   const regas = dias.filter((d) => canteiro.regas.includes(d)).length;
   const pousios = dias.filter((d) => canteiro.pousios.includes(d)).length;
-  const meta = Math.min(canteiro.vezes, 7 - pousios);
+  const meta = Math.min(vezesNaSemana(canteiro, semana), 7 - pousios);
   return { regas, meta, pousios, cumpriu: regas >= meta };
 }
 

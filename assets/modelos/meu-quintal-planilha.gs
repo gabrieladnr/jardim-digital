@@ -3,7 +3,7 @@
  * -----------------------------------------------------
  * Cole este arquivo inteiro no Apps Script da SUA planilha (Extensões > Apps Script). Ele roda
  * na sua conta do Google e só mexe nesta planilha: lê e escreve as marcas de cada dia, põe
- * nomes novos na aba "Comece aqui" e anota as sessões na aba "Estudo". O Sítio Tapiti não tem
+ * nomes novos ou trocados na aba "Comece aqui", lê a aba "Projetos" e anota as sessões na aba "Sessões". O Sítio Tapiti não tem
  * servidor no meio: o seu navegador conversa direto com a sua planilha.
  *
  * Antes de implantar, rode uma vez a função "preparar" (botão Executar). Ela guarda qual é a
@@ -15,7 +15,7 @@
  * Licença MIT · Sítio Tapiti · https://github.com/gabrieladnr/jardim-digital
  */
 
-const VERSAO = 1;
+const VERSAO = 2; // 2: conta o número de cada linha, lê a aba Projetos e troca nomes
 const PRIMEIRAS_LINHAS = 10; // onde procurar o cabeçalho de cada aba
 
 /** Rode uma vez, pelo botão Executar. Guarda qual é a planilha e conta o que encontrou. */
@@ -35,7 +35,7 @@ function doGet() {
   return ContentService.createTextOutput('A planilha do Meu Quintal está ligada. Cole este endereço no site.');
 }
 
-/** O site conversa por aqui: { acao: 'ler' } ou { acao: 'gravar', novos, mudancas, sessoes }. */
+/** O site conversa por aqui: { acao: 'ler' } ou { acao: 'gravar', renomes, novos, mudancas, sessoes }. */
 function doPost(evento) {
   let resposta;
   const trava = LockService.getScriptLock(); // um pedido de cada vez, para não embaralhar
@@ -109,13 +109,39 @@ function vagas_(planilha) {
   const cabecalho = v.findIndex((linha) => chave_(linha[0]) === 'nº' && chave_(linha[1]) === 'nome');
   const lista = [];
   for (let l = cabecalho + 1; cabecalho >= 0 && l < v.length && Number(v[l][0]) > 0; l++)
-    lista.push({ linha: l + 1, nome: limpo_(v[l][1]), tipo: limpo_(v[l][2]), vezes: Number(v[l][3]) || 0 });
+    lista.push({ n: Number(v[l][0]), linha: l + 1, nome: limpo_(v[l][1]), tipo: limpo_(v[l][2]), vezes: Number(v[l][3]) || 0 });
   return { folha, lista };
+}
+
+/** A aba das sessões. Nas planilhas antigas, ela se chama "Estudo". */
+const sessoes_ = (planilha) => planilha.getSheetByName('Sessões') || planilha.getSheetByName('Estudo');
+
+/** Os projetos com nome da aba "Projetos": o fim, as horas planejadas e as feitas. */
+function projetos_(planilha) {
+  const folha = planilha.getSheetByName('Projetos');
+  if (!folha) return [];
+  const v = valores_(folha);
+  const cabecalho = v.slice(0, PRIMEIRAS_LINHAS).findIndex((linha) => chave_(linha[0]) === 'projeto');
+  if (cabecalho < 0) return [];
+  const coluna = (titulo) => v[cabecalho].findIndex((celula) => chave_(celula) === titulo);
+  const [fim, horas, feitas] = ['fim', 'horas planejadas', 'horas feitas'].map(coluna);
+  const fuso = planilha.getSpreadsheetTimeZone();
+  return v
+    .map((linha, l) => ({
+      n: l + 1,
+      nome: limpo_(linha[0]),
+      fim: eData_(linha[fim]) ? Utilities.formatDate(linha[fim], fuso, 'yyyy-MM-dd') : '',
+      horas: Number(linha[horas]) || 0,
+      feitas: Number(linha[feitas]) || 0,
+    }))
+    .slice(cabecalho + 1)
+    .filter((projeto) => projeto.nome)
+    .slice(0, 50);
 }
 
 // ------------------------------------------------------------------ ler e gravar
 
-/** Tudo o que o site precisa saber: meses, nomes, marcas, vagas livres e sessões já anotadas. */
+/** Tudo o que o site precisa saber: meses, nomes, marcas, projetos, vagas livres e sessões já anotadas. */
 function ler_(planilha) {
   const vagas = vagas_(planilha);
   const daLista = {};
@@ -129,16 +155,17 @@ function ler_(planilha) {
       for (const [dia, l] of Object.entries(dias)) if (marca_(v[l][c])) doNome[dia] = marca_(v[l][c]);
     }
   }
-  const estudo = planilha.getSheetByName('Estudo');
+  const folhaDasSessoes = sessoes_(planilha);
   return {
     meses: [...meses].sort(),
     nomes: Object.keys(marcas).map((nome) => {
       const vaga = daLista[chave_(nome)] || {};
-      return { nome, tipo: vaga.tipo || '', vezes: vaga.vezes || 0 };
+      return { nome, tipo: vaga.tipo || '', vezes: vaga.vezes || 0, n: vaga.n || 0 };
     }),
     marcas,
+    projetos: projetos_(planilha),
     vagas: vagas.lista.filter((vaga) => !vaga.nome).length,
-    sessoes: estudo ? valores_(estudo).map((linha) => limpo_(linha[5])).filter(Boolean) : null,
+    sessoes: folhaDasSessoes ? valores_(folhaDasSessoes).map((linha) => limpo_(linha[5])).filter(Boolean) : null,
   };
 }
 
@@ -157,9 +184,15 @@ function escrever_(celula, marca) {
   else celula.clearContent();
 }
 
-/** Aplica o que mudou no site: nomes novos, marcas dos dias e sessões. */
-function gravar_(planilha, { novos = [], mudancas = [], sessoes = [] }) {
+/** Aplica o que mudou no site: nomes trocados, nomes novos, marcas dos dias e sessões. */
+function gravar_(planilha, { renomes = [], novos = [], mudancas = [], sessoes = [] }) {
   const { folha, lista } = vagas_(planilha);
+  for (const { n, de, para } of renomes.slice(0, 50)) {
+    const vaga = lista.find((v) => v.n === n && chave_(v.nome) === chave_(de));
+    if (!vaga || !limpo_(para) || lista.some((v) => chave_(v.nome) === chave_(para))) continue;
+    folha.getRange(vaga.linha, 2).setValue(texto_(para));
+    vaga.nome = limpo_(para);
+  }
   const jaTem = new Set(lista.map((vaga) => chave_(vaga.nome)).filter(Boolean));
   const livres = lista.filter((vaga) => !vaga.nome);
   for (const novo of novos.slice(0, 50)) {
@@ -176,9 +209,9 @@ function gravar_(planilha, { novos = [], mudancas = [], sessoes = [] }) {
     if (aba) escrever_(aba.folha.getRange(aba.dias[dia] + 1, aba.colunas[chave_(nome)].c + 1), marca);
   }
 
-  const estudo = planilha.getSheetByName('Estudo');
-  if (estudo && sessoes.length) {
-    const v = valores_(estudo);
+  const folhaDasSessoes = sessoes_(planilha);
+  if (folhaDasSessoes && sessoes.length) {
+    const v = valores_(folhaDasSessoes);
     const anotadas = new Set(v.map((linha) => limpo_(linha[5])));
     const fuso = planilha.getSpreadsheetTimeZone();
     const linhas = sessoes
@@ -192,7 +225,7 @@ function gravar_(planilha, { novos = [], mudancas = [], sessoes = [] }) {
         texto_(s.nome),
         texto_(s.id),
       ]);
-    if (linhas.length) estudo.getRange(v.length + 1, 1, linhas.length, 6).setValues(linhas);
+    if (linhas.length) folhaDasSessoes.getRange(v.length + 1, 1, linhas.length, 6).setValues(linhas);
   }
   SpreadsheetApp.flush();
 }

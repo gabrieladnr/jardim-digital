@@ -67,18 +67,23 @@ export function botaoDeApagar(texto, apagar, { rotulo, pergunta = 'Apagar mesmo?
 /**
  * A lista de plantas para escolher, com a miniatura de cada uma, e o seletor de bioma. Os
  * campos se chamam "planta" e "bioma" no formulário. A lista já vem com `marcada` escolhida ou,
- * sem ela, com a primeira.
+ * sem ela, com a primeira. Se `marcada` é de outro bioma, abre nele; se não é desta parte (um
+ * canteiro antigo), nenhuma vem escolhida.
  */
 export function escolherPlanta(lugar, parte, marcada = '') {
   const seletor = criar('select', { name: 'bioma' });
   for (const [id, nome] of Object.entries(nomesDosBiomas))
     seletor.append(criar('option', { value: id, textContent: nome }));
-  seletor.value = biomaDaTela();
+  const daLista = (bioma) =>
+    plantasPara(parte, bioma).some((g) => g.plantas.some((p) => p.cientifico === marcada));
+  const biomas = [biomaDaTela(), ...Object.keys(nomesDosBiomas)];
+  seletor.value = biomas.find(daLista) || biomas[0];
   const grade = criar('div', { className: 'escolha-de-planta' });
-  const encher = () => {
+  const encher = (trocouDeBioma) => {
     const grupos = plantasPara(parte, seletor.value);
     const todas = grupos.flatMap((g) => g.plantas.map((p) => p.cientifico));
-    const escolhida = todas.includes(marcada) ? marcada : todas[0];
+    const sobra = marcada && !trocouDeBioma ? '' : todas[0];
+    const escolhida = todas.includes(marcada) ? marcada : sobra;
     grade.replaceChildren(
       ...grupos.flatMap(({ titulo, plantas }) =>
         [
@@ -94,7 +99,7 @@ export function escolherPlanta(lugar, parte, marcada = '') {
                   type: 'radio',
                   name: 'planta',
                   value: cientifico,
-                  required: true,
+                  required: !!escolhida,
                   checked: cientifico === escolhida,
                 }),
                 desenhoInteiro(cientifico),
@@ -107,6 +112,6 @@ export function escolherPlanta(lugar, parte, marcada = '') {
     );
   };
   seletor.addEventListener('change', encher);
-  encher();
+  encher(false);
   lugar.replaceChildren(criar('label', { className: 'campo-curto' }, 'Bioma ', seletor), grade);
 }

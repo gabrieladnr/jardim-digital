@@ -68,7 +68,7 @@ class TestesDoMeuQuintal(SiteNoNavegador):
 
     def test_marcar_desmarcar_e_pousio(self):
         self.assertTrue(self.pagina.locator('#sem-canteiros').is_visible())
-        self.preencher('form-canteiro', nome='Ler', quando='estacao', pousio='1')
+        self.preencher('form-canteiro', nome='Ler', quando='2027-03-19', pousio='1')
         self.assertFalse(self.pagina.locator('#sem-canteiros').is_visible())
         self.botao('Feito hoje: Ler').click()
         self.assertIn('broto', self.aviso())
@@ -96,7 +96,7 @@ class TestesDoMeuQuintal(SiteNoNavegador):
         for porte in ('pequena', 'media', 'grande'):
             form.locator(f'[name="porte"][value="{porte}"]').check()
             self.assertIn(nascer.inner_text(), self.pagina.evaluate(plantas, porte))
-        # Bastante sugere um projeto longo, mas quem escolhe o tipo é quem manda.
+        # Bastante sugere um projeto, mas quem escolhe o tipo é quem manda.
         self.assertEqual(form.locator('[name="tipo"]').input_value(), 'estudo')
         self.pagina.locator('.mais-opcoes > summary').click()
         form.locator('[name="tipo"]').select_option('tarefa')
@@ -119,6 +119,24 @@ class TestesDoMeuQuintal(SiteNoNavegador):
         # O formulário volta ao começo.
         self.assertFalse(form.is_visible())
         self.assertEqual(form.locator('[name="porte"]:checked').get_attribute('value'), 'media')
+
+    def test_mudar_um_canteiro_guarda_os_dias_feitos(self):
+        self.preencher('form-canteiro', nome='Ler', quando='2027-03-19')
+        self.botao('Feito hoje: Ler').click()
+        planta = self.pagina.evaluate(f'{GUARDADO}.canteiros[0].planta')
+        self.botao('Mudar: Ler').click()
+        form = self.pagina.locator('#form-canteiro')
+        self.assertIn('Mudar: Ler', self.pagina.locator('#titulo-de-plantar').inner_text())
+        form.locator('[name="nome"]').fill('Ler no almoço')
+        form.locator('[name="vezes"][value="5"]').check()
+        form.locator('.plantar').click()
+        c = self.pagina.evaluate(f'{GUARDADO}.canteiros[0]')
+        self.assertEqual((c['nome'], c['vezes'], c['planta'], c['ate'], len(c['regas'])),
+                         ('Ler no almoço', 5, planta, '2027-03-19', 1))
+        self.assertEqual(self.pagina.evaluate('document.activeElement.textContent'), 'Mudar')
+        # Depois de mudar, o formulário volta a plantar.
+        self.preencher('form-canteiro', nome='Caminhar')
+        self.assertEqual(self.pagina.locator('.canteiro').count(), 2)
 
     def test_bloco_de_duas_horas_e_cacto(self):
         self.ir('Colheitas')

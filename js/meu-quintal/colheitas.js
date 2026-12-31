@@ -1,7 +1,7 @@
 /**
  * Meu Quintal: metas, pomar e cactos
  * ----------------------------------
- * O que cresce com o Tempo de Cultivo. Meta de estudo concluída dá de presente uma orquídea do
+ * O que cresce com o Tempo de Cultivo. Meta concluída dá de presente uma orquídea do
  * bioma, que entra também no Caderno de achados. Cada bloco de 2 horas cresce uma árvore do
  * pomar, e cada sessão curta rega um cacto.
  */

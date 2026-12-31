@@ -42,6 +42,14 @@ export function plantasPara(parte, bioma = biomaDaTela()) {
   }));
 }
 
+/** Uma planta do porte, no bioma da tela, de preferência fora das que a pessoa já tem. */
+export function sortear(porte, usadas = []) {
+  const todas = plantasPara(porte).flatMap((g) => g.plantas.map((p) => p.cientifico));
+  const novas = todas.filter((p) => !usadas.includes(p));
+  const lista = novas.length ? novas : todas;
+  return lista[Math.floor(Math.random() * lista.length)];
+}
+
 const nomes = new Map(
   [...Object.values(speciesByBiome).flat(), ...especiesDoOrquidario].map((r) => [r[2], r[1]])
 );
