@@ -37,8 +37,21 @@ function modelo(nomes = ['Ler'], regra = LISTA) {
     mes('Janeiro', 0),
     mes('Fevereiro', 1),
     aba('Estudo', [['Estudo'], ['Dia', 'Minutos', 'Pausa', 'Tipo', 'Nome', 'Código']]),
+    aba('Projetos', [
+      ['Projetos longos'],
+      ['Projeto', 'Começo', 'Fim', 'Horas planejadas', 'Horas feitas'],
+      ['Um ano de inglês', '', new Date(2027, 11, 10), 150, 2.5],
+      ['', '', '', '', ''],
+      ['Sem horas', '', '', '', ''],
+    ]),
   ];
-  return { abas, janeiro: abas[1].linhas, estudo: abas[3].linhas, pedir: ligarPlanilha(abas) };
+  return {
+    abas,
+    comece: comece.linhas,
+    janeiro: abas[1].linhas,
+    estudo: abas[3].linhas,
+    pedir: ligarPlanilha(abas),
+  };
 }
 
 const canteiro = (id, nome, regas = [], pousios = []) => ({
@@ -121,7 +134,7 @@ test('um canteiro novo ganha uma vaga; sem vaga, espera sem perder nada', () => 
   const { plano, base, depois } = sincronizar(q, {}, pedir);
   assert.deepEqual(abas[0].linhas[4].slice(1), ['=1+1', 'Projeto longo', 3]);
   assert.equal(janeiro[6][4], 'Feito');
-  assert.deepEqual(plano.soNaPlanilha, [{ nome: 'Inglês', tipo: 'Hábito', vezes: 3 }]);
+  assert.deepEqual(plano.soNaPlanilha, [{ nome: 'Inglês', tipo: 'Hábito', vezes: 3, n: 2 }]);
   assert.deepEqual([base.b, base.c, depois.vagas], [{ '2027-01-05': 'rega' }, {}, 0]);
   sincronizar(q, base, pedir);
   assert.deepEqual(q.canteiros[2].regas, ['2027-01-05']);
@@ -137,6 +150,67 @@ test('numa caixa de seleção, a rega marca a caixa e o pousio fica só no site'
   assert.deepEqual([janeiro[2][2], janeiro[3][2], janeiro[4][2]], [true, false, true]);
   assert.deepEqual(q.canteiros[0].pousios, ['2027-01-02']);
   assert.deepEqual(q.canteiros[0].regas.sort(), ['2027-01-01', '2027-01-03']);
+});
+
+test('os nomes e os projetos da planilha viram canteiros e metas, uma vez só', () => {
+  const { pedir } = modelo(['Ler', 'Inglês']);
+  const lida = pedir({ acao: 'ler' });
+  assert.equal(lida.versao, 2);
+  assert.deepEqual(
+    lida.projetos.map((p) => [p.n, p.nome, p.fim, p.horas, p.feitas]),
+    [
+      [3, 'Um ano de inglês', '2027-12-10', 150, 2.5],
+      [5, 'Sem horas', '', 0, 0],
+    ]
+  );
+  const vazio = { canteiros: [], metas: [] };
+  const { canteiros, metas } = s.oQueTrazer(vazio, lida);
+  assert.deepEqual(
+    [canteiros, metas].map((l) => l.map((x) => x.nome)),
+    [['Ler', 'Inglês'], ['Um ano de inglês']]
+  );
+  // O que a pessoa tirou não volta, e uma coluna solta (sem linha na Comece aqui) não vem sozinha.
+  const tirado = { canteiros: [{ ...canteiro('a', 'ler'), arquivado: true }], metas: [] };
+  const solta = { ...lida, nomes: [...lida.nomes, { nome: 'Humor', n: 0 }] };
+  const depois = s.oQueTrazer(tirado, solta, { m1: { n: 3, nome: 'Um ano de inglês' } });
+  assert.deepEqual([depois.canteiros.map((x) => x.nome), depois.metas], [['Inglês'], []]);
+});
+
+test('trocar um nome de um lado troca do outro, e as marcas continuam', () => {
+  const { comece, janeiro, pedir } = modelo(['Ler', 'Inglês']);
+  const q = { canteiros: [canteiro('a', 'Ler', ['2027-01-02']), canteiro('b', 'Inglês')] };
+  const { base, depois } = sincronizar(q, {}, pedir);
+  const linhas = s.linhasDe(q.canteiros, {}, depois.nomes);
+  assert.deepEqual(linhas, { a: { n: 1, nome: 'Ler' }, b: { n: 2, nome: 'Inglês' } });
+  // Na planilha: "Ler" virou "Ler à noite". No site: "Inglês" virou "Espanhol".
+  comece[2][1] = 'Ler à noite';
+  q.canteiros[1].nome = 'Espanhol';
+  const lida = pedir({ acao: 'ler' });
+  const { noSite, naPlanilha } = s.renomear(q.canteiros, linhas, lida.nomes);
+  assert.deepEqual(noSite, [{ id: 'a', nome: 'Ler à noite' }]);
+  assert.deepEqual(naPlanilha, [{ n: 2, de: 'Inglês', para: 'Espanhol' }]);
+  q.canteiros[0].nome = 'Ler à noite';
+  const combinada = s.comNomesNovos(lida, naPlanilha);
+  assert.deepEqual(s.oQueTrazer({ ...q, metas: [] }, combinada).canteiros, []);
+  const plano = s.planejar(q, base, combinada, HOJE);
+  assert.deepEqual([plano.novos, plano.mudancas, plano.locais], [[], [], []]);
+  pedir({ acao: 'gravar', renomes: naPlanilha });
+  assert.deepEqual(
+    [comece[2][1], comece[3][1], janeiro[3][2]],
+    ['Ler à noite', 'Espanhol', 'Feito']
+  );
+});
+
+test('trocar as linhas de lugar na planilha não troca os nomes no site', () => {
+  const linhas = { a: { n: 1, nome: 'Ler' }, b: { n: 2, nome: 'Inglês' } };
+  const lidos = [
+    { n: 1, nome: 'Inglês' },
+    { n: 2, nome: 'Ler' },
+  ];
+  const itens = [canteiro('a', 'Ler'), canteiro('b', 'Inglês')];
+  assert.deepEqual(s.renomear(itens, linhas, lidos), { noSite: [], naPlanilha: [] });
+  // Nem quando só um dos dois existe no site.
+  assert.deepEqual(s.renomear([itens[0]], linhas, lidos), { noSite: [], naPlanilha: [] });
 });
 
 test('as sessões entram uma vez só na aba Estudo', () => {

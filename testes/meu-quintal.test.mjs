@@ -39,6 +39,19 @@ test('a semana começa na segunda-feira, também na virada do ano', () => {
   assert.equal(c.semanaDe('2027-01-04'), '2027-01-04');
 });
 
+test('mudar a frequência não mexe nas semanas que já passaram', () => {
+  const q = canteiro({ criado: '2026-12-07', vezes: 2, regas: ['2026-12-08', '2026-12-09'] });
+  c.mudarVezes(q, 5, '2026-12-16');
+  assert.equal(c.semanaDoCanteiro(q, '2026-12-07').cumpriu, true);
+  assert.equal(c.semanaDoCanteiro(q, '2026-12-14').meta, 5);
+  c.mudarVezes(q, 4, '2026-12-17'); // de novo na mesma semana: só a última vale
+  assert.deepEqual([q.vezes, q.vezesAntes], [4, [{ ate: '2026-12-13', vezes: 2 }]]);
+  // Plantado nesta semana: não há passado para guardar.
+  const novo = canteiro({ criado: '2026-12-15' });
+  c.mudarVezes(novo, 1, '2026-12-16');
+  assert.equal(novo.vezesAntes, undefined);
+});
+
 test('a planta cresce pelo total de dias feitos e nunca volta atrás', () => {
   assert.deepEqual(
     [0, 1, 4, 5, 12, 30, 99].map((n) => c.faseDaPlanta(n).nome),

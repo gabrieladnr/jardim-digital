@@ -19,7 +19,7 @@ import {
 import { desenhoDaFase, nomeDaPlanta } from './plantas.js';
 import { nomeDoTipo } from './sincronia.js';
 import { criar, botao, barra, redesenhar, avisar, botaoDeApagar } from './pagina.js';
-import { iniciarPlantar } from './plantar.js';
+import { iniciarPlantar, mudarCanteiro } from './plantar.js';
 
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
@@ -90,7 +90,7 @@ function cartao(c) {
       criar('h3', { textContent: c.nome }),
       criar('p', {
         className: 'especie',
-        textContent: `${nomeDoTipo(c.tipo)} · ${nomeDaPlanta(c.planta)}`,
+        textContent: `${nomeDoTipo(c.tipo)} · ${nomeDaPlanta(c.planta)}${c.sorteada ? ' (sorteada)' : ''}`,
       }),
       criar('p', {
         textContent: `${pousio ? 'em pousio · dia de descanso' : fase.nome} · ${plural(c.regas.length, 'dia feito', 'dias feitos')}`,
@@ -109,6 +109,11 @@ function cartao(c) {
         { className: 'botoes' },
         marcar,
         descansar,
+        botao(c.sorteada ? 'Escolher a planta' : 'Mudar', () => mudarCanteiro(c.id), {
+          foco: `mudar-${c.id}`,
+          rotulo: c.sorteada ? `Escolher a planta: ${c.nome}` : `Mudar: ${c.nome}`,
+          classe: 'discreto',
+        }),
         botaoDeApagar(
           'Tirar',
           () => {

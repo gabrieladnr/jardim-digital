@@ -1,0 +1,2 @@
+- Meu Quintal: ao ligar a planilha do Google, os hábitos, tarefas e projetos dela viram canteiros sozinhos, com uma planta sorteada, e os projetos com horas planejadas viram metas. Trocar um nome de um lado troca do outro, sem perder as marcas. Quem já tinha ligado precisa colar o código novo uma vez: o passo está em Ajustes.
+- Meu Quintal: cada canteiro ganhou o botão "Mudar", para trocar o nome, a planta, o tempo e a frequência sem perder os dias feitos.

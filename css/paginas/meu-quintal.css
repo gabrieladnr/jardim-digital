@@ -390,6 +390,15 @@ body.meu-quintal > main {
   font-size: 1.1rem;
 }
 
+/* O mesmo formulário muda um canteiro que já existe. */
+form:not(.mudando) .so-ao-mudar {
+  display: none;
+}
+#desistir-da-mudanca {
+  width: 100%;
+  margin-top: 8px;
+}
+
 /* ----- Escolha da planta ----- */
 .grupo-de-plantas {
   margin: 12px 0 6px;

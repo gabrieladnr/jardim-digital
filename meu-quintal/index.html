@@ -69,8 +69,9 @@
 <p id="sem-canteiros" class="quintal-vazio">Nenhum canteiro ainda. Comece com uma coisa pequena, que caiba num dia ruim.</p>
 <ul id="lista-de-canteiros" class="lista-de-canteiros"></ul>
 <details class="novo">
-<summary>＋ Plantar um canteiro</summary>
+<summary id="titulo-de-plantar">＋ Plantar um canteiro</summary>
 <form id="form-canteiro">
+<p class="so-ao-mudar">Os dias feitos continuam. Se você mudar o tempo, a planta pode mudar de fase.</p>
 <label class="campo">O que você quer cultivar?
 <input type="text" name="nome" required maxlength="60" autocomplete="off" list="exemplos-de-canteiro" placeholder="Caminhar">
 </label>
@@ -102,6 +103,7 @@
 </div>
 <div id="planta-do-canteiro" role="group" aria-label="A planta" hidden></div>
 <button type="submit" class="plantar">🌱 Plantar</button>
+<button type="button" id="desistir-da-mudanca" class="discreto so-ao-mudar">Desistir</button>
 <details class="mais-opcoes">
 <summary>Mais opções</summary>
 <div class="campos-lado-a-lado">
@@ -109,7 +111,7 @@
 <select name="tipo"><option value="habito">Hábito</option><option value="tarefa">Tarefa que se repete</option><option value="estudo">Projeto longo</option></select>
 </label>
 <label class="campo">Até quando
-<select name="quando"><option value="ano">Sem data para acabar</option><option value="estacao" id="so-esta-estacao">Só nesta estação</option></select>
+<select name="quando"><option value="">Sem data para acabar</option><option value="estacao" id="so-esta-estacao">Só nesta estação</option><option id="so-ate-o-dia" hidden></option></select>
 </label>
 <label class="campo">Se falhar uma semana
 <select name="falha"><option value="segue">ela só não conta</option><option value="recomeca">o mês recomeça</option></select>

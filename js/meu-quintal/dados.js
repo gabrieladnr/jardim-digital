@@ -17,6 +17,7 @@ export function vazio() {
   return {
     versao: VERSAO,
     canteiros: [], // { id, nome, tipo, porte, planta, vezes, falha, pousioMax, criado, ate, arquivado, regas, pousios }
+    // e, só em alguns: vezesAntes (as frequências de antes) e sorteada (a planta veio com a planilha)
     pomar: [], // { id, planta, minutos }
     cactos: [], // { id, planta, sessoes }
     metas: [], // { id, nome, medida, alvo, feito, ate, bioma, concluida, orquidea }
@@ -40,6 +41,9 @@ const VALIDOS = {
     eTexto(c.planta) &&
     eNumero(c.vezes) &&
     eDia(c.criado) &&
+    (!c.vezesAntes ||
+      (Array.isArray(c.vezesAntes) &&
+        c.vezesAntes.every((v) => v && eDia(v.ate) && eNumero(v.vezes)))) &&
     [c.regas, c.pousios].every((l) => Array.isArray(l) && l.every(eDia)),
   pomar: (a) => eTexto(a.planta) && eNumero(a.minutos),
   cactos: (c) => eTexto(c.planta) && eNumero(c.sessoes),

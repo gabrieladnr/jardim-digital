@@ -288,7 +288,8 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/meu-quintal/plantas.js` | Quais espécies entram em cada parte do quintal e o desenho de cada fase. |
 | `js/meu-quintal/pagina.js` | Ajudantes das telas: elementos, botões, barras, escolha da planta e avisos. |
 | `js/meu-quintal/canteiros.js` | A lista dos canteiros: marcar como feito, pousio e tirar da lista. |
-| `js/meu-quintal/plantar.js` | O formulário de plantar: nome, tempo, vezes por semana e a planta sorteada. |
+| `js/meu-quintal/plantar.js` | O formulário de plantar e de mudar um canteiro: nome, tempo, vezes por semana e a planta sorteada. |
+| `js/meu-quintal/trazer.js` | O que vem pronto da planilha: nomes viram canteiros, e projetos viram metas. |
 | `js/meu-quintal/sessao.js` | O tempo da sessão, em qualquer página: relógio, fim, pausa e o que ela rega. |
 | `js/meu-quintal/cronometro.js` | A tela do Tempo de Cultivo, na página Hoje: durações, escolhas e botões. |
 | `js/meu-quintal/colheitas.js` | Metas (orquídeas), pomar (blocos de 2 horas) e cactos (sessões curtas). |
@@ -819,7 +820,9 @@ São quatro páginas feitas à mão (#352):
 - **Privacidade.** O quintal fica no `localStorage` (chave `sitio-meu-quintal`) e só sai do aparelho se a pessoa ligar a própria planilha. A cópia de segurança é um arquivo JSON, conferido inteiro antes de entrar no lugar do que já existe.
 - **A planilha da pessoa.** Não há servidor do Sítio no meio. A pessoa cola o `assets/modelos/meu-quintal-planilha.gs` no Apps Script (o lugar onde uma planilha do Google guarda programas) e implanta como App da Web, que é um endereço que responde a pedidos. O navegador fala direto com esse endereço, e por isso a CSP libera `script.google.com` e `script.googleusercontent.com`, para onde o Google desvia a resposta. O endereço funciona como senha: fica só no `localStorage` (chave `sitio-meu-quintal-planilha`) e não entra na cópia de segurança.
 - **Sincronia de três pontas.** O site guarda como as marcas estavam na última vez em que os dois lados ficaram iguais (a "base"). O lado que está diferente da base é o que mudou, e é ele que vale. Sem a base, não daria para saber se uma marca que falta foi apagada de um lado ou ainda não chegou do outro. Dias que ainda não chegaram e meses que a planilha não tem ficam de fora.
-- **A planilha modelo** (`assets/modelos/meu-quintal.xlsx`) é um arquivo pronto, que se edita no Google Planilhas, no Excel ou no LibreOffice. Os nomes ficam só na aba Comece aqui, e as outras abas puxam de lá por fórmula. O código procura "Data" na primeira coluna do cabeçalho de cada mês, "Observação" no fim dos nomes, e as abas "Comece aqui" e "Estudo". O `testes/test_planilha_modelo.py` avisa se algum desses sumir.
+- **A planilha monta o quintal** (#364). Os nomes da aba Comece aqui viram canteiros, e os projetos com horas planejadas viram metas. As plantas são sorteadas (`sorteada`), até a pessoa escolher. O número da linha identifica cada item: se o nome muda e a linha é a mesma, foi uma troca de nome, e o outro lado acompanha. Colunas soltas, de uma planilha própria, só entram se a pessoa quiser.
+- **A versão do código da planilha.** O código fica colado na planilha de cada pessoa e não se atualiza sozinho. Por isso ele manda a `VERSAO` em cada resposta, e o site avisa quando é anterior à que espera (`VERSAO_DO_CODIGO`, em `conversa.js`). Mudou o que o código responde? Aumente os dois números e mantenha o site funcionando com o anterior.
+- **A planilha modelo** (`assets/modelos/meu-quintal.xlsx`) é um arquivo pronto, que se edita no Google Planilhas, no Excel ou no LibreOffice. Os nomes ficam só na aba Comece aqui, e as outras abas puxam de lá por fórmula. O código procura "Data" na primeira coluna do cabeçalho de cada mês, "Observação" no fim dos nomes, e as abas "Comece aqui", "Projetos" e "Estudo". O `testes/test_planilha_modelo.py` avisa se algum desses sumir.
 - **O que ainda falta:** as visitas dos bichos e o aplicativo de celular (#334).
 
 ## O modelo do Sítio
