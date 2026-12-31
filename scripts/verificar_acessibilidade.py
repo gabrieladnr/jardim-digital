@@ -23,7 +23,6 @@ import argparse
 import contextlib
 import functools
 import http.server
-import socketserver
 import subprocess
 import sys
 import tempfile
@@ -86,7 +85,9 @@ def servidor(pasta=RAIZ):
             pass
 
     manipulador = functools.partial(Silencioso, directory=str(pasta))
-    with socketserver.TCPServer(('127.0.0.1', 0), manipulador) as srv:
+    # Atende vários pedidos ao mesmo tempo, como a hospedagem. Um servidor de um pedido por vez
+    # travava quando o teste saía de uma página que ainda estava buscando módulos.
+    with http.server.ThreadingHTTPServer(('127.0.0.1', 0), manipulador) as srv:
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         yield f'http://127.0.0.1:{srv.server_address[1]}/'
         srv.shutdown()

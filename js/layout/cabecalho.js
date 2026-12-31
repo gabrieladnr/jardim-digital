@@ -28,7 +28,6 @@ export function iniciarAlturaEAtalho() {
 export function iniciarCabecalho() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const base = document.title;
-  iniciarAlturaEAtalho();
   document.querySelectorAll('section.card').forEach((s) => {
     if (s.id === 'welcome') return;
     const a = document.createElement('a');

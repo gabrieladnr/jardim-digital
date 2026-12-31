@@ -12,7 +12,6 @@ Rode na pasta do repositório:
 import functools
 import http.server
 import io
-import socketserver
 import subprocess
 import sys
 import tempfile
@@ -30,7 +29,7 @@ def servir(pasta):
         def log_message(self, *args):
             pass
 
-    srv = socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Silencioso, directory=str(pasta)))
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Silencioso, directory=str(pasta)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f'http://127.0.0.1:{srv.server_address[1]}/'
 

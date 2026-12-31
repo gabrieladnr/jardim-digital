@@ -17,7 +17,7 @@ import { iniciarEnderecos } from './enderecos.js';
 import { iniciarNavegacao } from './navegacao.js';
 import { iniciarBusca } from './busca.js';
 import { iniciarMenu } from './layout/menu.js';
-import { iniciarCabecalho } from './layout/cabecalho.js';
+import { iniciarAlturaEAtalho, iniciarCabecalho } from './layout/cabecalho.js';
 import { iniciarAmbiente } from './tema/ambiente.js';
 import { buscarPartes } from './lugares/partes.js';
 import { iniciarEspecies } from './especies/especies.js';
@@ -53,7 +53,7 @@ await carregarCenas();
 iniciar('navegacao.js', iniciarNavegacao);
 iniciar('layout/menu.js', iniciarMenu);
 iniciar('busca.js', iniciarBusca);
-iniciar('layout/cabecalho.js', iniciarCabecalho);
+iniciar('layout/cabecalho.js (altura e atalho)', iniciarAlturaEAtalho);
 iniciar('tema/ambiente.js', iniciarAmbiente);
 
 // O mapa.
@@ -69,6 +69,8 @@ iniciar('mapa/lugares-futuros.js (véu)', iniciarVeuDoSitio);
 
 // Os lugares que estão nesta página: no Live Server, todos; no site publicado, nenhum.
 await iniciarPartes();
+// Só agora a página desce até o lugar do endereço: antes, o conteúdo que chega empurrava o texto.
+iniciar('layout/cabecalho.js', iniciarCabecalho);
 
 iniciar('mapa/placas.js', iniciarPlacasDoMapa);
 iniciar('mapa/enfeites.js', iniciarEnfeitesDoMapa);
