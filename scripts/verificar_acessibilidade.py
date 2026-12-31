@@ -70,10 +70,11 @@ SITUACOES = [
 ]
 # Páginas que só existem na versão publicada (scripts/paginas_dos_lugares.py): são testadas numa
 # cópia montada na hora, numa pasta temporária.
-# Uma situação por página, revezando o modo e o bioma para passar por todos.
+# Cada página de dia e à noite, revezando o bioma para passar pelos três.
 PUBLICADAS = [
-    (('mata', 'cerrado', 'caatinga')[i % 3], ('day', 'night')[i % 2], endereco + 'index.html')
+    (('mata', 'cerrado', 'caatinga')[(i + j) % 3], modo, endereco + 'index.html')
     for i, endereco in enumerate(['', *(p['endereco'] for p in PAGINAS)])
+    for j, modo in enumerate(('day', 'night'))
 ]
 
 
