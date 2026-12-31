@@ -48,15 +48,15 @@ function plantasDaCesta(resumo) {
 }
 
 const numeros = (r) => [
-  [r.regas, r.regas === 1 ? 'rega' : 'regas'],
+  [r.regas, r.regas === 1 ? 'vez feita' : 'vezes feitas'],
   [emHoras(r.minutos), 'de cultivo'],
   [r.blocos, r.blocos === 1 ? 'bloco no pomar' : 'blocos no pomar'],
-  [r.cactos, r.cactos === 1 ? 'rega de cacto' : 'regas de cacto'],
+  [r.cactos, r.cactos === 1 ? 'sessão nos cactos' : 'sessões nos cactos'],
   [r.metas.length, r.metas.length === 1 ? 'orquídea' : 'orquídeas'],
   [r.pousios, r.pousios === 1 ? 'dia de pousio' : 'dias de pousio'],
 ];
 
-/** Os dias da estação em colunas de semanas; mais regas no dia, mais escuro o quadradinho. */
+/** Os dias da estação em colunas de semanas; mais coisas feitas no dia, mais escuro o quadradinho. */
 function calendario(estacao, porDia) {
   const hoje = diaDe();
   const semanas = new Map();
@@ -71,7 +71,7 @@ function calendario(estacao, porDia) {
   const grade = criar('div', { className: 'dias-da-estacao' });
   grade.setAttribute('role', 'img');
   const dias = Object.keys(porDia).length;
-  grade.setAttribute('aria-label', `Dias com alguma rega nesta estação: ${dias}`);
+  grade.setAttribute('aria-label', `Dias com alguma coisa feita nesta estação: ${dias}`);
   for (const quadros of semanas.values()) grade.append(criar('span', {}, ...quadros));
   return grade;
 }
@@ -141,7 +141,7 @@ function mostrar() {
             {},
             ...r.canteiros.map((c) =>
               criar('li', {
-                textContent: `${c.canteiro.nome} · ${nomeDaPlanta(c.canteiro.planta)} · ${c.regas} ${c.regas === 1 ? 'rega' : 'regas'}`,
+                textContent: `${c.canteiro.nome} · ${nomeDaPlanta(c.canteiro.planta)} · ${c.regas} ${c.regas === 1 ? 'dia feito' : 'dias feitos'}`,
               })
             )
           ),

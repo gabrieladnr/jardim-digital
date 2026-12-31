@@ -4,8 +4,7 @@
  * Criar elementos, botões e barras, mostrar as listas de plantas e avisar o leitor de tela.
  * Só funções auxiliares: quem usa são os outros arquivos desta pasta.
  */
-import { plantasPara, nomesDosBiomas, biomaDaTela } from './plantas.js';
-import { miniaturaDaEspecie } from '../especies/miniatura.js';
+import { plantasPara, nomesDosBiomas, biomaDaTela, desenhoInteiro } from './plantas.js';
 
 /** Cria um elemento com propriedades e filhos (textos ou elementos; o que for vazio não entra). */
 export function criar(tag, props = {}, ...filhos) {
@@ -67,9 +66,10 @@ export function botaoDeApagar(texto, apagar, { rotulo, pergunta = 'Apagar mesmo?
 
 /**
  * A lista de plantas para escolher, com a miniatura de cada uma, e o seletor de bioma. Os
- * campos se chamam "planta" e "bioma" no formulário.
+ * campos se chamam "planta" e "bioma" no formulário. A lista já vem com `marcada` escolhida ou,
+ * sem ela, com a primeira.
  */
-export function escolherPlanta(lugar, parte) {
+export function escolherPlanta(lugar, parte, marcada = '') {
   const seletor = criar('select', { name: 'bioma' });
   for (const [id, nome] of Object.entries(nomesDosBiomas))
     seletor.append(criar('option', { value: id, textContent: nome }));
@@ -77,14 +77,16 @@ export function escolherPlanta(lugar, parte) {
   const grade = criar('div', { className: 'escolha-de-planta' });
   const encher = () => {
     const grupos = plantasPara(parte, seletor.value);
+    const todas = grupos.flatMap((g) => g.plantas.map((p) => p.cientifico));
+    const escolhida = todas.includes(marcada) ? marcada : todas[0];
     grade.replaceChildren(
-      ...grupos.flatMap(({ titulo, plantas }, g) =>
+      ...grupos.flatMap(({ titulo, plantas }) =>
         [
           grupos.length > 1 && criar('p', { className: 'grupo-de-plantas', textContent: titulo }),
           criar(
             'div',
             { className: 'plantas' },
-            ...plantas.map(({ nome, cientifico }, i) =>
+            ...plantas.map(({ nome, cientifico }) =>
               criar(
                 'label',
                 { title: cientifico },
@@ -93,9 +95,9 @@ export function escolherPlanta(lugar, parte) {
                   name: 'planta',
                   value: cientifico,
                   required: true,
-                  checked: !g && !i,
+                  checked: cientifico === escolhida,
                 }),
-                miniaturaDaEspecie(cientifico),
+                desenhoInteiro(cientifico),
                 criar('span', { textContent: nome })
               )
             )

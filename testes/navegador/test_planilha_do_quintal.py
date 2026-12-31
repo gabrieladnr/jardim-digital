@@ -61,9 +61,8 @@ class TestesDaPlanilha(SiteNoNavegador):
         self.pagina.goto(f'{self.base}meu-quintal/{pagina}')
         self.pagina.wait_for_selector('body[data-pronto]')
 
-    def plantar(self, nome, tipo='habito'):
+    def plantar(self, nome):
         self.pagina.locator('details:has(#form-canteiro) > summary').click()
-        self.pagina.locator(f'#form-canteiro [name="tipo"][value="{tipo}"]').check()
         self.pagina.locator('#form-canteiro [name="nome"]').fill(nome)
         self.pagina.locator('#form-canteiro [type="submit"]').click()
 
@@ -80,7 +79,7 @@ class TestesDaPlanilha(SiteNoNavegador):
     def test_sem_ligar_nada_sai_do_aparelho(self):
         self.abrir(PlanilhaDeMentira())
         self.plantar('Ler')
-        self.pagina.get_by_role('button', name='Regar hoje: Ler').click()
+        self.pagina.get_by_role('button', name='Feito hoje: Ler').click()
         self.pagina.clock.run_for(20000)
         self.assertEqual(self.pedidos_de_fora, [])
         self.ligar('https://exemplo.com/macros/s/AKfycb-endereco_de_teste_0123456789/exec')
@@ -91,7 +90,7 @@ class TestesDaPlanilha(SiteNoNavegador):
         planilha = PlanilhaDeMentira({'Inglês': {'2027-01-04': 'rega', '2027-01-05': 'pousio'}})
         self.abrir(planilha)
         self.plantar('Ler')
-        self.pagina.get_by_role('button', name='Regar hoje: Ler').click()
+        self.pagina.get_by_role('button', name='Feito hoje: Ler').click()
         self.ligar()
         self.esperar('1 marca foi para a planilha')
         self.assertEqual(planilha.marcas['Ler'], {'2027-01-10': 'rega'})
@@ -99,8 +98,8 @@ class TestesDaPlanilha(SiteNoNavegador):
         self.pagina.get_by_role('button', name='Plantar no quintal').click()
         self.esperar('2 marcas vieram de lá')
         ingles = self.pagina.evaluate(f'{GUARDADO}.canteiros[1]')
-        self.assertEqual([ingles[c] for c in ('nome', 'tipo', 'vezes', 'regas', 'pousios')],
-                         ['Inglês', 'estudo', 4, ['2027-01-04'], ['2027-01-05']])
+        self.assertEqual([ingles[c] for c in ('nome', 'tipo', 'porte', 'vezes', 'regas', 'pousios')],
+                         ['Inglês', 'estudo', 'grande', 4, ['2027-01-04'], ['2027-01-05']])
         # Trocar de página logo depois não sincroniza de novo: a linha conta como ficou.
         quantos = len(planilha.pedidos)
         self.ir('')
@@ -108,7 +107,7 @@ class TestesDaPlanilha(SiteNoNavegador):
         self.assertIn('2 marcas vieram de lá', linha.inner_text())
         self.assertEqual(len(planilha.pedidos), quantos)
         # Uma mudança no site vai sozinha, alguns segundos depois.
-        self.pagina.get_by_role('button', name='Ler: regado hoje. Desmarcar').click()
+        self.pagina.get_by_role('button', name='Feito hoje: Ler').click()
         self.pagina.clock.run_for(6000)
         self.pagina.wait_for_function(
             "document.getElementById('planilha-agora').textContent.includes('1 marca foi para a planilha')")
@@ -125,7 +124,7 @@ class TestesDaPlanilha(SiteNoNavegador):
         self.ligar()
         self.esperar('tudo igual')
         self.ir('')
-        self.pagina.get_by_role('button', name='Regar hoje: Ler').click()
+        self.pagina.get_by_role('button', name='Feito hoje: Ler').click()
         self.ir('cesta/')
         self.pagina.wait_for_function(
             "document.getElementById('planilha-agora').textContent.includes('1 marca foi para a planilha')")

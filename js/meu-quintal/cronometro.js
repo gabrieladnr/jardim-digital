@@ -12,6 +12,7 @@ import {
   relogio,
   emHoras,
   canteiroVale,
+  faseDaPlanta,
   faseDaArvore,
   faseDoCacto,
 } from './contas.js';
@@ -21,12 +22,12 @@ import { terminarSessao, terminarPausa, tique } from './sessao.js';
 
 const el = (id) => document.getElementById(id);
 
-/** O que dá para regar com uma sessão: [valor, texto]. Cacto só aceita sessão curta. */
+/** Para o que uma sessão pode valer: [valor, texto]. Cacto só aceita sessão curta. */
 function alvos(minutos) {
   const hoje = diaDe();
   const curta = !minutos || minutos <= SESSAO_CURTA;
   return [
-    ['', 'Só cultivar, sem regar nada'],
+    ['', 'Só cultivar'],
     ...quintal.metas
       .filter((m) => !m.concluida && m.medida !== 'aulas')
       .map((m) => [`meta:${m.id}`, `Meta: ${m.nome}`]),
@@ -49,7 +50,10 @@ function plantaDaSessao(alvo) {
   const cacto = tipo === 'cacto' && achar('cactos');
   if (cacto) return desenhoDaFase(cacto.planta, Math.max(2, faseDoCacto(cacto.sessoes).indice));
   const canteiro = tipo === 'canteiro' && achar('canteiros');
-  if (canteiro) return desenhoDaFase(canteiro.planta, canteiro.regas.length < 5 ? 1 : 3);
+  if (canteiro) {
+    const fase = faseDaPlanta(canteiro.regas.length, canteiro.porte);
+    return desenhoDaFase(canteiro.planta, Math.max(1, fase.indice));
+  }
   return desenhoDaFase('', 1);
 }
 

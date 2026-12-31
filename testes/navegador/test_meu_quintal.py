@@ -1,7 +1,8 @@
 """Testes do Meu Quintal (meu-quintal/: Hoje, Colheitas, Cesta e Ajustes).
 
-- Plantar um hábito, regar, desmarcar e pôr em pousio, com o foco no lugar.
-- Uma sessão completa rega o que a pessoa escolheu e abre a pausa; o relógio continua certo
+- Plantar em três perguntas: o tempo decide o porte, a planta vem sorteada e dá para trocar.
+- Marcar como feito, desmarcar e pôr em pousio, com o foco no lugar.
+- Uma sessão completa vale para o que a pessoa escolheu e abre a pausa; o relógio continua certo
   depois de recarregar a página.
 - Meta concluída dá uma orquídea, que entra no Caderno de achados.
 - Projeto do ano, Cesta da Estação, cópia de segurança e apagar tudo.
@@ -44,6 +45,8 @@ class TestesDoMeuQuintal(SiteNoNavegador):
         for nome, valor in campos.items():
             campo = self.pagina.locator(f'#{formulario} [name="{nome}"]')
             if campo.evaluate('(c) => c.tagName') == 'SELECT':
+                if not campo.is_visible():
+                    self.pagina.locator('.mais-opcoes > summary').click()
                 campo.select_option(valor)
             else:
                 campo.fill(valor)
@@ -63,25 +66,59 @@ class TestesDoMeuQuintal(SiteNoNavegador):
     def botao(self, nome):
         return self.pagina.get_by_role('button', name=nome)
 
-    def test_regar_desmarcar_e_pousio(self):
+    def test_marcar_desmarcar_e_pousio(self):
         self.assertTrue(self.pagina.locator('#sem-canteiros').is_visible())
         self.preencher('form-canteiro', nome='Ler', quando='estacao', pousio='1')
         self.assertFalse(self.pagina.locator('#sem-canteiros').is_visible())
-        self.botao('Regar hoje: Ler').click()
+        self.botao('Feito hoje: Ler').click()
         self.assertIn('broto', self.aviso())
         # A tela se redesenhou, e o foco ficou no mesmo botão.
-        self.assertIn('Regado hoje', self.pagina.evaluate('document.activeElement.textContent'))
+        self.assertEqual(self.pagina.evaluate('document.activeElement.textContent'), '✓ Feito hoje')
+        self.assertEqual(self.botao('Feito hoje: Ler').get_attribute('aria-pressed'), 'true')
         self.botao('Pousio hoje: Ler').click()
         c = self.pagina.evaluate(f'{GUARDADO}.canteiros[0]')
         self.assertEqual((c['regas'], c['pousios'], c['ate']), ([], ['2026-12-30'], '2027-03-19'))
-        self.botao('Ler: sair do pousio').click()
+        self.assertEqual(self.botao('Pousio hoje: Ler').get_attribute('aria-pressed'), 'true')
+        self.botao('Pousio hoje: Ler').click()
         self.assertEqual(self.pagina.evaluate(f'{GUARDADO}.canteiros[0].pousios'), [])
-        # Tirar da lista pede para confirmar, e o que foi regado não se perde.
+        # Tirar da lista pede para confirmar, e o que foi feito não se perde.
         self.botao('Tirar da lista: Ler').click()
         self.assertEqual(self.pagina.locator('.canteiro').count(), 1)
         self.botao('Tirar da lista?').click()
         self.assertEqual(self.pagina.locator('.canteiro').count(), 0)
         self.assertEqual(self.pagina.evaluate(f'{GUARDADO}.canteiros.length'), 1)
+
+    def test_o_tempo_decide_as_plantas_e_da_para_trocar(self):
+        self.pagina.locator('details:has(#form-canteiro) > summary').click()
+        form = self.pagina.locator('#form-canteiro')
+        nascer = self.pagina.locator('#nome-da-planta')
+        plantas = "(p) => import('/js/meu-quintal/plantas.js').then((m) => m.plantasPara(p).flatMap((g) => g.plantas.map((x) => x.nome)))"
+        for porte in ('pequena', 'media', 'grande'):
+            form.locator(f'[name="porte"][value="{porte}"]').check()
+            self.assertIn(nascer.inner_text(), self.pagina.evaluate(plantas, porte))
+        # Bastante sugere um projeto longo, mas quem escolhe o tipo é quem manda.
+        self.assertEqual(form.locator('[name="tipo"]').input_value(), 'estudo')
+        self.pagina.locator('.mais-opcoes > summary').click()
+        form.locator('[name="tipo"]').select_option('tarefa')
+        form.locator('[name="porte"][value="media"]').check()
+        form.locator('[name="porte"][value="grande"]').check()
+        self.assertEqual(form.locator('[name="tipo"]').input_value(), 'tarefa')
+        # A lista só aparece quando a pessoa quer trocar.
+        lista = self.pagina.locator('#planta-do-canteiro')
+        self.assertFalse(lista.is_visible())
+        self.pagina.locator('#trocar-planta').click()
+        self.assertTrue(lista.is_visible())
+        lista.get_by_role('radio', name='Jabuticaba').check()
+        self.assertEqual(nascer.inner_text(), 'Jabuticaba')
+        form.locator('[name="vezes"][value="5"]').check()
+        form.locator('[name="nome"]').fill('Limpar o quintal')
+        form.locator('.plantar').click()
+        c = self.pagina.evaluate(f'{GUARDADO}.canteiros[0]')
+        self.assertEqual([c[k] for k in ('nome', 'tipo', 'porte', 'planta', 'vezes')],
+                         ['Limpar o quintal', 'tarefa', 'grande', 'Plinia peruviana', 5])
+        # O formulário volta ao começo.
+        self.assertFalse(form.is_visible())
+        self.assertEqual(form.locator('[name="porte"]:checked').get_attribute('value'), 'media')
 
     def test_bloco_de_duas_horas_e_cacto(self):
         self.ir('Colheitas')
@@ -118,11 +155,11 @@ class TestesDoMeuQuintal(SiteNoNavegador):
         self.pagina.locator('#parar-um-pouco').click()
         self.pagina.clock.run_for(5 * 60 * 1000)
         self.pagina.locator('#encerrar').click()
-        self.assertIn('Escrever foi regado', self.aviso())
-        # Uma sessão de menos de cinco minutos não rega nada.
+        self.assertIn('Escrever: feito hoje', self.aviso())
+        # Uma sessão de menos de cinco minutos não conta.
         self.cultivar(0, 'Só cultivar', passar=60)
         self.pagina.locator('#encerrar').click()
-        self.assertIn('não rega nada', self.aviso())
+        self.assertIn('não conta', self.aviso())
         self.assertEqual(self.pagina.evaluate(f'{GUARDADO}.sessoes.length'), 1)
 
     def test_meta_concluida_vira_orquidea_no_caderno(self):
@@ -146,7 +183,7 @@ class TestesDoMeuQuintal(SiteNoNavegador):
 
     def test_projeto_cesta_e_copia_de_seguranca(self):
         self.preencher('form-canteiro', nome='=Ler')
-        self.botao('Regar hoje: =Ler').click()
+        self.botao('Feito hoje: =Ler').click()
         self.ir('Colheitas')
         self.preencher('form-projeto', nome='Um ano de inglês', plano='Dois livros')
         self.assertIn('Verão 2027', self.pagina.locator('#projeto-do-ano').inner_text())
@@ -186,7 +223,7 @@ class TestesDoMeuQuintal(SiteNoNavegador):
         self.assertIn('15:00', faixa.inner_text())
         self.assertIn('Cultivando Escrever', faixa.inner_text())
         self.pagina.clock.run_for(15 * 60 * 1000 + 1000)
-        self.assertIn('Escrever foi regado', self.aviso())
+        self.assertIn('Escrever: feito hoje', self.aviso())
         self.assertIn('Pausa', faixa.inner_text())
         self.assertIn('25 min', self.pagina.locator('.cesta-numeros').inner_text())
         faixa.get_by_role('link').click()
@@ -208,7 +245,7 @@ class TestesDoMeuQuintal(SiteNoNavegador):
             q.canteiros.push({{ ...q.canteiros[0], id: 'outro', nome: 'Caminhar' }});
             localStorage.setItem('sitio-meu-quintal', JSON.stringify(q));
         }}''')
-        self.botao('Regar hoje: Ler').click()
+        self.botao('Feito hoje: Ler').click()
         self.assertEqual(self.pagina.evaluate(f'{GUARDADO}.canteiros.map((c) => c.nome)'), ['Ler', 'Caminhar'])
         self.assertEqual(self.pagina.locator('.canteiro').count(), 2)
 

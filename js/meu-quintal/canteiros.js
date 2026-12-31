@@ -2,14 +2,13 @@
  * Meu Quintal: os canteiros
  * -------------------------
  * Cada hábito, tarefa ou projeto longo é um canteiro, com a planta que a pessoa escolheu. Marcar
- * é regar, e descansar é deixar a terra em pousio. A planta cresce pelo total de regas: esquecer
- * um dia não mata.
+ * o dia como feito é regar a planta (por isso os dias feitos se chamam "regas" no código), e o
+ * dia de descanso é o pousio. A planta cresce pelo total de dias feitos: esquecer não mata.
  */
-import { quintal, mudar, novoId } from './dados.js';
+import { quintal, mudar } from './dados.js';
 import {
   diaDe,
   semanaDe,
-  estacaoDe,
   diaCurto,
   faseDaPlanta,
   semanaDoCanteiro,
@@ -19,15 +18,8 @@ import {
 } from './contas.js';
 import { desenhoDaFase, nomeDaPlanta } from './plantas.js';
 import { nomeDoTipo } from './sincronia.js';
-import {
-  criar,
-  botao,
-  barra,
-  redesenhar,
-  avisar,
-  botaoDeApagar,
-  escolherPlanta,
-} from './pagina.js';
+import { criar, botao, barra, redesenhar, avisar, botaoDeApagar } from './pagina.js';
+import { iniciarPlantar } from './plantar.js';
 
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
@@ -38,7 +30,7 @@ function marcarHoje(id, lista) {
   let frase = '';
   mudar((q) => {
     const c = q.canteiros.find((x) => x.id === id);
-    const antes = faseDaPlanta(c.regas.length);
+    const antes = faseDaPlanta(c.regas.length, c.porte);
     if (c[lista].includes(hoje)) {
       c[lista] = c[lista].filter((d) => d !== hoje);
       frase = `${c.nome}: marca de hoje tirada.`;
@@ -46,41 +38,44 @@ function marcarHoje(id, lista) {
     }
     c[lista].push(hoje);
     c[outra] = c[outra].filter((d) => d !== hoje);
-    const depois = faseDaPlanta(c.regas.length);
+    const depois = faseDaPlanta(c.regas.length, c.porte);
     frase =
       lista === 'pousios'
-        ? `${c.nome} está em pousio hoje. A terra descansa.`
+        ? `${c.nome}: hoje é dia de descanso.`
         : depois.indice > antes.indice
-          ? `${c.nome}: regado! A planta mudou de fase: ${depois.nome}.`
-          : `${c.nome}: regado!`;
+          ? `${c.nome}: feito! A planta mudou de fase: ${depois.nome}.`
+          : `${c.nome}: feito! A planta foi regada.`;
   });
   avisar(frase);
 }
 
 function cartao(c) {
   const hoje = diaDe();
-  const regado = c.regas.includes(hoje);
+  const feito = c.regas.includes(hoje);
   const pousio = c.pousios.includes(hoje);
-  const fase = faseDaPlanta(c.regas.length);
+  const fase = faseDaPlanta(c.regas.length, c.porte);
   const semana = semanaDoCanteiro(c, semanaDe(hoje));
   const { semanas, meses } = mesDoCanteiro(c, hoje);
   const crescimento = fase.proxima
-    ? barra(c.regas.length, fase.proxima, `Regas até a próxima fase de ${c.nome}`)
+    ? barra(c.regas.length, fase.proxima, `Dias feitos até a próxima fase de ${c.nome}`)
     : null;
-  const regar = botao(regado ? '✓ Regado hoje' : '💧 Regar hoje', () => marcarHoje(c.id, 'regas'), {
+  // Os dois botões funcionam como caixas de marcar: o texto é o mesmo, e o estado diz se vale.
+  const marcar = botao(feito ? '✓ Feito hoje' : 'Feito hoje', () => marcarHoje(c.id, 'regas'), {
     foco: `rega-${c.id}`,
-    rotulo: regado ? `${c.nome}: regado hoje. Desmarcar` : `Regar hoje: ${c.nome}`,
-    classe: regado ? 'feito' : '',
+    rotulo: `Feito hoje: ${c.nome}`,
+    classe: feito ? 'feito' : '',
   });
+  marcar.setAttribute('aria-pressed', feito);
   const descansar = botao(
-    pousio ? 'Sair do pousio' : 'Pousio hoje',
+    pousio ? '✓ Pousio hoje' : 'Pousio hoje',
     () => marcarHoje(c.id, 'pousios'),
     {
       foco: `pousio-${c.id}`,
-      rotulo: pousio ? `${c.nome}: sair do pousio` : `Pousio hoje: ${c.nome}`,
-      classe: 'discreto',
+      rotulo: `Pousio hoje: ${c.nome}`,
+      classe: pousio ? 'feito' : 'discreto',
     }
   );
+  descansar.setAttribute('aria-pressed', pousio);
   if (!pousio && !podePousio(c, hoje)) {
     descansar.disabled = true;
     descansar.title = 'Você já usou os dias de pousio desta semana.';
@@ -98,7 +93,7 @@ function cartao(c) {
         textContent: `${nomeDoTipo(c.tipo)} · ${nomeDaPlanta(c.planta)}`,
       }),
       criar('p', {
-        textContent: `${pousio ? 'em pousio · a terra descansa' : fase.nome} · ${plural(c.regas.length, 'rega', 'regas')}`,
+        textContent: `${pousio ? 'em pousio · dia de descanso' : fase.nome} · ${plural(c.regas.length, 'dia feito', 'dias feitos')}`,
       }),
       crescimento,
       criar('p', {
@@ -112,7 +107,7 @@ function cartao(c) {
       criar(
         'p',
         { className: 'botoes' },
-        regar,
+        marcar,
         descansar,
         botaoDeApagar(
           'Tirar',
@@ -120,7 +115,7 @@ function cartao(c) {
             mudar((q) => {
               q.canteiros.find((x) => x.id === c.id).arquivado = true;
             });
-            avisar(`${c.nome} saiu dos canteiros. O que você regou continua na Cesta da Estação.`);
+            avisar(`${c.nome} saiu dos canteiros. O que você fez continua na Cesta da Estação.`);
           },
           { rotulo: `Tirar da lista: ${c.nome}`, pergunta: 'Tirar da lista?' }
         )
@@ -137,62 +132,8 @@ function mostrar() {
   document.getElementById('sem-canteiros').hidden = canteiros.length > 0;
 }
 
-/** Exemplos de cada tipo, para quem não sabe por onde começar. */
-const EXEMPLOS = {
-  habito: ['Caminhar', 'Ler 20 minutos', 'Dormir antes das 23h'],
-  tarefa: ['Regar as plantas de casa', 'Organizar a mesa', 'Responder mensagens atrasadas'],
-  estudo: ['Um ano de inglês', 'Montar o portfólio', 'Escrever o trabalho final'],
-};
-
-function mostrarExemplos(form) {
-  const exemplos = EXEMPLOS[new FormData(form).get('tipo')];
-  document
-    .getElementById('exemplos-de-canteiro')
-    .replaceChildren(...exemplos.map((value) => criar('option', { value })));
-  document.getElementById('dica-de-canteiro').textContent = `Por exemplo: ${exemplos.join(', ')}.`;
-}
-
-/** Lê o formulário e planta o canteiro novo. */
-function plantar(form) {
-  const dados = new FormData(form);
-  const hoje = diaDe();
-  const nome = dados.get('nome').trim();
-  if (!nome) return;
-  const pousio = dados.get('pousio');
-  mudar((q) =>
-    q.canteiros.push({
-      id: novoId(),
-      nome,
-      tipo: dados.get('tipo'),
-      planta: dados.get('planta'),
-      vezes: Number(dados.get('vezes')),
-      falha: dados.get('falha'),
-      pousioMax: pousio === '' ? null : Number(pousio),
-      criado: hoje,
-      ate: dados.get('quando') === 'estacao' ? estacaoDe(hoje).fim : '',
-      arquivado: false,
-      regas: [],
-      pousios: [],
-    })
-  );
-  form.closest('details').open = false;
-  form.elements.nome.value = '';
-  avisar(`${nome} foi plantado. A primeira rega faz a semente brotar.`);
-}
-
 export function iniciarCanteiros() {
-  const form = document.getElementById('form-canteiro');
-  escolherPlanta(document.getElementById('planta-do-canteiro'), 'canteiro');
-  const agora = estacaoDe(diaDe());
-  document.getElementById('so-esta-estacao').textContent =
-    `Só no ${agora.nome} (até ${diaCurto(agora.fim)})`.replace('no Primavera', 'na Primavera');
-  for (const radio of form.elements.tipo)
-    radio.addEventListener('change', () => mostrarExemplos(form));
-  mostrarExemplos(form);
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    plantar(form);
-  });
+  iniciarPlantar();
   document.addEventListener('quintal-mudou', mostrar);
   mostrar();
 }

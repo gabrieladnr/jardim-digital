@@ -39,12 +39,18 @@ test('a semana começa na segunda-feira, também na virada do ano', () => {
   assert.equal(c.semanaDe('2027-01-04'), '2027-01-04');
 });
 
-test('a planta cresce pelo total de regas e nunca volta atrás', () => {
+test('a planta cresce pelo total de dias feitos e nunca volta atrás', () => {
   assert.deepEqual(
     [0, 1, 4, 5, 12, 30, 99].map((n) => c.faseDaPlanta(n).nome),
     ['semente', 'broto', 'broto', 'folhas', 'florindo', 'dando fruto', 'dando fruto']
   );
   assert.equal(c.faseDaPlanta(30).proxima, null);
+  // Planta maior demora mais. Sem porte (canteiro antigo), nada muda.
+  assert.deepEqual(
+    ['pequena', 'media', undefined, 'grande'].map((porte) => c.faseDaPlanta(15, porte).nome),
+    ['dando fruto', 'florindo', 'florindo', 'folhas']
+  );
+  assert.equal(c.faseDaPlanta(59, 'grande').proxima, 60);
 });
 
 test('o pousio não conta como falta', () => {
