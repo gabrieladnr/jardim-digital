@@ -66,7 +66,7 @@ No repositório, cada lugar é uma parte do `index.html`, e o endereço depois d
 | | Sobre o Sítio (`#sobre-o-sitio`) | O que é o projeto, como passear e os direitos autorais (©, até a licença da #171) |
 | | Termos de uso (`#termos`) e Política de privacidade (`#privacidade`) | Combinados do site e o que ele guarda (só preferências no navegador); ligados pelo rodapé |
 | **Canteiros** | Horta de Bits (`#horta-de-bits`) | Legumes, verduras e hortaliças típicos de cada bioma (nativos e tradicionais): seis fileiras no mapa, cada uma com a sua ficha |
-| | Meu Quintal (`#meu-quintal`) | Hábitos, tarefas que se repetem e projetos longos de estudo, em `meu-quintal/` · em andamento |
+| | Meu Quintal (`#meu-quintal`) | Hábitos, tarefas que se repetem e projetos longos, em `meu-quintal/` · em andamento |
 | | Estufa de Protótipos (`#estufa`) | Projetos em andamento, com O Precioso Orquidário (imagens) e o Banco de Sementes (referências) |
 | | Oficina (`#oficina`; âncora antiga `#atelie`) | Ferramentas gratuitas |
 | **Colheitas** | Pomar de Pixels (`#pomar-de-pixels`) | Árvores frutíferas de cada bioma: sete árvores no mapa, cada uma com a sua ficha |

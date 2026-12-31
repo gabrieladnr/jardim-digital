@@ -29,7 +29,7 @@ class TestesDaPlanilhaModelo(unittest.TestCase):
             self.assertIn(nome, abas)
 
     def test_tem_os_cabecalhos_que_o_codigo_procura(self):
-        for texto in ('Data', 'Observação', 'Nº', 'Nome', 'Código', 'Hábito', 'Tarefa', 'Projeto de estudo'):
+        for texto in ('Data', 'Observação', 'Nº', 'Nome', 'Código', 'Hábito', 'Tarefa', 'Projeto longo'):
             self.assertIn(texto, self.textos)
 
     def test_vem_sem_marcas_e_sem_autor(self):

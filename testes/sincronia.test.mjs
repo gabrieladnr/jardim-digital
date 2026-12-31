@@ -119,7 +119,7 @@ test('um canteiro novo ganha uma vaga; sem vaga, espera sem perder nada', () => 
     ],
   };
   const { plano, base, depois } = sincronizar(q, {}, pedir);
-  assert.deepEqual(abas[0].linhas[4].slice(1), ['=1+1', 'Projeto de estudo', 3]);
+  assert.deepEqual(abas[0].linhas[4].slice(1), ['=1+1', 'Projeto longo', 3]);
   assert.equal(janeiro[6][4], 'Feito');
   assert.deepEqual(plano.soNaPlanilha, [{ nome: 'Inglês', tipo: 'Hábito', vezes: 3 }]);
   assert.deepEqual([base.b, base.c, depois.vagas], [{ '2027-01-05': 'rega' }, {}, 0]);
@@ -178,8 +178,9 @@ test('só aceita o endereço de um App da Web do Google', () => {
 });
 
 test('os tipos vão e voltam pelo nome', () => {
-  assert.equal(s.nomeDoTipo('estudo'), 'Projeto de estudo');
+  assert.equal(s.nomeDoTipo('estudo'), 'Projeto longo');
   assert.equal(s.nomeDoTipo(undefined), 'Hábito');
-  assert.equal(s.tipoPeloNome('projeto de estudo'), 'estudo');
+  assert.equal(s.tipoPeloNome('projeto longo'), 'estudo');
+  assert.equal(s.tipoPeloNome('Projeto de estudo'), 'estudo', 'o nome das planilhas antigas');
   assert.equal(s.tipoPeloNome(''), 'habito');
 });

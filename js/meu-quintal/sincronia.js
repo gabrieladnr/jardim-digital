@@ -8,15 +8,22 @@
  * Uma marca é "rega", "pousio" ou "" (vazio). Marcas de um canteiro: { "2027-01-03": "rega" }.
  */
 
-/** Os tipos de canteiro: [id guardado, nome na tela e na planilha]. */
+/**
+ * Os tipos de canteiro: [id guardado, nome na tela e na planilha]. O projeto longo pode ser de
+ * estudo ou de trabalho. O id "estudo" é do tempo em que era só de estudo: ficou para não perder
+ * o tipo de quem já plantou.
+ */
 export const TIPOS = [
   ['habito', 'Hábito'],
   ['tarefa', 'Tarefa'],
-  ['estudo', 'Projeto de estudo'],
+  ['estudo', 'Projeto longo'],
 ];
 export const nomeDoTipo = (id) => (TIPOS.find(([t]) => t === id) || TIPOS[0])[1];
+/** O id pelo nome. Qualquer "Projeto…" vale: planilhas antigas dizem "Projeto de estudo". */
 export const tipoPeloNome = (nome) =>
-  (TIPOS.find(([, n]) => chave(n) === chave(nome)) || TIPOS[0])[0];
+  chave(nome).startsWith('projeto')
+    ? 'estudo'
+    : (TIPOS.find(([, n]) => chave(n) === chave(nome)) || TIPOS[0])[0];
 
 /** Dois nomes são iguais sem ligar para maiúsculas nem espaços a mais. */
 export const chave = (nome) => String(nome).trim().replace(/\s+/g, ' ').toLowerCase();

@@ -1,8 +1,9 @@
 /**
  * Meu Quintal: os canteiros
  * -------------------------
- * Cada hábito, tarefa ou projeto de estudo é um canteiro, com a planta que a pessoa escolheu. Marcar é regar, e descansar é
- * deixar a terra em pousio. A planta cresce pelo total de regas: esquecer um dia não mata.
+ * Cada hábito, tarefa ou projeto longo é um canteiro, com a planta que a pessoa escolheu. Marcar
+ * é regar, e descansar é deixar a terra em pousio. A planta cresce pelo total de regas: esquecer
+ * um dia não mata.
  */
 import { quintal, mudar, novoId } from './dados.js';
 import {
@@ -140,7 +141,7 @@ function mostrar() {
 const EXEMPLOS = {
   habito: ['Caminhar', 'Ler 20 minutos', 'Dormir antes das 23h'],
   tarefa: ['Regar as plantas de casa', 'Organizar a mesa', 'Responder mensagens atrasadas'],
-  estudo: ['Um ano de inglês', 'Curso de fotografia', 'Escrever o trabalho final'],
+  estudo: ['Um ano de inglês', 'Montar o portfólio', 'Escrever o trabalho final'],
 };
 
 function mostrarExemplos(form) {

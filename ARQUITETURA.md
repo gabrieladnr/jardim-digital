@@ -287,7 +287,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | `js/meu-quintal/dados.js` | O quintal guardado no navegador, a conferência de cópias e o aviso `quintal-mudou`. |
 | `js/meu-quintal/plantas.js` | Quais espécies entram em cada parte do quintal e o desenho de cada fase. |
 | `js/meu-quintal/pagina.js` | Ajudantes das telas: elementos, botões, barras, escolha da planta e avisos. |
-| `js/meu-quintal/canteiros.js` | Hábitos, tarefas e projetos de estudo: plantar, regar, pousio e tirar da lista. |
+| `js/meu-quintal/canteiros.js` | Hábitos, tarefas e projetos longos: plantar, regar, pousio e tirar da lista. |
 | `js/meu-quintal/sessao.js` | O tempo da sessão, em qualquer página: relógio, fim, pausa e o que ela rega. |
 | `js/meu-quintal/cronometro.js` | A tela do Tempo de Cultivo, na página Hoje: durações, escolhas e botões. |
 | `js/meu-quintal/colheitas.js` | Metas (orquídeas), pomar (blocos de 2 horas) e cactos (sessões curtas). |
