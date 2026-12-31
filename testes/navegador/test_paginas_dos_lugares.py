@@ -51,7 +51,7 @@ class TestesDasPaginasDosLugares(SiteNoNavegador):
 
     def test_links_antigos_levam_a_pagina_nova(self):
         casos = {'#estufa': 'estufa/', '#orquidario': 'estufa/orquidario/', '#sementes': 'estufa/#sementes',
-                 'estufa/#orquidario': 'estufa/orquidario/', '#casinha': 'casinha/', '#sobre': 'casinha/#sobre',
+                 'estufa/#orquidario': 'estufa/orquidario/', '#casinha': 'casinha/', '#sobre': 'casinha/sobre/', '#conexoes': 'casinha/sobre/#conexoes',
                  '#caderno-de-achados': 'biblioteca/caderno-de-achados/', '#meu-quintal': 'meu-quintal/',
                  '#banho-de-mangueira': 'quintal-da-matilde/#banho-de-mangueira'}
         for antigo, novo in casos.items():
@@ -156,7 +156,7 @@ class TestesDasPaginasDosLugares(SiteNoNavegador):
         destinos = self.pagina.evaluate(
             "[...document.querySelectorAll('#casinha svg a')].map((a) => a.getAttribute('href'))")
         self.assertIn('../calendario/', destinos)
-        self.assertIn('#sobre', destinos)
+        self.assertIn('../casinha/sobre/', destinos)
         self.ir('toca-da-matilde/')
         self.pagina.wait_for_selector('.toca-livro')
         livro = self.pagina.locator('a.toca-livro, .toca-livro a').first.get_attribute('href')

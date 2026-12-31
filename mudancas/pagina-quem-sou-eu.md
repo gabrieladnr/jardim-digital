@@ -1,0 +1,1 @@
+- Quem sou eu ganhou página própria, `/casinha/sobre/`, com lugar no menu e no Guia.

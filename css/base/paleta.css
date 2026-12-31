@@ -29,6 +29,7 @@
   --cor-terra-tinta: #382b22; /* texto */
   --cor-terra: #4a3a2e; /* texto secundário */
   --cor-terra-moldura: #5a3f2d; /* moldura do mapa */
+  --cor-terra-ouro: #8d630e; /* canto Colheitas: 4,5:1 nos fundos do Pomar e do Jardim Seco */
 
   /* Folha */
   --cor-folha: #36553b; /* links e destaques */
@@ -58,6 +59,7 @@
   --cor-terra-tinta: #f2ead7;
   --cor-terra: #efe6d2;
   --cor-terra-moldura: #5a3f2d;
+  --cor-terra-ouro: #8d630e;
 
   --cor-folha: #b8d5a5;
   --cor-folha-musgo: #c9d8bf;

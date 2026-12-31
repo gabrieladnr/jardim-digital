@@ -14,7 +14,7 @@
   --area-bg: #e9f5ec;
 }
 [data-area='colheitas'] {
-  --area: #93680f;
+  --area: var(--cor-terra-ouro);
   --area-bg: #fcf3d6;
 }
 [data-area='arlivre'] {

@@ -25,7 +25,7 @@ function iniciar(parte, funcao) {
 }
 
 /**
- * Vai até o trecho pedido no endereço (/casinha/#sobre). Se ele está dentro de um <details>
+ * Vai até o trecho pedido no endereço (/casinha/#escritorio). Se ele está dentro de um <details>
  * fechado, abre o details antes. O navegador já desce sozinho ao abrir a página, mas o desenho
  * do lugar chega depois e empurra o texto: por isso, a descida é refeita no fim.
  */

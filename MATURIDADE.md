@@ -42,7 +42,7 @@ Medidas de 23/12/2026, na versão publicada (pasta `publico/`, montada por `scri
 | `!important` no CSS | 0 | 0 |
 | Maior arquivo de JavaScript (sem contar os dados) | `banho-de-mangueira.js`, 563 linhas (24/12/2026, depois da #267), conferido pelo `verificar_site.py` | até 600 linhas (atingida) |
 | `<h1>` na página | 1 (invisível, só para leitores de tela) | 1 |
-| Situações no teste de acessibilidade | 62, sem nenhum problema, inclusive moderados | sem problemas moderados (atingida) |
+| Situações no teste de acessibilidade | 95, sem nenhum problema, inclusive moderados | sem problemas moderados (atingida) |
 | Testes de comportamento no navegador | 104, obrigatórios para juntar ao `main` (30/12/2026) | — |
 | Cobertura do JavaScript nos testes, sem `js/dados/` | 94,3% (30/12/2026), conferida em cada pull request pelo `scripts/medir_cobertura.py` (#264) | pelo menos 90% (atingida) |
 

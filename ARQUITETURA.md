@@ -629,8 +629,8 @@ No repositório, todos os lugares ficam no `index.html`, e o endereço de cada u
 | No repositório | No site publicado |
 |---|---|
 | `#casinha`, `#biblioteca`, `#guia`… | `/casinha/`, `/biblioteca/`, `/guia/`… |
-| `#orquidario`, `#caderno-de-achados` (lugares de dentro com página própria) | `/estufa/orquidario/`, `/biblioteca/caderno-de-achados/` |
-| `#sobre`, `#borboletario`, `#apoie`… (trechos de um lugar) | `/casinha/#sobre`, `/estufa/#borboletario`, `/lojinha/#apoie`… |
+| `#sobre`, `#orquidario`, `#caderno-de-achados` (lugares de dentro com página própria) | `/casinha/sobre/`, `/estufa/orquidario/`, `/biblioteca/caderno-de-achados/` |
+| `#escritorio`, `#borboletario`, `#apoie`… (trechos de um lugar) | `/casinha/#escritorio`, `/estufa/#borboletario`, `/lojinha/#apoie`… |
 | `#meu-quintal` | `/meu-quintal/`, a página feita à mão (`JA_TEM_PAGINA`) |
 
 - **O que cada página tem:** o mesmo cabeçalho, menu, rodapé e janela de ficha do `index.html`, só com aquele lugar no meio, e título e descrição próprios. No lugar do `js/main.js`, ela carrega o `js/lugar.js`, que não traz o mapa. Um lugar "em breve" leva `noindex`, para os buscadores esperarem ele abrir.
