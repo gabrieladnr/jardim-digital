@@ -66,7 +66,7 @@ No repositório, cada lugar é uma parte do `index.html`, e o endereço depois d
 | | Sobre o Sítio (`#sobre-o-sitio`) | O que é o projeto, como passear e os direitos autorais (©, até a licença da #171) |
 | | Termos de uso (`#termos`) e Política de privacidade (`#privacidade`) | Combinados do site e o que ele guarda (só preferências no navegador); ligados pelo rodapé |
 | **Canteiros** | Horta de Bits (`#horta-de-bits`) | Legumes, verduras e hortaliças típicos de cada bioma (nativos e tradicionais): seis fileiras no mapa, cada uma com a sua ficha |
-| | Meu Quintal (`#meu-quintal`) | Hábitos, tarefas que se repetem e projetos longos de estudo, em `meu-quintal/` · em andamento |
+| | Meu Quintal (`#meu-quintal`) | Hábitos, tarefas que se repetem e projetos longos, em `meu-quintal/` · em andamento |
 | | Estufa de Protótipos (`#estufa`) | Projetos em andamento, com O Precioso Orquidário (imagens) e o Banco de Sementes (referências) |
 | | Oficina (`#oficina`; âncora antiga `#atelie`) | Ferramentas gratuitas |
 | **Colheitas** | Pomar de Pixels (`#pomar-de-pixels`) | Árvores frutíferas de cada bioma: sete árvores no mapa, cada uma com a sua ficha |
@@ -283,7 +283,7 @@ Detalhes em [`ARQUITETURA.md`](ARQUITETURA.md), "Versão dev e status de revisã
   - o som começa desligado.
 - **Verificações automáticas**, que rodam sozinhas no GitHub Actions a cada pull request:
   - `scripts/verificar_site.py` confere ids repetidos, links internos sem destino, arquivos que faltam, senhas ou tokens colados por engano e a documentação (`scripts/verificar_documentacao.py`: o mapa dos arquivos no ARQUITETURA, os cabeçalhos, este README e a reavaliação da maturidade a cada versão);
-  - `scripts/verificar_acessibilidade.py` roda o [axe-core](https://github.com/dequelabs/axe-core) em 31 situações (biomas, modos, lugares, páginas da Biblioteca e Meu Quintal) e falha se aparecer um problema crítico, sério ou moderado. Para rodar no computador: `npm install --no-save axe-core@4`, `pip install playwright`, `playwright install chromium` e depois o script.
+  - `scripts/verificar_acessibilidade.py` roda o [axe-core](https://github.com/dequelabs/axe-core) em 37 situações (biomas, modos, lugares, páginas da Biblioteca e Meu Quintal) e falha se aparecer um problema crítico, sério ou moderado. Para rodar no computador: `npm install --no-save axe-core@4`, `pip install playwright`, `playwright install chromium` e depois o script.
   - `scripts/tirar_prints.py` fotografa o mapa nos três biomas, de dia e de noite, e no celular, mais a Casinha e as Tarefas do Sítio. `scripts/comparar_prints.py` compara esses prints com os do `main` e diz quais mudaram. O resultado é um comentário no pull request com o resumo e o link para baixar os prints.
   - Os testes da pasta `testes/` conferem os dados de espécies e desenhos (`node --test`), os scripts em Python (`unittest`) e o comportamento do site no navegador (Playwright).
   - Cada pull request também ganha um comentário com o título das issues que ele vai fechar.
@@ -353,7 +353,7 @@ As issues de cada marco estão em **Issues → Milestones**.
 | `scripts/paginas_dos_lugares.py` | Na versão publicada, dá página e endereço próprios a cada lugar, como `/estufa/`, e monta o `busca.json`; usado pelo `montar_publicacao.py` |
 | `scripts/limpar_futuros.py` | Na versão publicada, deixa os lugares futuros só com título, selo e resumo |
 | `_headers` | Cabeçalhos de segurança (CSP) e de cache que a Cloudflare Pages manda com cada página |
-| `meu-quintal/index.html` | Meu Quintal, em andamento: hábitos, tarefas, estudo, Tempo de Cultivo e Cesta da Estação, numa página própria (scripts em `js/meu-quintal/`) |
+| `meu-quintal/` | Meu Quintal, em andamento, em quatro páginas próprias: Hoje (canteiros e Tempo de Cultivo), Colheitas (metas, pomar, cactos e Projeto do ano), Cesta (resultados de cada estação) e Ajustes (cópia e planilha). Scripts em `js/meu-quintal/` |
 | `assets/modelos/` | A planilha modelo do Meu Quintal e o código que liga a planilha do Google da pessoa ao site |
 | `404.html` e `robots.txt` | Página para endereços que não existem e o que os buscadores podem ler |
 | `bastidores/guia-de-estilo.html` | Guia de estilo interno, fora do menu: cada peça do site de dia e de noite |

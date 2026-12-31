@@ -1,9 +1,9 @@
 /* ========================================================================
-   Meu Quintal (meu-quintal/index.html)
+   Meu Quintal (meu-quintal/: Hoje, Colheitas, Cesta e Ajustes)
    ------------------------------------------------------------------------
-   A página dos hábitos e do cronômetro. Cores, letras e botões vêm do css/main.css. Aqui ficam
-   só as caixas, os canteiros, o relógio e a cesta. No celular, tudo vira uma coluna, com o
-   Tempo de Cultivo em cima.
+   As páginas dos hábitos e do cronômetro. Cores, letras e botões vêm do css/main.css. Aqui
+   ficam só o menu, as caixas, os canteiros, o relógio e a cesta. No celular, tudo vira uma
+   coluna, com os canteiros antes do cronômetro, e o menu fica embaixo, perto do polegar.
    ======================================================================== */
 .meu-quintal {
   color: var(--cor-terra-tinta);
@@ -11,7 +11,7 @@
 }
 body.meu-quintal > main {
   width: auto;
-  max-width: 1180px;
+  max-width: 972px;
   margin: 0 auto;
   padding: 8px 16px 40px;
 }
@@ -25,7 +25,7 @@ body.meu-quintal > main {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  max-width: 1180px;
+  max-width: 972px;
   margin: 0 auto;
   padding: 12px 16px 0;
 }
@@ -47,10 +47,114 @@ body.meu-quintal > main {
   font-family: var(--font-body);
   font-size: 1.05rem;
 }
+.quintal-acima {
+  margin: 8px 0 0;
+  color: var(--cor-folha-musgo);
+  font-weight: 700;
+}
+.quintal-acima + h1 {
+  margin-top: 0;
+}
 .miudo,
 .especie {
   color: var(--cor-folha-musgo);
   font-size: 0.92rem;
+}
+
+/* ----- Menu das quatro páginas ----- */
+.quintal-menu {
+  max-width: 972px;
+  margin: 12px auto 0;
+  padding: 0 16px;
+}
+.quintal-menu ul {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 3px solid var(--cor-madeira-veio);
+}
+.quintal-menu a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 16px;
+  border: 2px solid transparent;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  color: var(--cor-terra-tinta);
+  text-decoration: none;
+}
+.quintal-menu a:hover {
+  text-decoration: underline;
+}
+.quintal-menu [aria-current='page'] {
+  border-color: var(--cor-madeira-veio);
+  background: var(--cor-papel);
+  color: var(--cor-folha);
+  font-weight: 700;
+}
+@media (max-width: 699px) {
+  .quintal-menu {
+    position: fixed;
+    z-index: 5;
+    inset: auto 0 0;
+    margin: 0;
+    padding: 0 6px env(safe-area-inset-bottom);
+    border-top: 3px solid var(--cor-madeira-veio);
+    background: var(--cor-papel);
+  }
+  .quintal-menu ul {
+    border: 0;
+  }
+  .quintal-menu li {
+    flex: 1;
+  }
+  .quintal-menu a {
+    flex-direction: column;
+    gap: 0;
+    justify-content: center;
+    min-height: 56px;
+    padding: 4px 2px;
+    border: 0;
+    border-radius: 0;
+    font-size: 0.9rem;
+  }
+  .quintal-menu [aria-current='page'] {
+    box-shadow: inset 0 4px 0 var(--cor-folha);
+  }
+  /* Espaço para o menu não cobrir o fim da página nem o que recebe o foco do teclado. */
+  body.meu-quintal > main {
+    padding-bottom: 96px;
+  }
+  html:has(body.meu-quintal) {
+    scroll-padding-bottom: 80px;
+  }
+}
+
+/* ----- O tempo da sessão, no alto de todas as páginas ----- */
+.sessao-agora a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 16px;
+  border: 2px solid var(--cor-folha);
+  border-radius: 999px;
+  background: var(--cor-papel);
+  color: var(--cor-folha);
+  font-weight: 700;
+}
+.sessao-agora[hidden] {
+  display: none;
+}
+@media (min-width: 900px) {
+  /* No computador, a página Hoje já mostra o relógio grande ao lado dos canteiros. */
+  [data-pagina='hoje'] .sessao-agora {
+    display: none;
+  }
 }
 
 /* ----- Avisos: a faixa só aparece quando há o que dizer ----- */
@@ -81,16 +185,10 @@ body.meu-quintal > main {
 }
 @media (min-width: 900px) {
   .quintal-grade {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  [data-pagina='hoje'] .quintal-grade {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  }
-  .cultivo {
-    order: 1;
-  }
-  .cultivo ~ .quintal-caixa {
-    order: 2;
-  }
-  .cultivo + .quintal-caixa {
-    order: 0;
   }
   .cesta-em-duas {
     display: grid;
@@ -317,15 +415,13 @@ body.meu-quintal > main {
   width: 36px;
   height: 36px;
 }
-.tres-colheitas {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 22px;
-}
 
 /* ----- Tempo de Cultivo ----- */
 .cultivo {
   text-align: center;
+}
+.cultivo:focus {
+  outline: none;
 }
 .cultivo p {
   margin-inline: auto;

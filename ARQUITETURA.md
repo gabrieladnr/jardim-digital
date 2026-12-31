@@ -143,7 +143,7 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 | Arquivo | O que faz |
 | --- | --- |
 | `css/paginas/livro.css` | Usado só pelas páginas de biblioteca-da-matilde/ (geradas por scripts/gerar_biblioteca.py). |
-| `css/paginas/meu-quintal.css` | Página do Meu Quintal (meu-quintal/index.html): caixas, canteiros, relógio e cesta. |
+| `css/paginas/meu-quintal.css` | As quatro páginas do Meu Quintal (`meu-quintal/`): menu, caixas, canteiros, relógio e cesta. |
 | `css/paginas/nao-encontrada.css` | Arruma o cartão da página 404 (404.html). |
 | `css/paginas/ave-da-404.css` | A ave do Poleiro que sobrevoa a página 404 (#178): ave de rapina do bioma de dia, coruja à noite, parada com "reduzir movimento". |
 | `css/paginas/guia-de-estilo.css` | Arruma a página do guia de estilo interno (bastidores/guia-de-estilo.html). |
@@ -281,18 +281,21 @@ Cada arquivo de `css/` e `js/` aparece aqui com uma linha sobre o que faz. O `sc
 
 | Arquivo | O que faz |
 | --- | --- |
-| `js/meu-quintal/inicio.js` | Liga as partes da página do Meu Quintal e o botão do modo Diurno e Noturno. Inicia-se sozinho. |
+| `js/meu-quintal/inicio.js` | Liga as partes de cada página do Meu Quintal e leva os links antigos para a página certa. Inicia-se sozinho. |
+| `js/meu-quintal/moldura.js` | O que se repete nas quatro páginas: modo Diurno e Noturno, aviso de quando não dá para guardar e a linha da planilha. |
 | `js/meu-quintal/contas.js` | Datas, estações, fases das plantas, blocos de 2 horas e resumos. Só funções puras, testadas em `testes/meu-quintal.test.mjs`. |
 | `js/meu-quintal/dados.js` | O quintal guardado no navegador, a conferência de cópias e o aviso `quintal-mudou`. |
 | `js/meu-quintal/plantas.js` | Quais espécies entram em cada parte do quintal e o desenho de cada fase. |
 | `js/meu-quintal/pagina.js` | Ajudantes das telas: elementos, botões, barras, escolha da planta e avisos. |
-| `js/meu-quintal/canteiros.js` | Hábitos, tarefas e projetos de estudo: plantar, regar, pousio e tirar da lista. |
-| `js/meu-quintal/cronometro.js` | Tempo de Cultivo: sessões, pausas e o que cada sessão rega. |
+| `js/meu-quintal/canteiros.js` | Hábitos, tarefas e projetos longos: plantar, regar, pousio e tirar da lista. |
+| `js/meu-quintal/sessao.js` | O tempo da sessão, em qualquer página: relógio, fim, pausa e o que ela rega. |
+| `js/meu-quintal/cronometro.js` | A tela do Tempo de Cultivo, na página Hoje: durações, escolhas e botões. |
 | `js/meu-quintal/colheitas.js` | Metas (orquídeas), pomar (blocos de 2 horas) e cactos (sessões curtas). |
 | `js/meu-quintal/projeto.js` | Projeto do ano: blocos planejados e feitos em cada estação. |
 | `js/meu-quintal/cesta.js` | Cesta da Estação: dias, números, cartinha e a imagem para baixar. |
 | `js/meu-quintal/guardado.js` | Cópia de segurança, planilha CSV e apagar tudo. |
-| `js/meu-quintal/planilha.js` | Ligar à planilha do Google da pessoa: o endereço, os pedidos, os avisos e o botão que copia o código. |
+| `js/meu-quintal/planilha.js` | Ligar à planilha do Google da pessoa, em Ajustes: o endereço, os avisos e o botão que copia o código. |
+| `js/meu-quintal/conversa.js` | A conversa com a planilha, em qualquer página: os pedidos e a hora de sincronizar. |
 | `js/meu-quintal/sincronia.js` | As contas da sincronia: quem mudou, o site ou a planilha. Só funções puras, testadas em `testes/sincronia.test.mjs`. |
 
 ### `js/dev/`
@@ -792,7 +795,20 @@ As funções `criar…()` são **fábricas**: recebem o que precisam (o contexto
 
 ## Meu Quintal (em andamento)
 
-O Meu Quintal (#325) é a página dos hábitos, do estudo e do descanso. Ela tem endereço próprio, `/meu-quintal/`, e fica no mapa entre a Casinha e a Cesta da Estação, com uma seção (`#meu-quintal`) que explica e abre a página. Enquanto estiver em andamento, a página pede aos buscadores para não aparecer (`noindex`).
+O Meu Quintal (#325) é o lugar dos hábitos, do estudo e do descanso. Ele tem endereço próprio, `/meu-quintal/`, e fica no mapa entre a Casinha e a Cesta da Estação, com uma seção (`#meu-quintal`) que explica e abre a página. Enquanto estiver em andamento, ele pede aos buscadores para não aparecer (`noindex`).
+
+São quatro páginas feitas à mão (#352):
+
+| Endereço | O que tem |
+|---|---|
+| `/meu-quintal/` | **Hoje:** os canteiros e o Tempo de Cultivo |
+| `/meu-quintal/colheitas/` | **Colheitas:** metas, pomar, cactos e Projeto do ano |
+| `/meu-quintal/cesta/` | **Cesta:** os resultados de cada estação |
+| `/meu-quintal/ajustes/` | **Ajustes:** cópia de segurança, planilha do Google e apagar tudo |
+
+- **A moldura se repete.** O menu e os avisos são iguais nos quatro arquivos, entre os comentários `MOLDURA` e `FIM DA MOLDURA`. Quem muda um precisa mudar os outros: o `testes/test_paginas_do_quintal.py` avisa se algum ficar diferente. No celular, o menu fica embaixo da tela.
+- **O tempo e a planilha seguem a pessoa.** `sessao.js` e `conversa.js` funcionam em todas as páginas: a sessão termina na hora certa, e a mudança que não deu tempo de mandar vai pela página seguinte. Trocar de página antes de um minuto não sincroniza de novo.
+- **Uma tela antiga não apaga o que é novo.** Com quatro páginas e o botão Voltar, uma tela pode ficar com dados velhos na memória. Por isso `mudar()` lê de novo o que está guardado antes de gravar.
 
 - **Um dado, várias telas.** Tudo mora num objeto só, em `js/meu-quintal/dados.js`. Quem quer mudar algo chama `mudar(função)`: os dados são gravados, e o aviso `quintal-mudou` faz cada parte se redesenhar. O foco do teclado volta para o mesmo botão.
 - **Contas separadas das telas.** `contas.js` só recebe dados e devolve resultados. Por isso as regras (pousio, mês cumprido, bloco de 2 horas) têm testes que rodam sem navegador.

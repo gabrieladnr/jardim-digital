@@ -1,50 +1,60 @@
 /**
  * Meu Quintal
  * -----------
- * Liga as partes da página meu-quintal/index.html. Ela tem endereço próprio e não usa o
- * js/main.js do mapa: este módulo se inicia sozinho. Se uma parte falhar, as outras seguem.
+ * Liga as partes das páginas do Meu Quintal: Hoje, Colheitas, Cesta e Ajustes. Elas têm endereço
+ * próprio e não usam o js/main.js do mapa: este módulo se inicia sozinho. O <body> diz qual é a
+ * página (data-pagina), e só as partes dela são baixadas. Se uma parte falhar, as outras seguem.
  */
-import { iniciarCanteiros } from './canteiros.js';
-import { iniciarCronometro } from './cronometro.js';
-import { iniciarColheitas } from './colheitas.js';
-import { iniciarProjeto } from './projeto.js';
-import { iniciarCesta } from './cesta.js';
-import { iniciarGuardado } from './guardado.js';
-import { iniciarPlanilha } from './planilha.js';
+import { iniciarModo, iniciarAvisoDeGuardar, iniciarLinhaDaPlanilha } from './moldura.js';
+import { iniciarSessao } from './sessao.js';
+import { iniciarConversa } from './conversa.js';
 
-/** O botão do modo Diurno e Noturno: a mesma escolha do mapa (localStorage "sitio-modo"). */
-function iniciarModo() {
-  const botao = document.getElementById('trocar-modo');
-  const raiz = document.documentElement;
-  const mostrar = () => {
-    botao.textContent = raiz.dataset.mode === 'night' ? '☀️ Modo Diurno' : '🌙 Modo Noturno';
-  };
-  botao.addEventListener('click', () => {
-    raiz.dataset.mode = raiz.dataset.mode === 'night' ? 'day' : 'night';
-    raiz.dataset.modePref = raiz.dataset.mode;
-    try {
-      localStorage.setItem('sitio-modo', raiz.dataset.mode);
-    } catch {
-      // sem armazenamento, a escolha vale até fechar a página
-    }
-    mostrar();
-  });
-  mostrar();
+/** As partes de cada página, baixadas na hora. */
+const PARTES = {
+  hoje: [
+    () => import('./canteiros.js').then((m) => m.iniciarCanteiros()),
+    () => import('./cronometro.js').then((m) => m.iniciarCronometro()),
+  ],
+  colheitas: [
+    () => import('./colheitas.js').then((m) => m.iniciarColheitas()),
+    () => import('./projeto.js').then((m) => m.iniciarProjeto()),
+  ],
+  cesta: [() => import('./cesta.js').then((m) => m.iniciarCesta())],
+  ajustes: [
+    () => import('./guardado.js').then((m) => m.iniciarGuardado()),
+    () => import('./planilha.js').then((m) => m.iniciarPlanilha()),
+  ],
+};
+
+/** Links de quando tudo ficava numa página só: levam para a página que tem aquela parte. */
+const MUDARAM = {
+  '#planilha': 'ajustes/#planilha',
+  '#titulo-planilha': 'ajustes/#planilha',
+  '#titulo-guardado': 'ajustes/',
+  '#titulo-cesta': 'cesta/',
+  '#titulo-colheitas': 'colheitas/',
+  '#titulo-projeto': 'colheitas/#titulo-projeto',
+};
+
+/** Liga uma parte. Um erro nela vai para o console e não derruba o resto. */
+async function ligar(iniciar) {
+  try {
+    await iniciar();
+  } catch (erro) {
+    console.error('Uma parte do Meu Quintal não abriu:', erro);
+  }
 }
 
-for (const iniciar of [
-  iniciarModo,
-  iniciarCanteiros,
-  iniciarColheitas,
-  iniciarCronometro,
-  iniciarProjeto,
-  iniciarCesta,
-  iniciarGuardado,
-  iniciarPlanilha,
-]) {
-  try {
-    iniciar();
-  } catch (erro) {
-    console.error(`Não foi possível iniciar ${iniciar.name}:`, erro);
-  }
+const { pagina } = document.body.dataset;
+if (pagina === 'hoje' && Object.hasOwn(MUDARAM, location.hash)) {
+  location.replace(new URL(MUDARAM[location.hash], location.href));
+} else {
+  await Promise.all([iniciarModo, iniciarAvisoDeGuardar, iniciarLinhaDaPlanilha].map(ligar));
+  // O tempo e a planilha vêm depois das telas, para elas já mostrarem o que mudar.
+  await Promise.all(PARTES[pagina].map(ligar));
+  await ligar(iniciarSessao);
+  await ligar(iniciarConversa);
+  document.body.dataset.pronto = 'sim';
+  // As listas crescem depois de a página abrir: desce de novo até a parte pedida no endereço.
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }

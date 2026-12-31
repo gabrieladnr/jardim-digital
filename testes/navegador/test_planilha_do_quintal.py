@@ -54,8 +54,12 @@ class TestesDaPlanilha(SiteNoNavegador):
                        if not r.url.startswith((self.base, 'data:', 'blob:')) else None)
         self.pagina.route('https://script.google.com/**', planilha.responder)
         self.pagina.clock.install(time=f'{hoje}T10:00:00')
-        self.pagina.goto(self.base + 'meu-quintal/index.html')
-        self.pagina.wait_for_selector('#planta-do-canteiro input', state='attached')
+        self.ir('')
+
+    def ir(self, pagina):
+        """Abre uma das páginas do Meu Quintal ('' é a Hoje) e espera todas as partes dela."""
+        self.pagina.goto(f'{self.base}meu-quintal/{pagina}')
+        self.pagina.wait_for_selector('body[data-pronto]')
 
     def plantar(self, nome, tipo='habito'):
         self.pagina.locator('details:has(#form-canteiro) > summary').click()
@@ -64,6 +68,8 @@ class TestesDaPlanilha(SiteNoNavegador):
         self.pagina.locator('#form-canteiro [type="submit"]').click()
 
     def ligar(self, endereco=ENDERECO):
+        if 'ajustes' not in self.pagina.url:
+            self.ir('ajustes/')
         self.pagina.locator('#form-planilha input').fill(endereco)
         self.pagina.locator('#form-planilha button').click()
 
@@ -95,15 +101,35 @@ class TestesDaPlanilha(SiteNoNavegador):
         ingles = self.pagina.evaluate(f'{GUARDADO}.canteiros[1]')
         self.assertEqual([ingles[c] for c in ('nome', 'tipo', 'vezes', 'regas', 'pousios')],
                          ['Inglês', 'estudo', 4, ['2027-01-04'], ['2027-01-05']])
+        # Trocar de página logo depois não sincroniza de novo: a linha conta como ficou.
+        quantos = len(planilha.pedidos)
+        self.ir('')
+        linha = self.pagina.locator('#planilha-agora')
+        self.assertIn('2 marcas vieram de lá', linha.inner_text())
+        self.assertEqual(len(planilha.pedidos), quantos)
         # Uma mudança no site vai sozinha, alguns segundos depois.
         self.pagina.get_by_role('button', name='Ler: regado hoje. Desmarcar').click()
         self.pagina.clock.run_for(6000)
-        self.esperar('1 marca foi para a planilha')
+        self.pagina.wait_for_function(
+            "document.getElementById('planilha-agora').textContent.includes('1 marca foi para a planilha')")
         self.assertEqual(planilha.marcas['Ler'], {})
         # E a mudança que veio da planilha não dispara outra sincronia em seguida.
         quantos = len(planilha.pedidos)
         self.pagina.clock.run_for(20000)
         self.assertEqual(len(planilha.pedidos), quantos)
+
+    def test_trocar_de_pagina_antes_da_hora_nao_perde_a_marca(self):
+        planilha = PlanilhaDeMentira({'Ler': {}})
+        self.abrir(planilha)
+        self.plantar('Ler')
+        self.ligar()
+        self.esperar('tudo igual')
+        self.ir('')
+        self.pagina.get_by_role('button', name='Regar hoje: Ler').click()
+        self.ir('cesta/')
+        self.pagina.wait_for_function(
+            "document.getElementById('planilha-agora').textContent.includes('1 marca foi para a planilha')")
+        self.assertEqual(planilha.marcas['Ler'], {'2027-01-10': 'rega'})
 
     def test_apagar_tudo_nao_mexe_na_planilha(self):
         planilha = PlanilhaDeMentira({'Ler': {'2027-01-04': 'rega'}})
@@ -132,12 +158,13 @@ class TestesDaPlanilha(SiteNoNavegador):
 
     def test_o_tutorial_mostra_o_codigo_inteiro(self):
         self.abrir(PlanilhaDeMentira())
+        self.ir('ajustes/')
         self.pagina.locator('#planilha details > summary').click()
         self.pagina.locator('#copiar-codigo').click()
         self.pagina.wait_for_function("document.getElementById('codigo-da-planilha').value.includes('function doPost')")
         self.assertTrue(self.pagina.locator('#codigo-da-planilha').is_visible())
         modelo = self.pagina.locator('#planilha a[download]').get_attribute('href')
-        self.assertEqual(self.pagina.request.get(self.base + 'meu-quintal/' + modelo).status, 200)
+        self.assertEqual(self.pagina.request.get(self.base + 'meu-quintal/ajustes/' + modelo).status, 200)
 
 
 if __name__ == '__main__':
