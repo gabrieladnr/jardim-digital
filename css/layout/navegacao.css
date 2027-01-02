@@ -182,8 +182,9 @@ button:active {
 }
 .side-title {
   margin: 6px 6px 2px;
-  font: 700 0.72rem monospace;
-  letter-spacing: 0.12em;
+  font: 700 1.05rem monospace;
+  letter-spacing: var(--placa-letras);
+  word-spacing: var(--placa-palavras);
   text-transform: uppercase;
   color: var(--cor-folha-musgo);
 }

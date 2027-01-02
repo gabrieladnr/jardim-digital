@@ -28,8 +28,9 @@ h1 {
   line-height: 1;
 }
 small {
-  font: bold 0.78rem monospace;
-  letter-spacing: 0.12em;
+  font: bold 1.05rem monospace;
+  letter-spacing: var(--placa-letras);
+  word-spacing: var(--placa-palavras);
   color: var(--cor-folha-musgo);
 }
 header {

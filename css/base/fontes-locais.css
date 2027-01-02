@@ -12,6 +12,15 @@
    ao lado dos arquivos, em assets/fontes/LICENCA-*.txt.
    ======================================================================== */
 
+/* A Silkscreen já vem com muito espaço entre as letras e as palavras. Estas duas medidas aproximam
+   umas das outras, para a palavra ser lida de uma vez. Use as duas em toda regra que usa a
+   Silkscreen; quem fica dentro dela e volta para a letra do texto zera as duas. Moram aqui, e não em
+   fontes.css, porque as páginas da Biblioteca da Matilde também carregam este arquivo. */
+:root {
+  --placa-letras: -0.09em;
+  --placa-palavras: -0.12em;
+}
+
 /* gelasio-latin-ext-wght-normal */
 @font-face {
   font-family: 'Gelasio';

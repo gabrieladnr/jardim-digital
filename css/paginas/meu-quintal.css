@@ -32,6 +32,8 @@ body.meu-quintal > main {
 .meu-quintal :is(h1, h2) {
   color: var(--cor-folha);
   font-family: var(--font-placa);
+  letter-spacing: var(--placa-letras);
+  word-spacing: var(--placa-palavras);
   font-weight: 400;
 }
 .meu-quintal h1 {
@@ -548,6 +550,8 @@ form:not(.mudando) .so-ao-mudar {
   color: var(--cor-folha);
   font-family: var(--font-placa);
   font-size: clamp(3rem, 14vw, 4.2rem);
+  letter-spacing: var(--placa-letras);
+  word-spacing: var(--placa-palavras);
   line-height: 1.1;
 }
 .duracoes label {
@@ -683,6 +687,8 @@ form:not(.mudando) .so-ao-mudar {
   color: var(--cor-folha);
   font-family: var(--font-placa);
   font-size: 1.2rem;
+  letter-spacing: var(--placa-letras);
+  word-spacing: var(--placa-palavras);
 }
 .cartinha {
   margin: 14px 0;

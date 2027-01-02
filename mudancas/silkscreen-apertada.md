@@ -1,0 +1,1 @@
+- Letras de pixel: o menu, as etiquetas dos lugares, a Biblioteca da Matilde e o Meu Quintal ganharam letras mais juntas. No menu e nas etiquetas, elas também ficaram maiores, para ler com mais facilidade.
